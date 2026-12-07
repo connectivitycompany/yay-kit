@@ -1,0 +1,99 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { blockText, checkUsage, componentSourceText, componentText, find, loadRegistry, search, suggest, templateText, themeText } from "./registry.mjs";
+import { handleMcpRequest } from "./http.mjs";
+import { registerTools } from "./tools.mjs";
+
+const reg = await loadRegistry(fileURLToPath(new URL("./fixture.registry.json", import.meta.url)));
+
+test("search finds the obvious thing first", () => {
+  assert.equal(search(reg, "date picker")[0].slug, "date-picker");
+  assert.equal(search(reg, "pricing", "block")[0].kind, "block");
+  assert.equal(search(reg, "dashboard", "template")[0].slug, "dashboard");
+  assert.deepEqual(search(reg, "qwxzzy"), []);
+});
+
+test("component text has the import, examples and props", () => {
+  assert.match(componentText(find(reg, "component", "gauge")), /\| `zones` \|/);
+  const t = componentText(find(reg, "component", "kanban"));
+  assert.match(t, /import \{ Kanban \} from "@yaykit\/ui";/);
+  assert.match(t, /## Examples/);
+});
+
+test("block text contains the source; template lists then returns files", () => {
+  assert.match(blockText(find(reg, "block", "pricing")), /export default function PricingBlock/);
+  const tpl = find(reg, "template", "crm");
+  assert.match(templateText(tpl), /_lib\/config\.ts/);
+  assert.match(templateText(tpl, "_lib/config.ts"), /export const BASE/);
+});
+
+test("component source gives the own file in full and lists helpers to fetch", () => {
+  const gauge = find(reg, "component", "gauge");
+  const t = componentSourceText(reg, gauge);
+  assert.match(t, /## components\/charts\.tsx \(\d+ lines\)/);
+  assert.match(t, /export function Gauge/);
+  assert.match(t, /- lib\/cn\.ts \(\d+ lines\)/);
+  assert.doesNotMatch(t, /export function cn\b/, "helpers aren't inlined");
+  assert.match(componentSourceText(reg, gauge, "lib/cn.ts"), /export function cn/);
+  assert.match(componentSourceText(reg, gauge, "nope.ts"), /doesn't use "nope.ts"/);
+});
+
+test("theme lists palettes and returns one palette's overrides", () => {
+  assert.match(themeText(reg), /Palettes: sticker, riso/);
+  assert.match(themeText(reg, "riso"), /data-palette="riso"/);
+  assert.match(themeText(reg, "nope"), /No palette "nope"/);
+});
+
+test("suggest maps a description to pieces, using synonyms", () => {
+  const s = suggest(reg, "settings page with a table of orders and a pie chart");
+  assert.ok(s.blocks.some((b) => b.slug === "settings"));
+  assert.ok(s.components.some((c) => c.slug === "data-table"));
+  assert.ok(s.components.some((c) => c.slug === "donut-chart")); // "pie" is a synonym
+  assert.equal(suggest(reg, "the a with"), null);
+});
+
+test("check_usage flags unknown names and missing accessible names", () => {
+  const issues = checkUsage(
+    reg,
+    `import { Gauge, DataTabel, IconButton, Input } from "@yaykit/ui";
+<Gauge value={4} />
+<IconButton onClick={() => go(a > b)}><Star /></IconButton>
+<Input placeholder="Email" />
+<Gauge title="Score" value={2} />`,
+  );
+  const text = issues.map((i) => i.text).join("\n");
+  assert.match(text, /`DataTabel` isn't exported/);
+  assert.match(text, /<Gauge> needs `title`/);
+  assert.match(text, /<IconButton> needs `aria-label`/);
+  assert.match(text, /<Input> has no label/);
+  assert.equal(issues.filter((i) => i.text.startsWith("<Gauge>")).length, 1, "the titled Gauge is fine");
+  assert.deepEqual(checkUsage(reg, `import { Button } from "@yaykit/ui";\n<Button>Save</Button>`), []);
+});
+
+test("every tool is registered", () => {
+  const server = new McpServer({ name: "t", version: "0" });
+  registerTools(server, async () => reg);
+  const names = Object.keys(server._registeredTools).sort();
+  assert.deepEqual(names, ["browse", "check_usage", "get_block", "get_component", "get_component_source", "get_setup", "get_template", "get_theme", "search", "suggest"]);
+});
+
+test("the hosted HTTP handler speaks MCP", async () => {
+  const post = (body) =>
+    handleMcpRequest(
+      new Request("http://localhost/api/mcp", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+        body: JSON.stringify(body),
+      }),
+      async () => reg,
+    );
+  const init = await post({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1" } } });
+  assert.equal(init.status, 200);
+  assert.equal((await init.json()).result.serverInfo.name, "yaykit");
+  const list = await post({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+  assert.equal((await list.json()).result.tools.length, 10);
+  const call = await post({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search", arguments: { query: "date picker" } } });
+  assert.match((await call.json()).result.content[0].text, /date-picker/);
+});

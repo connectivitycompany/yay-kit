@@ -1,0 +1,211 @@
+/* ==========================================================================
+   YaYKit tokens — "Sticker Pop"
+   Layer 1  primitives  (--yay-<hue>-<step>)     never used by components
+   Layer 2  semantic    (--yay-color-<role>)     swapped per theme
+   Layer 3  component   (--yay-<component>-*)    optional fine-tuning
+   Tailwind v4 utilities are generated from the @theme block at the bottom.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* ---- Layer 1: primitives ------------------------------------------- */
+  --yay-cream-50: #fffbf4;
+  --yay-cream-100: #fff6e9;
+  --yay-cream-200: #f7eedf;
+  --yay-cream-300: #eadfcb;
+
+  --yay-ink-500: #5e5870;
+  --yay-ink-700: #2e2940;
+  --yay-ink-800: #201c2b;
+  --yay-ink-900: #1d1a2b;
+  --yay-ink-950: #15121d;
+
+  --yay-tomato-400: #ff5a3c;
+  --yay-tomato-500: #f0492b;
+  --yay-tomato-600: #d7381b; /* 4.7:1 with white — primary in light */
+  --yay-tomato-700: #b52a12;
+
+  --yay-sun-300: #ffd866;
+  --yay-sun-400: #ffc531;
+  --yay-sun-500: #f2b100;
+
+  --yay-mint-300: #7ad8bf;
+  --yay-mint-400: #3fc1a0;
+  --yay-mint-500: #22a483;
+
+  --yay-sky-400: #5aa9ff;
+  --yay-berry-400: #e2569c;
+
+  /* ---- Layer 2: semantic (light) -------------------------------------- */
+  --yay-color-canvas: var(--yay-cream-100);
+  --yay-color-surface: var(--yay-cream-50);
+  --yay-color-sunken: var(--yay-cream-200);
+  --yay-color-fg: var(--yay-ink-900);
+  --yay-color-fg-muted: var(--yay-ink-500);
+  --yay-color-line: var(--yay-cream-300);
+
+  /* the white die-cut edge every sticker gets */
+  --yay-color-edge: #ffffff;
+  --yay-color-cutline: rgb(29 26 43 / 0.14);
+
+  --yay-color-primary: var(--yay-tomato-600);
+  --yay-color-primary-hover: var(--yay-tomato-700);
+  --yay-color-on-primary: #ffffff;
+
+  --yay-color-accent: var(--yay-sun-400);
+  --yay-color-accent-hover: var(--yay-sun-500);
+  --yay-color-on-accent: var(--yay-ink-900);
+
+  --yay-color-success: var(--yay-mint-400);
+  --yay-color-success-hover: var(--yay-mint-500);
+  --yay-color-on-success: var(--yay-ink-900);
+
+  --yay-color-danger: var(--yay-tomato-700);
+  --yay-color-on-danger: #ffffff;
+
+  /* chart series (validated: CVD ΔE ≥ 21, normal ΔE ≥ 27, ≥ 3:1 on surface) — fixed order, never cycled */
+  --yay-chart-1: #d7381b;
+  --yay-chart-2: #2f8fe0;
+  --yay-chart-3: #a87700;
+  --yay-chart-4: #7a4fd1;
+  --yay-chart-5: #1f9c7c;
+
+  --yay-color-focus: var(--yay-ink-900);
+
+  /* shadow ink — tinted, never pure black */
+  --yay-shadow-ink: 29 26 43;
+
+  /* ---- Layer 3: component / shape / motion ---------------------------- */
+  --yay-edge-width: 3px;
+  --yay-radius-sticker: 14px;
+  --yay-radius-card: 22px;
+  --yay-radius-pill: 999px;
+
+  --yay-shadow-sticker:
+    0 0 0 1px var(--yay-color-cutline),
+    0 2px 0 0 rgb(var(--yay-shadow-ink) / 0.08),
+    0 8px 16px -6px rgb(var(--yay-shadow-ink) / 0.32);
+  --yay-shadow-sticker-lift:
+    0 0 0 1px var(--yay-color-cutline),
+    0 4px 0 0 rgb(var(--yay-shadow-ink) / 0.07),
+    0 18px 26px -10px rgb(var(--yay-shadow-ink) / 0.38);
+  --yay-shadow-sticker-press:
+    0 0 0 1px var(--yay-color-cutline),
+    0 1px 0 0 rgb(var(--yay-shadow-ink) / 0.1),
+    0 3px 6px -3px rgb(var(--yay-shadow-ink) / 0.3);
+
+  --yay-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --yay-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-duration-quick: 140ms;
+  --yay-duration-base: 220ms;
+
+  --yay-font-display-stack: var(--font-bricolage, "Bricolage Grotesque"), ui-rounded, sans-serif;
+  --yay-font-body-stack: var(--font-figtree, "Figtree"), ui-sans-serif, sans-serif;
+
+  color-scheme: light;
+}
+
+/* ---- Layer 2: semantic (dark) — stickers on a night-time laptop lid ---- */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  --yay-color-canvas: var(--yay-ink-950);
+  --yay-color-surface: var(--yay-ink-800);
+  --yay-color-sunken: #100e17;
+  --yay-color-fg: var(--yay-cream-100);
+  --yay-color-fg-muted: #b9b1c9;
+  --yay-color-line: var(--yay-ink-700);
+
+  --yay-color-edge: var(--yay-cream-200);
+  --yay-color-cutline: rgb(0 0 0 / 0.5);
+
+  --yay-color-primary: var(--yay-tomato-400);
+  --yay-color-primary-hover: var(--yay-tomato-500);
+  --yay-color-on-primary: var(--yay-ink-900);
+
+  --yay-color-accent: var(--yay-sun-300);
+  --yay-color-accent-hover: var(--yay-sun-400);
+
+  --yay-color-success: var(--yay-mint-300);
+  --yay-color-success-hover: var(--yay-mint-400);
+
+  --yay-color-danger: var(--yay-tomato-400);
+  --yay-color-on-danger: var(--yay-ink-900);
+
+  /* chart series, dark steps (validated against #201c2b) */
+  --yay-chart-1: #ec5536;
+  --yay-chart-2: #3a8ae0;
+  --yay-chart-3: #b88500;
+  --yay-chart-4: #8c6cec;
+  --yay-chart-5: #27a283;
+
+  --yay-color-focus: var(--yay-sun-300);
+  --yay-shadow-ink: 0 0 0;
+
+  color-scheme: dark;
+}
+
+/* ---- Tailwind v4 bridge: semantic tokens → utilities -------------------
+   bg-canvas, bg-surface, text-fg, border-edge, bg-primary, text-on-primary,
+   rounded-sticker, shadow-sticker, ease-pop, font-display …               */
+@theme inline {
+  --color-canvas: var(--yay-color-canvas);
+  --color-surface: var(--yay-color-surface);
+  --color-sunken: var(--yay-color-sunken);
+  --color-fg: var(--yay-color-fg);
+  --color-fg-muted: var(--yay-color-fg-muted);
+  --color-line: var(--yay-color-line);
+  --color-edge: var(--yay-color-edge);
+  --color-cutline: var(--yay-color-cutline);
+
+  --color-primary: var(--yay-color-primary);
+  --color-primary-hover: var(--yay-color-primary-hover);
+  --color-on-primary: var(--yay-color-on-primary);
+  --color-accent: var(--yay-color-accent);
+  --color-accent-hover: var(--yay-color-accent-hover);
+  --color-on-accent: var(--yay-color-on-accent);
+  --color-success: var(--yay-color-success);
+  --color-success-hover: var(--yay-color-success-hover);
+  --color-on-success: var(--yay-color-on-success);
+  --color-danger: var(--yay-color-danger);
+  --color-on-danger: var(--yay-color-on-danger);
+  --color-focus: var(--yay-color-focus);
+
+  /* fixed (theme-independent) hues for decorative fills; always pair with text-ink */
+  --color-ink: var(--yay-ink-900);
+  --color-chart-1: var(--yay-chart-1);
+  --color-chart-2: var(--yay-chart-2);
+  --color-chart-3: var(--yay-chart-3);
+  --color-chart-4: var(--yay-chart-4);
+  --color-chart-5: var(--yay-chart-5);
+  --color-sky: var(--yay-sky-400);
+  --color-berry: var(--yay-berry-400);
+
+  --radius-sticker: var(--yay-radius-sticker);
+  --radius-card: var(--yay-radius-card);
+  --radius-pill: var(--yay-radius-pill);
+
+  --shadow-sticker: var(--yay-shadow-sticker);
+  --shadow-sticker-lift: var(--yay-shadow-sticker-lift);
+  --shadow-sticker-press: var(--yay-shadow-sticker-press);
+
+  --ease-pop: var(--yay-ease-pop);
+  --ease-settle: var(--yay-ease-settle);
+
+  --font-display: var(--yay-font-display-stack);
+  --font-body: var(--yay-font-body-stack);
+
+  /* Text sizes follow --yay-type-scale (1 = Tailwind's sizes; 1.125 = 12.5% bigger). */
+  --text-xs: calc(0.75rem * var(--yay-type-scale, 1));
+  --text-sm: calc(0.875rem * var(--yay-type-scale, 1));
+  --text-base: calc(1rem * var(--yay-type-scale, 1));
+  --text-lg: calc(1.125rem * var(--yay-type-scale, 1));
+  --text-xl: calc(1.25rem * var(--yay-type-scale, 1));
+  --text-2xl: calc(1.5rem * var(--yay-type-scale, 1));
+  --text-3xl: calc(1.875rem * var(--yay-type-scale, 1));
+  --text-4xl: calc(2.25rem * var(--yay-type-scale, 1));
+  --text-5xl: calc(3rem * var(--yay-type-scale, 1));
+  --text-6xl: calc(3.75rem * var(--yay-type-scale, 1));
+  --text-7xl: calc(4.5rem * var(--yay-type-scale, 1));
+  --text-8xl: calc(6rem * var(--yay-type-scale, 1));
+  --text-9xl: calc(8rem * var(--yay-type-scale, 1));
+}

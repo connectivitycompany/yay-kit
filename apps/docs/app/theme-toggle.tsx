@@ -1,0 +1,64 @@
+"use client";
+
+import { switchLook } from "@/lib/switch-look";
+import { useEffect, useState } from "react";
+import { cn } from "@yaykit/ui";
+
+type Theme = "light" | "dark";
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme | null>(null);
+
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  }, []);
+
+  function handleToggle() {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    switchLook(() => {
+      document.documentElement.dataset.theme = next;
+    });
+    try {
+      localStorage.setItem("yay-theme", next);
+    } catch {
+      /* storage blocked — theme still switches for this visit */
+    }
+    setTheme(next);
+  }
+
+  const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+
+  return (
+    <button
+      type="button"
+      onClick={handleToggle}
+      aria-label={label}
+      title={label}
+      className={cn(
+        "grid size-10 shrink-0 place-items-center rounded-sticker border-2 border-line bg-surface text-fg outline-none",
+        "transition-colors hover:border-fg-muted/60 hover:bg-sunken",
+        "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
+        "[&_svg]:size-[18px]",
+      )}
+    >
+      {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+    </button>
+  );
+}
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6Z" />
+    </svg>
+  );
+}

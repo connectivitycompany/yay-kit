@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "@yaykit/tokens/tokens.css";
+@import "@yaykit/ui/styles.css";
+
+@source "../../../packages/ui/src";
+@source "../stories";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+html,
+body {
+  background-color: var(--yay-color-canvas);
+  color: var(--yay-color-fg);
+  font-family: var(--yay-font-body-stack);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* cutting-mat grid behind every story, same as the docs site */
+.sb-show-main {
+  background-image:
+    linear-gradient(to right, rgb(var(--yay-shadow-ink) / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--yay-shadow-ink) / 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

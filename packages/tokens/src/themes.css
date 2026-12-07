@@ -1,0 +1,509 @@
+/* ==========================================================================
+   YaYKit palettes. Optional — import after tokens.css:
+     @import "@yaykit/tokens/themes.css";
+   then put data-palette="riso" (or pastel, night-market, mono, rosewood, spring,
+   vivid, earth) on <html> or any element. Works with data-theme="dark" too.
+   Only colours change (the 2026 palettes also bring their own chart colours);
+   shapes and motion stay the same.
+   ========================================================================== */
+
+[data-palette="riso"] {
+  --yay-color-canvas: #f6f1e7;
+  --yay-color-surface: #fffdf8;
+  --yay-color-sunken: #ece3d2;
+  --yay-color-fg: #1b1f3b;
+  --yay-color-fg-muted: #5a5f7d;
+  --yay-color-line: #ddd2bf;
+  --yay-color-primary: #c42d63;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #ffd23f;
+  --yay-color-on-accent: #1b1f3b;
+  --yay-color-success: #2a9d8f;
+  --yay-color-on-success: #1b1f3b;
+  --yay-color-danger: #b42318;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #1b1f3b;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+
+[data-theme="dark"][data-palette="riso"],
+[data-theme="dark"] [data-palette="riso"] {
+  --yay-color-canvas: #14162b;
+  --yay-color-surface: #1e2140;
+  --yay-color-sunken: #0e1022;
+  --yay-color-fg: #f6f1e7;
+  --yay-color-fg-muted: #b5b8d6;
+  --yay-color-line: #34385f;
+  --yay-color-primary: #ff6f9c;
+  --yay-color-on-primary: #14162b;
+  --yay-color-accent: #ffd23f;
+  --yay-color-on-accent: #14162b;
+  --yay-color-success: #4cc9b8;
+  --yay-color-on-success: #14162b;
+  --yay-color-danger: #ff7a6b;
+  --yay-color-on-danger: #14162b;
+  --yay-color-focus: #ffd23f;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+
+[data-palette="pastel"] {
+  --yay-color-canvas: #fbf7ff;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #f1eaf9;
+  --yay-color-fg: #2d2640;
+  --yay-color-fg-muted: #6b6280;
+  --yay-color-line: #e4dbef;
+  --yay-color-primary: #6f43c9;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #ffc6d9;
+  --yay-color-on-accent: #2d2640;
+  --yay-color-success: #9be3c8;
+  --yay-color-on-success: #2d2640;
+  --yay-color-danger: #b42318;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #6f43c9;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+
+[data-theme="dark"][data-palette="pastel"],
+[data-theme="dark"] [data-palette="pastel"] {
+  --yay-color-canvas: #1a1625;
+  --yay-color-surface: #241e33;
+  --yay-color-sunken: #120f1a;
+  --yay-color-fg: #f3eefc;
+  --yay-color-fg-muted: #bdb3d3;
+  --yay-color-line: #3a3150;
+  --yay-color-primary: #b69cff;
+  --yay-color-on-primary: #1a1625;
+  --yay-color-accent: #ffb3cc;
+  --yay-color-on-accent: #1a1625;
+  --yay-color-success: #8de0c1;
+  --yay-color-on-success: #1a1625;
+  --yay-color-danger: #ff8a7a;
+  --yay-color-on-danger: #1a1625;
+  --yay-color-focus: #b69cff;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+
+[data-palette="night-market"] {
+  --yay-color-canvas: #fff4e6;
+  --yay-color-surface: #fffaf2;
+  --yay-color-sunken: #f6e7d2;
+  --yay-color-fg: #24140e;
+  --yay-color-fg-muted: #6e5a4e;
+  --yay-color-line: #ecd9c2;
+  --yay-color-primary: #b83d0c;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #3bc9db;
+  --yay-color-on-accent: #24140e;
+  --yay-color-success: #2f9e44;
+  --yay-color-on-success: #24140e;
+  --yay-color-danger: #c92a2a;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #24140e;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+
+[data-theme="dark"][data-palette="night-market"],
+[data-theme="dark"] [data-palette="night-market"] {
+  --yay-color-canvas: #120d0b;
+  --yay-color-surface: #1e1613;
+  --yay-color-sunken: #0b0807;
+  --yay-color-fg: #ffe8cc;
+  --yay-color-fg-muted: #c9ab92;
+  --yay-color-line: #3a2a22;
+  --yay-color-primary: #ff922b;
+  --yay-color-on-primary: #120d0b;
+  --yay-color-accent: #3bc9db;
+  --yay-color-on-accent: #120d0b;
+  --yay-color-success: #69db7c;
+  --yay-color-on-success: #120d0b;
+  --yay-color-danger: #ff6b6b;
+  --yay-color-on-danger: #120d0b;
+  --yay-color-focus: #ff922b;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+
+[data-palette="mono"] {
+  --yay-color-canvas: #f4f4f2;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e8e8e4;
+  --yay-color-fg: #111111;
+  --yay-color-fg-muted: #5b5b5b;
+  --yay-color-line: #d6d6d2;
+  --yay-color-primary: #111111;
+  --yay-color-on-primary: #ffffff;
+  /* mostly black and white, with a few clear colours: lemon, green, red, blue focus */
+  --yay-color-accent: #ffd84d;
+  --yay-color-on-accent: #111111;
+  --yay-color-success: #16743f;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #c62828;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #2b59c3;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+
+[data-theme="dark"][data-palette="mono"],
+[data-theme="dark"] [data-palette="mono"] {
+  --yay-color-canvas: #0d0d0d;
+  --yay-color-surface: #181818;
+  --yay-color-sunken: #070707;
+  --yay-color-fg: #f2f2f2;
+  --yay-color-fg-muted: #a8a8a8;
+  --yay-color-line: #2e2e2e;
+  --yay-color-primary: #f2f2f2;
+  --yay-color-on-primary: #111111;
+  --yay-color-accent: #ffd84d;
+  --yay-color-on-accent: #111111;
+  --yay-color-success: #4cc38a;
+  --yay-color-on-success: #111111;
+  --yay-color-danger: #ff6b6b;
+  --yay-color-on-danger: #111111;
+  --yay-color-focus: #7aa2ff;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+
+/* ---- 2026 palettes (generated from the 2026 colour ramps) ---- */
+
+/* Rosewood — warm blush and burgundy, old gold and teal (2026) */
+[data-palette="rosewood"] {
+  --yay-color-canvas: #faf6f6;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #f4eded;
+  --yay-color-line: #e5d3d5;
+  --yay-color-fg: #1f1012;
+  --yay-color-fg-muted: #6e4b50;
+  --yay-color-primary: #935058;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #e0a41f;
+  --yay-color-on-accent: #1f1012;
+  --yay-color-success: #1f6f6c;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #be440d;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #6c67ad;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+  --yay-chart-1: #935058;
+  --yay-chart-2: #1f6f6c;
+  --yay-chart-3: #b17f05;
+  --yay-chart-4: #6c67ad;
+  --yay-chart-5: #be440d;
+}
+
+[data-theme="dark"][data-palette="rosewood"],
+[data-theme="dark"] [data-palette="rosewood"] {
+  --yay-color-canvas: #1f1012;
+  --yay-color-surface: #2b181b;
+  --yay-color-sunken: #160b0d;
+  --yay-color-line: #4a2a2f;
+  --yay-color-fg: #f4eded;
+  --yay-color-fg-muted: #c9a7ab;
+  --yay-color-primary: #d4a3a8;
+  --yay-color-on-primary: #1f1012;
+  --yay-color-accent: #ebb85a;
+  --yay-color-on-accent: #1f1012;
+  --yay-color-success: #8fcfcb;
+  --yay-color-on-success: #1f1012;
+  --yay-color-danger: #ffa88a;
+  --yay-color-on-danger: #1f1012;
+  --yay-color-focus: #bbbaf6;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-chart-1: #d4a3a8;
+  --yay-chart-2: #8fcfcb;
+  --yay-chart-3: #ebb85a;
+  --yay-chart-4: #bbbaf6;
+  --yay-chart-5: #ffa88a;
+}
+
+/* Spring 26 — Cloud Dancer, pale banana, veronica and navy */
+[data-palette="spring"] {
+  --yay-color-canvas: #f0eee9;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e9e0d7;
+  --yay-color-line: #d6d0c8;
+  --yay-color-fg: #242b3e;
+  --yay-color-fg-muted: #4f5a78;
+  --yay-color-primary: #423e71;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #fae48e;
+  --yay-color-on-accent: #242b3e;
+  --yay-color-success: #1f6f6c;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #be440d;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #1f7d99;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+  --yay-chart-1: #423e71;
+  --yay-chart-2: #1f6f6c;
+  --yay-chart-3: #b17f05;
+  --yay-chart-4: #9c4089;
+  --yay-chart-5: #be440d;
+}
+
+[data-theme="dark"][data-palette="spring"],
+[data-theme="dark"] [data-palette="spring"] {
+  --yay-color-canvas: #151a28;
+  --yay-color-surface: #1d2335;
+  --yay-color-sunken: #0e121c;
+  --yay-color-line: #3b445d;
+  --yay-color-fg: #f0eee9;
+  --yay-color-fg-muted: #b5c0df;
+  --yay-color-primary: #bbbaf6;
+  --yay-color-on-primary: #151a28;
+  --yay-color-accent: #fae48e;
+  --yay-color-on-accent: #151a28;
+  --yay-color-success: #8fcfcb;
+  --yay-color-on-success: #151a28;
+  --yay-color-danger: #ffa88a;
+  --yay-color-on-danger: #151a28;
+  --yay-color-focus: #91bfd7;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-chart-1: #bbbaf6;
+  --yay-chart-2: #8fcfcb;
+  --yay-chart-3: #ebb85a;
+  --yay-chart-4: #f2a2de;
+  --yay-chart-5: #ffa88a;
+}
+
+/* Vivid 26 — phlox pink, old gold, lime and corsair */
+[data-palette="vivid"] {
+  --yay-color-canvas: #f2efea;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e9e0d7;
+  --yay-color-line: #dcd4ca;
+  --yay-color-fg: #062738;
+  --yay-color-fg-muted: #3f5866;
+  --yay-color-primary: #9c4089;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #e0a41f;
+  --yay-color-on-accent: #062738;
+  --yay-color-success: #516402;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #be440d;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #046773;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+  --yay-chart-1: #9c4089;
+  --yay-chart-2: #04808f;
+  --yay-chart-3: #b17f05;
+  --yay-chart-4: #56528f;
+  --yay-chart-5: #be440d;
+}
+
+[data-theme="dark"][data-palette="vivid"],
+[data-theme="dark"] [data-palette="vivid"] {
+  --yay-color-canvas: #071a24;
+  --yay-color-surface: #0d2633;
+  --yay-color-sunken: #04121a;
+  --yay-color-line: #1e3d4b;
+  --yay-color-fg: #f2efea;
+  --yay-color-fg-muted: #a7bfca;
+  --yay-color-primary: #f2a2de;
+  --yay-color-on-primary: #071a24;
+  --yay-color-accent: #ebb85a;
+  --yay-color-on-accent: #071a24;
+  --yay-color-success: #bcd480;
+  --yay-color-on-success: #071a24;
+  --yay-color-danger: #ffa88a;
+  --yay-color-on-danger: #071a24;
+  --yay-color-focus: #80d0dc;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-chart-1: #f2a2de;
+  --yay-chart-2: #80d0dc;
+  --yay-chart-3: #ebb85a;
+  --yay-chart-4: #bbbaf6;
+  --yay-chart-5: #ffa88a;
+}
+
+/* Earth 26 — tofu, birch, pecan pie and cornsilk */
+[data-palette="earth"] {
+  --yay-color-canvas: #f3eee8;
+  --yay-color-surface: #fbfaf9;
+  --yay-color-sunken: #e9e0d7;
+  --yay-color-line: #d8d1c8;
+  --yay-color-fg: #2b211e;
+  --yay-color-fg-muted: #6a5f58;
+  --yay-color-primary: #543b36;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #e0c37f;
+  --yay-color-on-accent: #2b211e;
+  --yay-color-success: #00627b;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #9b3300;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #1f7d99;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+  --yay-chart-1: #543b36;
+  --yay-chart-2: #00627b;
+  --yay-chart-3: #936902;
+  --yay-chart-4: #74425d;
+  --yay-chart-5: #9b3300;
+}
+
+[data-theme="dark"][data-palette="earth"],
+[data-theme="dark"] [data-palette="earth"] {
+  --yay-color-canvas: #1c1a17;
+  --yay-color-surface: #26231f;
+  --yay-color-sunken: #12110f;
+  --yay-color-line: #48443f;
+  --yay-color-fg: #f0eee9;
+  --yay-color-fg-muted: #b3ada6;
+  --yay-color-primary: #e0c37f;
+  --yay-color-on-primary: #1c1a17;
+  --yay-color-accent: #ebb85a;
+  --yay-color-on-accent: #1c1a17;
+  --yay-color-success: #80d0dc;
+  --yay-color-on-success: #1c1a17;
+  --yay-color-danger: #ffa88a;
+  --yay-color-on-danger: #1c1a17;
+  --yay-color-focus: #91bfd7;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-chart-1: #e0c37f;
+  --yay-chart-2: #80d0dc;
+  --yay-chart-3: #ebb85a;
+  --yay-chart-4: #e3b0c9;
+  --yay-chart-5: #ffa88a;
+}
+
+/* ---- Sage — sage off-white, ink, olive, with burgundy and teal ------------ */
+/* Olive buttons, a burgundy accent, teal for success, amber for warnings. */
+[data-palette="sage"] {
+  --yay-color-canvas: #f4f5f2;
+  --yay-color-surface: #fffffd;
+  --yay-color-sunken: #e9ece6;
+  --yay-color-line: #d6dad4;
+  --yay-color-fg: #121412;
+  --yay-color-fg-muted: #5e655e;
+  --yay-color-primary: #4d6b00;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #7b2d3b;
+  --yay-color-on-accent: #ffffff;
+  --yay-color-warning: #e0a41f;
+  --yay-color-on-warning: #121412;
+  --yay-color-success: #1f6f6c;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b3261e;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #7b2d3b;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+  --yay-chart-1: #4d6b00;
+  --yay-chart-2: #7b2d3b;
+  --yay-chart-3: #1f6f6c;
+  --yay-chart-4: #b17f05;
+  --yay-chart-5: #6c67ad;
+}
+
+[data-theme="dark"][data-palette="sage"],
+[data-theme="dark"] [data-palette="sage"] {
+  --yay-color-canvas: #111312;
+  --yay-color-surface: #1a1d1b;
+  --yay-color-sunken: #0b0c0b;
+  --yay-color-line: #2f3430;
+  --yay-color-fg: #e9ece6;
+  --yay-color-fg-muted: #9aa19a;
+  --yay-color-primary: #c6f432;
+  --yay-color-on-primary: #141615;
+  --yay-color-accent: #e8a0ae;
+  --yay-color-on-accent: #141615;
+  --yay-color-warning: #ebb85a;
+  --yay-color-on-warning: #141615;
+  --yay-color-success: #8fcfcb;
+  --yay-color-on-success: #141615;
+  --yay-color-danger: #ff8a7a;
+  --yay-color-on-danger: #141615;
+  --yay-color-focus: #e8a0ae;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-chart-1: #c6f432;
+  --yay-chart-2: #e8a0ae;
+  --yay-chart-3: #8fcfcb;
+  --yay-chart-4: #ebb85a;
+  --yay-chart-5: #bbbaf6;
+}
+
+/* ==========================================================================
+   Calm shapes — put data-style="calm" on <html> (works with any palette).
+   No tilts or white sticker edges, soft shadows, smaller corners, gentler
+   motion. Set --yay-font-calm-display / --yay-font-calm-body to your fonts.
+   ========================================================================== */
+[data-style="calm"] {
+  --yay-radius-sticker: 12px;
+  --yay-radius-card: 18px;
+  --yay-shadow-sticker: 0 1px 2px rgb(var(--yay-shadow-ink) / 0.06), 0 1px 1px rgb(var(--yay-shadow-ink) / 0.04);
+  --yay-shadow-sticker-lift: 0 10px 30px -12px rgb(var(--yay-shadow-ink) / 0.22);
+  --yay-shadow-sticker-press: 0 1px 1px rgb(var(--yay-shadow-ink) / 0.08);
+  --yay-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-color-cutline: transparent;
+  --yay-font-display-stack: var(--yay-font-calm-display, var(--font-outfit, "Outfit")), ui-sans-serif, system-ui, sans-serif;
+  --yay-font-body-stack: var(--yay-font-calm-body, var(--font-plex, "IBM Plex Sans")), ui-sans-serif, system-ui, sans-serif;
+}
+/* later in the file than every palette, so these win over their edge colours */
+[data-style="calm"],
+[data-style="calm"][data-palette],
+[data-theme="dark"][data-style="calm"],
+[data-theme="dark"][data-style="calm"][data-palette] {
+  /* no sticker rims: the rim takes the element's own colour, so pills look clean */
+  --yay-color-edge: transparent;
+}
+/* lighter headings, like a calm editorial site */
+[data-style="calm"] .font-display.font-extrabold {
+  font-weight: 600;
+}
+/* straighten the small decorative tilts; quarter and half turns (chevrons, ✕ icons) keep working */
+[data-style="calm"] [class*="rotate-"]:not([class*="rotate-45"]):not([class*="rotate-90"]):not([class*="rotate-180"]):not([class*="rotate-270"]):not([class*="rotate-[135"]) {
+  rotate: none !important;
+}

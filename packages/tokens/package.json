@@ -1,0 +1,23 @@
+{
+  "name": "@yaykit/tokens",
+  "version": "0.0.0",
+  "description": "YaYKit design tokens — primitive, semantic and component layers as CSS variables + Tailwind v4 theme.",
+  "license": "MIT",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./tokens.css": {
+      "style": "./src/tokens.css",
+      "default": "./src/tokens.css"
+    },
+    "./themes.css": {
+      "style": "./src/themes.css",
+      "default": "./src/themes.css"
+    },
+    "./colors.css": {
+      "style": "./src/colors.css",
+      "default": "./src/colors.css"
+    }
+  }
+}

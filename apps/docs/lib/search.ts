@@ -1,0 +1,320 @@
+/**
+ * Site-wide search: every component, block, template and top-level page,
+ * ranked so the thing you meant comes first. Pure data + functions, so it
+ * runs instantly in the browser with no server round trip.
+ */
+import { blockCatalog } from "./blocks";
+import { catalog } from "./catalog";
+import { templateCatalog } from "./templates";
+
+export type SearchKind = "Component" | "Block" | "Template" | "Page";
+
+export interface SearchEntry {
+  kind: SearchKind;
+  title: string;
+  href: string;
+  description: string;
+  /** Category, e.g. "Forms". */
+  group: string;
+  /** Other names people search for (from other libraries, plain words). */
+  aliases: string[];
+  planned?: boolean;
+}
+
+/** What people call things in other kits → our slug. Lowercase. */
+export const ALIASES: Record<string, string[]> = {
+  dialog: ["modal", "popup", "lightbox window", "overlay"],
+  "alert-dialog": ["confirm", "confirmation", "are you sure", "prompt"],
+  drawer: ["sheet", "side panel", "offcanvas", "slide over"],
+  toast: ["snackbar", "notification", "notify", "sonner", "flash message"],
+  tooltip: ["hint", "title popup"],
+  popover: ["popup", "dropdown panel", "flyout"],
+  "dropdown-menu": ["menu", "dropdown", "actions menu", "kebab", "more menu"],
+  select: ["dropdown", "picker", "options", "listbox select"],
+  "native-select": ["dropdown", "html select"],
+  combobox: ["autocomplete", "typeahead", "searchable select", "autosuggest"],
+  switch: ["toggle switch", "on off"],
+  toggle: ["toggle button", "pressed button"],
+  checkbox: ["tick", "check box"],
+  "radio-group": ["radio buttons", "option buttons"],
+  input: ["text field", "textfield", "text input", "form field"],
+  textarea: ["multiline", "text area"],
+  field: ["form control", "form group", "label hint error"],
+  slider: ["range", "range input"],
+  "number-input": ["stepper", "spinner input", "counter", "quantity"],
+  "pin-input": ["otp", "one time code", "verification code", "2fa"],
+  "password-input": ["show password", "reveal password"],
+  "file-upload": ["dropzone", "upload", "file input", "drag and drop files"],
+  "tags-input": ["chips input", "multi value"],
+  "date-picker": ["calendar input", "datepicker", "date field"],
+  "date-range-picker": ["range picker", "from to", "daterange"],
+  "time-picker": ["clock", "timepicker", "time input", "hour minute"],
+  calendar: ["month view", "date grid"],
+  tabs: ["tab bar", "segmented tabs"],
+  "segmented-control": ["button toggle group", "segmented"],
+  accordion: ["collapse", "expansion panel", "disclosure", "faq"],
+  collapsible: ["expand", "show more", "disclosure"],
+  breadcrumb: ["breadcrumbs", "trail", "crumbs"],
+  pagination: ["pager", "paging", "page numbers"],
+  steps: ["stepper", "wizard", "progress steps"],
+  "navigation-menu": ["navbar", "mega menu", "top nav"],
+  sidebar: ["side nav", "app shell", "navigation drawer", "rail"],
+  "bottom-navigation": ["tab bar", "mobile nav", "bottom tabs"],
+  carousel: ["slider", "slideshow", "swiper", "gallery slider"],
+  spinner: ["loader", "loading", "progress spinner"],
+  skeleton: ["placeholder", "shimmer", "loading placeholder"],
+  progress: ["progress bar", "loading bar"],
+  "progress-circle": ["circular progress", "ring", "donut progress"],
+  alert: ["callout", "banner message", "notice", "warning"],
+  banner: ["announcement", "top bar", "promo bar"],
+  "empty-state": ["no results", "zero state", "blank slate"],
+  avatar: ["profile picture", "user image", "initials", "presence", "online status", "status dot", "avatar stack", "+n"],
+  badge: ["label", "pill", "chip", "count"],
+  tag: ["chip", "pill", "label removable"],
+  card: ["panel", "tile", "box"],
+  table: ["grid", "rows columns"],
+  "data-table": ["datagrid", "data grid", "sortable table", "table with search"],
+  chart: ["graph", "plot", "bar chart", "line chart", "area chart", "stacked bars"],
+  "invoice-view": ["invoice", "bill", "receipt", "billing", "payment status", "print"],
+  "line-items-editor": ["invoice lines", "line items", "quote builder", "estimate", "order lines", "tax"],
+  "story-viewer": ["stories", "story ring", "instagram stories", "status updates", "reels", "highlights"],
+  "post-card": ["post", "feed item", "social post", "tweet", "instagram post", "like", "photo post"],
+  "seat-picker": ["seats", "seat map", "cinema", "theatre", "bus seats", "tickets", "reserve seats"],
+  "audio-player": ["audio", "voice note", "podcast", "waveform", "music player", "sound"],
+  "sleep-chart": ["sleep", "hypnogram", "sleep stages", "health", "wearable"],
+  "nutrition-bars": ["nutrition", "macros", "calories", "food goals", "diet", "protein"],
+  "uptime-bars": ["uptime", "status page", "availability", "sla", "monitoring", "health check"],
+  "incident-timeline": ["incident", "outage", "postmortem", "status updates", "downtime"],
+  "onboarding-checklist": ["onboarding", "setup checklist", "getting started", "todo", "first steps", "progress"],
+  "bento-card": ["bento", "bento grid", "tile", "feature grid", "kpi tile", "dashboard card"],
+  "comment-thread": ["comments", "replies", "discussion", "thread", "nested comments", "forum"],
+  "notification-center": ["notifications", "bell", "inbox", "alerts", "activity feed", "unread"],
+  poll: ["poll", "vote", "survey", "voting", "results", "quiz"],
+  leaderboard: ["leaderboard", "ranking", "top users", "scores", "gamification", "high score"],
+  "cookie-consent": ["cookie banner", "cookies", "gdpr", "consent", "privacy", "tracking"],
+  "ingredient-list": ["recipe", "ingredients", "servings", "cooking", "shopping list", "scale recipe"],
+  "habit-grid": ["habits", "habit tracker", "streak", "routine", "daily goals", "check-in"],
+  "boarding-pass": ["ticket", "boarding pass", "flight", "train ticket", "event ticket", "qr ticket", "wallet pass"],
+  "review-summary": ["reviews", "ratings", "stars", "rating breakdown", "testimonials", "feedback"],
+  "weather-card": ["weather", "forecast", "temperature", "climate", "rain"],
+  "expense-split": ["split bill", "expenses", "who owes", "settle up", "shared costs", "splitwise"],
+  "lesson-list": ["course", "lessons", "curriculum", "syllabus", "learning", "chapters"],
+  quiz: ["quiz", "test", "exam", "trivia", "questions", "knowledge check"],
+  "contact-card": ["contact", "vcard", "business card", "profile card", "phone", "address"],
+  "message-row": ["slack message", "discord message", "chat message", "team chat", "channel", "thread", "reactions"],
+  "mention-composer": ["mentions", "@mention", "message box", "chat input", "composer", "tag people"],
+  "approval-card": ["human in the loop", "approval", "agent permission", "confirm action", "ai agent", "tool approval"],
+  "gantt-chart": ["gantt", "timeline", "roadmap", "project plan", "schedule", "asana timeline"],
+  "block-editor": ["notion", "block editor", "slash commands", "wiki", "document editor", "markdown editor", "page editor"],
+  "video-tile": ["video call", "participant", "zoom", "meet", "webrtc", "camera tile"],
+  "call-controls": ["call toolbar", "mute", "camera", "screen share", "leave call", "meeting controls"],
+  whiteboard: ["whiteboard", "figjam", "miro", "sticky notes", "canvas", "brainstorm", "diagram"],
+  "checkbox-matrix": ["permissions", "roles", "access control", "notification settings", "matrix", "rbac"],
+  "plan-picker": ["pricing", "plans", "billing", "subscription", "upgrade", "monthly yearly"],
+  tour: ["onboarding tour", "product tour", "walkthrough", "coach marks", "spotlight", "first run"],
+  "data-grid": ["spreadsheet", "editable table", "airtable", "excel", "cells", "inline edit"],
+  "upload-queue": ["uploads", "upload progress", "file upload list", "retry upload", "drive"],
+  "diff-viewer": ["diff", "code review", "pull request", "changes", "git", "compare"],
+  "upvote-button": ["upvote", "vote", "feature request", "feedback", "canny", "like"],
+  "log-viewer": ["logs", "console", "terminal", "tail", "observability", "events", "stream"],
+  "order-ticket": ["kitchen", "kds", "restaurant", "order", "ticket", "pos", "cafe"],
+  "pin-map": ["map", "pins", "location", "airbnb", "marketplace", "route", "delivery", "geo", "places"],
+  "track-list": ["playlist", "songs", "music", "spotify", "podcast", "episodes", "tracks", "album"],
+  "transaction-list": ["bank", "transactions", "payments", "activity", "statement", "money", "fintech", "ledger"],
+  "amount-input": ["money", "currency", "send money", "payment", "price input", "transfer", "fintech"],
+  "inline-suggestion": ["ai rewrite", "suggestion", "grammarly", "track changes", "diff", "writing assistant", "copilot", "accept reject"],
+  "response-panel": ["llm", "model", "compare", "playground", "answer", "eval", "tokens", "latency", "ai"],
+  "multi-select": ["multiselect", "multiple", "chips", "tags", "combobox", "autocomplete", "pick many"],
+  "emoji-picker": ["emoji", "emojis", "smiley", "reaction", "picker"],
+  "image-cropper": ["crop", "cropper", "avatar upload", "profile photo", "zoom", "resize image"],
+  "password-strength": ["password", "strength", "meter", "secure", "zxcvbn"],
+  "login-form": ["login", "log in", "sign in", "signin", "sign up", "signup", "register", "auth", "authentication"],
+  "two-factor-setup": ["2fa", "mfa", "two factor", "totp", "authenticator", "otp", "backup codes", "security"],
+  "pricing-table": ["pricing", "plans", "tiers", "subscription", "compare plans", "billing", "saas"],
+  "product-card": ["product", "shop", "ecommerce", "store", "item card", "wishlist", "sale"],
+  "quantity-stepper": ["quantity", "qty", "stepper", "counter", "plus minus", "cart"],
+  "cart-summary": ["cart", "basket", "bag", "checkout", "order summary", "coupon", "discount code", "shipping"],
+  "workspace-switcher": ["workspace", "team switcher", "org switcher", "account menu", "user menu", "tenant"],
+  "filter-bar": ["filter", "filters", "faceted", "facets", "search bar", "refine", "chips"],
+  "json-viewer": ["json", "tree", "inspector", "api response", "payload", "debug"],
+  "model-picker": ["model", "llm", "ai model", "model selector", "gpt", "ai"],
+  "token-meter": ["tokens", "context window", "llm", "budget", "usage", "limit", "ai"],
+  "source-passage": ["citation", "citations", "sources", "source", "rag", "retrieval", "quote", "highlight", "grounding", "knowledge base", "ai"],
+  "item-options": ["product options", "modifiers", "add to cart", "extras", "size picker", "menu item", "customize"],
+  "order-tracker": ["order status", "delivery status", "tracking", "progress", "food order", "shipment"],
+  "booking-picker": ["booking", "appointment", "calendly", "schedule a call", "reservation", "book a time", "availability", "slots"],
+  "event-calendar": ["google calendar", "calendar app", "schedule", "events", "planner", "week view", "month view", "agenda", "appointments", "meetings", "scheduler"],
+  "power-search": ["filter search", "search filters", "key:value", "advanced search", "query builder", "facets"],
+  "dynamic-island": ["island", "status pill", "live activity", "notch", "morphing pill"],
+  "smooth-caret-input": ["caret", "cursor", "smooth cursor", "animated input"],
+  "auto-fit-input": ["fit text", "shrink text", "big input", "title input", "resize font"],
+  "expandable-tabs": ["icon tabs", "tab bar", "animated tabs", "pill tabs"],
+  "roll-link": ["text roll", "hover link", "nav link animation", "rolling text"],
+  "morph-icon": ["animated icon", "hamburger", "menu icon", "play pause", "icon animation"],
+  "theme-switch": ["dark mode toggle", "sun moon", "theme toggle", "night mode"],
+  "progressive-blur": ["blur edge", "fade edge", "scroll fade", "mask"],
+  "sticker-preloader": ["preloader", "intro", "splash", "page loader", "loading screen"],
+  "cursor-trail": ["mouse trail", "pointer trail", "cursor effect"],
+  "hover-members": ["avatar stack", "team", "members", "people"],
+  "floating-help-button": ["help button", "fab", "draggable button", "support"],
+  "breakpoint-indicator": ["screen size", "breakpoint", "responsive debug", "viewport"],
+  coverflow: ["3d carousel", "cover flow", "perspective carousel", "gallery"],
+  "video-player": ["video", "media player", "captions", "subtitles", "player"],
+  "knockout-bracket": ["tournament", "bracket", "playoff", "contest", "vote"],
+  "infinite-canvas": ["moodboard", "whiteboard", "pan zoom", "canvas", "board"],
+  "bottom-sheet": ["sheet", "drag up", "mobile drawer", "snap", "action sheet", "half sheet"],
+  "overflow-list": ["more", "+n", "truncate list", "collapse items", "fit row"],
+  outline: ["table of contents", "toc", "on this page", "scroll spy", "anchors", "jump links"],
+  markdown: ["md", "render markdown", "mdx", "readme", "rich text display"],
+  citation: ["source", "footnote", "reference", "cite", "sources", "ai answer"],
+  timestamp: ["time ago", "relative time", "date format", "ago", "created at"],
+  token: ["mention", "@mention", "variable", "placeholder", "hashtag", "chip inline"],
+  "date-time-input": ["datetime", "date and time", "schedule", "appointment", "when"],
+  "form-layout": ["form sections", "settings form", "form grid", "save bar", "form footer"],
+  "donut-chart": ["pie", "pie chart", "doughnut", "share"],
+  "radial-rings": ["activity rings", "goal rings", "progress rings"],
+  gauge: ["meter", "speedometer", "score"],
+  "funnel-chart": ["conversion", "funnel"],
+  "sankey-chart": ["flow", "cash flow", "alluvial"],
+  sparkline: ["mini chart", "trend", "tiny chart"],
+  stat: ["kpi", "metric", "number tile"],
+  "qr-code": ["qr", "barcode"],
+  command: ["command palette", "cmdk", "spotlight", "search palette"],
+  "tree-view": ["tree", "file tree", "nested list"],
+  listbox: ["list select", "select list"],
+  "speed-dial": ["fab", "floating action button"],
+  "transfer-list": ["dual list", "shuttle", "picklist"],
+  masonry: ["image list", "pinterest grid", "gallery", "lightbox"],
+  "sortable-list": ["drag", "drag and drop", "reorder", "dnd", "draggable list"],
+  "phone-input": ["telephone", "tel", "mobile number", "country code"],
+  countdown: ["timer", "count down", "launch timer"],
+  "rich-text-editor": ["wysiwyg", "editor", "text editor", "markdown editor"],
+  "floating-panel": ["window", "draggable panel", "palette window"],
+  "hover-card": ["preview card", "hover preview"],
+  "context-menu": ["right click menu"],
+  "scroll-area": ["scrollbar", "scroll container"],
+  separator: ["divider", "hr", "rule"],
+  "aspect-ratio": ["ratio", "16:9"],
+  "visually-hidden": ["sr only", "screen reader only"],
+  "skip-nav": ["skip link", "skip to content"],
+  kbd: ["keyboard key", "shortcut key"],
+  "code-block": ["code snippet", "syntax", "pre"],
+  "color-picker": ["colour picker", "color input", "hex"],
+  rating: ["stars", "star rating", "review stars"],
+  confetti: ["celebrate", "party"],
+  sticker: ["die cut", "peel"],
+  theme: ["dark mode", "light mode", "color scheme"],
+};
+
+function buildIndex(): SearchEntry[] {
+  const entries: SearchEntry[] = [
+    { kind: "Page", title: "Components", href: "/components", description: "The sticker album: every component.", group: "Site", aliases: ["all components", "album", "library"] },
+    { kind: "Page", title: "Blocks", href: "/blocks", description: "Ready-made page sections to copy.", group: "Site", aliases: ["sections", "snippets"] },
+    { kind: "Page", title: "Templates", href: "/templates", description: "Whole sites to start a project from.", group: "Site", aliases: ["starter", "starter kit", "themes"] },
+    { kind: "Page", title: "Themes", href: "/themes", description: "Pick a palette or build your own, with contrast checks.", group: "Site", aliases: ["palette", "colors", "colours", "theme builder", "dark mode"] },
+    { kind: "Page", title: "YaYKit for AI agents", href: "/mcp", description: "Connect Claude, Cursor or Codex to YaYKit.", group: "Site", aliases: ["mcp", "ai", "claude", "cursor", "codex", "agent"] },
+    { kind: "Page", title: "Home", href: "/", description: "YaYKit — components that make you say yay.", group: "Site", aliases: ["start", "intro"] },
+  ];
+  for (const cat of catalog)
+    for (const e of cat.items)
+      entries.push({
+        kind: "Component",
+        title: e.name,
+        href: `/components/${e.slug}`,
+        description: e.description,
+        group: cat.title,
+        aliases: [e.slug.replace(/-/g, " "), ...(ALIASES[e.slug] ?? []), ...(e.note ? [e.note] : [])],
+        planned: e.status === "planned",
+      });
+  for (const cat of blockCatalog)
+    for (const e of cat.items)
+      entries.push({ kind: "Block", title: e.name, href: `/blocks/${e.slug}`, description: e.description, group: cat.title, aliases: [e.slug.replace(/-/g, " "), "block", "section"] });
+  for (const cat of templateCatalog)
+    for (const e of cat.items)
+      entries.push({ kind: "Template", title: e.name, href: `/templates/${e.slug}`, description: e.description, group: cat.title, aliases: [e.slug, "template", "starter"] });
+  return entries;
+}
+
+export const searchIndex = buildIndex();
+
+const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+
+/** Edit distance ≤ 1 (one typo: wrong, missing or extra letter, or swapped pair). */
+function oneTypo(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  if (a === b) return true;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  const swap = a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+  return swap || a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+
+/** Short forms people type. */
+const SHORT: Record<string, string> = {
+  btn: "button", img: "image", nav: "navigation", pic: "picture", cal: "calendar", txt: "text", num: "number",
+  pwd: "password", pw: "password", msg: "message", notif: "notification", dlg: "dialog", sel: "select", dd: "dropdown",
+  qr: "qr", tel: "phone", ui: "ui", ux: "ux", dnd: "drag", wiz: "wizard", ac: "autocomplete",
+};
+
+/** How well one query word matches an entry. 0 = not at all. */
+function wordScore(w: string, title: string, titleWords: string[], aliases: string[], aliasWords: string[], rest: string) {
+  if (title === w) return 100;
+  if (title.startsWith(w)) return 85;
+  if (titleWords.some((t) => t.startsWith(w))) return 75;
+  if (aliases.some((a) => a === w)) return 72;
+  if (aliasWords.some((a) => a.startsWith(w))) return 58;
+  if (title.includes(w)) return 50;
+  // a swapped pair ("tabel" → table) is the most common typo, so it beats a wrong letter
+  const sorted = (x: string) => [...x].sort().join("");
+  if (w.length >= 4 && titleWords.some((t) => t.length === w.length && sorted(t) === sorted(w) && oneTypo(w, t))) return 45;
+  if (w.length >= 4 && titleWords.some((t) => oneTypo(w, t.slice(0, w.length + 1)) || oneTypo(w, t))) return 40;
+  if (w.length >= 3 && rest.includes(w)) return 18;
+  if (w.length >= 5 && aliasWords.some((a) => oneTypo(w, a))) return 25;
+  return 0;
+}
+
+export interface SearchResult extends SearchEntry {
+  score: number;
+}
+
+export function search(query: string, limit = 30): SearchResult[] {
+  const q = norm(query);
+  if (!q) return [];
+  const words = q.split(" ");
+  const out: SearchResult[] = [];
+  for (const e of searchIndex) {
+    const title = norm(e.title);
+    const titleWords = title.split(" ");
+    const aliases = e.aliases.map(norm);
+    const aliasWords = aliases.flatMap((a) => a.split(" "));
+    const rest = norm(`${e.description} ${e.group}`);
+    // the whole query as one phrase in the title or an alias counts most
+    let score = title === q ? 220 : title.startsWith(q) ? 160 : aliases.includes(q) ? 150 : aliases.some((a) => a.startsWith(q)) ? 110 : 0;
+    let all = true;
+    for (const w of words) {
+      const long = SHORT[w];
+      const s = Math.max(
+        wordScore(w, title, titleWords, aliases, aliasWords, rest),
+        long ? wordScore(long, title, titleWords, aliases, aliasWords, rest) - 2 : 0,
+      );
+      if (!s) {
+        all = false;
+        break;
+      }
+      score += s;
+    }
+    if (!all && !score) continue;
+    if (!all) score -= 60; // matched the phrase but not every word: keep it, lower
+    if (score <= 0) continue;
+    if (e.kind === "Component") score += e.planned ? -30 : 6;
+    if (e.kind === "Page") score += 4;
+    out.push({ ...e, score });
+  }
+  // ties: the shorter, more basic name first (Dialog before Alert Dialog)
+  return out.sort((a, b) => b.score - a.score || a.title.length - b.title.length || a.title.localeCompare(b.title)).slice(0, limit);
+}
+
+/** Shown before anything is typed. */
+export const suggestions = ["/components", "/blocks", "/templates", "/components/button", "/components/dialog", "/components/data-table", "/components/date-picker", "/templates/dashboard"]
+  .map((href) => searchIndex.find((e) => e.href === href))
+  .filter(Boolean) as SearchEntry[];

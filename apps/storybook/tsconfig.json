@@ -1,0 +1,4 @@
+{
+  "extends": "@yaykit/config/tsconfig.library.json",
+  "include": ["stories", ".storybook"]
+}

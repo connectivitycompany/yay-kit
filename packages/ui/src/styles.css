@@ -1,0 +1,516 @@
+/* ==========================================================================
+   YaYKit component motion. Import once, after tailwindcss and the tokens:
+     @import "@yaykit/ui/styles.css";
+   Every animation is disabled by `motion-reduce:animate-none` on the component.
+   ========================================================================== */
+
+/* sticker gets slapped on: drops in a touch big and tilted, settles flat */
+/* no `to` block: it settles on the element's own scale/rotate, so a resting tilt survives */
+@keyframes yay-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+    rotate: -2.5deg;
+  }
+}
+
+@keyframes yay-pop-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.94;
+    rotate: 1.5deg;
+  }
+}
+
+@keyframes yay-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes yay-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* rubber-stamp: check marks and radio dots */
+@keyframes yay-stamp {
+  0% {
+    scale: 0;
+    rotate: -30deg;
+  }
+  65% {
+    scale: 1.25;
+    rotate: 6deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes yay-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes yay-breathe {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* accordion panels unroll to their measured height */
+@keyframes yay-accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+@keyframes yay-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes yay-collapsible-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+}
+@keyframes yay-collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* drawers slide in from whichever edge --yay-drawer-from points at */
+@keyframes yay-drawer-in {
+  from {
+    translate: var(--yay-drawer-from);
+  }
+}
+@keyframes yay-drawer-out {
+  to {
+    translate: var(--yay-drawer-from);
+  }
+}
+
+@utility animate-yay-collapsible-down {
+  animation: yay-collapsible-down 240ms var(--yay-ease-settle) both;
+}
+@utility animate-yay-collapsible-up {
+  animation: yay-collapsible-up 180ms var(--yay-ease-settle) both;
+}
+@utility animate-yay-drawer-in {
+  animation: yay-drawer-in 340ms var(--yay-ease-settle) both;
+}
+@utility animate-yay-drawer-out {
+  animation: yay-drawer-out 220ms var(--yay-ease-settle) both;
+}
+
+/* confetti: each piece flies out (--dx, --dy), spins (--rot) and falls */
+@keyframes yay-confetti {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+    scale: 0.4;
+  }
+  15% {
+    scale: 1;
+  }
+  45% {
+    translate: var(--dx) var(--dy);
+    opacity: 1;
+  }
+  100% {
+    translate: calc(var(--dx) * 1.25) calc(var(--dy) + var(--fall));
+    rotate: var(--rot);
+    opacity: 0;
+  }
+}
+
+/* rubber stamp thumped onto the page */
+@keyframes yay-thump {
+  0% {
+    scale: 1.8;
+    opacity: 0;
+  }
+  60% {
+    scale: 0.94;
+    opacity: 1;
+  }
+  80% {
+    scale: 1.03;
+  }
+}
+
+/* sticker peeled off its backing */
+@keyframes yay-peel-off {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  35% {
+    translate: 4% -6%;
+    rotate: -4deg;
+  }
+  100% {
+    translate: 30% -120%;
+    rotate: -22deg;
+    opacity: 0;
+  }
+}
+
+/* worn rubber-stamp ink: a soft noise mask that leaves ~85% of the ink */
+@utility yay-stamp-texture {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 1.45'/%3E%3C/filter%3E%3Crect width='140' height='70' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-size: 140px 70px;
+}
+
+@utility animate-yay-thump {
+  animation: yay-thump 420ms var(--yay-ease-pop) both;
+}
+@utility animate-yay-peel-off {
+  animation: yay-peel-off 650ms var(--yay-ease-settle) both;
+}
+
+/* marquee: content is rendered twice, so sliding by half loops seamlessly */
+@keyframes yay-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* candy-stripe progress fill, slowly sliding */
+@keyframes yay-stripes {
+  to {
+    background-position: 28px 0;
+  }
+}
+/* indeterminate progress: a short stripe runs across the track */
+@keyframes yay-indeterminate {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 260% 0;
+  }
+}
+
+@utility animate-yay-accordion-down {
+  animation: yay-accordion-down 260ms var(--yay-ease-settle) both;
+}
+@utility animate-yay-accordion-up {
+  animation: yay-accordion-up 200ms var(--yay-ease-settle) both;
+}
+@utility animate-yay-stripes {
+  animation: yay-stripes 900ms linear infinite;
+}
+@utility animate-yay-indeterminate {
+  animation: yay-indeterminate 1.3s var(--yay-ease-settle) infinite;
+}
+
+/* toast flicked off the page after a swipe */
+@keyframes yay-swipe-out {
+  from {
+    translate: var(--radix-toast-swipe-end-x) 0;
+  }
+  to {
+    translate: calc(100% + 2rem) 0;
+    rotate: 8deg;
+    opacity: 0;
+  }
+}
+
+@utility animate-yay-swipe-out {
+  animation: yay-swipe-out 200ms ease-out both;
+}
+@utility animate-yay-pop-in {
+  animation: yay-pop-in 280ms var(--yay-ease-pop) both;
+}
+@utility animate-yay-pop-out {
+  animation: yay-pop-out 160ms var(--yay-ease-settle) both;
+}
+@utility animate-yay-fade-in {
+  animation: yay-fade-in 200ms ease-out both;
+}
+@utility animate-yay-fade-out {
+  animation: yay-fade-out 160ms ease-in both;
+}
+@utility animate-yay-stamp {
+  animation: yay-stamp 320ms var(--yay-ease-pop) both;
+}
+@utility animate-yay-spin {
+  animation: yay-spin 1.4s linear infinite;
+}
+@utility animate-yay-breathe {
+  animation: yay-breathe 1.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Motion pieces (Reveal, SlapText, HoloCard …)
+   --yay-motion-scale stretches every duration (2 = half speed).
+   Calm mode: the OS "reduce motion" setting, or data-motion="reduce" on any
+   ancestor, turns movement off and shows the finished state.
+   ========================================================================== */
+
+@layer components {
+  :root {
+    --yay-motion-scale: 1;
+  }
+  [data-motion="slow"] {
+    --yay-motion-scale: 4;
+  }
+
+  /* ---- Reveal ---- */
+  .yay-reveal[data-armed][data-state="hidden"] {
+    opacity: 0;
+  }
+  .yay-reveal[data-state="shown"] {
+    animation: var(--yay-reveal-anim, yay-rv-slap) calc(var(--yay-reveal-dur, 620ms) * var(--yay-motion-scale)) var(--yay-ease-pop) both;
+    animation-delay: calc(var(--yay-reveal-delay, 0ms) * var(--yay-motion-scale));
+  }
+  .yay-reveal[data-effect="slap"] { --yay-reveal-anim: yay-rv-slap; }
+  .yay-reveal[data-effect="peel"] { --yay-reveal-anim: yay-rv-peel; --yay-reveal-dur: 720ms; }
+  .yay-reveal[data-effect="stamp"] { --yay-reveal-anim: yay-rv-stamp; --yay-reveal-dur: 460ms; }
+  .yay-reveal[data-effect="toss"] { --yay-reveal-anim: yay-rv-toss; --yay-reveal-dur: 760ms; }
+  .yay-reveal[data-effect="rise"] { --yay-reveal-anim: yay-rv-rise; --yay-reveal-dur: 560ms; }
+  .yay-reveal[data-effect="fade"] { --yay-reveal-anim: yay-fade-in; --yay-reveal-dur: 500ms; }
+
+  /* ---- page transition ---- */
+  .yay-page-in {
+    animation: yay-rv-slap calc(480ms * var(--yay-motion-scale)) var(--yay-ease-pop) both;
+  }
+
+  /* ---- slap text ---- */
+  .yay-slap-letter {
+    display: inline-block;
+    white-space: pre;
+  }
+  [data-state="shown"] > .yay-slap-letter {
+    animation: yay-letter-slap calc(420ms * var(--yay-motion-scale)) var(--yay-ease-pop) both;
+    animation-delay: calc(var(--i) * var(--yay-letter-gap, 45ms) * var(--yay-motion-scale));
+  }
+  [data-armed][data-state="hidden"] > .yay-slap-letter {
+    opacity: 0;
+  }
+
+  /* ---- word swap ---- */
+  .yay-word-in {
+    animation: yay-word-in calc(520ms * var(--yay-motion-scale)) var(--yay-ease-pop) both;
+  }
+  .yay-word-out {
+    animation: yay-word-out calc(380ms * var(--yay-motion-scale)) var(--yay-ease-settle) both;
+  }
+
+  /* ---- rolling number ---- */
+  .yay-roll-col {
+    transition: translate calc(1100ms * var(--yay-motion-scale)) var(--yay-ease-settle);
+    transition-delay: calc(var(--i) * 70ms * var(--yay-motion-scale));
+  }
+
+  /* ---- label maker caret ---- */
+  .yay-caret {
+    animation: yay-blink 1s steps(1) infinite;
+  }
+
+  /* ---- holo foil ---- */
+  .yay-holo-sheen {
+    background:
+      radial-gradient(farthest-corner circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.55), transparent 55%),
+      linear-gradient(
+        calc(115deg + var(--hue, 0deg)),
+        #ff6b6b 0%, #ffd166 16%, #6bffb8 33%, #5ad1ff 50%, #b08cff 66%, #ff8fd8 83%, #ff6b6b 100%
+      );
+    background-size: 100% 100%, 220% 220%;
+    background-position: center, var(--bx, 50%) var(--by, 50%);
+    mix-blend-mode: color-dodge;
+  }
+  .yay-holo-anim {
+    animation: yay-holo-drift calc(9s * var(--yay-motion-scale)) linear infinite alternate;
+  }
+
+  /* ---- halftone / field / loaders ---- */
+  .yay-halftone {
+    background-image: radial-gradient(currentColor var(--dot, 1.6px), transparent calc(var(--dot, 1.6px) + 0.5px));
+    background-size: var(--gap, 14px) var(--gap, 14px);
+    animation: yay-halftone-drift calc(18s * var(--yay-motion-scale)) linear infinite;
+  }
+  .yay-float {
+    animation: yay-float calc(var(--dur, 9s) * var(--yay-motion-scale)) ease-in-out infinite alternate;
+    animation-delay: calc(var(--delay, 0s) * -1);
+  }
+  .yay-loader-peel { animation: yay-loader-peel calc(1.6s * var(--yay-motion-scale)) var(--yay-ease-settle) infinite; transform-origin: 100% 100%; }
+  .yay-loader-tape { animation: yay-loader-tape calc(1.4s * var(--yay-motion-scale)) linear infinite; }
+  .yay-loader-bounce > * { animation: yay-loader-bounce calc(0.9s * var(--yay-motion-scale)) var(--yay-ease-pop) infinite; animation-delay: calc(var(--i) * 120ms * var(--yay-motion-scale)); }
+
+  /* ---- peel button ---- */
+  .yay-peel-btn .yay-peel-top {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel, 14px)), calc(100% - var(--peel, 14px)) 100%, 0 100%);
+    transition: clip-path calc(380ms * var(--yay-motion-scale)) var(--yay-ease-pop);
+  }
+  .yay-peel-btn .yay-peel-flap {
+    width: var(--peel, 14px);
+    height: var(--peel, 14px);
+    transition: width calc(380ms * var(--yay-motion-scale)) var(--yay-ease-pop), height calc(380ms * var(--yay-motion-scale)) var(--yay-ease-pop);
+  }
+  .yay-peel-btn:hover,
+  .yay-peel-btn:focus-visible {
+    --peel: 70%;
+  }
+
+  /* ---- flip card ---- */
+  .yay-flip-inner {
+    transition: rotate calc(620ms * var(--yay-motion-scale)) var(--yay-ease-pop);
+    transform-style: preserve-3d;
+  }
+
+  /* calm mode: finished state, no movement */
+  [data-motion="reduce"] :is(.yay-reveal, .yay-slap-letter, .yay-word-in, .yay-word-out, .yay-page-in, .yay-holo-anim, .yay-halftone, .yay-float, .yay-caret),
+  [data-motion="reduce"] .yay-loader-bounce > *,
+  [data-motion="reduce"] :is(.yay-loader-peel, .yay-loader-tape) {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  [data-motion="reduce"] :is(.yay-roll-col, .yay-flip-inner, .yay-peel-top, .yay-peel-flap) {
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.yay-reveal, .yay-slap-letter, .yay-word-in, .yay-word-out, .yay-page-in, .yay-holo-anim, .yay-halftone, .yay-float, .yay-caret),
+    .yay-loader-bounce > *,
+    :is(.yay-loader-peel, .yay-loader-tape) {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+    :is(.yay-roll-col, .yay-flip-inner, .yay-peel-top, .yay-peel-flap) {
+      transition: none !important;
+    }
+  }
+}
+
+@keyframes yay-rv-slap {
+  0% { opacity: 0; scale: 1.18; rotate: -6deg; }
+  60% { opacity: 1; scale: 0.97; rotate: 1deg; }
+}
+@keyframes yay-rv-peel {
+  0% { opacity: 0; clip-path: polygon(0 0, 0 0, 0 0); rotate: -3deg; }
+  100% { clip-path: polygon(0 0, 200% 0, 0 200%); }
+}
+@keyframes yay-rv-stamp {
+  0% { opacity: 0; scale: 1.6; filter: blur(2px); }
+  70% { opacity: 1; scale: 0.94; filter: none; }
+}
+@keyframes yay-rv-toss {
+  0% { opacity: 0; translate: -40% -60%; rotate: -28deg; }
+  65% { opacity: 1; translate: 2% 3%; rotate: 4deg; }
+}
+@keyframes yay-rv-rise {
+  0% { opacity: 0; translate: 0 28px; }
+}
+@keyframes yay-letter-slap {
+  0% { opacity: 0; scale: 1.8; rotate: var(--r, -12deg); }
+  55% { opacity: 1; scale: 0.92; }
+}
+@keyframes yay-word-in {
+  0% { opacity: 0; translate: 0 60%; rotate: 8deg; scale: 1.15; }
+}
+@keyframes yay-word-out {
+  to { opacity: 0; translate: 30% -80%; rotate: -14deg; }
+}
+@keyframes yay-blink {
+  50% { opacity: 0; }
+}
+@keyframes yay-holo-drift {
+  to { background-position: center, 100% 0%; }
+}
+@keyframes yay-halftone-drift {
+  to { background-position: var(--gap, 14px) calc(var(--gap, 14px) * 2); }
+}
+@keyframes yay-float {
+  from { translate: 0 0; rotate: var(--r0, -6deg); }
+  to { translate: var(--dx, 14px) var(--dy, -22px); rotate: var(--r1, 6deg); }
+}
+@keyframes yay-loader-peel {
+  0%, 15% { rotate: 0deg; translate: 0 0; opacity: 1; }
+  60% { rotate: -32deg; translate: -6px -14px; opacity: 1; }
+  80%, 100% { rotate: -32deg; translate: -6px -14px; opacity: 0; }
+}
+@keyframes yay-loader-tape {
+  to { rotate: 360deg; }
+}
+@keyframes yay-loader-bounce {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  40% { translate: 0 -12px; rotate: -10deg; }
+}
+
+@keyframes yay-like-burst {
+  0% { translate: -50% -50%; opacity: 1; scale: 1; }
+  100% { translate: calc(-50% + cos(var(--a)) * 22px) calc(-50% + sin(var(--a)) * 22px); opacity: 0; scale: 0.4; }
+}
+
+@keyframes yay-unfold {
+  0% { rotate: x -88deg; opacity: 0; }
+  60% { rotate: x 8deg; opacity: 1; }
+}
+
+/* ---- delight pieces ---- */
+@keyframes yay-bell-ring {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: 14deg; }
+  30% { rotate: -12deg; }
+  45% { rotate: 8deg; }
+  60% { rotate: -6deg; }
+  75% { rotate: 3deg; }
+}
+@keyframes yay-preloader-out {
+  0% { translate: 0 0; rotate: 0deg; transform-origin: 0 100%; }
+  30% { translate: 0 -2%; rotate: -3deg; }
+  100% { translate: -10% -120%; rotate: -14deg; visibility: hidden; }
+}
+@keyframes yay-trail-drop {
+  0% { scale: 0.4; rotate: 0deg; opacity: 1; }
+  25% { scale: 1; rotate: var(--r, 10deg); }
+  100% { translate: 0 60px; rotate: calc(var(--r, 10deg) * 2); opacity: 0; scale: 0.8; }
+}
+
+/* ==========================================================================
+   Scrollbars: one quiet look everywhere — thin, a soft ink thumb, no track.
+   The thumb is mixed from the text colour, so it reads in light and dark.
+   In the base layer, so any component or app can still override it.
+   ========================================================================== */
+@layer base {
+  :root {
+    --yay-scrollbar-thumb: color-mix(in oklab, var(--yay-color-fg) 24%, transparent);
+    scrollbar-color: var(--yay-scrollbar-thumb) transparent;
+  }
+  * {
+    scrollbar-width: thin;
+  }
+}
