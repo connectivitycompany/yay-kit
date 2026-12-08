@@ -18,8 +18,7 @@ export interface PlaygroundSpec {
   code: (v: Values) => string;
 }
 
-/** Turn knobs, watch the component change, copy the code. */
-export function Playground({ spec }: { spec: PlaygroundSpec }) {
+export const Playground = ({ spec }: { spec: PlaygroundSpec }) => {
   const [v, setV] = useState<Values>(() => Object.fromEntries(spec.controls.map((c) => [c.name, c.default])));
   const set = (k: string, val: Values[string]) => setV((x) => ({ ...x, [k]: val }));
   return (
@@ -58,4 +57,4 @@ export function Playground({ spec }: { spec: PlaygroundSpec }) {
       </div>
     </section>
   );
-}
+};

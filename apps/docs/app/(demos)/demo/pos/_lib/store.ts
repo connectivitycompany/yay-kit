@@ -20,7 +20,7 @@ export const products: Product[] = [
 
 export interface KitchenOrder { id: string; number: string; where: string; placed: string; items: TicketItem[]; note?: string }
 
-export function readOrders(): KitchenOrder[] {
+export const readOrders = (): KitchenOrder[] => {
   try {
     const raw = localStorage.getItem(KITCHEN_KEY);
     if (raw) return JSON.parse(raw) as KitchenOrder[];
@@ -31,10 +31,10 @@ export function readOrders(): KitchenOrder[] {
     { id: "s2", number: "39", where: "Takeaway", placed: ago(9), items: [{ qty: 1, name: "Matcha latte", mods: ["Iced", "Oat milk"] }, { qty: 1, name: "Banana bread" }] },
     { id: "s3", number: "40", where: "Dine in · Table 9", placed: ago(3), items: [{ qty: 3, name: "Lemonade", mods: ["Mint"] }, { qty: 1, name: "Lavash wrap", mods: ["Vegan"] }], note: "Nut allergy at this table" },
   ];
-}
+};
 
-export function writeOrders(o: KitchenOrder[]) {
+export const writeOrders = (o: KitchenOrder[]) => {
   try {
     localStorage.setItem(KITCHEN_KEY, JSON.stringify(o));
   } catch {}
-}
+};

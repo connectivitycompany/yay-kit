@@ -4,7 +4,7 @@ import type { KanbanColumn } from "@yaykit/ui";
 export type Contact = { id: string; name: string; company: string; email: string; stage: string; value: number; owner: string; tone: "tomato" | "sunny" | "mint" | "sky" | "berry" };
 
 export const contacts: Contact[] = [
-  ["Ana Petrosyan", "Paper Cat Café", "Lead", 1200, "tomato"],
+  ["Ana Perez", "Paper Cat Café", "Lead", 1200, "tomato"],
   ["Ben Okafor", "Holo Records", "Qualified", 4800, "sunny"],
   ["Cleo Martin", "Fern & Co", "Proposal", 2600, "mint"],
   ["Dev Rao", "Tiny Tomato", "Won", 900, "sky"],

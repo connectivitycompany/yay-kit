@@ -8,7 +8,7 @@ import { recipes } from "../_lib/recipes";
 
 const me = { name: "You", initials: "ME", tone: "sunny" as const };
 
-export function RecipeView({ id }: { id: string }) {
+export const RecipeView = ({ id }: { id: string }) => {
   const r = recipes.find((x) => x.id === id)!;
   const [comments, setComments] = useState<Comment[]>(r.comments);
   const [done, setDone] = useState<number[]>([]);
@@ -78,4 +78,4 @@ export function RecipeView({ id }: { id: string }) {
       </ClientOnly>
     </main>
   );
-}
+};

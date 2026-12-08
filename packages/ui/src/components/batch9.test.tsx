@@ -111,14 +111,14 @@ describe("Utilities", () => {
         <Show when={false} fallback={<p>Nothing yet</p>}>
           <p>Hidden</p>
         </Show>
-        <Show when={{ name: "Ani" }}>{(u) => <p>Hi {u.name}</p>}</Show>
+        <Show when={{ name: "Amy" }}>{(u) => <p>Hi {u.name}</p>}</Show>
         <For each={[]} fallback={<p>No packs</p>}>{(x: string) => <p>{x}</p>}</For>
         <For each={["a", "b"]}>{(x) => <p key={x}>item {x}</p>}</For>
       </>,
     );
     expect(screen.getByText("Nothing yet")).toBeInTheDocument();
     expect(screen.queryByText("Hidden")).not.toBeInTheDocument();
-    expect(screen.getByText("Hi Ani")).toBeInTheDocument();
+    expect(screen.getByText("Hi Amy")).toBeInTheDocument();
     expect(screen.getByText("No packs")).toBeInTheDocument();
     expect(screen.getAllByText(/item/)).toHaveLength(2);
   });
@@ -241,12 +241,12 @@ describe("Icon & LinkOverlay", () => {
           <LinkOverlay href="/packs/summer">Summer stickers</LinkOverlay>
         </h3>
         <p>
-          by <a href="/u/ani">Ani</a>
+          by <a href="/u/amy">Amy</a>
         </p>
       </LinkBox>,
     );
     expect(screen.getByRole("link", { name: "Summer stickers" })).toHaveAttribute("href", "/packs/summer");
-    expect(screen.getByRole("link", { name: "Ani" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Amy" })).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
 });

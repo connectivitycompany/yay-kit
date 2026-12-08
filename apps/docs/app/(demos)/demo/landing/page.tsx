@@ -22,15 +22,13 @@ export const metadata: Metadata = {
   description: "Upload your art, pick a finish and get die-cut stickers at your door in 3 days.",
 };
 
-function SectionTitle({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode }) {
-  return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-      <Badge variant="sunny" tilt="left">{kicker}</Badge>
-      <h2 className="m-0 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-balance">{title}</h2>
-      {children ? <p className="m-0 text-lg text-fg-muted text-pretty">{children}</p> : null}
-    </div>
-  );
-}
+const SectionTitle = ({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode }) => (
+  <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
+    <Badge variant="sunny" tilt="left">{kicker}</Badge>
+    <h2 className="m-0 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-balance">{title}</h2>
+    {children ? <p className="m-0 text-lg text-fg-muted text-pretty">{children}</p> : null}
+  </div>
+);
 
 export default function LandingPage() {
   return (

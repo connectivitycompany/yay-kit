@@ -5,5 +5,5 @@
 export const BASE = "/demo/image-studio";
 export const appName = "Sticker Lab";
 export const logo = { letter: "✦", tone: "bg-berry text-ink" };
-export const user = { name: "Nare Sargsyan", initials: "NS" };
+export const user = { name: "Nora Stone", initials: "NS" };
 export const nav = [{ href: "", label: "Create" }];

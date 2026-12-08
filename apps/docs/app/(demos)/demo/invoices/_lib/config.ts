@@ -5,7 +5,7 @@
 export const BASE = "/demo/invoices";
 export const appName = "Paperclip";
 export const logo = { letter: "P", tone: "bg-primary text-on-primary" };
-export const user = { name: "Ani Martirosyan", initials: "AM" };
+export const user = { name: "Gor Meshinyan", initials: "GM" };
 export const nav = [
   { href: "", label: "Invoices" },
   { href: "/new", label: "New invoice" },

@@ -22,10 +22,10 @@ describe("PinMap", () => {
 describe("TrackList", () => {
   it("plays and marks the current track", async () => {
     const onPlay = vi.fn();
-    const { container } = render(<TrackList label="Mix" current="1" playing onPlay={onPlay} tracks={[{ id: "1", title: "Golden Hour", artist: "Sona", duration: 201 }, { id: "2", title: "Ararat", artist: "Levon", duration: 3725, explicit: true }]} />);
-    expect(screen.getByRole("button", { name: "Pause Golden Hour by Sona, 3 minutes 21 seconds" })).toBeInTheDocument();
+    const { container } = render(<TrackList label="Mix" current="1" playing onPlay={onPlay} tracks={[{ id: "1", title: "Golden Hour", artist: "Sofia", duration: 201 }, { id: "2", title: "Ararat", artist: "Leo", duration: 3725, explicit: true }]} />);
+    expect(screen.getByRole("button", { name: "Pause Golden Hour by Sofia, 3 minutes 21 seconds" })).toBeInTheDocument();
     expect(screen.getByText("1:02:05")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /Play Ararat by Levon, 1 hours 2 minutes, explicit/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Play Ararat by Leo, 1 hours 2 minutes, explicit/ }));
     expect(onPlay).toHaveBeenCalledWith("2");
     expect(screen.getAllByRole("listitem")[0]).toHaveAttribute("aria-current", "true");
     await expectNoA11yViolations(container);

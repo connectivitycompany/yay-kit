@@ -45,12 +45,12 @@ describe("PowerSearch", () => {
     expect(within(screen.getByRole("list", { name: "Active filters" })).getByText("shipped")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Added filter status: shipped");
     // free values for keys without a list, committed with Space
-    await user.type(box, "owner:ani ");
+    await user.type(box, "owner:amy ");
     await user.type(box, "red mug");
-    expect(q).toEqual({ text: "red mug", filters: [{ key: "status", value: "shipped" }, { key: "owner", value: "ani" }] });
+    expect(q).toEqual({ text: "red mug", filters: [{ key: "status", value: "shipped" }, { key: "owner", value: "amy" }] });
     await user.clear(box);
     await user.keyboard("{Backspace}");
-    expect(screen.queryByText("ani")).toBeNull();
+    expect(screen.queryByText("amy")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Remove filter status: shipped" }));
     expect(screen.queryByRole("list", { name: "Active filters" })).toBeNull();
     await expectNoA11yViolations(container);
@@ -72,8 +72,8 @@ describe("delight pieces", () => {
         <Field label="Title"><AutoFitInput defaultValue="Summer stickers" /></Field>
       </>,
     );
-    await user.type(screen.getByRole("textbox", { name: "Name" }), "Ani");
-    expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Ani");
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "Amy");
+    expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Amy");
     expect(screen.getByRole("textbox", { name: "Title" })).toHaveStyle({ fontSize: "56px" });
     await expectNoA11yViolations(container);
   });
@@ -143,7 +143,7 @@ describe("delight pieces", () => {
   });
 
   it("HoverMembers lists every name", () => {
-    render(<HoverMembers label="Team" members={[{ name: "Ani Mart" }, { name: "Sam Lee" }]} />);
+    render(<HoverMembers label="Team" members={[{ name: "Amy Ward" }, { name: "Sam Lee" }]} />);
     const list = screen.getByRole("list", { name: "Team" });
     expect(within(list).getAllByRole("listitem")).toHaveLength(2);
     expect(within(list).getByText("Sam Lee")).toBeInTheDocument();

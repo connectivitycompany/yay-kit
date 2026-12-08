@@ -51,7 +51,6 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- icons ------------------------------------------------------------------ */
 const S = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={d} />
@@ -66,14 +65,11 @@ const Truck = () => <S d="M3 6h11v10H3z M14 10h4l3 3v3h-7 M7 19a2 2 0 1 0 0-.1 M
 const Check = () => <S d="M5 12.5l4.5 4.5L19 7.5" />;
 const Brush = () => <S d="M14 4l6 6-8 8H6v-6z M4 20l2-2" />;
 
-/* a self-contained illustration so the Image demos work offline */
 const sunnySvg = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#5aa9ff"/><circle cx="300" cy="90" r="46" fill="#ffc531"/><path d="M0 220 Q100 160 200 210 T400 200 V300 H0Z" fill="#3fc1a0"/><path d="M0 250 Q120 210 240 245 T400 240 V300 H0Z" fill="#22a483"/><circle cx="120" cy="215" r="18" fill="#f0492b"/></svg>`,
 )}`;
 
-/* ---- demos ----------------------------------------------------------------- */
-
-function CalendarLocales() {
+const CalendarLocales = () => {
   const [locale, setLocale] = useState("en-GB");
   const [date, setDate] = useState<Date | null>(new Date(2026, 10, 27));
   const rtl = locale.startsWith("ar");
@@ -96,9 +92,9 @@ function CalendarLocales() {
       </div>
     </div>
   );
-}
+};
 
-function RangeCalendar() {
+const RangeCalendar = () => {
   const [range, setRange] = useState<DateRange>({ from: new Date(2026, 10, 12), to: new Date(2026, 10, 18) });
   const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
   return (
@@ -109,9 +105,9 @@ function RangeCalendar() {
       </p>
     </div>
   );
-}
+};
 
-function PickerDemo() {
+const PickerDemo = () => {
   const [date, setDate] = useState<Date | null>(null);
   const [range, setRange] = useState<DateRange>({ from: null, to: null });
   return (
@@ -129,9 +125,9 @@ function PickerDemo() {
       </Field>
     </div>
   );
-}
+};
 
-function StepsDemo() {
+const StepsDemo = () => {
   const [step, setStep] = useState(1);
   const steps = [
     { title: "Design", description: "Draw your stickers" },
@@ -156,9 +152,9 @@ function StepsDemo() {
       </div>
     </div>
   );
-}
+};
 
-function LiveCircle() {
+const LiveCircle = () => {
   const [v, setV] = useState(10);
   useEffect(() => {
     const id = setInterval(() => setV((x) => (x >= 100 ? 0 : x + 10)), 800);
@@ -172,9 +168,9 @@ function LiveCircle() {
       <ProgressCircle aria-label="Working" value={null} />
     </>
   );
-}
+};
 
-function SidebarDemo() {
+const SidebarDemo = () => {
   const [active, setActive] = useState("Home");
   const nav = [
     { label: "Home", icon: <Home /> },
@@ -220,9 +216,7 @@ function SidebarDemo() {
       </SidebarProvider>
     </div>
   );
-}
-
-/* ---- docs ----------------------------------------------------------------- */
+};
 
 export const batch7Docs: Record<string, ComponentDoc> = {
   calendar: {
@@ -362,7 +356,7 @@ export const batch7Docs: Record<string, ComponentDoc> = {
   </NavigationMenuList>
 </NavigationMenu>`,
         render: () => (
-          <div className="flex min-h-[19rem] w-full justify-center">
+          <div className="flex min-h-[24rem] w-full justify-center">
             <NavigationMenu aria-label="Sticker shop">
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -593,12 +587,12 @@ export const batch7Docs: Record<string, ComponentDoc> = {
         title: "Clickable rows",
         description: "With asChild the whole row becomes your link; sticker rows lift on hover.",
         code: `<Item asChild variant="sticker">
-  <a href="/designers/ani">…</a>
+  <a href="/designers/gor">…</a>
 </Item>`,
         align: "start",
         render: () => (
           <div className="grid w-full max-w-lg gap-3">
-            {[["Ani M.", "Smug cats · 42 packs", "mint"], ["Leo K.", "Tiny cacti · 18 packs", "sky"]].map(([n, d, t]) => (
+            {[["Gor M.", "Smug cats · 42 packs", "mint"], ["Leo K.", "Tiny cacti · 18 packs", "sky"]].map(([n, d, t]) => (
               <Item key={n} asChild variant="sticker">
                 <a href="#links">
                   <ItemMedia variant="plain"><Avatar><AvatarFallback tone={t as "mint"}>{n!.slice(0, 2)}</AvatarFallback></Avatar></ItemMedia>

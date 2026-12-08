@@ -15,7 +15,7 @@ const filters: { value: Filter; label: string }[] = [
   { value: "planned", label: "Empty slots" },
 ];
 
-export function Album({ catalog }: { catalog: CatalogCategory[] }) {
+export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [gesture, setGesture] = useState<Gesture | null>(null);
@@ -37,10 +37,10 @@ export function Album({ catalog }: { catalog: CatalogCategory[] }) {
     [catalog, filter, q, gesture],
   );
   const shown = visible.reduce((n, c) => n + c.items.length, 0);
+  const total = catalog.reduce((n, c) => n + c.items.length, 0);
 
   return (
     <div className="flex flex-col gap-12">
-      {/* controls */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div role="group" aria-label="Show" className="inline-flex w-fit max-w-full gap-1 rounded-[16px] bg-sunken p-1.5">
           {filters.map((f) => (
@@ -65,7 +65,7 @@ export function Album({ catalog }: { catalog: CatalogCategory[] }) {
           <Input
             type="search"
             aria-label="Search components"
-            placeholder="Search 200+ components…"
+            placeholder={`Search ${total} components…`}
             value={query}
             onChange={(ev) => setQuery(ev.target.value)}
             className="ps-10"
@@ -119,9 +119,9 @@ export function Album({ catalog }: { catalog: CatalogCategory[] }) {
       )}
     </div>
   );
-}
+};
 
-function AlbumPage({ category, full }: { category: CatalogCategory; full: CatalogCategory }) {
+const AlbumPage = ({ category, full }: { category: CatalogCategory; full: CatalogCategory }) => {
   const collected = full.items.filter((i) => i.status === "ready").length;
   return (
     <section id={category.id} aria-labelledby={`${category.id}-title`} className="scroll-mt-6">
@@ -145,11 +145,11 @@ function AlbumPage({ category, full }: { category: CatalogCategory; full: Catalo
       </ul>
     </section>
   );
-}
+};
 
 const tilts = ["-rotate-[0.8deg]", "rotate-[0.6deg]", "-rotate-[0.3deg]", "rotate-[1deg]"];
 
-function Slot({ entry, index }: { entry: CatalogEntry; index: number }) {
+const Slot = ({ entry, index }: { entry: CatalogEntry; index: number }) => {
   const ready = entry.status === "ready";
   return (
     <Link
@@ -171,7 +171,6 @@ function Slot({ entry, index }: { entry: CatalogEntry; index: number }) {
             ],
       )}
     >
-      {/* picture: a little piece of cutting mat */}
       <div
         className={cn(
           "relative h-36 overflow-hidden rounded-t-[calc(var(--yay-radius-card)-3px)]",
@@ -204,4 +203,4 @@ function Slot({ entry, index }: { entry: CatalogEntry; index: number }) {
       )}
     </Link>
   );
-}
+};

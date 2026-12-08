@@ -21,7 +21,7 @@ export const seed: Item[] = [
   { id: "f-clients", parent: null, kind: "folder", name: "Clients", modified: d(1), owner: "You", starred: true },
   { id: "f-photos", parent: null, kind: "folder", name: "Product photos", modified: d(6), owner: "Sam Lee", shared: ["You", "Sam Lee"] },
   { id: "x-plan", parent: null, kind: "file", name: "Launch plan.pdf", size: 2_400_000, modified: d(0.2), owner: "You", starred: true },
-  { id: "x-budget", parent: null, kind: "file", name: "Budget 2027.xlsx", size: 184_000, modified: d(3), owner: "Levon Avagyan", shared: ["You"] },
+  { id: "x-budget", parent: null, kind: "file", name: "Budget 2027.xlsx", size: 184_000, modified: d(3), owner: "Leo Adler", shared: ["You"] },
   { id: "x-banner", parent: null, kind: "file", name: "Launch banner.png", size: 1_250_000, modified: d(1), owner: "Mia Chen", preview: ["#4d6b00", "#c6f432"] },
   { id: "b-logo", parent: "f-brand", kind: "file", name: "Logo.svg", size: 12_400, modified: d(40), owner: "You", preview: ["#7b2d3b", "#e8a0ae"] },
   { id: "b-guide", parent: "f-brand", kind: "file", name: "Brand guide.pdf", size: 8_900_000, modified: d(30), owner: "You" },

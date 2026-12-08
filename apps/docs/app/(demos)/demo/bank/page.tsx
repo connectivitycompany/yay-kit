@@ -9,7 +9,7 @@ import { contacts, pots, seedTx } from "./_lib/data";
 
 const eur = (n: number, digits = 2) => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
 
-function Bank() {
+const Bank = () => {
   const [tx, setTx] = useState<Transaction[]>(seedTx);
   const [hidden, setHidden] = useState(false);
   const [frozen, setFrozen] = useState(false);
@@ -38,8 +38,8 @@ function Bank() {
     <main className="mx-auto flex max-w-5xl flex-col gap-6 p-4 pb-12">
       <header className="flex items-center gap-3">
         <p className="m-0 font-display text-xl font-extrabold">penny<span className="text-primary">.</span></p>
-        <span className="ms-auto text-sm text-fg-muted">Good evening, Ani</span>
-        <Avatar><AvatarFallback>AM</AvatarFallback></Avatar>
+        <span className="ms-auto text-sm text-fg-muted">Good evening, Gor</span>
+        <Avatar><AvatarFallback>GM</AvatarFallback></Avatar>
       </header>
 
       <div className="grid gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
@@ -54,7 +54,7 @@ function Bank() {
           <p className="m-0 text-sm opacity-80">IBAN AM•• •••• •••• 4821</p>
           <div className="flex flex-wrap gap-2">
             <Button variant="sunny" onClick={() => setSend({ step: 1, amount: null, note: "" })}>↗ Send</Button>
-            <Button variant="paper" onClick={() => { void navigator.clipboard?.writeText("https://penny.example/pay/ani"); toast.success("Payment link copied"); }}>↙ Request</Button>
+            <Button variant="paper" onClick={() => { void navigator.clipboard?.writeText("https://penny.example/pay/gor"); toast.success("Payment link copied"); }}>↙ Request</Button>
             <Button variant="paper" onClick={() => { setTx((x) => [{ id: `t${Date.now()}`, at: new Date(), merchant: "Top up · Visa ••42", amount: 50, category: "Top up", icon: "＋" }, ...x]); toast.success("€50.00 added (demo)"); }}>＋ Top up</Button>
           </div>
         </section>
@@ -124,7 +124,7 @@ function Bank() {
                   <dt className="text-fg-muted">Card</dt><dd className="m-0">•••• 4821</dd>
                 </dl>
                 <div className="flex flex-wrap gap-2">
-                  {open.amount < 0 && !open.declined ? <Button variant="paper" onClick={() => toast("Split request sent to Levon and Sam (demo)")}>Split bill</Button> : null}
+                  {open.amount < 0 && !open.declined ? <Button variant="paper" onClick={() => toast("Split request sent to Leo and Sam (demo)")}>Split bill</Button> : null}
                   <Button variant="ghost" onClick={() => toast("We'll look into it within a day (demo)")}>Report a problem</Button>
                 </div>
               </div>
@@ -152,7 +152,7 @@ function Bank() {
           ) : send?.step === 2 && to ? (
             <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); if (send.amount && send.amount <= balance) finishSend(); }}>
               <DialogHeader><DialogTitle>Send to {to.name}</DialogTitle><DialogDescription>Check the name — sent money can't be pulled back.</DialogDescription></DialogHeader>
-              <AmountInput label="Amount" currency="EUR" locale="en-IE" autoFocus max={Math.round(balance * 100) / 100} quick={[10, 25, 50]} value={send.amount} onValueChange={(v) => setSend({ ...send, amount: v })} />
+              <AmountInput label="Amount" currency="EUR" locale="en-IE" max={Math.round(balance * 100) / 100} quick={[10, 25, 50]} value={send.amount} onValueChange={(v) => setSend({ ...send, amount: v })} />
               <label className="flex flex-col gap-1 text-sm font-semibold">What's it for? (optional)<Input value={send.note} onChange={(e) => setSend({ ...send, note: e.target.value })} placeholder="Dinner 🍕" /></label>
               <DialogFooter>
                 <Button type="button" variant="ghost" onClick={() => setSend({ ...send, step: 1 })}>Back</Button>
@@ -164,14 +164,14 @@ function Bank() {
               <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-success text-3xl text-on-success">✓</span>
               <DialogTitle>Sent {eur(send.amount ?? 0)}</DialogTitle>
               <DialogDescription>{to.name} has it now.{send.note ? ` “${send.note}”` : ""}</DialogDescription>
-              <Button autoFocus onClick={() => setSend(null)}>Done</Button>
+              <Button onClick={() => setSend(null)}>Done</Button>
             </div>
           ) : null}
         </DialogContent>
       </Dialog>
     </main>
   );
-}
+};
 
 export default function BankPage() {
   return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Bank /></ClientOnly>;

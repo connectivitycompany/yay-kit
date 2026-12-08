@@ -24,7 +24,7 @@ const nav = [
   { href: "/contacts", label: "Contacts", icon: i("M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c.8-3.6 3.6-6 7-6s6.2 2.4 7 6") },
 ];
 
-export function Shell({ children }: { children: React.ReactNode }) {
+export const Shell = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const is = (h: string) => pathname === `${BASE}${h}`;
   return (
@@ -58,4 +58,4 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </SidebarInset>
     </SidebarProvider>
   );
-}
+};

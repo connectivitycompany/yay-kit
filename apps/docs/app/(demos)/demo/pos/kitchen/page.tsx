@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button, ClientOnly, OrderTicket, Skeleton, toast } from "@yaykit/ui";
 import { KITCHEN_KEY, readOrders, writeOrders, type KitchenOrder } from "../_lib/store";
 
-function Kitchen() {
+const Kitchen = () => {
   const [orders, setOrders] = useState<KitchenOrder[]>([]);
   const [now, setNow] = useState(() => new Date());
   const [bumped, setBumped] = useState<KitchenOrder[]>([]);
@@ -51,7 +51,7 @@ function Kitchen() {
       </ul>
     </main>
   );
-}
+};
 
 export default function KitchenPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Kitchen /></ClientOnly>;

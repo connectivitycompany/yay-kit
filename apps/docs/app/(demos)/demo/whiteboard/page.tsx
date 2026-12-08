@@ -23,7 +23,7 @@ import {
 } from "@yaykit/ui";
 import { KEY, boards, paths } from "./_lib/boards";
 
-function Sketchpad() {
+const Sketchpad = () => {
   const [boardKey, setBoardKey] = useState("retro");
   const [items, setItems] = useState<WbItem[]>(boards.retro!.items);
   const [loaded, setLoaded] = useState(false);
@@ -80,7 +80,7 @@ function Sketchpad() {
           {Object.entries(boards).map(([k, b]) => <option key={k} value={k}>{b.name}</option>)}
         </NativeSelect>
         <AvatarGroup aria-label="On this board: you, Sam and Mia" size="sm" className="hidden sm:flex">
-          <Avatar size="sm"><AvatarFallback tone="tomato">AM</AvatarFallback></Avatar>
+          <Avatar size="sm"><AvatarFallback tone="tomato">GM</AvatarFallback></Avatar>
           <Avatar size="sm"><AvatarFallback tone="mint">SL</AvatarFallback></Avatar>
           <Avatar size="sm"><AvatarFallback tone="berry">MC</AvatarFallback></Avatar>
         </AvatarGroup>
@@ -105,7 +105,7 @@ function Sketchpad() {
       </AlertDialog>
     </div>
   );
-}
+};
 
 export default function WhiteboardPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Sketchpad /></ClientOnly>;

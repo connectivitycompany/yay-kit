@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { BASE, appName, logo, nav, user } from "./config";
 
 /** A top bar with the app name, page links and the account. Links scroll sideways on phones. */
-export function Shell({ children }: { children: React.ReactNode }) {
+export const Shell = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const is = (href: string) => pathname === `${BASE}${href}`;
   const [dark, setDark] = useState(false);
@@ -55,17 +55,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 pb-24 sm:px-8">{children}</main>
     </div>
   );
-}
+};
 
 /** Page heading row: title, a line under it, and actions on the right. */
-export function PageHead({ title, lead, children }: { title: string; lead?: React.ReactNode; children?: React.ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 className="m-0 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">{title}</h1>
-        {lead ? <p className="mt-1.5 text-fg-muted">{lead}</p> : null}
-      </div>
-      {children ? <div className="flex flex-wrap gap-2">{children}</div> : null}
+export const PageHead = ({ title, lead, children }: { title: string; lead?: React.ReactNode; children?: React.ReactNode }) => (
+  <div className="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 className="m-0 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">{title}</h1>
+      {lead ? <p className="mt-1.5 text-fg-muted">{lead}</p> : null}
     </div>
-  );
-}
+    {children ? <div className="flex flex-wrap gap-2">{children}</div> : null}
+  </div>
+);

@@ -240,12 +240,12 @@ export const templateInfo: Record<string, TemplateInfo> = {
 
 export const allTemplates = templateCatalog.flatMap((c) => c.items);
 
-export function findTemplate(slug: string) {
+export const findTemplate = (slug: string) => {
   for (const category of templateCatalog) {
     const entry = category.items.find((i) => i.slug === slug);
     if (entry) return { entry, category, info: templateInfo[slug]! };
   }
   return null;
-}
+};
 
 export const demoPath = (slug: string, path = "") => `/demo/${slug}${path}`;

@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { Button, Card, OnboardingChecklist, Tour } from "@yaykit/ui";
 
-function Home() {
+const Home = () => {
   const params = useSearchParams();
   const ws = params.get("ws") || "Lemon Studio";
   const [tour, setTour] = useState(false);
@@ -62,7 +62,7 @@ function Home() {
       />
     </div>
   );
-}
+};
 
 export default function OnboardingApp() {
   return <Suspense><Home /></Suspense>;

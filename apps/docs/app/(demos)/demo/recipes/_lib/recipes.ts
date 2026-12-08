@@ -18,9 +18,9 @@ export interface Recipe {
   ratings: Partial<Record<1 | 2 | 3 | 4 | 5, number>>;
 }
 
-const ani = { name: "Ani M.", initials: "AM", tone: "tomato" as const };
+const gor = { name: "Gor M.", initials: "GM", tone: "tomato" as const };
 const sam = { name: "Sam Lee", initials: "SL", tone: "sky" as const };
-const chef = { name: "Nare (author)", initials: "NS", tone: "mint" as const };
+const chef = { name: "Nora (author)", initials: "NS", tone: "mint" as const };
 const ago = (d: number) => new Date(Date.now() - d * 86_400_000);
 
 export const recipes: Recipe[] = [
@@ -52,7 +52,7 @@ export const recipes: Recipe[] = [
       "Blend half of it, stir back in, then add lemon, salt and pepper.",
     ],
     comments: [
-      { id: "c1", author: ani, at: ago(3), text: "Made this twice this week. I added a pinch of chilli flakes.", likes: 12, replies: [{ id: "c2", author: chef, badge: "Author", at: ago(2), text: "Love that! Smoked paprika works too." }] },
+      { id: "c1", author: gor, at: ago(3), text: "Made this twice this week. I added a pinch of chilli flakes.", likes: 12, replies: [{ id: "c2", author: chef, badge: "Author", at: ago(2), text: "Love that! Smoked paprika works too." }] },
       { id: "c3", author: sam, at: ago(1), text: "Can I freeze it?", likes: 2 },
     ],
   },

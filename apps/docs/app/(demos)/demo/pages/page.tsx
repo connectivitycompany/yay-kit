@@ -26,9 +26,9 @@ import {
 import { KEY, seed, type Page } from "./_lib/pages";
 
 const ICONS = ["📄", "🍋", "🚀", "🎨", "🗓️", "🔁", "💡", "✅", "📚", "🧭"];
-const me = { name: "Ani M.", initials: "AM", tone: "tomato" as const };
+const me = { name: "Gor M.", initials: "GM", tone: "tomato" as const };
 
-function Workspace() {
+const Workspace = () => {
   const [pages, setPages] = useState<Page[]>(seed);
   const [loaded, setLoaded] = useState(false);
   const [current, setCurrent] = useState("launch");
@@ -206,7 +206,7 @@ function Workspace() {
       ) : null}
     </div>
   );
-}
+};
 
 export default function PagesPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Workspace /></ClientOnly>;

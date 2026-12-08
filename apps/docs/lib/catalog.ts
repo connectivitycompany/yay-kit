@@ -474,13 +474,13 @@ export const catalog: CatalogCategory[] = [
 
 export const allEntries: CatalogEntry[] = catalog.flatMap((c) => c.items);
 
-export function findEntry(slug: string) {
+export const findEntry = (slug: string) => {
   for (const category of catalog) {
     const entry = category.items.find((i) => i.slug === slug);
     if (entry) return { entry, category };
   }
   return null;
-}
+};
 
 export const counts = {
   total: allEntries.length,

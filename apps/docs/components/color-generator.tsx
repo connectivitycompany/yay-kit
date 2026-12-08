@@ -35,8 +35,7 @@ const STARTERS = [
 const valid = (s: string) => /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s.trim());
 const withHash = (s: string) => (s.trim().startsWith("#") ? s.trim() : `#${s.trim()}`).toLowerCase();
 
-/** Put the system's CSS on the page under data-palette="custom". */
-export function applyCustomCss(css: string) {
+export const applyCustomCss = (css: string) => {
   let el = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
   if (!el) {
     el = document.createElement("style");
@@ -45,16 +44,16 @@ export function applyCustomCss(css: string) {
   }
   el.textContent = css;
   document.documentElement.dataset.palette = "custom";
-}
+};
 
-function copy(text: string, what: string) {
+const copy = (text: string, what: string) => {
   navigator.clipboard?.writeText(text).then(
     () => toast.success(`Copied ${what}`),
     () => toast.danger("Couldn't copy — select the text instead."),
   );
-}
+};
 
-function Preview({ roles, mode }: { roles: Record<ColorRole, string>; mode: "light" | "dark" }) {
+const Preview = ({ roles, mode }: { roles: Record<ColorRole, string>; mode: "light" | "dark" }) => {
   const r = roles;
   return (
     <div className="flex flex-col gap-3 rounded-card border-2 p-4" style={{ background: r.canvas, borderColor: r.line, color: r.fg }}>
@@ -79,42 +78,40 @@ function Preview({ roles, mode }: { roles: Record<ColorRole, string>; mode: "lig
       </span>
     </div>
   );
-}
+};
 
-function RampRow({ name, ramp, system }: { name: RampName; ramp: ColorSystem["ramps"][RampName]; system: ColorSystem }) {
-  return (
-    <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-      <span className="font-mono text-xs font-semibold text-fg-muted sm:w-32 sm:shrink-0 sm:text-end">{RAMP_LABELS[name]}</span>
-      <div className="relative min-w-0 flex-1 overflow-x-auto">
-        <ul aria-label={`${RAMP_LABELS[name]} shades`} className="m-0 flex min-w-[36rem] list-none overflow-hidden rounded-[12px] p-0">
-          {SYSTEM_STEPS.map((s) => {
-            const hex = ramp[s];
-            const onWhite = contrastRatio(hex, "#ffffff");
-            const text = onWhite >= contrastRatio(hex, "#000000") ? "#ffffff" : "#000000";
-            const ratio = Math.max(onWhite, contrastRatio(hex, "#000000"));
-            const isInput = name === "brand" && hex === system.input;
-            return (
-              <li key={s} className="flex-1">
-                <button
-                  type="button"
-                  onClick={() => copy(hex, `${name}-${s} (${hex})`)}
-                  aria-label={`${RAMP_LABELS[name]} ${s}, ${hex}${isInput ? ", your colour" : ""}. ${ratio.toFixed(1)} to 1 with ${text === "#ffffff" ? "white" : "black"} text. Copy`}
-                  title={`${name}-${s} · ${hex} · ${ratio.toFixed(2)}:1`}
-                  className="group relative grid h-11 w-full place-items-center text-[10px] font-bold outline-none focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus"
-                  style={{ background: hex, color: text }}
-                >
-                  <span aria-hidden="true" className={isInput ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}>{isInput ? "●" : s}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+const RampRow = ({ name, ramp, system }: { name: RampName; ramp: ColorSystem["ramps"][RampName]; system: ColorSystem }) => (
+  <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
+    <span className="font-mono text-xs font-semibold text-fg-muted sm:w-32 sm:shrink-0 sm:text-end">{RAMP_LABELS[name]}</span>
+    <div className="relative min-w-0 flex-1 overflow-x-auto">
+      <ul aria-label={`${RAMP_LABELS[name]} shades`} className="m-0 flex min-w-[36rem] list-none overflow-hidden rounded-[12px] p-0">
+        {SYSTEM_STEPS.map((s) => {
+          const hex = ramp[s];
+          const onWhite = contrastRatio(hex, "#ffffff");
+          const text = onWhite >= contrastRatio(hex, "#000000") ? "#ffffff" : "#000000";
+          const ratio = Math.max(onWhite, contrastRatio(hex, "#000000"));
+          const isInput = name === "brand" && hex === system.input;
+          return (
+            <li key={s} className="flex-1">
+              <button
+                type="button"
+                onClick={() => copy(hex, `${name}-${s} (${hex})`)}
+                aria-label={`${RAMP_LABELS[name]} ${s}, ${hex}${isInput ? ", your colour" : ""}. ${ratio.toFixed(1)} to 1 with ${text === "#ffffff" ? "white" : "black"} text. Copy`}
+                title={`${name}-${s} · ${hex} · ${ratio.toFixed(2)}:1`}
+                className="group relative grid h-11 w-full place-items-center text-[10px] font-bold outline-none focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus"
+                style={{ background: hex, color: text }}
+              >
+                <span aria-hidden="true" className={isInput ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}>{isInput ? "●" : s}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </div>
-  );
-}
+  </div>
+);
 
-export function ColorGenerator() {
+export const ColorGenerator = () => {
   const [hex, setHex] = useState("#935058");
   const [draft, setDraft] = useState("#935058");
   const [kept, setKept] = useState<string | null>(null);
@@ -129,7 +126,6 @@ export function ColorGenerator() {
         }
       }
     } catch {
-      /* ignore */
     }
   }, []);
 
@@ -149,7 +145,6 @@ export function ColorGenerator() {
       localStorage.setItem(CUSTOM_CSS_KEY, css);
       localStorage.setItem(CUSTOM_HEX_KEY, hex);
     } catch {
-      /* ignore */
     }
     setKept(hex);
     toast.success(`Your ${hex} system is now on the whole site`);
@@ -161,7 +156,6 @@ export function ColorGenerator() {
       localStorage.removeItem(CUSTOM_CSS_KEY);
       localStorage.removeItem(CUSTOM_HEX_KEY);
     } catch {
-      /* ignore */
     }
     switchLook(() => {
       document.getElementById(STYLE_ID)?.remove();
@@ -256,4 +250,4 @@ export function ColorGenerator() {
       </div>
     </section>
   );
-}
+};

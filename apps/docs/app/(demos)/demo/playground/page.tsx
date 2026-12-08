@@ -10,7 +10,7 @@ import { answer, models, presets, tokens } from "./_lib/models";
 type Result = { text: string; streaming: boolean; stats?: ResponseStats; verdict: "up" | "down" | null; error?: string };
 type Run = { id: number; at: Date; prompt: string; best: string | null; picked: string[] };
 
-function Playground() {
+const Playground = () => {
   const [system, setSystem] = useState(presets[0]!.system);
   const [prompt, setPrompt] = useState(presets[0]!.prompt);
   const [vars, setVars] = useState<Record<string, string>>({ product: "our new oat latte", audience: "busy office workers" });
@@ -214,7 +214,7 @@ function Playground() {
       </Dialog>
     </div>
   );
-}
+};
 
 export default function PlaygroundPage() {
   return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Playground /></ClientOnly>;

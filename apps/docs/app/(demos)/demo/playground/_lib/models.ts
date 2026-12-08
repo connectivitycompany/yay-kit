@@ -13,7 +13,7 @@ export const models: Model[] = [
 /** ~1.3 tokens a word, good enough for a meter. */
 export const tokens = (s: string) => Math.ceil((s.match(/\S+/g)?.length ?? 0) * 1.3);
 
-export function answer(model: Model, prompt: string, vars: Record<string, string>, temperature: number): string {
+export const answer = (model: Model, prompt: string, vars: Record<string, string>, temperature: number): string => {
   const product = vars.product || "our new oat latte";
   const audience = vars.audience || "busy office workers";
   const flair = temperature > 1 ? " ✨" : "";
@@ -29,7 +29,7 @@ export function answer(model: Model, prompt: string, vars: Record<string, string
   if (model.style === "short") return `${cap(product)} is a good fit for ${audience}. Keep the message simple and lead with taste.${flair}`;
   if (model.style === "balanced") return `For ${audience}, lead with how ${product} fits their day: quick to grab, easy to like. Mention one detail (oat milk, less sugar) and one reason to try it now.${flair}`;
   return `Let's think about ${audience} first: short on time, tired of the same coffee, careful about price. So the message for ${product} should (1) promise something they feel — a calmer afternoon, (2) remove a worry — it's quick and fairly priced, and (3) give a nudge — a first-week discount.\n\nAvoid health claims you can't back up, and test two versions before printing anything.${flair}`;
-}
+};
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

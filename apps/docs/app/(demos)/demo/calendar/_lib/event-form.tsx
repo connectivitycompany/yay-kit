@@ -35,7 +35,7 @@ export interface EventDraft {
 }
 
 /** The create / edit panel. Saving returns a whole CalendarEvent. */
-export function EventForm({
+export const EventForm = ({
   draft,
   existing,
   onSave,
@@ -47,7 +47,7 @@ export function EventForm({
   onSave: (e: CalendarEvent) => void;
   onDelete: (id: string) => void;
   onClose: () => void;
-}) {
+}) => {
   const [title, setTitle] = useState("");
   const [day, setDay] = useState<Date | null>(null);
   const [from, setFrom] = useState<string | null>("09:00");
@@ -104,7 +104,7 @@ export function EventForm({
           </DrawerHeader>
 
           <Field label="Title">
-            <Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Coffee with a customer" />
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Coffee with a customer" />
           </Field>
 
           <label className="flex items-center justify-between gap-3 font-semibold">
@@ -169,4 +169,4 @@ export function EventForm({
       </DrawerContent>
     </Drawer>
   );
-}
+};

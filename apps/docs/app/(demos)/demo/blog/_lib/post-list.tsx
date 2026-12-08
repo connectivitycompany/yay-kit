@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, LinkBox, LinkOverlay, Tag, ToggleGroup, ToggleG
 import { BASE, dateFmt } from "./config";
 import { allTags, posts } from "./posts";
 
-export function PostList() {
+export const PostList = () => {
   const [tag, setTag] = useState("");
   const shown = tag ? posts.filter((p) => p.tags.includes(tag)) : posts;
   return (
@@ -43,4 +43,4 @@ export function PostList() {
       </ul>
     </div>
   );
-}
+};

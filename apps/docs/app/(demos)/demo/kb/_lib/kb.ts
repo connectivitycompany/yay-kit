@@ -70,12 +70,12 @@ const kb: { keys: RegExp; answer: Answer }[] = [
   },
 ];
 
-export function find(q: string, enabled: string[]): { answer: Answer | null; blockedBy?: string } {
+export const find = (q: string, enabled: string[]): { answer: Answer | null; blockedBy?: string } => {
   const hit = kb.find((k) => k.keys.test(q));
   if (!hit) return { answer: null };
   const off = hit.answer.cites.find((c) => !enabled.includes(c.doc));
   if (off) return { answer: null, blockedBy: docs.find((d) => d.id === off.doc)!.title };
   return { answer: hit.answer };
-}
+};
 
 export const suggestions = ["Can I get a refund?", "How long does shipping to Germany take?", "What file should I send for custom stickers?", "Do you do wholesale?"];

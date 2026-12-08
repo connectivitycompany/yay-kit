@@ -5,8 +5,7 @@ import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, DialogTr
 import type { CatalogCategory } from "@/lib/catalog";
 import { DocsSidebar } from "./docs-sidebar";
 
-/** Below lg the sidebar lives in a dialog, opened from a button above the content. */
-export function MobileNav({
+export const MobileNav = ({
   catalog,
   base = "/components",
   label = "Components",
@@ -18,7 +17,7 @@ export function MobileNav({
   label?: string;
   allLabel?: string;
   buttonLabel?: string;
-}) {
+}) => {
   const [open, setOpen] = useState(false);
   return (
     <div className="mb-6 lg:hidden">
@@ -29,7 +28,6 @@ export function MobileNav({
             {buttonLabel}
           </Button>
         </DialogTrigger>
-        {/* Like the desktop sidebar: title, filter and "All" stay put; only the list scrolls, inside the padding. */}
         <DialogContent className="max-h-[85dvh] overflow-hidden pb-2 [--sidebar-bg:var(--yay-color-surface)]">
           <DialogTitle>{label}</DialogTitle>
           <DialogDescription className="sr-only">Jump to any page in {label.toLowerCase()}.</DialogDescription>
@@ -40,4 +38,4 @@ export function MobileNav({
       </Dialog>
     </div>
   );
-}
+};

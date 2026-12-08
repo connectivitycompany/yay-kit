@@ -13,20 +13,38 @@ import {
 } from "@yaykit/ui";
 import Link from "next/link";
 import { InstallCommand } from "@/components/install-command";
+import { JsonLd } from "@/components/json-ld";
 import { SheetGrid } from "@/components/sheet-grid";
 import { SiteHeader } from "@/components/site-header";
 import { palettes2026 } from "@/lib/colors";
 import { allBlocks } from "@/lib/blocks";
 import { counts } from "@/lib/catalog";
+import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { allTemplates } from "@/lib/templates";
 import { SheetMore } from "./sheet-more";
 import { SheetOverlays } from "./sheet-overlays";
 
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
-const stack = ["React 19", "Tailwind CSS 4", "TypeScript", "RTL ready", "WCAG AA"];
-/** Where the kit runs. Next.js and Vite are both checked (the docs site, and a Vite build of the kit). */
-const frameworks = ["Next.js", "Vite", "Any React 19 app"];
+const heroWords = ["yay.", "wow.", "ooh.", "yes!"];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION },
+    {
+      "@type": "SoftwareSourceCode",
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      url: SITE_URL,
+      codeRepository: REPO_URL,
+      programmingLanguage: ["TypeScript", "CSS"],
+      runtimePlatform: "React 19",
+      license: "https://opensource.org/licenses/MIT",
+      isAccessibleForFree: true,
+    },
+  ],
+};
 const capabilities = [
   { label: "Accessible", href: "/components/field" },
   { label: "Every language", href: "/components/locale-provider" },
@@ -48,10 +66,11 @@ const chipInk = ["text-primary", "text-accent", "text-success"];
 const promises = [
   { title: "Accessible", body: "Keyboard paths, visible focus and contrast checked on every component.", tilt: "left" as const, href: "/components/field", cta: "See it in Field" },
   { title: "Global", body: "Logical CSS and RTL support, so it works in every language.", tilt: "none" as const, href: "/components/direction-provider", cta: "See Direction Provider" },
-  { title: "Yours", body: "Copy it in with the CLI and change anything. MIT licensed.", tilt: "right" as const, href: "/templates", cta: "Copy a template" },
+  { title: "Yours", body: "Copy any block or template into your project and change anything. MIT licensed.", tilt: "right" as const, href: "/templates", cta: "Copy a template" },
 ];
 
 const footerLinks = [
+  { label: "Get started", href: "/getting-started" },
   { label: "Components", href: "/components" },
   { label: "Blocks", href: "/blocks" },
   { label: "Templates", href: "/templates" },
@@ -60,78 +79,51 @@ const footerLinks = [
   { label: "MCP", href: "/mcp" },
 ];
 
-
-function Count({ value, label }: { value: number | string; label: string }) {
-  return (
-    <div className="flex flex-col items-center gap-1 px-4 py-2">
-      <span className="font-display text-4xl font-semibold tracking-[-0.03em] tabular-nums sm:text-5xl">{value}</span>
-      <span className="text-sm text-fg-muted">{label}</span>
-    </div>
-  );
-}
+const Count = ({ value, label }: { value: number | string; label: string }) => (
+  <div className="flex flex-col items-center gap-1 px-4 py-2">
+    <span className="font-display text-4xl font-semibold tracking-[-0.03em] tabular-nums sm:text-5xl">{value}</span>
+    <span className="text-sm text-fg-muted">{label}</span>
+  </div>
+);
 
 export default function Home() {
   const palettes = 10;
   return (
-    <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
-      {/* ── top bar ─────────────────────────────────────────── */}
-      <div className="-mx-5 sm:-mx-8">
-        <SiteHeader />
-      </div>
-
-      <main className="flex-1">
-        {/* ── hero: centred, calm, one big line ─────────────────── */}
-        <section aria-labelledby="hero-title" className="flex flex-col items-center gap-5 pb-12 pt-8 text-center sm:gap-7 sm:pb-16 sm:pt-24">
-          <p className="home-rise m-0 font-mono text-xs font-bold uppercase tracking-[0.22em] text-primary" style={stagger(0)}>
-            Open-source UI kit for React
-          </p>
+    <div className="flex min-h-dvh flex-col">
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-7xl flex-1 px-5 sm:px-8">
+        <JsonLd data={structuredData} />
+        <section aria-labelledby="hero-title" className="flex flex-col items-center gap-6 pb-14 pt-10 text-center sm:gap-8 sm:pb-20 sm:pt-24">
           <h1
             id="hero-title"
-            className="m-0 max-w-[9.25em] font-display text-[clamp(3rem,9vw,6.75rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-balance"
+            className="m-0 max-w-[12em] font-display text-[clamp(2.75rem,7.5vw,5.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-balance"
           >
-            Components that make you say <span className="home-slap inline-block text-accent">yay.</span>
+            Components that make people say{" "}
+            <span className="hero-word">
+              <span className="sr-only">yay.</span>
+              <span aria-hidden="true" className="hero-word-stack">
+                {heroWords.map((word) => (
+                  <span key={word} data-word={word}>
+                    <span className="hero-caret" />
+                  </span>
+                ))}
+              </span>
+            </span>
           </h1>
-          <ul aria-label="Built on" className="home-rise m-0 flex max-w-2xl list-none flex-wrap justify-center gap-1.5 p-0 sm:gap-2" style={stagger(2)}>
-            {stack.map((t) => (
-              <li key={t} className="rounded-pill border border-line bg-surface/70 px-2.5 py-0.5 text-xs font-medium text-fg sm:px-3 sm:py-1 sm:text-sm">
-                {t}
-              </li>
-            ))}
-          </ul>
-          <p className="m-0 max-w-[35em] text-base leading-relaxed text-fg-muted text-pretty sm:text-lg">
-            {counts.ready} components, {allBlocks.length} page blocks and {allTemplates.length} templates for{" "}
-            <strong className="font-semibold text-fg">shops</strong>, <strong className="font-semibold text-fg">dashboards</strong>,{" "}
-            <strong className="font-semibold text-fg">bookings</strong>, <strong className="font-semibold text-fg">AI apps</strong> and more.{" "}
-            <span className="font-medium text-primary">Accessible by default, ready for every language, and yours to change.</span>
+          <p className="home-rise m-0 max-w-[34em] text-lg leading-relaxed text-fg-muted text-pretty sm:text-xl" style={stagger(1)}>
+            Accessible components, page blocks and templates for shops, dashboards, bookings and AI apps.{" "}
+            <span className="text-fg">Ready for every language, and yours to change.</span>
           </p>
-          <div className="home-rise flex flex-wrap items-center justify-center gap-3" style={stagger(4)}>
-            <Button size="lg" asChild>
-              <Link href="/components">Browse components <span aria-hidden="true">→</span></Link>
+          <div className="home-rise flex w-full flex-col items-center gap-3 sm:w-auto lg:flex-row lg:items-stretch" style={stagger(2)}>
+            <Button size="lg" className="lg:h-auto" asChild>
+              <Link href="/getting-started">
+                Start building <span aria-hidden="true">→</span>
+              </Link>
             </Button>
-            <Button size="lg" variant="paper" asChild>
-              <Link href="/templates">Start from a template</Link>
-            </Button>
-          </div>
-          <div className="home-rise" style={stagger(5)}>
-            <InstallCommand />
-          </div>
-          <div className="home-rise flex flex-wrap items-center justify-center gap-2" style={stagger(6)}>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-fg-muted">Runs in</span>
-            <ul aria-label="Runs in" className="m-0 flex list-none flex-wrap justify-center gap-1.5 p-0">
-              {frameworks.map((f, i) => (
-                <li
-                  key={f}
-                  className={`inline-flex items-center gap-1.5 rounded-pill border-2 border-edge bg-surface px-3 py-1 font-display text-sm font-bold text-fg shadow-sticker ${chipTilt[i % chipTilt.length]}`}
-                >
-                  <Star className={`size-3 ${chipInk[i % chipInk.length]}`} />
-                  {f}
-                </li>
-              ))}
-            </ul>
+            <InstallCommand variant="inline" pkg="@yaykit/ui @yaykit/tokens" />
           </div>
         </section>
 
-        {/* ── numbers ─────────────────────────────────────────── */}
         <section aria-label="What's in the kit" className="grid grid-cols-2 divide-line border-y border-line py-6 sm:grid-cols-4 sm:divide-x rtl:divide-x-reverse">
           <Count value={counts.ready} label="components" />
           <Count value={allBlocks.length} label="page blocks" />
@@ -139,7 +131,6 @@ export default function Home() {
           <Count value={palettes} label="palettes" />
         </section>
 
-        {/* ── capabilities: a strip of stickers drifting past (each one opens its page) ── */}
         <div className="mt-6 flex items-center gap-2 rounded-[22px] border-2 border-dashed border-line bg-sunken/60 py-1 ps-2 pe-2 sm:gap-3 sm:ps-3">
           <span className="relative z-10 hidden shrink-0 -rotate-3 items-center gap-1.5 rounded-[12px] border-2 border-edge bg-primary px-3 py-1.5 font-display text-sm font-bold text-on-primary shadow-sticker sm:inline-flex">
             <Star className="size-3.5" />
@@ -160,7 +151,6 @@ export default function Home() {
           </Marquee>
         </div>
 
-        {/* ── what's inside ───────────────────────────────────── */}
         <section aria-labelledby="inside" className="flex flex-col gap-8 py-20">
           <div className="flex flex-col items-center gap-2 text-center">
             <p className="m-0 font-mono text-xs font-bold uppercase tracking-[0.22em] text-primary">What&apos;s inside</p>
@@ -187,7 +177,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── the sticker sheet ─────────────────────────────────── */}
         <section id="sheet" aria-labelledby="sheet-title" className="scroll-mt-8 pb-16">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b-2 border-dashed border-line pb-6">
             <h2 id="sheet-title" className="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
@@ -199,7 +188,6 @@ export default function Home() {
           </div>
 
           <SheetGrid total={10}>
-          {/* buttons */}
           <Card className="gap-6">
             <CardHeader>
               <div className="flex items-center gap-3">
@@ -228,7 +216,6 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          {/* badges */}
           <Card tilt="right" className="gap-6">
             <CardHeader>
               <CardTitle>Badge</CardTitle>
@@ -247,9 +234,8 @@ export default function Home() {
           </SheetGrid>
         </section>
 
-        {/* ── the promise, then one last nudge ─────────────────── */}
         <section aria-labelledby="closing" className="flex flex-col gap-10 pb-24">
-          <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-3">
+          <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
             {promises.map((item) => (
               <li key={item.title} className="flex">
                 <Card tilt={item.tilt} interactive className="flex-1">
@@ -269,7 +255,6 @@ export default function Home() {
             ))}
           </ul>
 
-          {/* the closing "sticker sheet": a dashed cut line inside the edge, two stickers resting fully inside it */}
           <div className="relative isolate overflow-hidden rounded-[28px] border-2 border-edge bg-primary p-2 [--spark-mint:#a8ecd9] [--spark-pink:#ffa8c5] [--spark-sun:#ffd95a] dark:[--spark-mint:#1f6f6c] dark:[--spark-pink:#9c2f4f] dark:[--spark-sun:#2b3a00] text-on-primary shadow-sticker sm:p-4">
             <div className="relative grid items-center gap-10 rounded-[20px] border-2 border-dashed border-on-primary/30 px-3 pt-12 pb-16 sm:px-10 [&>*]:min-w-0 sm:py-14 lg:grid-cols-[1.5fr_1fr] lg:gap-10 lg:px-14">
               <span
@@ -278,7 +263,6 @@ export default function Home() {
               >
                 yay!
               </span>
-              {/* confetti from the sheet: a few stars and dots in the palette's other colours, all inside the cut line */}
               <Sparkle className="bottom-5 start-5 size-9 -rotate-12 text-(--spark-sun) [--i:0]" />
               <Sparkle className="start-6 top-6 size-5 rotate-12 text-(--spark-pink) [--i:2]" />
               <Sparkle className="bottom-6 end-7 size-6 text-(--spark-mint) [--i:1]" />
@@ -318,10 +302,10 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="flex flex-col gap-6 border-t-2 border-dashed border-line py-10 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[calc(80rem-4rem)] flex-col gap-6 border-t-2 sm:w-[calc(100%-4rem)] border-dashed border-line py-10 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1">
           <span className="font-display text-base font-bold text-fg">Say yay. ✦</span>
-          <span>MIT licensed · for any React 19 app with Tailwind CSS 4</span>
+          <span>Free and open source · MIT licensed</span>
         </div>
         <nav aria-label="Footer">
           <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
@@ -339,81 +323,65 @@ export default function Home() {
   );
 }
 
-/* ── small, decorative previews for the "What's inside" tiles (the tile itself is the link) ── */
+const ChipRow = ({ items, className }: { items: string[]; className?: string }) => (
+  <ul aria-hidden="true" className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0">
+    {items.map((t) => (
+      <li key={t} className={`rounded-pill border px-2.5 py-0.5 text-xs font-semibold ${className ?? "border-line"}`}>
+        {t}
+      </li>
+    ))}
+  </ul>
+);
 
-function ChipRow({ items, className }: { items: string[]; className?: string }) {
-  return (
-    <ul aria-hidden="true" className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0">
-      {items.map((t) => (
-        <li key={t} className={`rounded-pill border px-2.5 py-0.5 text-xs font-semibold ${className ?? "border-line"}`}>
-          {t}
-        </li>
+const AlbumPreview = () => (
+  <div aria-hidden="true" inert className="mt-3 flex flex-wrap items-center gap-3">
+    <Button size="sm" tabIndex={-1}>Save</Button>
+    <Button size="sm" variant="sunny" tilt="right" tabIndex={-1}>Sunny</Button>
+    <Badge variant="mint">Shipped</Badge>
+    <Badge variant="paper" tilt="left">Draft</Badge>
+    <span className="flex h-6 w-11 items-center rounded-full bg-success p-0.5">
+      <span className="ms-auto size-5 rounded-full bg-surface shadow-sm" />
+    </span>
+    <span className="flex items-end gap-1">
+      {[10, 18, 13, 22, 16].map((h, i) => (
+        <span key={i} className="w-2 rounded-t-[3px] bg-primary" style={{ height: h }} />
       ))}
-    </ul>
-  );
-}
+    </span>
+  </div>
+);
 
-function AlbumPreview() {
-  return (
-    <div aria-hidden="true" inert className="mt-3 flex flex-wrap items-center gap-3">
-      <Button size="sm" tabIndex={-1}>Save</Button>
-      <Button size="sm" variant="sunny" tilt="right" tabIndex={-1}>Sunny</Button>
-      <Badge variant="mint">Shipped</Badge>
-      <Badge variant="paper" tilt="left">Draft</Badge>
-      <span className="flex h-6 w-11 items-center rounded-full bg-success p-0.5">
-        <span className="ms-auto size-5 rounded-full bg-surface shadow-sm" />
-      </span>
-      <span className="flex items-end gap-1">
-        {[10, 18, 13, 22, 16].map((h, i) => (
-          <span key={i} className="w-2 rounded-t-[3px] bg-primary" style={{ height: h }} />
-        ))}
-      </span>
-    </div>
-  );
-}
+const BlocksPreview = () => (
+  <div aria-hidden="true" className="mt-2 flex flex-col gap-1.5">
+    <span className="h-5 rounded-[6px] bg-primary/80" />
+    <span className="grid grid-cols-3 gap-1.5">
+      <span className="h-7 rounded-[6px] bg-sunken" />
+      <span className="h-7 rounded-[6px] bg-accent/70" />
+      <span className="h-7 rounded-[6px] bg-sunken" />
+    </span>
+    <span className="h-3 w-2/3 rounded-[6px] bg-sunken" />
+  </div>
+);
 
-function BlocksPreview() {
-  return (
-    <div aria-hidden="true" className="mt-2 flex flex-col gap-1.5">
-      <span className="h-5 rounded-[6px] bg-primary/80" />
-      <span className="grid grid-cols-3 gap-1.5">
-        <span className="h-7 rounded-[6px] bg-sunken" />
-        <span className="h-7 rounded-[6px] bg-accent/70" />
-        <span className="h-7 rounded-[6px] bg-sunken" />
-      </span>
-      <span className="h-3 w-2/3 rounded-[6px] bg-sunken" />
-    </div>
-  );
-}
+const SwatchRow = () => (
+  <ul aria-hidden="true" className="m-0 mt-2 flex list-none p-0">
+    {palettes2026.map((p) => (
+      <li
+        key={p.id}
+        className="-ms-1.5 size-7 rounded-full border-2 border-on-accent/60 first:ms-0"
+        style={{ background: `linear-gradient(135deg, ${p.light.primary} 50%, ${p.light.accent} 50%)` }}
+      />
+    ))}
+  </ul>
+);
 
-function SwatchRow() {
-  return (
-    <ul aria-hidden="true" className="m-0 mt-2 flex list-none p-0">
-      {palettes2026.map((p) => (
-        <li
-          key={p.id}
-          className="-ms-1.5 size-7 rounded-full border-2 border-on-accent/60 first:ms-0"
-          style={{ background: `linear-gradient(135deg, ${p.light.primary} 50%, ${p.light.accent} 50%)` }}
-        />
-      ))}
-    </ul>
-  );
-}
+const Sparkle = ({ className }: { className?: string }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className={`home-twinkle pointer-events-none absolute ${className ?? ""}`} fill="currentColor">
+    <path d="M12 0c.9 6.4 2.9 9.6 12 12-9.1 2.4-11.1 5.6-12 12-.9-6.4-2.9-9.6-12-12 9.1-2.4 11.1-5.6 12-12Z" />
+  </svg>
+);
 
-/** A four-point star sticker for decoration; it twinkles gently unless reduced motion is on. */
-function Sparkle({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={`home-twinkle pointer-events-none absolute ${className ?? ""}`} fill="currentColor">
-      <path d="M12 0c.9 6.4 2.9 9.6 12 12-9.1 2.4-11.1 5.6-12 12-.9-6.4-2.9-9.6-12-12 9.1-2.4 11.1-5.6 12-12Z" />
-    </svg>
-  );
-}
-
-/** A small inline four-point star, coloured by its text colour. */
-function Star({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={`shrink-0 ${className ?? ""}`} fill="currentColor">
-      <path d="M12 0c.9 6.4 2.9 9.6 12 12-9.1 2.4-11.1 5.6-12 12-.9-6.4-2.9-9.6-12-12 9.1-2.4 11.1-5.6 12-12Z" />
-    </svg>
-  );
-}
+const Star = ({ className }: { className?: string }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className={`shrink-0 ${className ?? ""}`} fill="currentColor">
+    <path d="M12 0c.9 6.4 2.9 9.6 12 12-9.1 2.4-11.1 5.6-12 12-.9-6.4-2.9-9.6-12-12 9.1-2.4 11.1-5.6 12-12Z" />
+  </svg>
+);

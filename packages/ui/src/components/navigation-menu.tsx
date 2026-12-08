@@ -20,12 +20,12 @@ export function NavigationMenu({
   return (
     <NavPrimitive.Root
       data-slot="navigation-menu"
-      className={cn("relative z-20 flex max-w-max flex-1 items-center justify-center", className)}
+      className={cn("relative z-20 flex h-fit max-w-max flex-1 items-center justify-center self-start", className)}
       {...props}
     >
       {children}
       {viewport ? (
-        <div className="absolute start-0 top-full flex justify-center pt-2.5">
+        <div className="absolute inset-x-0 top-full flex justify-center pt-2.5">
           <NavPrimitive.Viewport
             data-slot="navigation-menu-viewport"
             className={cn(
@@ -126,7 +126,7 @@ export function NavigationMenuCard({
   return (
     <NavigationMenuLink
       className={cn(
-        "flex flex-col gap-1 p-3 hover:-rotate-[0.6deg] hover:bg-accent/40 focus-visible:bg-accent/40 motion-reduce:hover:rotate-0",
+        "flex flex-col gap-1 p-3 hover:bg-accent/40 focus-visible:bg-accent/40",
         className,
       )}
       {...props}

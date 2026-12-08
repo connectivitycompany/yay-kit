@@ -30,9 +30,7 @@ import type { ComponentDoc } from "./doc-types";
 
 const calmNote = "Respects calm mode (reduced motion): the movement is skipped, the result stays.";
 
-/* ---- demos ---- */
-
-function PowerSearchDemo() {
+const PowerSearchDemo = () => {
   const [q, setQ] = useState<PowerSearchQuery>({ text: "", filters: [{ key: "status", value: "open" }] });
   return (
     <div className="flex w-full max-w-lg flex-col gap-3">
@@ -49,10 +47,10 @@ function PowerSearchDemo() {
       <code className="rounded-[10px] bg-sunken px-3 py-2 font-mono text-xs">{JSON.stringify(q)}</code>
     </div>
   );
-}
+};
 
 type IslandMode = "idle" | "upload" | "timer" | "music";
-function IslandDemo() {
+const IslandDemo = () => {
   const [mode, setMode] = useState<IslandMode>("idle");
   const [p, setP] = useState(0);
   useEffect(() => {
@@ -90,9 +88,9 @@ function IslandDemo() {
       </div>
     </div>
   );
-}
+};
 
-function MorphIconsDemo() {
+const MorphIconsDemo = () => {
   const [on, setOn] = useState<Partial<Record<MorphIconName, boolean>>>({});
   const names: [MorphIconName, string, string][] = [
     ["menu", "Open menu", "Close menu"],
@@ -118,9 +116,9 @@ function MorphIconsDemo() {
       ))}
     </div>
   );
-}
+};
 
-function PreloaderDemo() {
+const PreloaderDemo = () => {
   const [show, setShow] = useState(false);
   return (
     <>
@@ -132,9 +130,9 @@ function PreloaderDemo() {
       ) : null}
     </>
   );
-}
+};
 
-function HelpDemo() {
+const HelpDemo = () => {
   const [n, setN] = useState(0);
   return (
     <div className="relative grid h-64 w-full place-items-center rounded-[20px] border-[3px] border-dashed border-line">
@@ -142,7 +140,7 @@ function HelpDemo() {
       <FloatingHelpButton inline onClick={() => setN((x) => x + 1)} />
     </div>
   );
-}
+};
 
 const fruit = [
   { id: "lemon", label: "Lemon pack", bg: "bg-accent", e: "🍋" },
@@ -173,7 +171,7 @@ const bracket: BracketRound[] = [
   { name: "Final", matches: [{ id: "f", a: { name: "Lemon" } }] },
 ];
 
-function BracketDemo() {
+const BracketDemo = () => {
   const [rounds, setRounds] = useState(bracket);
   return (
     <KnockoutBracket
@@ -185,7 +183,7 @@ function BracketDemo() {
       }
     />
   );
-}
+};
 
 const canvasItems = [
   { id: "a", x: 40, y: 40, rotate: -6, label: "Lemon sticker", content: <Sticker bg="bg-accent">🍋</Sticker> },
@@ -202,12 +200,10 @@ function Note({ children }: { children: React.ReactNode }) {
   return <span className="block w-36 rounded-[6px] bg-accent/80 p-3 font-display text-sm font-bold text-on-accent shadow-sticker">{children}</span>;
 }
 
-/* ---- docs ---- */
-
 export const delightDocs: Record<string, ComponentDoc> = {
   "power-search": {
     importLine: `import { PowerSearch } from "@yaykit/ui";`,
-    sections: [{ id: "orders", title: "Search orders", description: "Type “st”, pick status:, then a value. Try owner:ani then Space. Backspace removes the last chip.", code: `<PowerSearch label="Search orders" filters={[{ key: "status", values: ["open", "paid"] }, { key: "owner" }]} onQueryChange={setQuery} />`, render: () => <PowerSearchDemo /> }],
+    sections: [{ id: "orders", title: "Search orders", description: "Type “st”, pick status:, then a value. Try owner:gor then Space. Backspace removes the last chip.", code: `<PowerSearch label="Search orders" filters={[{ key: "status", values: ["open", "paid"] }, { key: "owner" }]} onQueryChange={setQuery} />`, render: () => <PowerSearchDemo /> }],
     a11y: ["An ARIA combobox: ↑ ↓ move through suggestions, Enter picks, Escape closes.", "Chips are a labelled list; each has a “Remove filter status: open” button.", "Adding or removing a filter is announced."],
     props: [
       { name: "filters", type: "{ key; label?; values? }[]", description: "Keys people can filter on; free text if no values." },
@@ -324,7 +320,7 @@ export const delightDocs: Record<string, ComponentDoc> = {
   },
   "hover-members": {
     importLine: `import { HoverMembers } from "@yaykit/ui";`,
-    sections: [{ id: "team", title: "Who's on it", description: "Hover, or Tab to the stack and use ← →.", code: `<HoverMembers label="Project team" members={[{ name: "Ani Martirosyan" }, …]} />`, render: () => <HoverMembers label="Project team" members={[{ name: "Ani Martirosyan" }, { name: "Sam Lee" }, { name: "Lusine Hakobyan" }, { name: "Karen Petrosyan" }, { name: "Mia Chen" }]} /> }],
+    sections: [{ id: "team", title: "Who's on it", description: "Hover, or Tab to the stack and use ← →.", code: `<HoverMembers label="Project team" members={[{ name: "Gor Meshinyan" }, …]} />`, render: () => <HoverMembers label="Project team" members={[{ name: "Gor Meshinyan" }, { name: "Sam Lee" }, { name: "Lucy Hale" }, { name: "Kenji Park" }, { name: "Mia Chen" }]} /> }],
     a11y: ["A named list; every name is in the accessibility tree, not only on hover.", "Focusing the list fans it out; ← and → show each name in turn."],
     props: [{ name: "members", type: "{ name; src?; initials?; tone? }[]", description: "The people." }, { name: "label", type: "string", description: "Names the list." }],
   },

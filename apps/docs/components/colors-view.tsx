@@ -8,14 +8,14 @@ import { bestText, coloursOfTheYear, palettes2026, ramps, trendGroups, type Pale
 const PALETTE_KEY = "yay-palette";
 const SITE_DEFAULT = "sage";
 
-function copy(text: string, what: string) {
+const copy = (text: string, what: string) => {
   navigator.clipboard?.writeText(text).then(
     () => toast.success(`Copied ${what}`),
     () => toast.danger("Couldn't copy — select the text instead."),
   );
-}
+};
 
-function Swatch({ hex, step, cls }: { hex: string; step: number; cls: string }) {
+const Swatch = ({ hex, step, cls }: { hex: string; step: number; cls: string }) => {
   const t = bestText(hex);
   return (
     <li className="min-w-[4.75rem] flex-1">
@@ -36,9 +36,9 @@ function Swatch({ hex, step, cls }: { hex: string; step: number; cls: string }) 
       </button>
     </li>
   );
-}
+};
 
-function PalettePreview({ id, name, blurb, roles, mode, active, onUse }: { id: string; name: string; blurb: string; roles: PaletteRoles; mode: "light" | "dark"; active: boolean; onUse: () => void }) {
+const PalettePreview = ({ id, name, blurb, roles, mode, active, onUse }: { id: string; name: string; blurb: string; roles: PaletteRoles; mode: "light" | "dark"; active: boolean; onUse: () => void }) => {
   const r = roles;
   return (
     <li className="flex flex-col gap-3">
@@ -73,9 +73,9 @@ function PalettePreview({ id, name, blurb, roles, mode, active, onUse }: { id: s
       <span className="sr-only">{id}</span>
     </li>
   );
-}
+};
 
-export function ColorsView() {
+export const ColorsView = () => {
   const [site, setSite] = useState(SITE_DEFAULT);
   const [mode, setMode] = useState<"light" | "dark">("light");
   useEffect(() => {
@@ -83,7 +83,6 @@ export function ColorsView() {
       const saved = localStorage.getItem(PALETTE_KEY);
       setSite(saved ?? SITE_DEFAULT);
     } catch {
-      /* ignore */
     }
     setMode(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, []);
@@ -93,7 +92,6 @@ export function ColorsView() {
       if (id === SITE_DEFAULT) localStorage.removeItem(PALETTE_KEY);
       else localStorage.setItem(PALETTE_KEY, id);
     } catch {
-      /* ignore */
     }
     switchLook(() => {
       document.documentElement.dataset.palette = id;
@@ -196,4 +194,4 @@ export function ColorsView() {
       </section>
     </>
   );
-}
+};

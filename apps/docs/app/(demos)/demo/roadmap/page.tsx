@@ -40,12 +40,12 @@ const at = (d: number) => new Date(Date.now() - d * 86_400_000);
 
 const seed: Idea[] = [
   { id: "i1", title: "Dark mode for the sticker editor", body: "I design late at night — the white canvas is blinding.", votes: 142, status: "progress", tag: "Editor", author: "Mia", age: 40, comments: [{ id: "c1", author: sam, at: at(10), text: "Yes please! Even a dim mode would help.", likes: 8 }, { id: "c2", author: team, badge: "Team", at: at(3), text: "Working on it now — expect a beta in two weeks." }] },
-  { id: "i2", title: "Export stickers as SVG", body: "So I can send them to my own printer.", votes: 97, status: "planned", tag: "Export", author: "Levon", age: 25, comments: [] },
+  { id: "i2", title: "Export stickers as SVG", body: "So I can send them to my own printer.", votes: 97, status: "planned", tag: "Export", author: "Leo", age: 25, comments: [] },
   { id: "i3", title: "Bulk order discount", body: "Cheaper per sticker above 500.", votes: 64, status: "shipped", tag: "Shop", author: "Café Lavash", age: 60, comments: [] },
-  { id: "i4", title: "Holo + glitter on the same sticker", body: "Mixed finishes on one design.", votes: 51, status: "open", tag: "Printing", author: "Nare", age: 4, comments: [] },
+  { id: "i4", title: "Holo + glitter on the same sticker", body: "Mixed finishes on one design.", votes: 51, status: "open", tag: "Printing", author: "Nora", age: 4, comments: [] },
   { id: "i5", title: "Share a sticker sheet with a link", body: "Let friends see a sheet before it's printed.", votes: 38, status: "planned", tag: "Sharing", author: "Sam", age: 12, comments: [] },
-  { id: "i6", title: "Apple Pay at checkout", body: "Faster on my phone.", votes: 33, status: "shipped", tag: "Shop", author: "Ani", age: 90, comments: [] },
-  { id: "i7", title: "Print on t-shirts", body: "Same designs on clothes.", votes: 12, status: "declined", tag: "Printing", author: "Karen", age: 30, comments: [{ id: "c3", author: team, badge: "Team", at: at(20), text: "Not for now — we want to be great at stickers first. We'll look again next year." }] },
+  { id: "i6", title: "Apple Pay at checkout", body: "Faster on my phone.", votes: 33, status: "shipped", tag: "Shop", author: "Amy", age: 90, comments: [] },
+  { id: "i7", title: "Print on t-shirts", body: "Same designs on clothes.", votes: 12, status: "declined", tag: "Printing", author: "Kenji", age: 30, comments: [{ id: "c3", author: team, badge: "Team", at: at(20), text: "Not for now — we want to be great at stickers first. We'll look again next year." }] },
 ];
 
 const changelog = [
@@ -56,7 +56,7 @@ const changelog = [
 
 const me = { name: "You", initials: "ME", tone: "tomato" as const };
 
-function Ideas() {
+const Ideas = () => {
   const [ideas, setIdeas] = useState(seed);
   const [sort, setSort] = useState<"top" | "new">("top");
   const [filter, setFilter] = useState<Status | "">("");
@@ -179,7 +179,7 @@ function Ideas() {
       </Drawer>
     </main>
   );
-}
+};
 
 export default function RoadmapPage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Ideas /></ClientOnly>;

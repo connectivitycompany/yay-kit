@@ -7,16 +7,16 @@ import { actions, continuations, rewrite, seedDoc, type Action } from "./_lib/re
 const KEY = "writer-doc";
 type Pending = { action: Action; start: number; end: number; original: string; suggestion: string; attempt: number; busy: boolean };
 
-function stats(text: string) {
+const stats = (text: string) => {
   const words = text.match(/\b[\w'’-]+\b/g) ?? [];
   const sentences = text.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 1);
   const long = sentences.filter((s) => (s.match(/\b[\w'’-]+\b/g) ?? []).length > 25);
   const fillers = (text.match(/\b(very|really|just|actually|basically|quite)\b/gi) ?? []).length;
   const avg = sentences.length ? Math.round(words.length / sentences.length) : 0;
   return { words: words.length, sentences: sentences.length, long, fillers, avg, minutes: Math.max(1, Math.round(words.length / 220)) };
-}
+};
 
-function Writer() {
+const Writer = () => {
   const [title, setTitle] = useState("New opening hours");
   const [doc, setDoc] = useState(seedDoc);
   const [loaded, setLoaded] = useState(false);
@@ -193,7 +193,7 @@ function Writer() {
       <p role="status" className="sr-only">{said}</p>
     </div>
   );
-}
+};
 
 export default function WriterPage() {
   return <ClientOnly fallback={<Skeleton className="m-6 h-[80dvh] rounded-card" />}><Writer /></ClientOnly>;

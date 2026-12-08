@@ -10,7 +10,7 @@ type Thread = "team" | string;
 const agentById = (id: string) => agents.find((a) => a.id === id)!;
 
 /** Renders @Name as a mention token. */
-function WithMentions({ text }: { text: string }) {
+const WithMentions = ({ text }: { text: string }) => {
   const parts = text.split(/(@\w+)/g);
   return (
     <>
@@ -20,7 +20,7 @@ function WithMentions({ text }: { text: string }) {
       })}
     </>
   );
-}
+};
 
 export default function Huddle() {
   const [thread, setThread] = useState<Thread>("team");
@@ -109,7 +109,7 @@ export default function Huddle() {
           {turns.map((t) => {
             if (t.from === "me")
               return (
-                <Message key={t.id} side="end" author="You" avatar={<Avatar size="sm"><AvatarFallback tone="tomato">AM</AvatarFallback></Avatar>}>
+                <Message key={t.id} side="end" author="You" avatar={<Avatar size="sm"><AvatarFallback tone="tomato">GM</AvatarFallback></Avatar>}>
                   <WithMentions text={t.text} />
                 </Message>
               );

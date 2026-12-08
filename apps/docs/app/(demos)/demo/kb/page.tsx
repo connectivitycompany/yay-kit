@@ -13,7 +13,7 @@ type Msg =
 
 const wordsOf = (a: Answer) => a.parts.filter((p): p is string => typeof p === "string").join("").split(/(?<=\s)/).length;
 
-function Kb() {
+const Kb = () => {
   const [enabled, setEnabled] = useState(docs.map((d) => d.id));
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
@@ -178,7 +178,7 @@ function Kb() {
       </Drawer>
     </div>
   );
-}
+};
 
 export default function KbPage() {
   return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Kb /></ClientOnly>;

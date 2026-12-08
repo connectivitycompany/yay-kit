@@ -1,0 +1,179 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@yaykit/ui";
+import { SiteHeader } from "@/components/site-header";
+import { CodeView } from "@/components/demo-block";
+import { InstallCommand } from "@/components/install-command";
+import { PageHero } from "@/components/page-hero";
+
+const description =
+  "Install YaYKit in a Next.js, Vite or any React 19 app with Tailwind CSS 4: one install, three CSS lines, then import components.";
+
+export const metadata: Metadata = {
+  title: "Getting started",
+  description,
+  alternates: { canonical: "/getting-started" },
+  openGraph: { siteName: "YaYKit", type: "website", title: "Getting started with YaYKit", description, url: "/getting-started" },
+  twitter: { card: "summary_large_image", title: "Getting started with YaYKit", description },
+};
+
+const css = (file: string) => `/* ${file} */
+@import "tailwindcss";
+@import "@yaykit/tokens/tokens.css";
+@import "@yaykit/ui/styles.css";
+
+/* let Tailwind see the classes the components use */
+@source "../node_modules/@yaykit/ui/dist";`;
+
+const frameworks = [
+  {
+    id: "next",
+    label: "Next.js",
+    note: "App Router or Pages Router. Components that need the browser already say \"use client\", so you can use them in server components.",
+    file: "app/globals.css",
+    usage: `// app/page.tsx
+import { Button, Badge } from "@yaykit/ui";
+
+export default function Page() {
+  return (
+    <main className="flex items-center gap-3 p-10">
+      <Button>Say yay</Button>
+      <Badge>New</Badge>
+    </main>
+  );
+}`,
+  },
+  {
+    id: "vite",
+    label: "Vite",
+    note: "Use the official Tailwind plugin, @tailwindcss/vite, and import your CSS file once in src/main.tsx.",
+    file: "src/index.css",
+    usage: `// src/App.tsx
+import { Button, Badge } from "@yaykit/ui";
+
+export default function App() {
+  return (
+    <main className="flex items-center gap-3 p-10">
+      <Button>Say yay</Button>
+      <Badge>New</Badge>
+    </main>
+  );
+}`,
+  },
+  {
+    id: "other",
+    label: "Other React",
+    note: "React Router, Astro, Remix or your own setup: anything that runs React 19 and Tailwind CSS 4 works. Adjust the @source path so it points from your CSS file to node_modules.",
+    file: "your main CSS file",
+    usage: `import { Button } from "@yaykit/ui";
+
+export function Hello() {
+  return <Button>Say yay</Button>;
+}`,
+  },
+];
+
+const extras = `/* dark mode: put data-theme="dark" on <html>,
+   and let Tailwind's dark: prefix follow it */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* palettes: then set data-palette="riso" on <html>
+   (or pastel, night-market, mono, rosewood…) */
+@import "@yaykit/tokens/themes.css";
+
+/* 13 extra colour ramps: bg-rosewood-600… */
+@import "@yaykit/tokens/colors.css";`;
+
+const linkClass = "underline decoration-primary decoration-2 underline-offset-2";
+
+const Step = ({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) => (
+  <section className="flex flex-col gap-3" aria-labelledby={id}>
+    <h2 id={id} className="m-0 flex items-center gap-3 font-display text-2xl font-extrabold">
+      <span
+        aria-hidden="true"
+        className="grid size-9 shrink-0 -rotate-6 place-items-center rounded-[10px] border-[3px] border-edge bg-accent text-base text-on-accent shadow-sticker"
+      >
+        {n}
+      </span>
+      {title}
+    </h2>
+    {children}
+  </section>
+);
+
+export default function GettingStartedPage() {
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <SiteHeader />
+      <main className="isolate mx-auto flex w-full max-w-3xl flex-col gap-12 px-5 pb-24 sm:px-8">
+        <PageHero label="Three steps" title="Getting started">
+          YaYKit works in any React 19 app that uses Tailwind CSS 4. One install, three lines of CSS, and you're importing components.
+        </PageHero>
+
+        <Step n={1} id="install" title="Install">
+          <p className="m-0 text-fg-muted">
+            The components and the design tokens they're built on. You need <code className="font-mono">react</code> 19 and Tailwind CSS 4 already set up.
+          </p>
+          <InstallCommand pkg="@yaykit/ui @yaykit/tokens" className="w-full max-w-[30rem]" />
+        </Step>
+
+        <Step n={2} id="styles" title="Add the styles, then use it">
+          <Tabs defaultValue="next">
+            <TabsList className="flex-wrap">
+              {frameworks.map((f) => (
+                <TabsTrigger key={f.id} value={f.id}>
+                  {f.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            {frameworks.map((f) => (
+              <TabsContent key={f.id} value={f.id} className="flex flex-col gap-3 pt-3">
+                <p className="m-0 text-fg-muted">{f.note}</p>
+                <CodeView code={css(f.file)} />
+                <CodeView code={f.usage} />
+              </TabsContent>
+            ))}
+          </Tabs>
+          <p className="m-0 text-sm text-fg-muted">
+            The <code className="font-mono">@source</code> path is relative to the CSS file. In a monorepo, point it at wherever{" "}
+            <code className="font-mono">node_modules/@yaykit/ui</code> ends up.
+          </p>
+        </Step>
+
+        <Step n={3} id="theme" title="Make it yours">
+          <p className="m-0 text-fg-muted">
+            Dark mode, palettes and extra colour ramps are each one line. Or change any <code className="font-mono">--yay-*</code> variable, or build a palette on the{" "}
+            <Link href="/themes" prefetch={false} className={linkClass}>
+              Themes
+            </Link>{" "}
+            page.
+          </p>
+          <CodeView code={extras} />
+        </Step>
+
+        <section className="flex flex-col gap-3" aria-labelledby="next">
+          <h2 id="next" className="m-0 font-display text-2xl font-extrabold">Where next</h2>
+          <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+            {[
+              { href: "/components", title: "Components", body: "Every component with live demos, props and accessibility notes." },
+              { href: "/blocks", title: "Blocks", body: "Ready-made page sections to copy into your app." },
+              { href: "/templates", title: "Templates", body: "Whole sites to start a project from." },
+              { href: "/mcp", title: "For AI agents", body: "Let Claude, Cursor or Codex add YaYKit parts for you." },
+            ].map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  prefetch={false}
+                  className="flex h-full flex-col gap-1 rounded-[14px] border-2 border-line bg-surface px-4 py-3 outline-none transition-colors hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  <span className="font-display font-extrabold">{l.title} →</span>
+                  <span className="text-fg-muted">{l.body}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </div>
+  );
+}

@@ -2,11 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/**
- * Shows a full-size block shrunk to fit its card — a live miniature.
- * It's inert and hidden from screen readers; the card's link is the real control.
- */
-export function ScaledPreview({ children, width = 1200, height = 760 }: { children: React.ReactNode; width?: number; height?: number }) {
+export const ScaledPreview = ({ children, width = 1200, height = 760 }: { children: React.ReactNode; width?: number; height?: number }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.3);
   useEffect(() => {
@@ -23,4 +19,4 @@ export function ScaledPreview({ children, width = 1200, height = 760 }: { childr
       </div>
     </div>
   );
-}
+};

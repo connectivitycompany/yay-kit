@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { isTouchDevice } from "../lib/input-modality";
 import { Button } from "./button";
 import { Field } from "./field";
 import { Input } from "./input";
@@ -271,7 +272,7 @@ export function TwoFactorSetup({ secret, issuer, account, onVerify, backupCodes,
       ) : step === 1 ? (
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void verify(); }}>
           <p id={`${uid}-hint`} className="m-0 text-sm text-fg-muted">Type the code your app shows for {issuer}.</p>
-          <div ref={pins}><PinInput length={6} groupSize={3} value={code} onValueChange={(c) => { setCode(c); setErr(""); }} onComplete={(c) => void verify(c)} autoFocus aria-describedby={err ? `${uid}-h ${uid}-hint ${uid}-err` : `${uid}-h ${uid}-hint`} /></div>
+          <div ref={pins}><PinInput length={6} groupSize={3} value={code} onValueChange={(c) => { setCode(c); setErr(""); }} onComplete={(c) => void verify(c)} autoFocus={!isTouchDevice()} aria-describedby={err ? `${uid}-h ${uid}-hint ${uid}-err` : `${uid}-h ${uid}-hint`} /></div>
           {err ? <p id={`${uid}-err`} role="alert" className="m-0 text-sm font-semibold text-danger">{err}</p> : null}
           <div className="flex justify-between gap-2">
             <Button type="button" variant="ghost" onClick={() => setStep(0)}>Back</Button>

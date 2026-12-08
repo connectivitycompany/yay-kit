@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** A live template demo in an iframe, shrunk to fit its box. Decorative: hidden from AT, not focusable. */
-export function TemplateMiniature({ src, title, width = 1280, height = 800 }: { src: string; title: string; width?: number; height?: number }) {
+export const TemplateMiniature = ({ src, title, width = 1280, height = 800 }: { src: string; title: string; width?: number; height?: number }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.3);
   useEffect(() => {
@@ -25,10 +24,9 @@ export function TemplateMiniature({ src, title, width = 1280, height = 800 }: { 
       />
     </div>
   );
-}
+};
 
-/** The interactive preview on a template page, with a page switcher. */
-export function TemplatePreview({ base, pages, name }: { base: string; pages: { label: string; path: string }[]; name: string }) {
+export const TemplatePreview = ({ base, pages, name }: { base: string; pages: { label: string; path: string }[]; name: string }) => {
   const [path, setPath] = useState(pages[0]!.path);
   const src = `${base}${path}`;
   return (
@@ -59,4 +57,4 @@ export function TemplatePreview({ base, pages, name }: { base: string; pages: { 
       <iframe key={src} src={src} title={`${name} live demo`} className="h-[42rem] w-full border-0 bg-canvas" />
     </div>
   );
-}
+};

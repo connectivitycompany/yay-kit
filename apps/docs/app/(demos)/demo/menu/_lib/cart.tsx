@@ -36,7 +36,7 @@ const CartContext = createContext<Cart | null>(null);
 const KEY = "lemon-cafe-cart";
 const ORDER = "lemon-cafe-order";
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
+export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [order, setOrder] = useState<PlacedOrder | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -76,10 +76,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     },
   };
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
+};
 
-export function useCart() {
+export const useCart = () => {
   const c = useContext(CartContext);
   if (!c) throw new Error("useCart needs <CartProvider>");
   return c;
-}
+};

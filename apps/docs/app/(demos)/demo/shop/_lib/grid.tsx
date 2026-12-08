@@ -6,7 +6,7 @@ import { Badge, LinkBox, LinkOverlay, NativeSelect, Rating, SegmentedControl } f
 import { BASE, money } from "./config";
 import { artFor, categories, products } from "./products";
 
-export function ProductGrid() {
+export const ProductGrid = () => {
   const [cat, setCat] = useState("all");
   const [sort, setSort] = useState("popular");
   const shown = useMemo(() => {
@@ -52,4 +52,4 @@ export function ProductGrid() {
       </ul>
     </div>
   );
-}
+};

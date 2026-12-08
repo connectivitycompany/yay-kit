@@ -6,6 +6,7 @@ import { ComponentDocs } from "@/components/component-docs";
 import { Glyph } from "@/components/glyph";
 import { allEntries, findEntry } from "@/lib/catalog";
 import { componentDescription } from "@/lib/site";
+import { JsonLd, breadcrumbList } from "@/components/json-ld";
 
 export function generateStaticParams() {
   return allEntries.map((e) => ({ slug: e.slug }));
@@ -48,6 +49,12 @@ export default async function ComponentPage({ params }: Params) {
 
   return (
     <article className="flex flex-col gap-12 pt-2">
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Components", path: "/components" },
+          { name: entry.name, path: `/components/${slug}` },
+        ])}
+      />
       <header className="flex flex-col gap-5 border-b-2 border-dashed border-line pb-10">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-fg-muted">
           <Link href="/components" className="rounded-[6px] hover:text-fg">Components</Link>

@@ -5,7 +5,7 @@ import { pages, type DocPage } from "./pages";
 
 const href = (slug: string) => (slug ? `${BASE}/${slug}` : BASE);
 
-export function DocView({ page }: { page: DocPage }) {
+export const DocView = ({ page }: { page: DocPage }) => {
   const i = pages.indexOf(page);
   const prev = pages[i - 1];
   const next = pages[i + 1];
@@ -50,4 +50,4 @@ export function DocView({ page }: { page: DocPage }) {
       </aside>
     </div>
   );
-}
+};

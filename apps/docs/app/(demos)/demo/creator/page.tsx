@@ -6,7 +6,7 @@ import { earnings, projects, schedule, setup, studio } from "./_lib/data";
 
 const KEY = "mira-studio-setup";
 
-function Studio() {
+const Studio = () => {
   const [done, setDone] = useState<string[]>(["profile"]);
   const [hidden, setHidden] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -95,7 +95,7 @@ function Studio() {
       </div>
     </main>
   );
-}
+};
 
 export default function Page() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Studio /></ClientOnly>;

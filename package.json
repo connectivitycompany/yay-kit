@@ -13,9 +13,13 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "storybook": "pnpm --filter @yaykit/storybook dev",
-    "clean": "turbo run clean && rm -rf node_modules"
+    "clean": "turbo run clean && rm -rf node_modules",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node packages/mcp/scripts/sync-version.mjs && pnpm install --lockfile-only",
+    "release": "turbo run build --filter=./packages/* && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.1.0",
     "turbo": "^2.11.13",
     "typescript": "^7.0.2"
   }

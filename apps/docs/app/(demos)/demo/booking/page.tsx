@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, BookingPicker, ClientOnly, Skeleton } from "@ya
 import { BASE, business, services } from "./_lib/config";
 import { loadBookings, loadHours, saveBookings, type Booking } from "./_lib/store";
 
-function BookingPage() {
+const BookingPage = () => {
   const [bookings, setBookings] = useState<Booking[]>(() => loadBookings());
   const [hours] = useState(() => loadHours());
   useEffect(() => saveBookings(bookings), [bookings]);
@@ -40,7 +40,7 @@ function BookingPage() {
       />
     </main>
   );
-}
+};
 
 /** Free times depend on the reader's clock and time zone, so this renders in the browser. */
 export default function Page() {

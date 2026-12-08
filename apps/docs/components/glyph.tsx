@@ -1,10 +1,5 @@
 import type { Glyph as GlyphName } from "@/lib/catalog";
 
-/**
- * Tiny line drawings for empty album slots — a hint of what will be stuck there.
- * Drawn in one weight on an 80×56 board; `currentColor` keeps them theme-aware.
- */
-
 const s = {
   fill: "none",
   stroke: "currentColor",

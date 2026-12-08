@@ -4,7 +4,7 @@ export const event = { name: "StickerConf 2027", when: "March 12–13, 2027", wh
 export const speakers = [
   { name: "Lena Haro", talk: "Mascots that people keep", tone: "bg-primary text-on-primary" },
   { name: "Jonas W.", talk: "Drawing for die-cut", tone: "bg-accent text-on-accent" },
-  { name: "Mariam K.", talk: "From kitchen table to 41 countries", tone: "bg-success text-on-success" },
+  { name: "Maria K.", talk: "From kitchen table to 41 countries", tone: "bg-success text-on-success" },
   { name: "Dev Rao", talk: "Holo printing, explained", tone: "bg-sky text-ink" },
 ];
 
@@ -23,7 +23,7 @@ export const days = [
     id: "d2",
     label: "Day 2 · Mar 13",
     sessions: [
-      { time: "10:00", title: "From kitchen table to 41 countries", who: "Mariam K." },
+      { time: "10:00", title: "From kitchen table to 41 countries", who: "Maria K." },
       { time: "11:30", title: "Holo printing, explained", who: "Dev Rao" },
       { time: "15:00", title: "Sticker swap & party", who: "Everyone" },
     ],

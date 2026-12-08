@@ -37,9 +37,7 @@ const art = (bg: string, fg: string, text: string, w = 600, h = 400) =>
 // eslint-disable-next-line @next/next/no-img-element
 const Img = ({ src, alt = "" }: { src: string; alt?: string }) => <img src={src} alt={alt} className="block size-full object-cover" />;
 
-/* ---- demos ------------------------------------------------------------------- */
-
-function ReactionsDemo() {
+const ReactionsDemo = () => {
   const [rs, setRs] = useState<Reaction[]>([
     { emoji: "🎉", label: "Party", count: 12, reacted: true },
     { emoji: "❤️", label: "Love", count: 8 },
@@ -53,9 +51,9 @@ function ReactionsDemo() {
       return list.map((r) => (r.emoji === emoji ? { ...r, reacted: !r.reacted, count: r.count + (r.reacted ? -1 : 1) } : r));
     });
   return <EmojiReactions reactions={rs} onReact={react} choices={choices} />;
-}
+};
 
-function GenerateDemo() {
+const GenerateDemo = () => {
   const [status, setStatus] = useState<"idle" | "working" | "done">("idle");
   return (
     <GenerateButton
@@ -69,9 +67,9 @@ function GenerateDemo() {
       Generate stickers
     </GenerateButton>
   );
-}
+};
 
-function SwapDemo() {
+const SwapDemo = () => {
   const [flip, setFlip] = useState(false);
   const a = { label: "You pay", amount: "0.05", fiat: "$4,885.00", coin: "BTC", tone: "bg-accent text-on-accent" };
   const b = { label: "You receive", amount: "127.496", fiat: "$4,870.35", coin: "HYPE", tone: "bg-success text-on-success" };
@@ -87,23 +85,23 @@ function SwapDemo() {
     </div>
   );
   return <SwapPanel top={row(top, "You pay")} bottom={row(bottom, "You receive")} onSwap={() => setFlip((f) => !f)} />;
-}
+};
 
-function ScrubDemo() {
+const ScrubDemo = () => {
   const [t, setT] = useState(42);
   return <TimeScrubber className="max-w-xl" duration={272} value={t} onValueChange={setT} markers={[{ time: 0, label: "Intro" }, { time: 60, label: "Printing" }, { time: 150, label: "Cutting" }, { time: 220, label: "Packing" }]} />;
-}
+};
 
-function TodoDemo() {
+const TodoDemo = () => {
   const [items, setItems] = useState<TodoItem[]>([
     { id: "1", text: "Draw the cat" },
     { id: "2", text: "Pick holo or matte" },
     { id: "3", text: "Approve the proof" },
   ]);
   return <TodoTower items={items} onItemsChange={setItems} />;
-}
+};
 
-function ContextDemo() {
+const ContextDemo = () => {
   const [text, setText] = useState("Write a sticker caption that makes people smile…");
   return (
     <div className="flex w-full max-w-md flex-col gap-2">
@@ -111,7 +109,7 @@ function ContextDemo() {
       <ContextMeter className="self-end" value={text.length} max={80} />
     </div>
   );
-}
+};
 
 const heat = (() => {
   const out: Record<string, number> = {};
@@ -125,7 +123,7 @@ const heat = (() => {
   return out;
 })();
 
-function HuddleDemo() {
+const HuddleDemo = () => {
   const [joined, setJoined] = useState(false);
   return (
     <HuddleCard
@@ -135,9 +133,7 @@ function HuddleDemo() {
       people={[{ name: "Ines", speaking: true }, { name: "Tom", muted: true }, ...(joined ? [{ name: "You" }] : [])]}
     />
   );
-}
-
-/* ---- docs -------------------------------------------------------------------- */
+};
 
 export const interactionDocs: Record<string, ComponentDoc> = {
   "like-button": {

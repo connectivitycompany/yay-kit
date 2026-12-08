@@ -12,9 +12,8 @@ const hours: WeeklyHours = {
   5: [["09:00", "13:00"]],
 };
 
-function Demo() {
+const Demo = () => {
   const [booked, setBooked] = useState<BookingResult[]>([]);
-  // a couple of already-taken times tomorrow, so not every slot is free
   const [busy] = useState(() => {
     const t = new Date();
     const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1);
@@ -41,7 +40,7 @@ function Demo() {
       bookingTitle={(b) => `${b.service.name} with Lemon Stickers`}
     />
   );
-}
+};
 
 export const bookingDocs: Record<string, ComponentDoc> = {
   "booking-picker": {

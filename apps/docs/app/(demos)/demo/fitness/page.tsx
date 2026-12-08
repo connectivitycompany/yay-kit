@@ -24,7 +24,7 @@ import { food, goals, lastNight, today, weekSteps, workouts as seedWorkouts, typ
 
 const KINDS = [["🏃", "Run"], ["🚴", "Cycling"], ["🧘", "Yoga"], ["🏊", "Swim"], ["💪", "Strength"], ["🚶", "Walk"]] as const;
 
-function Pulse() {
+const Pulse = () => {
   const [workouts, setWorkouts] = useState<Workout[]>(seedWorkouts);
   const [kind, setKind] = useState("Run");
   const [minutes, setMinutes] = useState(30);
@@ -38,7 +38,7 @@ function Pulse() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="m-0 text-sm font-semibold text-fg-muted">{new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(new Date())}</p>
-          <h1 className="m-0 font-display text-3xl font-extrabold tracking-[-0.03em]">{greet}, Ani</h1>
+          <h1 className="m-0 font-display text-3xl font-extrabold tracking-[-0.03em]">{greet}, Amy</h1>
         </div>
         <BottomSheet open={sheet} onOpenChange={setSheet}>
           <BottomSheetTrigger asChild><Button>+ Log a workout</Button></BottomSheetTrigger>
@@ -104,7 +104,7 @@ function Pulse() {
       <p className="m-0 text-xs text-fg-muted">Sample data for the demo. Pulse doesn't give medical advice.</p>
     </main>
   );
-}
+};
 
 export default function FitnessPage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><Pulse /></ClientOnly>;

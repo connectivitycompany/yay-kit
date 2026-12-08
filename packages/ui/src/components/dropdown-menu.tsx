@@ -159,7 +159,7 @@ export function DropdownMenuSubTrigger({
       data-slot="dropdown-menu-sub-trigger"
       className={cn(
         menuItem,
-        "data-[state=open]:bg-sunken",
+        "data-[state=open]:bg-accent data-[state=open]:text-on-accent",
         inset && "ps-9",
         className,
       )}

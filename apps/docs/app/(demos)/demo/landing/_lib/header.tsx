@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button, Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@yaykit/ui";
 import { brand, nav } from "./content";
 
-export function Header() {
+export const Header = () => {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-30 border-b-2 border-dashed border-line bg-canvas/85 backdrop-blur">
@@ -47,4 +47,4 @@ export function Header() {
       </div>
     </header>
   );
-}
+};

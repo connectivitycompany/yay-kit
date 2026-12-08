@@ -6,13 +6,12 @@
  * Here, per-element transitions are paused for the swap, and the whole page cross-fades at once
  * (View Transitions, where the browser has it). With reduced motion on, it's an instant, clean swap.
  */
-export function switchLook(change: () => void) {
+export const switchLook = (change: () => void) => {
   const root = document.documentElement;
 
   const swap = () => {
     root.classList.add("yay-switching");
     change();
-    // read layout so the new colours apply now, while transitions are still off
     void root.offsetWidth;
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("yay-switching")));
   };
@@ -23,4 +22,4 @@ export function switchLook(change: () => void) {
   } else {
     swap();
   }
-}
+};

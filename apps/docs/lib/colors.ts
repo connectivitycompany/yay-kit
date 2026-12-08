@@ -859,20 +859,20 @@ export const palettes2026: { id: string; name: string; blurb: string; light: Pal
 ];
 
 /** WCAG contrast ratio between two hex colours. */
-export function contrast(a: string, b: string): number {
+export const contrast = (a: string, b: string): number => {
   const lum = (h: string) => {
     const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
     return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
   };
   const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m) as [number, number];
   return (x + 0.05) / (y + 0.05);
-}
+};
 
 /** The text colour that reads best on a swatch, with its ratio and WCAG grade. */
-export function bestText(hex: string) {
+export const bestText = (hex: string) => {
   const white = contrast(hex, "#ffffff");
   const ink = contrast(hex, "#1f1012");
   const on = white >= ink ? "#ffffff" : "#1f1012";
   const ratio = Math.max(white, ink);
   return { on, ratio, grade: ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? "AA large" : "" };
-}
+};

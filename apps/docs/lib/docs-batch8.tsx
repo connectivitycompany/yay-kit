@@ -28,9 +28,7 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- demos ----------------------------------------------------------------- */
-
-function RatingDemo() {
+const RatingDemo = () => {
   const [v, setV] = useState(3);
   const words = ["", "Meh", "Okay", "Good", "Great", "Yay!"];
   return (
@@ -39,9 +37,9 @@ function RatingDemo() {
       <p className="font-display font-bold text-fg-muted" aria-hidden="true">{words[v]}</p>
     </div>
   );
-}
+};
 
-function PickerDemo() {
+const PickerDemo = () => {
   const [color, setColor] = useState("#3fc1a0");
   return (
     <div className="flex flex-wrap items-start justify-center gap-8">
@@ -56,9 +54,9 @@ function PickerDemo() {
       </div>
     </div>
   );
-}
+};
 
-function EditableDemo() {
+const EditableDemo = () => {
   const [name, setName] = useState("Summer stickers");
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
@@ -66,13 +64,11 @@ function EditableDemo() {
       <Editable label="Description" multiline placeholder="Add a description…" textClassName="text-fg-muted" />
     </div>
   );
-}
+};
 
 const csv = `pack,stickers,price\nSummer stickers,12,9\nSmug cats,8,7\n`;
 
-const designers = ["Ani M.", "Leo K.", "Sora T.", "Maya R.", "Ivo P.", "Noor A.", "Kai L."];
-
-/* ---- docs ------------------------------------------------------------------ */
+const designers = ["Gor M.", "Leo K.", "Sora T.", "Maya R.", "Ivo P.", "Noor A.", "Kai L."];
 
 export const batch8Docs: Record<string, ComponentDoc> = {
   rating: {
@@ -465,12 +461,12 @@ export const batch8Docs: Record<string, ComponentDoc> = {
       {
         id: "quote",
         title: "Quote with credit",
-        code: `<Blockquote author="Ani M." source="Sticker Weekly">
+        code: `<Blockquote author="Gor M." source="Sticker Weekly">
   Every laptop deserves at least one smug cat.
 </Blockquote>`,
         align: "start",
         render: () => (
-          <Blockquote author="Ani M." source="Sticker Weekly" className="max-w-xl">
+          <Blockquote author="Gor M." source="Sticker Weekly" className="max-w-xl">
             Every laptop deserves at least one smug cat. Two if it&rsquo;s a long week.
           </Blockquote>
         ),

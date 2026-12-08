@@ -16,7 +16,7 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
       data-slot="switch"
       className={cn(
         "peer relative inline-flex h-8 w-[3.6rem] shrink-0 items-center rounded-pill p-[3px]",
-        "border-[2.5px] border-edge bg-sunken",
+        "border-[2.5px] border-edge bg-[color-mix(in_oklab,var(--yay-color-fg)_16%,var(--yay-color-surface))]",
         "[box-shadow:inset_0_2px_3px_rgb(var(--yay-shadow-ink)/0.12),var(--yay-shadow-sticker)]",
         "transition-[background-color] duration-(--yay-duration-base) ease-settle",
         "data-[state=checked]:bg-success",

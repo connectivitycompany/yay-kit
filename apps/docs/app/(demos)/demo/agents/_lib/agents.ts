@@ -13,13 +13,13 @@ export const agents: Agent[] = [
   { id: "critic", name: "Judge", role: "Critic", emoji: "🧐", tone: "mint" },
 ];
 
-export function mentioned(text: string): Agent[] {
+export const mentioned = (text: string): Agent[] => {
   const t = text.toLowerCase();
   const hits = agents.filter((a) => t.includes(`@${a.name.toLowerCase()}`));
   return hits;
-}
+};
 
-export function reply(agent: Agent, prompt: string, others: string[]): string {
+export const reply = (agent: Agent, prompt: string, others: string[]): string => {
   const topic = prompt.replace(/@\w+/g, "").trim() || "this";
   switch (agent.id) {
     case "researcher":
@@ -31,7 +31,7 @@ export function reply(agent: Agent, prompt: string, others: string[]): string {
     default:
       return `Pushback: we should test “${topic}” with five real customers before we build anything.${others.length ? " The ideas above are good, but they're guesses until then." : ""}`;
   }
-}
+};
 
 export const openers: Record<string, string> = {
   team: "Ask the whole team, or @mention someone (try @Pixel).",

@@ -13,7 +13,7 @@ const traffic = days.map((d, i) => ({ day: d, ok: [18200, 19400, 21000, 20300, 2
 const latency = days.map((d, i) => ({ day: d, p50: [42, 40, 44, 41, 46, 51, 43][i]!, p95: [180, 172, 240, 190, 210, 320, 205][i]! }));
 
 let seq = 0;
-function makeLine(): LogLine {
+const makeLine = (): LogLine => {
   const r = Math.random();
   const route = routes[Math.floor(Math.random() * routes.length)]!;
   const ms = Math.round(20 + Math.random() * (r > 0.92 ? 1400 : 220));
@@ -22,12 +22,12 @@ function makeLine(): LogLine {
   if (r > 0.88) return { id: `l${seq}`, at: new Date(), level: "warn", source: route, message: `429 Rate limited · key sk_test_…9f2c`, meta: { limit: "100/min", remaining: 0 } };
   if (r > 0.7) return { id: `l${seq}`, at: new Date(), level: "debug", source: "worker", message: `cache ${Math.random() > 0.5 ? "hit" : "miss"} menu:v42` };
   return { id: `l${seq}`, at: new Date(), level: "info", source: route, message: `${route.startsWith("POST") ? 201 : 200} OK · ${ms} ms`, meta: ms > 200 ? { requestId: `req_${seq.toString(36)}`, slow: true } : undefined };
-}
+};
 
 interface Key { id: string; name: string; secret: string; created: string; lastUsed: string; mode: "test" | "live" }
 interface Hook { id: string; url: string; events: string[]; on: boolean; deliveries: { at: string; code: number; ms: number }[] }
 
-function Console() {
+const Console = () => {
   const [lines, setLines] = useState<LogLine[]>(() => Array.from({ length: 24 }, makeLine));
   const [paused, setPaused] = useState(false);
   const [keys, setKeys] = useState<Key[]>([
@@ -169,7 +169,7 @@ function Console() {
               </DialogHeader>
               <code className="break-all rounded-[12px] bg-sunken p-3 text-sm">{newKey}</code>
               <DialogFooter>
-                <Button autoFocus variant="paper" onClick={() => { void navigator.clipboard?.writeText(newKey); toast.success("Copied"); }}>Copy</Button>
+                <Button variant="paper" onClick={() => { void navigator.clipboard?.writeText(newKey); toast.success("Copied"); }}>Copy</Button>
                 <Button onClick={() => setNewKey(null)}>Done</Button>
               </DialogFooter>
             </>
@@ -191,7 +191,7 @@ function Console() {
                 <DialogDescription>Test keys only work with test data.</DialogDescription>
               </DialogHeader>
               <Field label="Name" hint="Where you'll use it, e.g. “Delivery app”" required>
-                <Input value={keyName} onChange={(e) => setKeyName(e.target.value)} autoFocus />
+                <Input value={keyName} onChange={(e) => setKeyName(e.target.value)} />
               </Field>
               <DialogFooter>
                 <Button type="button" variant="ghost" onClick={() => setCreating(false)}>Cancel</Button>
@@ -203,7 +203,7 @@ function Console() {
       </Dialog>
     </main>
   );
-}
+};
 
 export default function DevConsolePage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Console /></ClientOnly>;

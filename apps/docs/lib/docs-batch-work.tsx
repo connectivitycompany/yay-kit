@@ -4,7 +4,7 @@ import { useState } from "react";
 import { DataGrid, DiffViewer, UploadQueue, UpvoteButton, type GridRow, type Upload } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-function GridDemo() {
+const GridDemo = () => {
   const [rows, setRows] = useState<GridRow[]>([
     { id: "1", item: "Holo fox", qty: 120, finish: "Holo", due: "2026-12-12", paid: true },
     { id: "2", item: "Moon cat", qty: 40, finish: "Matte", due: "2026-12-15", paid: false },
@@ -27,9 +27,9 @@ function GridDemo() {
       onAddRow={() => setRows((r) => [...r, { id: String(r.length + 1), item: "" }])}
     />
   );
-}
+};
 
-function UploadDemo() {
+const UploadDemo = () => {
   const [u, setU] = useState<Upload[]>([
     { id: "1", name: "Launch banner.png", size: 2_400_000, progress: 64, status: "uploading" },
     { id: "2", name: "Brand guide.pdf", size: 8_900_000, progress: 30, status: "paused" },
@@ -47,9 +47,9 @@ function UploadDemo() {
       onClearDone={() => setU((x) => x.filter((y) => y.status !== "done"))}
     />
   );
-}
+};
 
-function VoteDemo() {
+const VoteDemo = () => {
   const [v, setV] = useState(false);
   return (
     <div className="flex items-center gap-3 rounded-card border-2 border-line bg-surface p-4">
@@ -57,7 +57,7 @@ function VoteDemo() {
       <span className="font-semibold">Dark mode for the editor</span>
     </div>
   );
-}
+};
 
 export const workDocs: Record<string, ComponentDoc> = {
   "data-grid": {

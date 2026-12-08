@@ -16,7 +16,7 @@ How to work with it:
 6. To change the look, use get_theme (palettes and CSS variables) instead of hard-coding colours.`;
 
 /** A ready MCP server with every tool, prompt and resource. */
-export function createServer(registry, base = "https://yaykit.dev") {
+export function createServer(registry, base = "https://yay-kit.vercel.app") {
   const server = new McpServer({ name: "yaykit", title: "YaYKit", version: VERSION }, { instructions: INSTRUCTIONS });
   registerTools(server, registry, base);
   registerPrompts(server);
@@ -32,7 +32,7 @@ const notFound = (kind, slug) => text(`No ${kind} called "${slug}". Try the sear
  * @param {() => Promise<any>} registry loads (and caches) registry.json
  * @param {string} [base] the docs site, for links
  */
-export function registerTools(server, registry, base = "https://yaykit.dev") {
+export function registerTools(server, registry, base = "https://yay-kit.vercel.app") {
   server.registerTool(
     "search",
     {
@@ -151,7 +151,7 @@ export function registerTools(server, registry, base = "https://yaykit.dev") {
 
   server.registerTool(
     "get_setup",
-    { title: "How to set up YaYKit", description: "Install steps and the CSS imports a Next.js project needs.", inputSchema: {}, annotations: { readOnlyHint: true } },
+    { title: "How to set up YaYKit", description: "Install steps and the CSS imports a React 19 + Tailwind CSS 4 project needs.", inputSchema: {}, annotations: { readOnlyHint: true } },
     async () => text(setupText(await registry())),
   );
 }
@@ -196,7 +196,7 @@ ${code}
 }
 
 /** Components, blocks and templates as resources apps can attach to a chat. */
-export function registerResources(server, registry, base = "https://yaykit.dev") {
+export function registerResources(server, registry, base = "https://yay-kit.vercel.app") {
   const md = (uri, t) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: t }] });
   const kinds = [
     ["component", (reg, x) => componentText(x, base)],

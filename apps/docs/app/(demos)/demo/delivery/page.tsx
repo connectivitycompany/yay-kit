@@ -7,13 +7,13 @@ const route = [{ x: 18, y: 24 }, { x: 30, y: 26 }, { x: 34, y: 44 }, { x: 52, y:
 const steps = [
   { id: "placed", label: "Order placed", description: "Lemon Café has your order." },
   { id: "cooking", label: "Being made", description: "2 lahmajo, 1 flat white." },
-  { id: "pickup", label: "Picked up", description: "Davit is on a scooter." },
+  { id: "pickup", label: "Picked up", description: "David is on a scooter." },
   { id: "near", label: "Nearly there", description: "Two minutes away." },
   { id: "done", label: "Delivered", description: "Left at the door, as you asked." },
 ];
 const TOTAL = 90; // demo seconds for the whole trip
 
-function Tracking() {
+const Tracking = () => {
   const [t, setT] = useState(0);
   const [fast, setFast] = useState(false);
   const [rated, setRated] = useState<number | null>(null);
@@ -56,7 +56,7 @@ function Tracking() {
           pins={[
             { id: "shop", x: route[0]!.x, y: route[0]!.y, label: "🍋", name: "Lemon Café, where your order is from", tone: "place" },
             { id: "home", x: route[route.length - 1]!.x, y: route[route.length - 1]!.y, label: "🏠", name: "Your address, 12 Abovyan St", tone: "home" },
-            ...(step >= 2 && !delivered ? [{ id: "courier", x: courier.x, y: courier.y, label: "🛵", name: `Davit, your courier, ${minsLeft} minutes away`, tone: "courier" as const }] : []),
+            ...(step >= 2 && !delivered ? [{ id: "courier", x: courier.x, y: courier.y, label: "🛵", name: `David, your courier, ${minsLeft} minutes away`, tone: "courier" as const }] : []),
           ]}
         />
         <Button variant="paper" size="sm" className="absolute end-3 top-3" aria-pressed={fast} onClick={() => setFast((f) => !f)}>{fast ? "Normal speed" : "⏩ Speed up demo"}</Button>
@@ -75,11 +75,11 @@ function Tracking() {
           <section aria-label="Your courier" className="flex items-center gap-3 rounded-card border-2 border-line bg-surface p-4">
             <Avatar><AvatarFallback>DM</AvatarFallback></Avatar>
             <div className="flex min-w-0 flex-1 flex-col text-sm">
-              <strong>Davit M.</strong>
+              <strong>David M.</strong>
               <span className="text-fg-muted">★ 4.9 · Blue scooter · 34 AB 512</span>
             </div>
-            <Button size="icon" variant="paper" onClick={() => toast("Calling Davit… (demo)")}><span aria-hidden="true">📞</span><span className="sr-only">Call Davit</span></Button>
-            <Button size="icon" variant="paper" onClick={() => toast("Message sent: “Code 1234 for the gate”")}><span aria-hidden="true">💬</span><span className="sr-only">Message Davit</span></Button>
+            <Button size="icon" variant="paper" onClick={() => toast("Calling David… (demo)")}><span aria-hidden="true">📞</span><span className="sr-only">Call David</span></Button>
+            <Button size="icon" variant="paper" onClick={() => toast("Message sent: “Code 1234 for the gate”")}><span aria-hidden="true">💬</span><span className="sr-only">Message David</span></Button>
           </section>
         ) : null}
 
@@ -87,12 +87,12 @@ function Tracking() {
           <section aria-labelledby="rate" className="flex flex-col gap-3 rounded-card border-2 border-line bg-surface p-4">
             <h2 id="rate" className="m-0 text-base font-bold">How was it?</h2>
             <Rating aria-label="Rate your delivery" value={rated ?? 0} onValueChange={setRated} />
-            <div role="group" aria-label="Tip Davit" className="flex flex-wrap gap-2">
+            <div role="group" aria-label="Tip David" className="flex flex-wrap gap-2">
               {[0, 1, 2, 3].map((v) => (
                 <button key={v} type="button" aria-pressed={tip === v} onClick={() => setTip(v)} className="rounded-pill border-2 border-line px-3 py-1 text-sm font-semibold outline-none aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-canvas focus-visible:outline-2 focus-visible:outline-focus">{v === 0 ? "No tip" : `€${v}`}</button>
               ))}
             </div>
-            <Button disabled={rated === null} onClick={() => toast.success(tip ? `Thanks! Davit gets the whole €${tip}.` : "Thanks for rating!")}>Send</Button>
+            <Button disabled={rated === null} onClick={() => toast.success(tip ? `Thanks! David gets the whole €${tip}.` : "Thanks for rating!")}>Send</Button>
           </section>
         ) : null}
 
@@ -111,7 +111,7 @@ function Tracking() {
       </aside>
     </main>
   );
-}
+};
 
 export default function DeliveryPage() {
   return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Tracking /></ClientOnly>;

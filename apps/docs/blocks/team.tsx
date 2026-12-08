@@ -3,7 +3,7 @@
 import { FlipCard, RevealGroup } from "@yaykit/ui";
 
 const team = [
-  { name: "Mariam", role: "Founder", fact: "Has 3,000 stickers on one fridge.", tone: "bg-primary text-on-primary" },
+  { name: "Maria", role: "Founder", fact: "Has 3,000 stickers on one fridge.", tone: "bg-primary text-on-primary" },
   { name: "Jonas", role: "Illustrator", fact: "Draws every cat from memory.", tone: "bg-accent text-on-accent" },
   { name: "Ana", role: "Print lead", fact: "Can spot a bad cut from across the room.", tone: "bg-success text-on-success" },
   { name: "Dev", role: "Shipping", fact: "Packs 400 boxes before lunch.", tone: "bg-sky text-ink" },

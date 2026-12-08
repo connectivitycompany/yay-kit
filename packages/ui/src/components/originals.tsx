@@ -14,7 +14,9 @@ import { buttonVariants, type ButtonProps } from "./button";
 
 export const stickerVariants = cva(
   [
-    "relative inline-block border-edge bg-surface shadow-sticker",
+    // a sticker always has its die-cut paper edge, whatever the theme's shape style
+    "relative inline-block border-[#fdfcf8] bg-surface bg-clip-padding",
+    "shadow-[0_1px_1px_rgb(var(--yay-shadow-ink)/0.08),0_8px_18px_-8px_rgb(var(--yay-shadow-ink)/0.4)]",
     "transition-[translate,rotate,box-shadow] duration-(--yay-duration-base) ease-pop",
   ],
   {
@@ -25,17 +27,18 @@ export const stickerVariants = cva(
         pill: "rounded-pill",
       },
       edge: {
-        thin: "border-[3px]",
-        thick: "border-[6px]",
+        thin: "border-[3px] [--sticker-edge:3px]",
+        thick: "border-[6px] [--sticker-edge:6px]",
       },
       tilt: { none: "", left: "-rotate-3", right: "rotate-3" },
       peel: {
         true: [
-          "hover:-translate-y-1 hover:rotate-0 hover:shadow-sticker-lift motion-reduce:hover:translate-y-0",
-          // the curled corner: a folded triangle that appears on hover
-          "after:pointer-events-none after:absolute after:-end-[3px] after:-bottom-[3px] after:size-0 after:rounded-tl-[10px] after:content-['']",
-          "after:bg-[linear-gradient(135deg,var(--yay-color-sunken)_45%,var(--yay-color-line)_50%,transparent_51%)] after:shadow-[-3px_-3px_6px_rgb(var(--yay-shadow-ink)/0.18)]",
-          "after:transition-[width,height] after:duration-(--yay-duration-base) after:ease-pop hover:after:size-8 motion-reduce:after:transition-none",
+          "hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_2px_2px_rgb(var(--yay-shadow-ink)/0.08),0_16px_28px_-10px_rgb(var(--yay-shadow-ink)/0.45)] motion-reduce:hover:translate-y-0",
+          // the curled corner: the paper back of the sticker folds up over its own edge
+          "after:pointer-events-none after:absolute after:-end-(--sticker-edge) after:-bottom-(--sticker-edge) after:size-0 after:rounded-tl-[8px] after:content-['']",
+          "after:bg-[linear-gradient(135deg,#f4f1e8_0%,#fdfcf8_46%,rgb(0_0_0/0.12)_50%,transparent_54%)]",
+          "after:shadow-[-2px_-2px_4px_rgb(var(--yay-shadow-ink)/0.16)]",
+          "after:transition-[width,height] after:duration-(--yay-duration-base) after:ease-pop hover:after:size-6 motion-reduce:after:transition-none",
         ],
         false: "",
       },
@@ -257,18 +260,19 @@ export function PeelReveal({
           aria-expanded={false}
           onAnimationEnd={(e) => e.target === e.currentTarget && finish()}
           className={cn(
-            "group/peel relative z-10 col-start-1 row-start-1 grid place-items-center overflow-hidden rounded-[20px] border-[5px] border-edge p-6",
+            "group/peel peel-cut relative z-10 col-start-1 row-start-1 grid place-items-center rounded-[20px] border-[5px] border-edge p-6",
+            "duration-(--yay-duration-base) ease-pop [--yay-peel:30px] hover:[--yay-peel:46px] motion-reduce:hover:[--yay-peel:30px]",
             "bg-[repeating-linear-gradient(-45deg,var(--yay-color-accent)_0_14px,color-mix(in_oklab,var(--yay-color-accent)_80%,white)_14px_28px)]",
             "font-display text-xl font-extrabold text-on-accent shadow-sticker-lift",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus",
-            peeling ? "animate-yay-peel-off" : "transition-[translate,rotate] duration-(--yay-duration-base) ease-pop hover:-translate-y-0.5 hover:-rotate-1 motion-reduce:hover:translate-y-0 motion-reduce:hover:rotate-0",
+            peeling ? "animate-yay-peel-off" : "transition-[translate,rotate,--yay-peel] hover:-translate-y-0.5 hover:-rotate-1 motion-reduce:hover:translate-y-0 motion-reduce:hover:rotate-0",
           )}
         >
           <span>{cover}</span>
           {/* lifted corner hint */}
           <span
             aria-hidden="true"
-            className="absolute -bottom-px -end-px size-7 rounded-tl-[12px] bg-[linear-gradient(135deg,var(--yay-color-surface)_48%,var(--yay-color-line)_50%,transparent_52%)] shadow-[-3px_-3px_5px_rgb(var(--yay-shadow-ink)/0.2)] transition-[width,height] duration-(--yay-duration-base) ease-pop group-hover/peel:size-11"
+            className="absolute -bottom-[5px] -end-[5px] size-(--yay-peel) rounded-tl-[10px] bg-[linear-gradient(135deg,#fdfcf8_0%,#ece8dc_70%,#d9d4c6_100%)] [clip-path:polygon(0_0,100%_0,0_100%)] [filter:drop-shadow(-2px_-2px_3px_rgb(0_0_0/0.25))] rtl:-scale-x-100"
           />
         </button>
       ) : null}

@@ -15,8 +15,6 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- data ------------------------------------------------------------------------ */
-
 const months = [
   { month: "Jan", holo: 120, matte: 80, vinyl: 45 },
   { month: "Feb", holo: 150, matte: 95, vinyl: 60 },
@@ -28,7 +26,7 @@ const months = [
 
 type Order = { id: string; customer: string; pack: string; qty: number; status: "Printed" | "Shipped" | "Queued" };
 const orders: Order[] = [
-  ["Ana Petrosyan", "Holo cats", 40, "Shipped"],
+  ["Ana Perez", "Holo cats", 40, "Shipped"],
   ["Ben Okafor", "Matte foxes", 12, "Queued"],
   ["Cleo Martin", "Vinyl suns", 25, "Printed"],
   ["Dev Rao", "Holo cats", 8, "Shipped"],
@@ -51,9 +49,7 @@ const orderCols: DataTableColumn<Order>[] = [
   { key: "status", header: "Status", sortable: true, cell: (o) => <Badge variant={tone[o.status]}>{o.status}</Badge> },
 ];
 
-/* ---- demos ----------------------------------------------------------------------- */
-
-function TableDemo() {
+const TableDemo = () => {
   const [sel, setSel] = useState<string[]>([]);
   return (
     <DataTable
@@ -69,7 +65,7 @@ function TableDemo() {
       toolbar={sel.length ? <Button size="sm" variant="paper" onClick={() => setSel([])}>Clear {sel.length}</Button> : null}
     />
   );
-}
+};
 
 const slides = [
   { bg: "bg-primary text-on-primary", t: "Holo season", s: "New shiny packs every Friday." },
@@ -84,7 +80,7 @@ const Slide = ({ s }: { s: (typeof slides)[number] }) => (
   </div>
 );
 
-function PanelDemo() {
+const PanelDemo = () => {
   const [open, setOpen] = useState(true);
   return (
     <div className="relative h-80 w-full overflow-hidden rounded-card border-2 border-dashed border-line bg-sunken">
@@ -98,9 +94,9 @@ function PanelDemo() {
       </FloatingPanel>
     </div>
   );
-}
+};
 
-function EditorDemo() {
+const EditorDemo = () => {
   const [html, setHtml] = useState("<p>Our <b>holo</b> pack is <i>back</i>!</p><ul><li>12 cats</li><li>8 foxes</li></ul>");
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
@@ -113,9 +109,7 @@ function EditorDemo() {
       </details>
     </div>
   );
-}
-
-/* ---- docs ------------------------------------------------------------------------ */
+};
 
 export const batch11Docs: Record<string, ComponentDoc> = {
   chart: {

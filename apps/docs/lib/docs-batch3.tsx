@@ -33,9 +33,7 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- interactive demo bits ---------------------------------------------- */
-
-function LiveProgress() {
+const LiveProgress = () => {
   const [value, setValue] = useState(12);
   useEffect(() => {
     const id = setInterval(() => setValue((v) => (v >= 100 ? 8 : Math.min(100, v + 9))), 900);
@@ -50,9 +48,9 @@ function LiveProgress() {
       <Progress aria-labelledby="up-label" value={value} />
     </div>
   );
-}
+};
 
-function PriceRange() {
+const PriceRange = () => {
   const [range, setRange] = useState([12, 48]);
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
@@ -65,9 +63,9 @@ function PriceRange() {
       <Slider value={range} onValueChange={setRange} max={60} thumbLabels={["Minimum price", "Maximum price"]} />
     </div>
   );
-}
+};
 
-function VolumeSlider() {
+const VolumeSlider = () => {
   const [v, setV] = useState([40]);
   return (
     <div className="flex w-full max-w-sm items-center gap-4">
@@ -76,14 +74,14 @@ function VolumeSlider() {
       <span className="w-8 text-end font-display font-bold tabular-nums text-fg-muted">{v[0]}</span>
     </div>
   );
-}
+};
 
-function PagingDemo({ count }: { count: number }) {
+const PagingDemo = ({ count }: { count: number }) => {
   const [page, setPage] = useState(1);
   return <Pagination count={count} page={page} onPageChange={setPage} />;
-}
+};
 
-function TagList() {
+const TagList = () => {
   const [tags, setTags] = useState(["vinyl", "holographic", "waterproof", "matte", "die-cut"]);
   return (
     <div className="flex flex-wrap gap-2">
@@ -99,7 +97,7 @@ function TagList() {
       ) : null}
     </div>
   );
-}
+};
 
 const FolderIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" aria-hidden="true">
@@ -118,8 +116,6 @@ const faq = [
   { q: "Are they waterproof?", a: "The vinyl ones are. Paper stickers prefer to stay dry." },
   { q: "Can I order a custom pack?", a: "Absolutely. Upload your designs and we cut a white edge around each one." },
 ];
-
-/* ---- docs ----------------------------------------------------------------- */
 
 export const batch3Docs: Record<string, ComponentDoc> = {
   accordion: {

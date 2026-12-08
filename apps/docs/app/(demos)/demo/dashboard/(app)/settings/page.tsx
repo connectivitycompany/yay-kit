@@ -19,17 +19,15 @@ import {
   toast,
 } from "@yaykit/ui";
 
-function Toggle({ id, label, hint, on }: { id: string; label: string; hint: string; on?: boolean }) {
-  return (
-    <div className="flex items-start justify-between gap-4 py-2">
-      <label htmlFor={id} className="flex flex-col">
-        <span className="font-semibold">{label}</span>
-        <span className="text-sm text-fg-muted">{hint}</span>
-      </label>
-      <Switch id={id} defaultChecked={on} />
-    </div>
-  );
-}
+const Toggle = ({ id, label, hint, on }: { id: string; label: string; hint: string; on?: boolean }) => (
+  <div className="flex items-start justify-between gap-4 py-2">
+    <label htmlFor={id} className="flex flex-col">
+      <span className="font-semibold">{label}</span>
+      <span className="text-sm text-fg-muted">{hint}</span>
+    </label>
+    <Switch id={id} defaultChecked={on} />
+  </div>
+);
 
 export default function SettingsPage() {
   const save = (e: React.FormEvent) => {
@@ -52,7 +50,7 @@ export default function SettingsPage() {
               <Button type="button" variant="paper" size="sm">Change photo</Button>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Name"><Input defaultValue="Ana Petrosyan" autoComplete="name" /></Field>
+              <Field label="Name"><Input defaultValue="Ana Perez" autoComplete="name" /></Field>
               <Field label="Email"><Input type="email" defaultValue="ana@example.com" autoComplete="email" /></Field>
             </div>
             <Field label="Shop name"><Input defaultValue="Sticker Studio" /></Field>

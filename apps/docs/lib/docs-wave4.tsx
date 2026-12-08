@@ -20,21 +20,21 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-const ani = { name: "Ani M.", initials: "AM", tone: "tomato" as const };
+const gor = { name: "Gor M.", initials: "GM", tone: "tomato" as const };
 const sam = { name: "Sam Lee", initials: "SL", tone: "sky" as const };
-const nare = { name: "Nare S.", initials: "NS", tone: "mint" as const };
+const nora = { name: "Nora S.", initials: "NS", tone: "mint" as const };
 
-function CommentsDemo() {
+const CommentsDemo = () => {
   const [cs, setCs] = useState<Comment[]>([
-    { id: "c1", author: sam, at: new Date(2026, 10, 27, 9), text: "Toast with a face. Obviously.", likes: 14, replies: [{ id: "c2", author: nare, badge: "Mod", at: new Date(2026, 10, 27, 11), text: "Noted! Voting closes Friday." }] },
-    { id: "c3", author: ani, at: new Date(2026, 10, 28, 8), text: "Could we do a holo version?", likes: 3 },
+    { id: "c1", author: sam, at: new Date(2026, 10, 27, 9), text: "Toast with a face. Obviously.", likes: 14, replies: [{ id: "c2", author: nora, badge: "Mod", at: new Date(2026, 10, 27, 11), text: "Noted! Voting closes Friday." }] },
+    { id: "c3", author: gor, at: new Date(2026, 10, 28, 8), text: "Could we do a holo version?", likes: 3 },
   ]);
-  return <CommentThread className="w-full" locale="en-US" comments={cs} onReply={(p, t) => setCs((x) => addReply(x, p, { id: `n${x.length}${t.length}`, author: ani, at: new Date(), text: t }))} />;
-}
+  return <CommentThread className="w-full" locale="en-US" comments={cs} onReply={(p, t) => setCs((x) => addReply(x, p, { id: `n${x.length}${t.length}`, author: gor, at: new Date(), text: t }))} />;
+};
 
-function NotesDemo() {
+const NotesDemo = () => {
   const [ns, setNs] = useState<AppNotification[]>([
-    { id: "1", icon: "💬", title: "Nare replied to you", body: "“Voting closes Friday.”", at: new Date(Date.now() - 3_600_000) },
+    { id: "1", icon: "💬", title: "Nora replied to you", body: "“Voting closes Friday.”", at: new Date(Date.now() - 3_600_000) },
     { id: "2", icon: "🛍", title: "New order #1042", body: "2 × Holo fox", at: new Date(Date.now() - 5 * 3_600_000) },
     { id: "3", icon: "🏅", title: "You moved up 3 places", at: new Date(Date.now() - 26 * 3_600_000), read: true },
   ]);
@@ -43,18 +43,18 @@ function NotesDemo() {
       <NotificationCenter notifications={ns} onRead={(id) => setNs((x) => x.map((n) => (n.id === id ? { ...n, read: true } : n)))} onReadAll={() => setNs((x) => x.map((n) => ({ ...n, read: true })))} />
     </ClientOnly>
   );
-}
+};
 
-function ConsentDemo() {
+const ConsentDemo = () => {
   const [said, setSaid] = useState<string[] | null>(null);
   return said ? (
     <p className="m-0 text-center">Allowed: <strong>{said.join(", ")}</strong>. <button type="button" className="underline underline-offset-4" onClick={() => setSaid(null)}>Show again</button></p>
   ) : (
     <CookieConsent position="inline" className="w-full max-w-xl" policyHref="#cookies" onDecide={setSaid} />
   );
-}
+};
 
-function HabitsDemo() {
+const HabitsDemo = () => {
   const end = new Date(2026, 10, 29);
   const [hs, setHs] = useState<Habit[]>([
     { id: "walk", name: "Walk", emoji: "🚶", done: ["2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28"] },
@@ -62,7 +62,7 @@ function HabitsDemo() {
     { id: "water", name: "Water", emoji: "💧", done: ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"] },
   ]);
   return <HabitGrid className="w-full max-w-lg" locale="en-US" end={end} habits={hs} onToggle={(id, iso, on) => setHs((x) => x.map((h) => (h.id === id ? { ...h, done: on ? [...h.done, iso] : h.done.filter((d) => d !== iso) } : h)))} />;
-}
+};
 
 export const wave4Docs: Record<string, ComponentDoc> = {
   "comment-thread": {
@@ -100,7 +100,7 @@ export const wave4Docs: Record<string, ComponentDoc> = {
   },
   leaderboard: {
     importLine: `import { Leaderboard } from "@yaykit/ui";`,
-    sections: [{ id: "board", title: "Top members", description: "“You” are always shown, even below the limit.", code: `<Leaderboard entries={people} limit={4} unit="points" />`, render: () => <Card className="w-full max-w-sm p-5"><Leaderboard locale="en-US" limit={4} entries={[{ id: "n", name: "Nare S.", initials: "NS", tone: "mint", score: 1840 }, { id: "m", name: "Mia Chen", initials: "MC", tone: "berry", score: 1610, change: 1 }, { id: "s", name: "Sam Lee", initials: "SL", tone: "sky", score: 1595, change: -1 }, { id: "k", name: "Karen P.", initials: "KP", tone: "sunny", score: 990, change: 2 }, { id: "l", name: "Levon A.", initials: "LA", score: 760 }, { id: "a", name: "Ani M.", initials: "AM", tone: "tomato", score: 410, change: 3, me: true }]} /></Card> }],
+    sections: [{ id: "board", title: "Top members", description: "“You” are always shown, even below the limit.", code: `<Leaderboard entries={people} limit={4} unit="points" />`, render: () => <Card className="w-full max-w-sm p-5"><Leaderboard locale="en-US" limit={4} entries={[{ id: "n", name: "Nora S.", initials: "NS", tone: "mint", score: 1840 }, { id: "m", name: "Mia Chen", initials: "MC", tone: "berry", score: 1610, change: 1 }, { id: "s", name: "Sam Lee", initials: "SL", tone: "sky", score: 1595, change: -1 }, { id: "k", name: "Kenji P.", initials: "KP", tone: "sunny", score: 990, change: 2 }, { id: "l", name: "Leo A.", initials: "LA", score: 760 }, { id: "a", name: "Gor M.", initials: "GM", tone: "tomato", score: 410, change: 3, me: true }]} /></Card> }],
     a11y: ["An ordered list; each row reads “2. Mia Chen, 1,610 points, up 1”.", "Medals and arrows are decoration; the words carry the meaning.", "A gap before your row shows it's further down."],
     props: [
       { name: "entries", type: "{ id; name; initials; tone?; score; change?; me? }[]", description: "Any order; sorted by score." },
@@ -147,8 +147,8 @@ export const wave4Docs: Record<string, ComponentDoc> = {
         id: "flight",
         title: "A flight",
         code: `<BoardingPass carrier="Lemon Air LA 214" from={{ code: "EVN", name: "Yerevan", time: "07:40" }} to={{ code: "TBS", name: "Tbilisi", time: "08:35" }}
-  passenger="Ani Martirosyan" details={[["Gate", "B7"], ["Seat", "14C"]]} code="LA214-14C" status={{ label: "On time", tone: "ok" }} />`,
-        render: () => <BoardingPass carrier="Lemon Air LA 214" from={{ code: "EVN", name: "Yerevan", time: "07:40" }} to={{ code: "TBS", name: "Tbilisi", time: "08:35" }} passenger="Ani Martirosyan" date="Fri 11 Dec" details={[["Gate", "B7"], ["Seat", "14C"], ["Boards", "07:05"]]} code="LA214-EVNTBS-14C" status={{ label: "On time", tone: "ok" }} />,
+  passenger="Gor Meshinyan" details={[["Gate", "B7"], ["Seat", "14C"]]} code="LA214-14C" status={{ label: "On time", tone: "ok" }} />`,
+        render: () => <BoardingPass carrier="Lemon Air LA 214" from={{ code: "EVN", name: "Yerevan", time: "07:40" }} to={{ code: "TBS", name: "Tbilisi", time: "08:35" }} passenger="Gor Meshinyan" date="Fri 11 Dec" details={[["Gate", "B7"], ["Seat", "14C"], ["Boards", "07:05"]]} code="LA214-EVNTBS-14C" status={{ label: "On time", tone: "ok" }} />,
       },
       {
         id: "event",

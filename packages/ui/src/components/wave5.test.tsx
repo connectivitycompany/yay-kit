@@ -29,7 +29,7 @@ describe("WeatherCard", () => {
 });
 
 describe("ExpenseSplit", () => {
-  const people = [{ id: "a", name: "Ani", initials: "A" }, { id: "b", name: "Sam", initials: "S" }, { id: "c", name: "Mia", initials: "M" }];
+  const people = [{ id: "a", name: "Gor", initials: "A" }, { id: "b", name: "Sam", initials: "S" }, { id: "c", name: "Mia", initials: "M" }];
   const expenses = [{ id: "1", what: "Dinner", amount: 90, paidBy: "a" }, { id: "2", what: "Taxi", amount: 30, paidBy: "b", split: ["b", "c"] }];
   it("works out balances and the fewest payments", async () => {
     const bal = splitBalances(people, expenses);
@@ -39,7 +39,7 @@ describe("ExpenseSplit", () => {
     const settle = vi.fn();
     const { container } = render(<ExpenseSplit locale="en-US" currency="USD" people={people} expenses={expenses} onSettle={settle} />);
     expect(screen.getByText("Mia", { selector: "span.flex-1" }).closest("li")).toHaveTextContent("owes −$45.00");
-    await user.click(screen.getByRole("button", { name: "Mark as paid: Mia to Ani" }));
+    await user.click(screen.getByRole("button", { name: "Mark as paid: Mia to Gor" }));
     expect(settle).toHaveBeenCalledWith({ from: "c", to: "a", amount: 45 });
     render(<ExpenseSplit locale="en-US" title="After" people={people} expenses={[...expenses, { id: "p", what: "Payback", amount: 45, paidBy: "c", split: ["a"], kind: "payment" }]} />);
     expect(screen.getByRole("heading", { name: "After" }).parentElement).toHaveTextContent("$120.00 spent");
@@ -85,11 +85,11 @@ describe("Quiz", () => {
 
 describe("ContactCard", () => {
   it("has real links and a vCard", async () => {
-    expect(toVCard({ name: "Ani, M", phone: "+374 99 000000" })).toContain("FN:Ani\\, M");
-    const { container } = render(<ContactCard name="Ani M." initials="AM" phone="+374 99 000 000" email="ani@example.com" />);
-    expect(screen.getByRole("article", { name: "Ani M.'s contact card" })).toBeInTheDocument();
+    expect(toVCard({ name: "Gor, M", phone: "+374 99 000000" })).toContain("FN:Gor\\, M");
+    const { container } = render(<ContactCard name="Gor M." initials="GM" phone="+374 99 000 000" email="gor@example.com" />);
+    expect(screen.getByRole("article", { name: "Gor M.'s contact card" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Call/ })).toHaveAttribute("href", "tel:+37499000000");
-    expect(screen.getByRole("link", { name: /Email/ })).toHaveAttribute("href", "mailto:ani@example.com");
+    expect(screen.getByRole("link", { name: /Email/ })).toHaveAttribute("href", "mailto:gor@example.com");
     await expectNoA11yViolations(container);
   });
 });

@@ -12,14 +12,14 @@ const start: Block[] = [
   { id: "5", type: "p", text: "" },
 ];
 
-function EditorDemo() {
+const EditorDemo = () => {
   const [b, setB] = useState(start);
   return <BlockEditor className="w-full max-w-2xl" label="Demo page" value={b} onValueChange={setB} />;
-}
+};
 
 const feed = (a: string, b: string) => <div style={{ background: `radial-gradient(circle at 50% 35%, ${b}, ${a})` }} />;
 
-function ControlsDemo() {
+const ControlsDemo = () => {
   const [s, setS] = useState<Partial<Record<CallControl, boolean>>>({ mic: true, camera: true, captions: true });
   const [left, setLeft] = useState(false);
   return (
@@ -28,7 +28,7 @@ function ControlsDemo() {
       <p role="status" className="m-0 text-sm text-fg-muted">{left ? "You left the call." : `Mic ${s.mic ? "on" : "off"} · camera ${s.camera ? "on" : "off"}${s.hand ? " · hand raised" : ""}`}</p>
     </div>
   );
-}
+};
 
 export const wave7Docs: Record<string, ComponentDoc> = {
   "block-editor": {
@@ -52,18 +52,18 @@ export const wave7Docs: Record<string, ComponentDoc> = {
         code: `<VideoTile name="Sam Lee" initials="SL" speaking>
   <video ref={samVideo} autoPlay playsInline />
 </VideoTile>
-<VideoTile name="Levon" initials="LA" cameraOff muted handRaised />`,
+<VideoTile name="Leo" initials="LA" cameraOff muted handRaised />`,
         render: () => (
           <div className="grid w-full max-w-2xl grid-cols-2 gap-3">
             <VideoTile name="Sam Lee" initials="SL" tone="sky" speaking>{feed("#1f6f6c", "#8fcfcb")}</VideoTile>
             <VideoTile name="Mia Chen" initials="MC" tone="berry" muted>{feed("#7b2d3b", "#e8a0ae")}</VideoTile>
-            <VideoTile name="Levon Avagyan" initials="LA" tone="mint" cameraOff handRaised />
-            <VideoTile name="Ani Martirosyan" initials="AM" tone="tomato" you>{feed("#4d6b00", "#a4c639")}</VideoTile>
+            <VideoTile name="Leo Adler" initials="LA" tone="mint" cameraOff handRaised />
+            <VideoTile name="Gor Meshinyan" initials="GM" tone="tomato" you>{feed("#4d6b00", "#a4c639")}</VideoTile>
           </div>
         ),
       },
     ],
-    a11y: ["Each tile is a named group that says the state in words: “Levon Avagyan, camera off, hand raised”.", "Speaking is a ring plus moving bars; muted is a crossed-out mic — never colour alone.", "The bars stop moving with reduced motion."],
+    a11y: ["Each tile is a named group that says the state in words: “Leo Adler, camera off, hand raised”.", "Speaking is a ring plus moving bars; muted is a crossed-out mic — never colour alone.", "The bars stop moving with reduced motion."],
     props: [
       { name: "name / initials / tone", type: "string", description: "Who, and the avatar when the camera is off." },
       { name: "muted / cameraOff / speaking / handRaised / you", type: "boolean", description: "State." },

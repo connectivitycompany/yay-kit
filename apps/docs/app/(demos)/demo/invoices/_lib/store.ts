@@ -30,7 +30,7 @@ const day = (offset: number) => {
   return new Date(t.getFullYear(), t.getMonth(), t.getDate() + offset).toISOString();
 };
 
-function seed(): Invoice[] {
+const seed = (): Invoice[] => {
   const L = (d: string, q: number, p: number, t = 20): InvoiceLine => ({ id: `${d}-${q}-${p}`, description: d, quantity: q, unitPrice: p, taxRate: t });
   return [
     { id: "i1", number: "INV-0041", clientId: "lavash", status: "paid", issued: day(-30), due: day(-16), lines: [L("Menu stickers (500)", 1, 180), L("Design", 2, 40)], discountPercent: 0, history: [{ at: day(-30), text: "Sent to orders@lavash.example" }, { at: day(-25), text: "Paid by card" }] },
@@ -40,22 +40,22 @@ function seed(): Invoice[] {
     { id: "i5", number: "INV-0045", clientId: "lavash", status: "draft", issued: day(0), due: day(14), lines: [L("Winter cup sleeves", 1, 120)], discountPercent: 0, history: [] },
     { id: "i6", number: "INV-0040", clientId: "north", status: "refunded", issued: day(-60), due: day(-46), lines: [L("Sample pack", 1, 25)], discountPercent: 0, history: [{ at: day(-55), text: "Paid" }, { at: day(-50), text: "Refunded: damaged in post" }] },
   ];
-}
+};
 
-export function loadInvoices(): Invoice[] {
+export const loadInvoices = (): Invoice[] => {
   try {
     const raw = localStorage.getItem(KEY);
     return raw ? (JSON.parse(raw) as Invoice[]) : seed();
   } catch {
     return seed();
   }
-}
-export function saveInvoices(list: Invoice[]) {
+};
+export const saveInvoices = (list: Invoice[]) => {
   try {
     localStorage.setItem(KEY, JSON.stringify(list));
   } catch {
     /* blocked — this visit only */
   }
-}
+};
 export const clientOf = (inv: Invoice) => clients.find((c) => c.id === inv.clientId)!;
 export const nextNumber = (list: Invoice[]) => `INV-${String(Math.max(0, ...list.map((i) => Number(i.number.slice(4)))) + 1).padStart(4, "0")}`;

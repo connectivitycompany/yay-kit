@@ -5,7 +5,7 @@
 export const BASE = "/demo/hr";
 export const appName = "Crew";
 export const logo = { letter: "C", tone: "bg-success text-on-success" };
-export const user = { name: "Lusine Hakobyan", initials: "LH" };
+export const user = { name: "Lucy Hale", initials: "LH" };
 export const nav = [
   { href: "", label: "Overview" },
   { href: "/people", label: "People" },

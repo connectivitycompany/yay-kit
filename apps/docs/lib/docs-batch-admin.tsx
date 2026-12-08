@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button, CheckboxMatrix, PlanPicker, Tour, type Plan } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-function MatrixDemo() {
+const MatrixDemo = () => {
   const [v, setV] = useState<Record<string, string[]>>({ view: ["admin", "editor", "viewer"], edit: ["admin", "editor"], delete: ["admin"], billing: [] });
   return (
     <div className="w-full">
@@ -19,7 +19,7 @@ function MatrixDemo() {
       />
     </div>
   );
-}
+};
 
 const plans: Plan[] = [
   { id: "free", name: "Free", price: { monthly: 0, yearly: 0 }, description: "For trying things out.", features: ["3 projects", "2 members"] },
@@ -27,13 +27,13 @@ const plans: Plan[] = [
   { id: "business", name: "Business", price: { monthly: 29, yearly: 24 }, description: "For growing companies.", features: ["Everything in Team", "Audit log", "SSO"] },
 ];
 
-function PlanDemo() {
+const PlanDemo = () => {
   const [i, setI] = useState<"monthly" | "yearly">("yearly");
   const [v, setV] = useState("team");
   return <PlanPicker className="w-full" locale="en-US" plans={plans} value={v} onValueChange={setV} interval={i} onIntervalChange={setI} current="free" />;
-}
+};
 
-function TourDemo() {
+const TourDemo = () => {
   const [open, setOpen] = useState(false);
   return (
     <div className="flex w-full max-w-lg flex-col gap-3">
@@ -52,7 +52,7 @@ function TourDemo() {
       />
     </div>
   );
-}
+};
 
 export const adminDocs: Record<string, ComponentDoc> = {
   "checkbox-matrix": {

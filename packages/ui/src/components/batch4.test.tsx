@@ -180,12 +180,12 @@ describe("HoverCard", () => {
     const user = userEvent.setup();
     render(
       <HoverCard openDelay={0}>
-        <HoverCardTrigger href="/u/ani">@ani</HoverCardTrigger>
-        <HoverCardContent>Ani makes cat stickers.</HoverCardContent>
+        <HoverCardTrigger href="/u/amy">@amy</HoverCardTrigger>
+        <HoverCardContent>Amy makes cat stickers.</HoverCardContent>
       </HoverCard>,
     );
-    await user.hover(screen.getByRole("link", { name: "@ani" }));
-    expect(await screen.findByText("Ani makes cat stickers.")).toBeInTheDocument();
+    await user.hover(screen.getByRole("link", { name: "@amy" }));
+    expect(await screen.findByText("Amy makes cat stickers.")).toBeInTheDocument();
   });
 });
 

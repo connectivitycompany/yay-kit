@@ -4,6 +4,7 @@ import * as React from "react";
 import { cn } from "../lib/cn";
 import { menuItem, menuSeparator } from "../lib/surfaces";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
+import { isTouchDevice } from "../lib/input-modality";
 
 /**
  * Command — a search box over a list of actions. Type to filter, arrow keys to
@@ -92,7 +93,11 @@ export function Command({
     const all = rootRef.current?.querySelectorAll('[role="option"]').length ?? 0;
     if (all !== count) setCount(all);
     const enabled = options();
-    if (!enabled.some((o) => o.id === activeId)) setActiveId(enabled[0]?.id ?? null);
+    const stillThere = activeId !== null && enabled.some((o) => o.id === activeId);
+    if (!stillThere) {
+      const next = query ? (enabled[0]?.id ?? null) : null;
+      if (next !== activeId) setActiveId(next);
+    }
   });
 
   React.useEffect(() => {
@@ -104,8 +109,17 @@ export function Command({
     const list = options();
     if (list.length === 0) return;
     const i = list.findIndex((o) => o.id === activeId);
+    const last = list.length - 1;
     const next =
-      delta === "first" ? 0 : delta === "last" ? list.length - 1 : (i + delta + list.length) % list.length;
+      delta === "first"
+        ? 0
+        : delta === "last"
+          ? last
+          : i < 0
+            ? delta > 0
+              ? 0
+              : last
+            : (i + delta + list.length) % list.length;
     setActiveId(list[next]!.id);
   }
 
@@ -282,6 +296,7 @@ export function CommandItem({
       data-highlighted={active ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       onPointerMove={() => !disabled && !active && setActiveId(id)}
+      onPointerLeave={() => active && setActiveId(null)}
       onClick={() => !disabled && onSelect?.(text)}
       className={cn(menuItem, "cursor-pointer", className)}
       {...props}
@@ -331,7 +346,15 @@ export function CommandDialog({
 }: CommandDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent hideClose className="top-[18%] max-w-xl translate-y-0 gap-0 overflow-hidden p-0">
+      <DialogContent
+        hideClose
+        className="top-[18%] max-w-xl translate-y-0 gap-0 overflow-hidden p-0"
+        onOpenAutoFocus={(e) => {
+          if (isTouchDevice()) return;
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).querySelector<HTMLInputElement>('[data-slot="command-input"] input')?.focus();
+        }}
+      >
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">{description}</DialogDescription>
         <Command className={cn("rounded-none border-0 shadow-none", className)} {...props}>

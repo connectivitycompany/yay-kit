@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
+import { focusPanelOnPointerOpen } from "../lib/input-modality";
 import { usePortalContainer } from "./utilities";
 import { floatingSurface } from "../lib/surfaces";
 
@@ -28,6 +29,7 @@ export function PopoverContent({
   align = "center",
   sideOffset = 10,
   arrow = true,
+  onOpenAutoFocus,
   ...props
 }: PopoverContentProps) {
   return (
@@ -43,6 +45,10 @@ export function PopoverContent({
           className,
         )}
         {...props}
+        onOpenAutoFocus={(e) => {
+          onOpenAutoFocus?.(e);
+          focusPanelOnPointerOpen(e);
+        }}
       >
         {children}
         {arrow ? (

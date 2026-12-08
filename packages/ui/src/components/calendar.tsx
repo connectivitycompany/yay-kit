@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { calendarNames } from "../lib/date-names";
 import { useLocale } from "./i18n";
 import {
   addDays,
@@ -172,10 +173,7 @@ export function Calendar(props: CalendarProps) {
   }
 
   const weeks = monthGrid(month, weekStartsOn);
-  const fmtMonth = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
-  const fmtWeekdayShort = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
-  const fmtWeekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
-  const fmtFull = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const names = calendarNames(locale);
   // day numbers in the locale's own digits (e.g. Arabic-Indic ٢٧)
   const fmtDayNumber = new Intl.NumberFormat(locale, { useGrouping: false });
 
@@ -208,7 +206,7 @@ export function Calendar(props: CalendarProps) {
           <ChevronRightIcon className="size-4 rotate-180 rtl:rotate-0" />
         </button>
         <h2 id={headingId} aria-live="polite" className="font-display text-base font-extrabold capitalize tracking-[-0.01em]">
-          {fmtMonth.format(month)}
+          {names.monthYear(month)}
         </h2>
         <button type="button" className={navBtn} onClick={() => setMonth(addMonths(month, 1))} disabled={nextDisabled} aria-label={labels?.nextMonth ?? "Next month"}>
           <ChevronRightIcon className="size-4 rtl:rotate-180" />
@@ -219,8 +217,8 @@ export function Calendar(props: CalendarProps) {
         <thead>
           <tr>
             {weeks[0]!.map((d) => (
-              <th key={d.getDay()} scope="col" abbr={fmtWeekdayLong.format(d)} className="size-10 p-0 text-center font-display text-xs font-bold uppercase text-fg-muted">
-                {fmtWeekdayShort.format(d)}
+              <th key={d.getDay()} scope="col" abbr={names.weekdayLong(d)} className="size-10 p-0 text-center font-display text-xs font-bold uppercase text-fg-muted">
+                {names.weekdayNarrow(d)}
               </th>
             ))}
           </tr>
@@ -255,7 +253,7 @@ export function Calendar(props: CalendarProps) {
                     <button
                       type="button"
                       tabIndex={isFocusTarget ? 0 : -1}
-                      aria-label={fmtFull.format(d)}
+                      aria-label={names.full(d)}
                       aria-pressed={selected}
                       aria-current={isToday ? "date" : undefined}
                       aria-disabled={isDisabled || undefined}

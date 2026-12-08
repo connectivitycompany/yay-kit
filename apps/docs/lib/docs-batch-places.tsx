@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AmountInput, PinMap, TrackList, TransactionList, type Transaction } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-function MapDemo() {
+const MapDemo = () => {
   const [sel, setSel] = useState<string | null>("b");
   return (
     <PinMap
@@ -20,9 +20,9 @@ function MapDemo() {
       ]}
     />
   );
-}
+};
 
-function RouteDemo() {
+const RouteDemo = () => {
   const [p, setP] = useState(0.2);
   useEffect(() => {
     const t = setInterval(() => setP((x) => (x >= 1 ? 0 : x + 0.05)), 600);
@@ -47,9 +47,9 @@ function RouteDemo() {
       ]}
     />
   );
-}
+};
 
-function TracksDemo() {
+const TracksDemo = () => {
   const [cur, setCur] = useState<string | null>("2");
   const [playing, setPlaying] = useState(true);
   return (
@@ -60,13 +60,13 @@ function TracksDemo() {
       playing={playing}
       onPlay={(id) => { if (id === cur) setPlaying((p) => !p); else { setCur(id); setPlaying(true); } }}
       tracks={[
-        { id: "1", title: "Golden Hour", artist: "Sona & the Hills", duration: 201, art: <span className="grid size-full place-items-center bg-[#f4c7a1]">🌅</span> },
-        { id: "2", title: "Apricot Trees", artist: "Levon Band", duration: 187, art: <span className="grid size-full place-items-center bg-[#c7d6a3]">🍐</span> },
-        { id: "3", title: "Cherry Street", artist: "Ani Vardanyan", duration: 212, explicit: true, art: <span className="grid size-full place-items-center bg-[#e8b4b8]">🍒</span> },
+        { id: "1", title: "Golden Hour", artist: "Sofia & the Hills", duration: 201, art: <span className="grid size-full place-items-center bg-[#f4c7a1]">🌅</span> },
+        { id: "2", title: "Apricot Trees", artist: "Leo Band", duration: 187, art: <span className="grid size-full place-items-center bg-[#c7d6a3]">🍐</span> },
+        { id: "3", title: "Cherry Street", artist: "Amy Vance", duration: 212, explicit: true, art: <span className="grid size-full place-items-center bg-[#e8b4b8]">🍒</span> },
       ]}
     />
   );
-}
+};
 
 const now = new Date(2026, 11, 7, 18, 0);
 const tx: Transaction[] = [
@@ -76,10 +76,10 @@ const tx: Transaction[] = [
   { id: "4", at: new Date(2026, 11, 5, 14, 2), merchant: "Online shop", amount: -129, category: "Shopping", icon: "🛍️", declined: true },
 ];
 
-function AmountDemo() {
+const AmountDemo = () => {
   const [v, setV] = useState<number | null>(null);
   return <AmountInput label="How much?" currency="EUR" locale="en-IE" max={240.5} quick={[10, 25, 50]} value={v} onValueChange={setV} />;
-}
+};
 
 export const placesDocs: Record<string, ComponentDoc> = {
   "pin-map": {
@@ -106,7 +106,7 @@ export const placesDocs: Record<string, ComponentDoc> = {
     importLine: `import { TrackList, formatDuration } from "@yaykit/ui";`,
     sections: [{ id: "list", title: "A playlist", code: `<TrackList label="Morning Coffee" tracks={tracks} current={id} playing={playing} onPlay={play} />`, render: () => <TracksDemo />, align: "start" }],
     a11y: [
-      "One button per row, named “Play Golden Hour by Sona, 3 minutes 21 seconds” (or “Pause …”).",
+      "One button per row, named “Play Golden Hour by Sofia, 3 minutes 21 seconds” (or “Pause …”).",
       "The current row has aria-current; the equaliser is decoration and stops when motion is reduced.",
       "Explicit tracks say “explicit” in the name, not just an E badge.",
     ],

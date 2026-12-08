@@ -11,7 +11,7 @@ const Art = ({ c, size = "size-10", text = "text-lg" }: { c?: string; size?: str
 };
 const speeds = [1, 1.25, 1.5, 2, 0.75];
 
-function Player() {
+const Player = () => {
   const [listId, setListId] = useState("morning");
   const [cur, setCur] = useState<{ list: string; id: string } | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -192,7 +192,7 @@ function Player() {
       </Drawer>
     </div>
   );
-}
+};
 
 export default function MusicPage() {
   return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Player /></ClientOnly>;

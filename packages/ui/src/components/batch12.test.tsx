@@ -194,13 +194,24 @@ describe("PhoneInput", () => {
     await user.type(input, "91234567");
     expect(input).toHaveValue("912 345 67");
     expect(onChange).toHaveBeenLastCalledWith("+37491234567", { country: "AM", national: "91234567" });
-    expect(screen.getByRole("combobox", { name: "Country calling code" })).toHaveValue("AM");
+    expect(screen.getByRole("button", { name: /^Country calling code: Armenia \+374/ })).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
-  it("switching country keeps the number", async () => {
+  it("picks a country from the searchable list and keeps the number", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(<PhoneInput aria-label="Phone" defaultValue="+37491234567" locale="en" onValueChange={onChange} />);
+    await user.click(screen.getByRole("button", { name: /Country calling code/ }));
+    await user.type(screen.getByRole("combobox", { name: "Search countries…" }), "united states");
+    await user.click(screen.getByRole("option", { name: /United States/ }));
+    expect(onChange).toHaveBeenLastCalledWith("+191234567", { country: "US", national: "91234567" });
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+  });
+  it("native uses the browser select", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<PhoneInput native aria-label="Phone" defaultValue="+37491234567" locale="en" onValueChange={onChange} />);
+    expect(screen.getByRole("combobox", { name: "Country calling code" })).toHaveValue("AM");
     await user.selectOptions(screen.getByRole("combobox"), "US");
     expect(onChange).toHaveBeenLastCalledWith("+191234567", { country: "US", national: "91234567" });
   });

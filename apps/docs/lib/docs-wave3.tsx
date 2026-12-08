@@ -28,17 +28,17 @@ const pic = (emoji: string, from: string, to: string) => (
   </div>
 );
 
-const ani = { name: "Ani M.", initials: "AM", tone: "tomato" as const, handle: "ani" };
+const gor = { name: "Gor M.", initials: "GM", tone: "tomato" as const, handle: "gor" };
 const sam = { name: "Sam Lee", initials: "SL", tone: "sky" as const, handle: "samlee" };
 const mia = { name: "Mia Chen", initials: "MC", tone: "berry" as const, handle: "mia" };
 
 const stories: Story[] = [
   { id: "sam", author: sam, items: [{ id: "1", content: pic("☕", "#ffd6a5", "#fdffb6"), label: "A coffee with a lemon sticker" }, { id: "2", content: pic("🛹", "#a0c4ff", "#bdb2ff"), label: "A sticker-covered skateboard" }] },
   { id: "mia", author: mia, items: [{ id: "1", content: pic("🖨️", "#caffbf", "#9bf6ff"), label: "The print shop at 7am" }] },
-  { id: "ani", author: ani, seen: true, items: [{ id: "1", content: pic("🌄", "#ffadad", "#bdb2ff"), label: "Sunrise over the mountains" }] },
+  { id: "gor", author: gor, seen: true, items: [{ id: "1", content: pic("🌄", "#ffadad", "#bdb2ff"), label: "Sunrise over the mountains" }] },
 ];
 
-function StoriesDemo() {
+const StoriesDemo = () => {
   const [open, setOpen] = useState<number | null>(null);
   const [seen, setSeen] = useState<string[]>([]);
   const list = stories.map((s) => ({ ...s, seen: s.seen || seen.includes(s.id) }));
@@ -48,9 +48,9 @@ function StoriesDemo() {
       <StoryViewer stories={list} openIndex={open} onOpenIndexChange={setOpen} onSeen={(id) => setSeen((x) => [...x, id])} onReply={() => {}} />
     </>
   );
-}
+};
 
-function SeatsDemo() {
+const SeatsDemo = () => {
   const [v, setV] = useState<string[]>([]);
   return (
     <SeatPicker
@@ -60,7 +60,7 @@ function SeatsDemo() {
       max={4}
     />
   );
-}
+};
 
 const at = (h: number, m = 0) => new Date(2026, 10, 28, h, m);
 const night = (() => {
@@ -80,7 +80,7 @@ const uptimeDays: UptimeDay[] = Array.from({ length: 45 }, (_, i) => ({
   note: i === 12 ? "Queue stuck" : i >= 30 && i <= 31 ? "Slow card checks" : undefined,
 }));
 
-function ChecklistDemo() {
+const ChecklistDemo = () => {
   const [done, setDone] = useState<string[]>(["logo"]);
   const steps = [
     { id: "logo", title: "Add your logo", description: "It shows on receipts." },
@@ -93,7 +93,7 @@ function ChecklistDemo() {
       steps={steps.map((s) => ({ ...s, done: done.includes(s.id), action: { label: "Mark as done", onClick: () => setDone((d) => [...d, s.id]) } }))}
     />
   );
-}
+};
 
 export const wave3Docs: Record<string, ComponentDoc> = {
   "story-viewer": {

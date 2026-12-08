@@ -21,10 +21,10 @@ import {
 } from "@yaykit/ui";
 import { categories, forumName, leaders, notifications as seedNotes, threads as seedThreads, type Thread } from "./_lib/data";
 
-const me = { name: "Ani M.", initials: "AM", tone: "tomato" as const };
+const me = { name: "Gor M.", initials: "GM", tone: "tomato" as const };
 const CONSENT = "sticker-club-cookies";
 
-function Forum() {
+const Forum = () => {
   const [threads, setThreads] = useState<Thread[]>(seedThreads);
   const [open, setOpen] = useState<string | null>(null);
   const [cat, setCat] = useState("All");
@@ -133,7 +133,7 @@ function Forum() {
       ) : null}
     </div>
   );
-}
+};
 
 export default function Page() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Forum /></ClientOnly>;

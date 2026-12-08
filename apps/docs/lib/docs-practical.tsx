@@ -53,7 +53,7 @@ border = 3mm, bleed = 1mm
 
 Read more on [the YaYKit site](https://yaykit.dev).`;
 
-function SheetDemo() {
+const SheetDemo = () => {
   const [ship, setShip] = useState(true);
   return (
     <BottomSheet>
@@ -78,10 +78,10 @@ function SheetDemo() {
       </BottomSheetContent>
     </BottomSheet>
   );
-}
+};
 
-function TokenDemo() {
-  const [people, setPeople] = useState(["Ani", "Sam", "Lusine"]);
+const TokenDemo = () => {
+  const [people, setPeople] = useState(["Amy", "Sam", "Lucy"]);
   return (
     <div className="flex max-w-md flex-col gap-4 leading-loose">
       <p>
@@ -98,9 +98,9 @@ function TokenDemo() {
       </p>
     </div>
   );
-}
+};
 
-function DateTimeDemo() {
+const DateTimeDemo = () => {
   const [v, setV] = useState<Date | null>(new Date(2026, 11, 3, 14, 30));
   return (
     <div className="flex flex-col gap-3">
@@ -110,7 +110,7 @@ function DateTimeDemo() {
       <p className="text-sm text-fg-muted">Value: {v ? v.toLocaleString() : "not complete yet"}</p>
     </div>
   );
-}
+};
 
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000);
 
@@ -172,7 +172,7 @@ export const practicalDocs: Record<string, ComponentDoc> = {
         code: `<OverflowList max={2}>…</OverflowList>`,
         render: () => (
           <OverflowList max={2}>
-            {["Ani", "Sam", "Lusine", "Karen"].map((t) => (
+            {["Amy", "Sam", "Lucy", "Kenji"].map((t) => (
               <Token key={t} kind="mention">{t}</Token>
             ))}
           </OverflowList>
@@ -308,9 +308,9 @@ export const practicalDocs: Record<string, ComponentDoc> = {
   },
   token: {
     importLine: `import { Token } from "@yaykit/ui";`,
-    sections: [{ id: "kinds", title: "Mentions, tags and variables", code: `<Token kind="mention" onRemove={…}>Ani</Token>
+    sections: [{ id: "kinds", title: "Mentions, tags and variables", code: `<Token kind="mention" onRemove={…}>Amy</Token>
 <Token kind="variable">first_name</Token>`, render: () => <TokenDemo /> }],
-    a11y: ["The @, # and { } are decoration (hidden from screen readers); the name is read once.", "The remove button is named “Remove Ani”."],
+    a11y: ["The @, # and { } are decoration (hidden from screen readers); the name is read once.", "The remove button is named “Remove Amy”."],
     props: [
       { name: "kind", type: `"mention" | "tag" | "variable" | "plain"`, default: `"plain"`, description: "Look and prefix." },
       { name: "onRemove", type: "() => void", description: "Adds a remove button." },

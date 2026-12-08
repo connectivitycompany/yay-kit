@@ -3,10 +3,10 @@ import type { AppNotification, Comment, LeaderboardEntry, SocialAuthor } from "@
 
 export const forumName = "Sticker Club";
 
-const ani = { name: "Ani M.", initials: "AM", tone: "tomato" as const };
+const gor = { name: "Gor M.", initials: "GM", tone: "tomato" as const };
 const sam = { name: "Sam Lee", initials: "SL", tone: "sky" as const };
 const mia = { name: "Mia Chen", initials: "MC", tone: "berry" as const };
-const nare = { name: "Nare S.", initials: "NS", tone: "mint" as const };
+const nora = { name: "Nora S.", initials: "NS", tone: "mint" as const };
 const h = (n: number) => new Date(Date.now() - n * 3_600_000);
 
 export interface Thread {
@@ -25,12 +25,12 @@ export const categories = ["All", "Show & tell", "Printing", "Help", "Swaps"];
 
 export const threads: Thread[] = [
   {
-    id: "t1", title: "Vote: next month's club sticker", category: "Show & tell", author: nare, at: h(5), pinned: true,
+    id: "t1", title: "Vote: next month's club sticker", category: "Show & tell", author: nora, at: h(5), pinned: true,
     body: "Three designs made the shortlist. The winner gets printed and sent to every member. Voting closes Friday.",
     poll: { question: "Which one should we print?", options: [{ id: "fox", label: "🦊 Sleepy fox", votes: 48 }, { id: "toast", label: "🍞 Toast with a face", votes: 61 }, { id: "moon", label: "🌙 Moon cat", votes: 37 }] },
     comments: [
       { id: "c1", author: sam, at: h(4), text: "Toast with a face. Obviously.", likes: 14, replies: [{ id: "c2", author: mia, at: h(3), text: "The fox is way cuter, sorry Sam 😅", likes: 6 }] },
-      { id: "c3", author: ani, at: h(2), text: "Could we do a holo version of the winner?", likes: 9, replies: [{ id: "c4", author: nare, badge: "Mod", at: h(1), text: "If we get 150 votes, yes!" }] },
+      { id: "c3", author: gor, at: h(2), text: "Could we do a holo version of the winner?", likes: 9, replies: [{ id: "c4", author: nora, badge: "Mod", at: h(1), text: "If we get 150 votes, yes!" }] },
     ],
   },
   {
@@ -44,23 +44,23 @@ export const threads: Thread[] = [
     comments: [],
   },
   {
-    id: "t4", title: "My first die-cut run 🎉", category: "Show & tell", author: ani, at: h(52),
+    id: "t4", title: "My first die-cut run 🎉", category: "Show & tell", author: gor, at: h(52),
     body: "Took three tries to get the bleed right but they're finally here.",
     comments: [{ id: "c1", author: sam, at: h(50), text: "Clean cuts! What machine?", likes: 3 }],
   },
 ];
 
 export const leaders: LeaderboardEntry[] = [
-  { id: "nare", name: "Nare S.", initials: "NS", tone: "mint", score: 1840, change: 0 },
+  { id: "nora", name: "Nora S.", initials: "NS", tone: "mint", score: 1840, change: 0 },
   { id: "mia", name: "Mia Chen", initials: "MC", tone: "berry", score: 1610, change: 1 },
   { id: "sam", name: "Sam Lee", initials: "SL", tone: "sky", score: 1595, change: -1 },
-  { id: "karen", name: "Karen P.", initials: "KP", tone: "sunny", score: 990, change: 2 },
-  { id: "levon", name: "Levon A.", initials: "LA", tone: "sky", score: 760 },
-  { id: "you", name: "Ani M.", initials: "AM", tone: "tomato", score: 410, change: 3, me: true },
+  { id: "kenji", name: "Kenji P.", initials: "KP", tone: "sunny", score: 990, change: 2 },
+  { id: "leo", name: "Leo A.", initials: "LA", tone: "sky", score: 760 },
+  { id: "you", name: "Gor M.", initials: "GM", tone: "tomato", score: 410, change: 3, me: true },
 ];
 
 export const notifications: AppNotification[] = [
-  { id: "n1", icon: "💬", title: "Nare replied to you", body: "“If we get 150 votes, yes!”", at: h(1) },
+  { id: "n1", icon: "💬", title: "Nora replied to you", body: "“If we get 150 votes, yes!”", at: h(1) },
   { id: "n2", icon: "♥", title: "Sam liked your post", body: "My first die-cut run 🎉", at: h(6) },
   { id: "n3", icon: "🏅", title: "You moved up 3 places", body: "You're #6 this month.", at: h(26), read: true },
 ];

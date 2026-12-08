@@ -49,7 +49,7 @@ const LeafIcon = () => <Svg><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-
 const ListIcon = () => <Svg><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></Svg>;
 const GridIcon = () => <Svg><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></Svg>;
 
-function OtpDemo() {
+const OtpDemo = () => {
   const [code, setCode] = useState("");
   const [state, setState] = useState<"idle" | "ok">("idle");
   return (
@@ -72,9 +72,9 @@ function OtpDemo() {
       </Field>
     </div>
   );
-}
+};
 
-function SegmentedDemo() {
+const SegmentedDemo = () => {
   const [view, setView] = useState("grid");
   return (
     <div className="flex flex-col items-center gap-4">
@@ -91,9 +91,9 @@ function SegmentedDemo() {
       <p className="text-sm text-fg-muted">Showing stickers as a <strong className="text-fg">{view}</strong>.</p>
     </div>
   );
-}
+};
 
-function CheckboxCardsDemo() {
+const CheckboxCardsDemo = () => {
   const [extras, setExtras] = useState<Record<string, boolean>>({ gift: true });
   const items = [
     { id: "gift", title: "Gift wrap", description: "Kraft paper and a little ribbon.", meta: "+€2", icon: <GiftIcon /> },
@@ -114,7 +114,7 @@ function CheckboxCardsDemo() {
       ))}
     </div>
   );
-}
+};
 
 export const batch5Docs: Record<string, ComponentDoc> = {
   fieldset: {
@@ -503,9 +503,9 @@ export const batch5Docs: Record<string, ComponentDoc> = {
         code: `<Status tone="online" hideLabel>Online</Status>`,
         render: () => (
           <div className="flex items-center gap-3">
-            <Avatar><AvatarFallback tone="sky">AM</AvatarFallback></Avatar>
+            <Avatar><AvatarFallback tone="sky">GM</AvatarFallback></Avatar>
             <div className="flex flex-col">
-              <span className="font-display font-bold">Ani M.</span>
+              <span className="font-display font-bold">Gor M.</span>
               <Status tone="online" size="sm" pulse>Online now</Status>
             </div>
           </div>
@@ -561,7 +561,7 @@ export const batch5Docs: Record<string, ComponentDoc> = {
           <DataList orientation="vertical" className="w-full max-w-xs">
             <DataListItem>
               <DataListLabel>Designer</DataListLabel>
-              <DataListValue>Ani M.</DataListValue>
+              <DataListValue>Gor M.</DataListValue>
             </DataListItem>
             <DataListItem>
               <DataListLabel>Published</DataListLabel>

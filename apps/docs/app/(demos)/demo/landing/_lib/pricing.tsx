@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Badge, Button, Card, SegmentedControl } from "@yaykit/ui";
 import { plans } from "./content";
 
-export function Pricing() {
+export const Pricing = () => {
   const [period, setPeriod] = useState("monthly");
   const yearly = period === "yearly";
   const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -47,4 +47,4 @@ export function Pricing() {
       </ul>
     </div>
   );
-}
+};

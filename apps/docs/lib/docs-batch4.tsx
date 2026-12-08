@@ -42,7 +42,6 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- small icons for demos --------------------------------------------- */
 const I = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={d} />
@@ -55,9 +54,7 @@ const Star = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" /></svg>
 );
 
-/* ---- interactive demos -------------------------------------------------- */
-
-function FavouriteToggle() {
+const FavouriteToggle = () => {
   const [on, setOn] = useState(false);
   return (
     <div className="flex items-center gap-4">
@@ -67,9 +64,9 @@ function FavouriteToggle() {
       <span className="font-display text-sm font-bold text-fg-muted">aria-pressed = {String(on)}</span>
     </div>
   );
-}
+};
 
-function ZoomGroup() {
+const ZoomGroup = () => {
   const [zoom, setZoom] = useState(100);
   return (
     <ButtonGroup aria-label="Zoom">
@@ -80,9 +77,9 @@ function ZoomGroup() {
       <Button variant="paper" size="sm" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(400, z + 25))}>+</Button>
     </ButtonGroup>
   );
-}
+};
 
-function DismissibleTip() {
+const DismissibleTip = () => {
   const [open, setOpen] = useState(true);
   return open ? (
     <div className="relative flex max-w-sm items-start gap-3 rounded-[16px] border-2 border-dashed border-line bg-surface p-4 pe-14">
@@ -92,9 +89,9 @@ function DismissibleTip() {
   ) : (
     <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>Bring the tip back</Button>
   );
-}
+};
 
-function CollapsibleDemo() {
+const CollapsibleDemo = () => {
   const [open, setOpen] = useState(false);
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="w-full max-w-sm">
@@ -113,45 +110,43 @@ function CollapsibleDemo() {
       </CollapsibleContent>
     </Collapsible>
   );
-}
+};
 
-function DrawerDemo({ side }: { side: "right" | "left" | "bottom" | "top" }) {
-  return (
-    <Drawer>
-      <DrawerTrigger asChild>
-        <Button variant={side === "right" ? "solid" : "paper"} tilt={side === "left" ? "right" : "left"} className="capitalize">
-          {side}
-        </Button>
-      </DrawerTrigger>
-      <DrawerContent side={side}>
-        <DrawerHeader>
-          <DrawerTitle>Filter stickers</DrawerTitle>
-          <DrawerDescription>Pick what you want to see.</DrawerDescription>
-        </DrawerHeader>
-        <div className="flex flex-col gap-5">
-          <div className="flex items-center justify-between gap-4">
-            <Label htmlFor={`d-${side}-holo`}>Holographic only</Label>
-            <Switch id={`d-${side}-holo`} />
-          </div>
-          <div className="flex flex-col gap-3">
-            <Label>Max price</Label>
-            <Slider defaultValue={[30]} max={60} aria-label="Max price" />
-          </div>
+const DrawerDemo = ({ side }: { side: "right" | "left" | "bottom" | "top" }) => (
+  <Drawer>
+    <DrawerTrigger asChild>
+      <Button variant={side === "right" ? "solid" : "paper"} tilt={side === "left" ? "right" : "left"} className="capitalize">
+        {side}
+      </Button>
+    </DrawerTrigger>
+    <DrawerContent side={side}>
+      <DrawerHeader>
+        <DrawerTitle>Filter stickers</DrawerTitle>
+        <DrawerDescription>Pick what you want to see.</DrawerDescription>
+      </DrawerHeader>
+      <div className="flex flex-col gap-5">
+        <div className="flex items-center justify-between gap-4">
+          <Label htmlFor={`d-${side}-holo`}>Holographic only</Label>
+          <Switch id={`d-${side}-holo`} />
         </div>
-        <DrawerFooter>
-          <DrawerClose asChild>
-            <Button variant="paper">Cancel</Button>
-          </DrawerClose>
-          <DrawerClose asChild>
-            <Button onClick={() => toast.success("Filters applied")}>Apply</Button>
-          </DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
-  );
-}
+        <div className="flex flex-col gap-3">
+          <Label>Max price</Label>
+          <Slider defaultValue={[30]} max={60} aria-label="Max price" />
+        </div>
+      </div>
+      <DrawerFooter>
+        <DrawerClose asChild>
+          <Button variant="paper">Cancel</Button>
+        </DrawerClose>
+        <DrawerClose asChild>
+          <Button onClick={() => toast.success("Filters applied")}>Apply</Button>
+        </DrawerClose>
+      </DrawerFooter>
+    </DrawerContent>
+  </Drawer>
+);
 
-function QuantityDemo() {
+const QuantityDemo = () => {
   const [qty, setQty] = useState<number | null>(2);
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
@@ -161,9 +156,7 @@ function QuantityDemo() {
       <p className="text-sm text-fg-muted">Value: <span className="font-mono text-fg">{String(qty)}</span></p>
     </div>
   );
-}
-
-/* ---- docs ----------------------------------------------------------------- */
+};
 
 export const batch4Docs: Record<string, ComponentDoc> = {
   toggle: {
@@ -348,7 +341,7 @@ export const batch4Docs: Record<string, ComponentDoc> = {
         title: "Profile preview",
         description: "Hover (or focus) the link to peek at the profile.",
         code: `<HoverCard>
-  <HoverCardTrigger href="/u/ani">@ani</HoverCardTrigger>
+  <HoverCardTrigger href="/u/gor">@gor</HoverCardTrigger>
   <HoverCardContent>…</HoverCardContent>
 </HoverCard>`,
         render: () => (
@@ -356,12 +349,12 @@ export const batch4Docs: Record<string, ComponentDoc> = {
             Designed by{" "}
             <HoverCard openDelay={250}>
               <HoverCardTrigger href="#profile" className="rounded-[4px] font-display font-bold underline decoration-2 underline-offset-4 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus">
-                @ani
+                @gor
               </HoverCardTrigger>
               <HoverCardContent className="flex gap-4">
-                <Avatar size="lg"><AvatarFallback tone="mint">AM</AvatarFallback></Avatar>
+                <Avatar size="lg"><AvatarFallback tone="mint">GM</AvatarFallback></Avatar>
                 <div className="flex flex-col gap-1">
-                  <p className="font-display font-extrabold">Ani M.</p>
+                  <p className="font-display font-extrabold">Gor M.</p>
                   <p className="text-sm text-fg-muted">Draws cats, mostly smug ones. 42 sticker packs.</p>
                 </div>
               </HoverCardContent>

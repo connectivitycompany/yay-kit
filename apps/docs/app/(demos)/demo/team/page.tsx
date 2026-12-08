@@ -27,7 +27,7 @@ const dayLabel = (d: Date) => {
 };
 
 /** Turns "@sam" into a highlighted mention. */
-function Text({ text }: { text: string }) {
+const Text = ({ text }: { text: string }) => {
   const parts = text.split(/(@[\p{L}\p{N}_.-]+)/u);
   return (
     <>
@@ -40,11 +40,11 @@ function Text({ text }: { text: string }) {
       )}
     </>
   );
-}
+};
 
 const statusTone = { online: "online", away: "away", busy: "busy", offline: "offline" } as const;
 
-function Hive() {
+const Hive = () => {
   const [workspace, setWorkspace] = useState("lemon");
   const [channels, setChannels] = useState<Channel[]>(seedChannels);
   const [active, setActive] = useState("general");
@@ -246,7 +246,7 @@ function Hive() {
                       author={byId(m.author)}
                       at={m.at}
                       continued={continued}
-                      highlight={/@ani\b/i.test(m.text)}
+                      highlight={/@gor\b/i.test(m.text)}
                       reactions={m.reactions}
                       onReact={(e) => react(m.id, e)}
                       onOpenThread={() => setThreadOf(m.id)}
@@ -307,7 +307,7 @@ function Hive() {
       ) : null}
     </div>
   );
-}
+};
 
 export default function TeamPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Hive /></ClientOnly>;

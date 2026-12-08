@@ -46,12 +46,12 @@ const seedQs: Q[] = [
 const seedResponses: Record<string, Answer>[] = [
   { q1: "Mia", q2: 5, q3: "Holo", q4: ["Laptop", "Notebook"], q5: "More cat designs please!" },
   { q1: "Sam", q2: 4, q3: "Matte", q4: ["Water bottle"], q5: "" },
-  { q1: "Nare", q2: 5, q3: "Holo", q4: ["Laptop", "Phone"], q5: "Faster shipping to Gyumri." },
-  { q1: "Levon", q2: 3, q3: "Glossy", q4: ["Laptop"], q5: "The glossy ones scratch a bit." },
-  { q1: "Karen", q2: 4, q3: "Holo", q4: ["Notebook", "Phone"], q5: "" },
+  { q1: "Nora", q2: 5, q3: "Holo", q4: ["Laptop", "Phone"], q5: "Faster shipping to Gyumri." },
+  { q1: "Leo", q2: 3, q3: "Glossy", q4: ["Laptop"], q5: "The glossy ones scratch a bit." },
+  { q1: "Kenji", q2: 4, q3: "Holo", q4: ["Notebook", "Phone"], q5: "" },
 ];
 
-function Answering({ qs, onSubmit }: { qs: Q[]; onSubmit: (a: Record<string, Answer>) => void }) {
+const Answering = ({ qs, onSubmit }: { qs: Q[]; onSubmit: (a: Record<string, Answer>) => void }) => {
   const [a, setA] = useState<Record<string, Answer>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const set = (id: string, v: Answer) => setA((x) => ({ ...x, [id]: v }));
@@ -126,9 +126,9 @@ function Answering({ qs, onSubmit }: { qs: Q[]; onSubmit: (a: Record<string, Ans
       <Button type="submit" size="lg" className="self-start">Send answers</Button>
     </form>
   );
-}
+};
 
-function Formly() {
+const Formly = () => {
   const [title, setTitle] = useState("Sticker survey");
   const [qs, setQs] = useState<Q[]>(seedQs);
   const [sel, setSel] = useState("q3");
@@ -260,7 +260,7 @@ function Formly() {
       </Tabs>
     </main>
   );
-}
+};
 
 export default function FormsPage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Formly /></ClientOnly>;

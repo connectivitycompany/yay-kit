@@ -1,63 +1,108 @@
 "use client";
 
-import * as React from "react";
+import { useSyncExternalStore } from "react";
 import { ClipboardButton, cn } from "@yaykit/ui";
 
 const managers = [
-  { id: "pnpm", cmd: "pnpm add" },
-  { id: "npm", cmd: "npm install" },
-  { id: "yarn", cmd: "yarn add" },
-  { id: "bun", cmd: "bun add" },
+  { id: "pnpm", verb: "add" },
+  { id: "npm", verb: "install" },
+  { id: "yarn", verb: "add" },
+  { id: "bun", verb: "add" },
 ] as const;
+
 type Manager = (typeof managers)[number]["id"];
 
-const KEY = "yaykit-pm";
-const EVENT = "yaykit-pm-change";
+type InstallCommandProps = {
+  pkg?: string;
+  tone?: "surface" | "primary";
+  variant?: "card" | "inline";
+  className?: string;
+};
 
-// One shared choice: pick npm in the hero and the closing block follows, and it's remembered next visit.
-function subscribe(onChange: () => void) {
-  window.addEventListener(EVENT, onChange);
+const STORAGE_KEY = "yaykit-pm";
+const CHANGE_EVENT = "yaykit-pm-change";
+const DEFAULT_MANAGER: Manager = "pnpm";
+
+const isManager = (value: unknown): value is Manager => managers.some(({ id }) => id === value);
+
+const subscribe = (onChange: () => void) => {
+  window.addEventListener(CHANGE_EVENT, onChange);
   window.addEventListener("storage", onChange);
   return () => {
-    window.removeEventListener(EVENT, onChange);
+    window.removeEventListener(CHANGE_EVENT, onChange);
     window.removeEventListener("storage", onChange);
   };
-}
-function read(): Manager {
-  try {
-    const v = localStorage.getItem(KEY);
-    return managers.some((m) => m.id === v) ? (v as Manager) : "pnpm";
-  } catch {
-    return "pnpm";
-  }
-}
-function choose(id: Manager) {
-  try {
-    localStorage.setItem(KEY, id);
-  } catch {
-    /* private mode: still switches for this page */
-  }
-  window.dispatchEvent(new Event(EVENT));
-}
+};
 
-/**
- * The install line with a package-manager switch (pnpm, npm, yarn, bun) and a copy button.
- * A small terminal card; it has a fixed width, so switching managers never moves anything around it.
- */
-export function InstallCommand({ pkg = "@yaykit/ui", tone = "surface", className }: { pkg?: string; tone?: "surface" | "primary"; className?: string }) {
-  const current = React.useSyncExternalStore(subscribe, read, () => "pnpm" as Manager);
-  const command = `${managers.find((m) => m.id === current)!.cmd} ${pkg}`;
+const readManager = (): Manager => {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return isManager(stored) ? stored : DEFAULT_MANAGER;
+  } catch {
+    return DEFAULT_MANAGER;
+  }
+};
+
+const chooseManager = (id: Manager) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, id);
+  } catch {}
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+};
+
+const useManager = () => useSyncExternalStore(subscribe, readManager, () => DEFAULT_MANAGER);
+
+const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus";
+
+export const InstallCommand = ({ pkg = "@yaykit/ui", tone = "surface", variant = "card", className }: InstallCommandProps) => {
+  const current = useManager();
+  const { verb } = managers.find(({ id }) => id === current) ?? managers[0];
+  const command = `${current} ${verb} ${pkg}`;
+
+  if (variant === "inline") {
+    const next = managers[(managers.findIndex(({ id }) => id === current) + 1) % managers.length]?.id ?? DEFAULT_MANAGER;
+    return (
+      <div
+        className={cn(
+          "flex min-h-12 w-full items-center gap-2 rounded-[16px] border-2 border-line bg-surface ps-3.5 pe-1.5 font-mono text-[12px] sm:w-[32rem] sm:text-sm",
+          className,
+        )}
+      >
+        <span aria-hidden="true" className="select-none text-fg-muted max-sm:hidden">
+          $
+        </span>
+        <p className="m-0 flex min-w-0 flex-1 items-baseline gap-[1ch] overflow-x-auto whitespace-nowrap py-3">
+          <button
+            type="button"
+            onClick={() => chooseManager(next)}
+            aria-label={`Package manager: ${current}. Switch to ${next}`}
+            className={cn("rounded-[6px] font-semibold text-primary underline decoration-dotted underline-offset-4 hover:decoration-solid", focusRing)}
+          >
+            {current}
+          </button>
+          <code aria-live="polite">
+            {verb} {pkg}
+          </code>
+        </p>
+        <ClipboardButton value={command} size="sm" aria-label={`Copy the install command: ${command}`} className="shrink-0">
+          <span className="max-sm:sr-only">Copy</span>
+        </ClipboardButton>
+      </div>
+    );
+  }
+
   const onPrimary = tone === "primary";
 
   return (
     <div
       className={cn(
         "flex w-[min(100%,21rem)] flex-col overflow-hidden rounded-[18px] border-2 text-start",
-        onPrimary ? "border-on-primary/25 bg-[color-mix(in_oklab,var(--yay-color-fg)_88%,var(--yay-color-primary))] text-canvas" : "border-line bg-surface shadow-sticker",
+        onPrimary
+          ? "border-on-primary/25 bg-[color-mix(in_oklab,var(--yay-color-fg)_88%,var(--yay-color-primary))] text-canvas"
+          : "border-line bg-surface shadow-sticker",
         className,
       )}
     >
-      {/* top bar: package managers, then copy */}
       <div
         className={cn(
           "flex items-center justify-between gap-1.5 border-b-2 border-dashed px-1 py-1.5 sm:gap-2 sm:px-1.5",
@@ -65,17 +110,17 @@ export function InstallCommand({ pkg = "@yaykit/ui", tone = "surface", className
         )}
       >
         <div role="group" aria-label="Package manager" className="flex gap-0.5">
-          {managers.map((m) => {
-            const active = m.id === current;
+          {managers.map(({ id }) => {
+            const active = id === current;
             return (
               <button
-                key={m.id}
+                key={id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => choose(m.id)}
+                onClick={() => chooseManager(id)}
                 className={cn(
-                  "rounded-[10px] px-1.5 py-1 font-mono text-xs sm:px-2.5 font-semibold outline-none transition-colors",
-                  "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
+                  "rounded-[10px] px-1.5 py-1 font-mono text-xs font-semibold transition-colors sm:px-2.5",
+                  focusRing,
                   onPrimary
                     ? active
                       ? "bg-canvas text-fg"
@@ -85,15 +130,14 @@ export function InstallCommand({ pkg = "@yaykit/ui", tone = "surface", className
                       : "text-fg-muted hover:bg-fg/5 hover:text-fg",
                 )}
               >
-                {m.id}
+                {id}
               </button>
             );
           })}
         </div>
         <ClipboardButton value={command} size="sm" aria-label={`Copy the install command: ${command}`} className="shrink-0" />
       </div>
-      {/* the command; the box is a fixed width, so switching managers never moves anything */}
-      <p className="m-0 flex items-baseline gap-2 whitespace-nowrap px-4 py-3.5 font-mono text-[13px] sm:text-sm">
+      <p className="m-0 flex items-baseline gap-2 overflow-x-auto whitespace-nowrap px-4 py-3.5 font-mono text-[13px] sm:text-sm">
         <span aria-hidden="true" className={cn("select-none", onPrimary ? "text-canvas/45" : "text-fg-muted")}>
           $
         </span>
@@ -101,4 +145,4 @@ export function InstallCommand({ pkg = "@yaykit/ui", tone = "surface", className
       </p>
     </div>
   );
-}
+};

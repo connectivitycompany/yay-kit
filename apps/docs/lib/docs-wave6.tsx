@@ -5,14 +5,14 @@ import { ApprovalCard, ClientOnly, GanttChart, MentionComposer, MessageRow, Skel
 import type { ComponentDoc } from "./doc-types";
 
 const people: Person[] = [
-  { id: "ani", name: "Ani Martirosyan", initials: "AM", tone: "tomato", handle: "ani" },
+  { id: "gor", name: "Gor Meshinyan", initials: "GM", tone: "tomato", handle: "gor" },
   { id: "sam", name: "Sam Lee", initials: "SL", tone: "sky", handle: "sam" },
   { id: "mia", name: "Mia Chen", initials: "MC", tone: "berry", handle: "mia" },
   { id: "bot", name: "Deploy Bot", initials: "DB", tone: "mint", handle: "deploy", bot: true },
 ];
 const at = (h: number, m: number) => new Date(2026, 10, 29, h, m);
 
-function RowsDemo() {
+const RowsDemo = () => {
   const [r, setR] = useState([{ emoji: "🎉", label: "party", count: 5 }, { emoji: "🍋", label: "lemon", count: 3, reacted: true }]);
   return (
     <div role="log" aria-label="#general" className="w-full rounded-card border-2 border-line bg-surface py-2">
@@ -23,9 +23,9 @@ function RowsDemo() {
       <MessageRow author={people[3]!} at={at(9, 40)} locale="en-US">✅ Deployed to production (2m 14s).</MessageRow>
     </div>
   );
-}
+};
 
-function ComposerDemo() {
+const ComposerDemo = () => {
   const [v, setV] = useState("");
   const [sent, setSent] = useState<string[]>([]);
   return (
@@ -34,9 +34,9 @@ function ComposerDemo() {
       <MentionComposer value={v} onValueChange={setV} onSubmit={(t) => { setSent((x) => [...x, t]); setV(""); }} people={people} label="Message #general" placeholder="Type @ to mention someone" />
     </div>
   );
-}
+};
 
-function ApprovalDemo() {
+const ApprovalDemo = () => {
   const [s, setS] = useState<ApprovalStatus>("pending");
   return (
     <div className="flex w-full max-w-md flex-col gap-2">
@@ -44,7 +44,7 @@ function ApprovalDemo() {
         agent="Scout"
         action="Send calendar invites to 6 people"
         description="Adds “Team offsite” on Mar 12–13 to everyone's calendar."
-        details={<pre className="m-0 whitespace-pre-wrap">{"To: ani@, sam@, mia@, levon@, nare@, karen@\nWhen: Mar 12, 10:00 – Mar 13, 15:00"}</pre>}
+        details={<pre className="m-0 whitespace-pre-wrap">{"To: gor@, sam@, mia@, leo@, nora@, kenji@\nWhen: Mar 12, 10:00 – Mar 13, 15:00"}</pre>}
         status={s}
         onApprove={() => setS("approved")}
         onDeny={() => setS("denied")}
@@ -52,7 +52,7 @@ function ApprovalDemo() {
       {s !== "pending" ? <button type="button" className="self-start text-sm underline" onClick={() => setS("pending")}>Ask again</button> : null}
     </div>
   );
-}
+};
 
 const d = (n: number) => new Date(2026, 11, n);
 
@@ -121,7 +121,7 @@ export const wave6Docs: Record<string, ComponentDoc> = {
         align: "start",
       },
     ],
-    a11y: ["Each task reads in words: “Write homepage copy: Dec 3 to Dec 9, 60% done, Ani Martirosyan”.", "With onTaskClick each bar is a button; task names stay pinned while the days scroll.", "Opens with today in view; a legend names the colour groups."],
+    a11y: ["Each task reads in words: “Write homepage copy: Dec 3 to Dec 9, 60% done, Gor Meshinyan”.", "With onTaskClick each bar is a button; task names stay pinned while the days scroll.", "Opens with today in view; a legend names the colour groups."],
     props: [
       { name: "tasks", type: "{ id; title; start; end; progress?; group?; assignee? }[]", description: "The bars." },
       { name: "from / days", type: "Date / number", description: "The window shown (defaults fit the tasks)." },

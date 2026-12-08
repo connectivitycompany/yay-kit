@@ -41,7 +41,7 @@ const phaseCopy: Record<Phase, { text: string; tone: string }> = {
   stopped: { text: "Stopped", tone: "bg-sunken text-fg" },
 };
 
-function Scout() {
+const Scout = () => {
   const [chat, setChat] = useState<ChatItem[]>([]);
   const [steps, setSteps] = useState<(TraceStep & { note?: string })[]>([]);
   const [tools, setTools] = useState<Tool[]>([]);
@@ -233,7 +233,7 @@ function Scout() {
       </Tabs>
     </main>
   );
-}
+};
 
 export default function AgentPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Scout /></ClientOnly>;

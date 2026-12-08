@@ -17,7 +17,7 @@ const FILTERS = [
 const unpaid = (i: Invoice) => ["sent", "viewed", "overdue", "failed"].includes(i.status);
 const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
-function List() {
+const List = () => {
   const [list, setList] = useState<Invoice[]>(() => loadInvoices());
   const [filter, setFilter] = useState("all");
   useEffect(() => saveInvoices(list), [list]);
@@ -89,7 +89,7 @@ function List() {
       <Button variant="ghost" size="sm" className="self-start" onClick={() => { localStorage.removeItem("paperclip-invoices"); setList(loadInvoices()); }}>Reset demo data</Button>
     </>
   );
-}
+};
 
 export default function InvoicesPage() {
   return <ClientOnly fallback={<Skeleton className="h-[480px] w-full rounded-card" />}><List /></ClientOnly>;

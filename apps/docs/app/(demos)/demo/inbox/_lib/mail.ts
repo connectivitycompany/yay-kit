@@ -14,11 +14,11 @@ export interface Thread {
   summary: string;
 }
 
-export const me: Person = { name: "Ani Martirosyan", email: "ani@lemon.studio", initials: "AM", tone: "tomato" };
+export const me: Person = { name: "Gor Meshinyan", email: "gor@lemon.studio", initials: "GM", tone: "tomato" };
 const sam: Person = { name: "Sam Lee", email: "sam@lemon.studio", initials: "SL", tone: "sky" };
 const mia: Person = { name: "Mia Chen", email: "mia@printhouse.am", initials: "MC", tone: "berry" };
 const bank: Person = { name: "Lemon Bank", email: "no-reply@lemonbank.am", initials: "LB", tone: "mint" };
-const nare: Person = { name: "Nare Sargsyan", email: "nare@studio.am", initials: "NS", tone: "sunny" };
+const nora: Person = { name: "Nora Stone", email: "nora@studio.am", initials: "NS", tone: "sunny" };
 const cafe: Person = { name: "Café Lavash", email: "orders@cafelavash.am", initials: "CL", tone: "sunny" };
 
 export const labels = [
@@ -34,7 +34,7 @@ export const seed: Thread[] = [
     id: "t1", subject: "Proof for the winter holo pack", folder: "inbox", labels: ["print"], unread: true, starred: true,
     summary: "Mia sent the final proof for 12 holo stickers. She needs your OK by Thursday noon to print 500 of each; the fox has a small colour shift she wants you to check.",
     messages: [
-      { from: mia, to: me.email, at: ago(26), body: "Hi Ani,\n\nAttached is the first proof for the winter holo pack. Twelve designs, 500 of each.\n\nMia" },
+      { from: mia, to: me.email, at: ago(26), body: "Hi Gor,\n\nAttached is the first proof for the winter holo pack. Twelve designs, 500 of each.\n\nMia" },
       { from: me, to: mia.email, at: ago(24), body: "Looks lovely! Can the fox be a touch warmer?" },
       { from: mia, to: me.email, at: ago(2), body: "Done — new proof attached. The fox is warmer now; the holo layer shifts the orange slightly, so check it on your screen.\n\nIf you're happy, reply OK by Thursday noon and we'll print on Friday.\n\nThanks!\nMia" },
     ],
@@ -53,9 +53,9 @@ export const seed: Thread[] = [
   },
   {
     id: "t4", subject: "Weekend studio plans 🎨", folder: "inbox", labels: [], unread: false, starred: false,
-    summary: "Nare suggests a sketching session on Saturday at 11 at the studio and asks if you can bring the light table.",
+    summary: "Nora suggests a sketching session on Saturday at 11 at the studio and asks if you can bring the light table.",
     messages: [
-      { from: nare, to: me.email, at: ago(50), body: "Sketch session Saturday at 11? Bring the light table if you can 🙂" },
+      { from: nora, to: me.email, at: ago(50), body: "Sketch session Saturday at 11? Bring the light table if you can 🙂" },
       { from: sam, to: me.email, at: ago(48), body: "I'm in! I'll bring coffee." },
     ],
   },

@@ -8,7 +8,6 @@ export function generateStaticParams() {
   return SIZES.map((s) => ({ size: `${s}.png` }));
 }
 
-/** PNG app icons for the web manifest (/icons/192.png, /icons/512.png). */
 export async function GET(_req: Request, { params }: { params: Promise<{ size: string }> }) {
   const px = Number.parseInt((await params).size, 10);
   return new ImageResponse(

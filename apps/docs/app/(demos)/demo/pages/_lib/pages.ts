@@ -14,10 +14,10 @@ export interface Page {
 }
 
 const b = (id: string, type: Block["type"], text = "", checked?: boolean): Block => ({ id, type, text, checked });
-const ani = { name: "Ani M.", initials: "AM", tone: "tomato" as const };
+const gor = { name: "Gor M.", initials: "GM", tone: "tomato" as const };
 const sam = { name: "Sam Lee", initials: "SL", tone: "sky" as const };
 
-export function seed(): Page[] {
+export const seed = (): Page[] => {
   const now = Date.now();
   const t = (h: number) => new Date(now - h * 3_600_000).toISOString();
   return [
@@ -34,7 +34,7 @@ export function seed(): Page[] {
     },
     {
       id: "launch", parent: "home", icon: "🚀", title: "Launch plan", edited: t(1),
-      comments: [{ id: "c1", author: sam, at: new Date(now - 40 * 60_000), text: "Can we move the email to Thursday evening?", likes: 1, replies: [{ id: "c2", author: ani, at: new Date(now - 20 * 60_000), text: "Yes — updated the checklist." }] }],
+      comments: [{ id: "c1", author: sam, at: new Date(now - 40 * 60_000), text: "Can we move the email to Thursday evening?", likes: 1, replies: [{ id: "c2", author: gor, at: new Date(now - 20 * 60_000), text: "Yes — updated the checklist." }] }],
       blocks: [
         b("l1", "p", "We launch the new website and the winter holo pack on Friday at 10:00."),
         b("l2", "h2", "Checklist"),
@@ -76,4 +76,4 @@ export function seed(): Page[] {
       ],
     },
   ];
-}
+};

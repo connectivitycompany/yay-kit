@@ -25,7 +25,7 @@ export function ContextMenuTrigger({ className, ...props }: React.ComponentProps
   return (
     <MenuPrimitive.Trigger
       data-slot="context-menu-trigger"
-      className={cn("data-[state=open]:outline-3 data-[state=open]:outline-dashed data-[state=open]:outline-offset-4 data-[state=open]:outline-line", className)}
+      className={cn("select-none [-webkit-touch-callout:none] data-[state=open]:outline-3 data-[state=open]:outline-dashed data-[state=open]:outline-offset-4 data-[state=open]:outline-line", className)}
       {...props}
     />
   );
@@ -138,7 +138,7 @@ export function ContextMenuSubTrigger({
   return (
     <MenuPrimitive.SubTrigger
       data-slot="context-menu-sub-trigger"
-      className={cn(menuItem, "data-[state=open]:bg-sunken", inset && "ps-9", className)}
+      className={cn(menuItem, "data-[state=open]:bg-accent data-[state=open]:text-on-accent", inset && "ps-9", className)}
       {...props}
     >
       {children}

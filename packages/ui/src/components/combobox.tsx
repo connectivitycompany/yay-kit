@@ -99,7 +99,7 @@ export function Combobox({
   function step(delta: number) {
     if (enabledIndexes.length === 0) return;
     const pos = enabledIndexes.indexOf(active);
-    const next = enabledIndexes[(pos + delta + enabledIndexes.length) % enabledIndexes.length]!;
+    const next = pos < 0 ? enabledIndexes[delta > 0 ? 0 : enabledIndexes.length - 1]! : enabledIndexes[(pos + delta + enabledIndexes.length) % enabledIndexes.length]!;
     setActive(next);
     inputRef.current?.ownerDocument.getElementById(optionId(next))?.scrollIntoView?.({ block: "nearest" });
   }
@@ -261,6 +261,7 @@ export function Combobox({
                   data-disabled={o.disabled ? "" : undefined}
                   onMouseDown={(e) => e.preventDefault()}
                   onPointerMove={() => !o.disabled && setActive(i)}
+                  onPointerLeave={() => setActive((a) => (a === i ? -1 : a))}
                   onClick={() => choose(o)}
                   className={cn(menuItem, "cursor-pointer pe-9")}
                 >

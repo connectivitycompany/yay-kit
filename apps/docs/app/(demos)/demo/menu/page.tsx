@@ -22,13 +22,11 @@ import { allItems, categories, type MenuItem } from "./_lib/menu";
 
 const tagLabel = { vegan: "🌱 Vegan", spicy: "🌶 Spicy", new: "New", "gluten-free": "Gluten-free" } as const;
 
-function ItemArt({ item, big }: { item: MenuItem; big?: boolean }) {
-  return (
-    <span aria-hidden="true" className={`grid shrink-0 place-items-center bg-gradient-to-br ${item.tint} ${big ? "h-44 w-full text-7xl" : "size-20 rounded-[calc(16px*var(--yay-radius-scale,1))] text-4xl"}`}>
-      {item.emoji}
-    </span>
-  );
-}
+const ItemArt = ({ item, big }: { item: MenuItem; big?: boolean }) => (
+  <span aria-hidden="true" className={`grid shrink-0 place-items-center bg-gradient-to-br ${item.tint} ${big ? "h-44 w-full text-7xl" : "size-20 rounded-[calc(16px*var(--yay-radius-scale,1))] text-4xl"}`}>
+    {item.emoji}
+  </span>
+);
 
 export default function Menu() {
   const cart = useCart();

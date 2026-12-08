@@ -11,7 +11,7 @@ export default function TestimonialQuoteBlock() {
       </blockquote>
       <figcaption className="flex items-center gap-3">
         <Avatar size="lg"><AvatarFallback tone="tomato">MK</AvatarFallback></Avatar>
-        <span className="text-start"><span className="block font-display text-lg font-extrabold">Mariam K.</span><span className="text-fg-muted">Owner, Paper Cat Café</span></span>
+        <span className="text-start"><span className="block font-display text-lg font-extrabold">Maria K.</span><span className="text-fg-muted">Owner, Paper Cat Café</span></span>
       </figcaption>
     </figure>
   );

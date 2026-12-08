@@ -41,11 +41,11 @@ export const sites: SitePack[] = [
       { id: "kids", name: "Kids' cut", minutes: 20, price: "$12", description: "Under 12s, with a lollipop.", emoji: "🧒" },
     ],
     team: [
-      { name: "Arman", role: "Owner, barber", initials: "AR" },
-      { name: "Lilit", role: "Barber", initials: "LI" },
+      { name: "Adam", role: "Owner, barber", initials: "AD" },
+      { name: "Lily", role: "Barber", initials: "LI" },
     ],
     reviews: [
-      { quote: "Best fade in the city, and they're always on time.", who: "Davit, regular", stars: 5 },
+      { quote: "Best fade in the city, and they're always on time.", who: "David, regular", stars: 5 },
       { quote: "Booked at 11pm for the next morning. So easy.", who: "Sam", stars: 5 },
     ],
     faqs: [
@@ -74,12 +74,12 @@ export const sites: SitePack[] = [
     ],
     team: [
       { name: "Dr. Mia Chen", role: "Dermatologist", initials: "MC" },
-      { name: "Nare S.", role: "Skin therapist", initials: "NS" },
-      { name: "Ani M.", role: "Front desk", initials: "AM" },
+      { name: "Nora S.", role: "Skin therapist", initials: "NS" },
+      { name: "Gor M.", role: "Front desk", initials: "GM" },
     ],
     reviews: [
-      { quote: "They explained everything and didn't upsell me once.", who: "Karen P.", stars: 5 },
-      { quote: "My skin hasn't been this calm in years.", who: "Lusine H.", stars: 5 },
+      { quote: "They explained everything and didn't upsell me once.", who: "Kenji P.", stars: 5 },
+      { quote: "My skin hasn't been this calm in years.", who: "Lucy H.", stars: 5 },
     ],
     faqs: [
       { q: "Is the first chat really free?", a: "Yes. 15 minutes, no card needed." },
@@ -93,7 +93,7 @@ export const sites: SitePack[] = [
   },
   {
     slug: "law",
-    name: "Kowal & Hakobyan",
+    name: "Kowal & Hale",
     kind: "Law office",
     tagline: "Clear legal advice, in plain words.",
     intro: "Family, property and small-business law. We tell you what it will cost before we start.",
@@ -106,7 +106,7 @@ export const sites: SitePack[] = [
     ],
     team: [
       { name: "Ellery Kowal", role: "Partner, property law", initials: "EK" },
-      { name: "Lusine Hakobyan", role: "Partner, family law", initials: "LH" },
+      { name: "Lucy Hale", role: "Partner, family law", initials: "LH" },
     ],
     reviews: [
       { quote: "They gave me a fixed price up front. No surprises.", who: "Small business owner", stars: 5 },

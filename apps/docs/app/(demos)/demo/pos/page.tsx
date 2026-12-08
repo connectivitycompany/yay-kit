@@ -7,7 +7,7 @@ import { TAX, products, readOrders, writeOrders, type Product } from "./_lib/sto
 interface Line { key: string; product: Product; qty: number; mods: string[] }
 const money = (n: number) => new Intl.NumberFormat(undefined, { style: "currency", currency: "EUR" }).format(n);
 
-function Till() {
+const Till = () => {
   const [cat, setCat] = useState("Coffee");
   const [lines, setLines] = useState<Line[]>([]);
   const [type, setType] = useState<"Dine in" | "Takeaway">("Dine in");
@@ -133,7 +133,7 @@ function Till() {
           ) : pay === "cash" ? (
             <div className="flex flex-col gap-3">
               <label className="text-sm font-semibold" htmlFor="tendered">Cash received</label>
-              <input id="tendered" autoFocus inputMode="decimal" value={tendered} onChange={(e) => setTendered(e.target.value.replace(/[^\d.,]/g, ""))} className="h-12 rounded-[12px] border-2 border-line bg-canvas px-3 text-2xl font-bold tabular-nums" />
+              <input id="tendered" inputMode="decimal" value={tendered} onChange={(e) => setTendered(e.target.value.replace(/[^\d.,]/g, ""))} className="h-12 rounded-[12px] border-2 border-line bg-canvas px-3 text-2xl font-bold tabular-nums" />
               <div className="flex flex-wrap gap-2">{[Math.ceil(total), 10, 20, 50].filter((v, i, a) => v >= total && a.indexOf(v) === i).map((v) => <Button key={v} size="sm" variant="paper" onClick={() => setTendered(String(v))}>{money(v)}</Button>)}</div>
               <p className="m-0 text-lg" aria-live="polite">Change: <strong className="tabular-nums">{money(Math.max(0, (parseFloat(tendered.replace(",", ".")) || 0) - total))}</strong></p>
               <Button size="lg" disabled={(parseFloat(tendered.replace(",", ".")) || 0) < total} onClick={() => send("cash")}>Take cash</Button>
@@ -145,7 +145,7 @@ function Till() {
       </Dialog>
     </div>
   );
-}
+};
 
 export default function PosPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Till /></ClientOnly>;

@@ -113,7 +113,7 @@ export const playgrounds: Record<string, PlaygroundSpec> = {
   token: {
     controls: [
       { name: "kind", type: "select", options: ["mention", "tag", "variable", "plain"], default: "mention" },
-      { name: "children", type: "text", default: "Ani" },
+      { name: "children", type: "text", default: "Amy" },
       { name: "removable", type: "toggle", default: false },
     ],
     render: (v) => <p className="text-lg">Shared with <Token kind={s(v, "kind") as "mention"} onRemove={b(v, "removable") ? () => {} : undefined}>{s(v, "children")}</Token> today.</p>,

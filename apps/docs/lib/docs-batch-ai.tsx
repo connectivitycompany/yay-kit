@@ -7,7 +7,7 @@ import type { ComponentDoc } from "./doc-types";
 const before = "We would like to let you know that we are really excited to commence a new breakfast menu.";
 const after = "Heads up: we're excited to start a new breakfast menu! 🙂";
 
-function SuggestionDemo() {
+const SuggestionDemo = () => {
   const [state, setState] = useState<"open" | "accepted" | "rejected">("open");
   if (state !== "open")
     return (
@@ -17,9 +17,9 @@ function SuggestionDemo() {
       </div>
     );
   return <InlineSuggestion className="w-full max-w-xl" label="Friendlier" original={before} suggestion={after} onAccept={() => setState("accepted")} onReject={() => setState("rejected")} onRetry={() => {}} />;
-}
+};
 
-function PanelsDemo() {
+const PanelsDemo = () => {
   const [best, setBest] = useState<string | null>(null);
   const [v, setV] = useState<Record<string, "up" | "down" | null>>({});
   return (
@@ -28,7 +28,7 @@ function PanelsDemo() {
       <ResponsePanel model="Deep L" settings="temp 0.7" text="“Made slow. Ready fast.” It contrasts care with convenience, which suits busy office workers." locale="en-US" stats={{ firstTokenMs: 1400, totalMs: 2600, tokensIn: 42, tokensOut: 21, cost: 0.00063 }} verdict={v.d ?? null} onVerdict={(x) => setV({ ...v, d: x })} best={best === "d"} onBest={() => setBest("d")} />
     </div>
   );
-}
+};
 
 export const aiToolsDocs: Record<string, ComponentDoc> = {
   "inline-suggestion": {

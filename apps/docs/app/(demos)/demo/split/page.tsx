@@ -21,7 +21,7 @@ import { KEY, currency, groupName, people, seed, type Expense } from "./_lib/gro
 
 const EMOJI = [["🍽️", "Food"], ["🚕", "Transport"], ["🏠", "Stay"], ["🎟️", "Fun"], ["🛒", "Shopping"], ["💸", "Other"]] as const;
 
-function AddExpense({ onAdd }: { onAdd: (e: Expense) => void }) {
+const AddExpense = ({ onAdd }: { onAdd: (e: Expense) => void }) => {
   const [open, setOpen] = useState(false);
   const [what, setWhat] = useState("");
   const [amount, setAmount] = useState<number | null>(null);
@@ -79,9 +79,9 @@ function AddExpense({ onAdd }: { onAdd: (e: Expense) => void }) {
       </BottomSheetContent>
     </BottomSheet>
   );
-}
+};
 
-function FairShare() {
+const FairShare = () => {
   const [expenses, setExpenses] = useState<Expense[]>(seed);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
@@ -143,7 +143,7 @@ function FairShare() {
       </section>
     </main>
   );
-}
+};
 
 export default function Page() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><FairShare /></ClientOnly>;

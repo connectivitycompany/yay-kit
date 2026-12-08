@@ -6,7 +6,7 @@ import { KEY, MOODS, PROMPTS, iso, seed, streak, type Entry } from "./_lib/store
 
 const MOOD_EMOJI = ["😣", "😕", "😐", "🙂", "😄"];
 
-function Journal() {
+const Journal = () => {
   const today = iso(new Date());
   const [entries, setEntries] = useState<Entry[]>(seed);
   const [loaded, setLoaded] = useState(false);
@@ -144,7 +144,7 @@ function Journal() {
       </section>
     </main>
   );
-}
+};
 
 export default function Page() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-2xl rounded-card" />}><Journal /></ClientOnly>;

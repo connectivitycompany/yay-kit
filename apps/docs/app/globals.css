@@ -4,14 +4,13 @@
 @import "@yaykit/tokens/colors.css";
 @import "@yaykit/ui/styles.css";
 
-/* scan the component package so its classes are generated */
+/* generate the classes used by @yaykit/ui */
 @source "../../../packages/ui/src";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
   html {
-    /* the docs site reads a little bigger than the kit's default */
     --yay-type-scale: 1.125;
     background-color: var(--yay-color-canvas);
     color: var(--yay-color-fg);
@@ -24,14 +23,14 @@
     min-height: 100dvh;
     font-size: calc(1rem * var(--yay-type-scale, 1));
     background-color: var(--yay-color-canvas);
-    /* cutting-mat grid: the surface stickers get peeled on */
+    /* cutting-mat grid */
     background-image:
       linear-gradient(to right, rgb(var(--yay-shadow-ink) / 0.045) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(var(--yay-shadow-ink) / 0.045) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
-  /* the calm style keeps the page plain: no cutting-mat grid, no paper grain */
+  /* calm style: plain page */
   [data-style="calm"] body,
   [data-style="calm"][data-theme="dark"] body {
     background-image: none;
@@ -68,7 +67,7 @@
   }
 }
 
-/* staggered "slap the sticker on" entrance */
+/* sticker entrance */
 @keyframes yay-slap {
   0% {
     opacity: 0;
@@ -97,8 +96,7 @@
   }
 }
 
-/* Home hero entrance. The headline is still and readable from the first frame (calm, and good LCP);
-   only "yay." gets slapped on like a sticker, and the lines under it fade up softly, one after another. */
+/* home hero */
 @keyframes home-rise {
   from { opacity: 0; translate: 0 6px; }
 }
@@ -106,20 +104,61 @@
   animation: home-rise 480ms var(--yay-ease-settle) both;
   animation-delay: calc(120ms + var(--i, 0) * 60ms);
 }
-@keyframes home-slap {
-  0% { scale: 1.22; rotate: -7deg; }
-  55% { scale: 0.96; rotate: 2deg; }
-  100% { scale: 1; rotate: 0deg; }
+.hero-word {
+  display: inline-flex;
+  padding: 0 0.12em;
+  border-radius: 0.16em;
+  background: color-mix(in oklab, var(--yay-color-primary) 13%, transparent);
+  color: var(--yay-color-primary);
+  white-space: nowrap;
 }
-.home-slap {
-  transform-origin: 30% 70%;
-  animation: home-slap 560ms var(--yay-ease-pop, cubic-bezier(.34,1.56,.64,1)) 160ms both;
+.hero-word-stack {
+  display: inline-grid;
 }
-@media (prefers-reduced-motion: reduce) {
-  .home-rise, .home-slap { animation: none; }
+.hero-word-stack > * {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.06em;
+  opacity: 0;
+}
+.hero-word-stack > :first-child {
+  opacity: 1;
+}
+.hero-word-stack > ::before {
+  content: attr(data-word);
+}
+.hero-caret {
+  width: 0.055em;
+  height: 0.82em;
+  border-radius: 1px;
+  background: currentColor;
+}
+@keyframes hero-word {
+  0%, 19% { opacity: 1; translate: 0 0; }
+  22% { opacity: 0; translate: 0 -0.2em; }
+  22.01%, 97.5% { opacity: 0; translate: 0 0.2em; }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes hero-caret {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word-stack > * {
+    animation: hero-word 10s var(--yay-ease-settle) infinite;
+  }
+  .hero-word-stack > :nth-child(2) { animation-delay: -7.5s; }
+  .hero-word-stack > :nth-child(3) { animation-delay: -5s; }
+  .hero-word-stack > :nth-child(4) { animation-delay: -2.5s; }
+  .hero-caret {
+    animation: hero-caret 1.1s steps(1) infinite;
+  }
 }
 
-/* home closing card: the little stars breathe, each on its own beat */
+@media (prefers-reduced-motion: reduce) {
+  .home-rise { animation: none; }
+}
+
 @keyframes home-twinkle {
   50% { scale: 0.78; opacity: 0.7; }
 }
@@ -131,20 +170,19 @@
   .home-twinkle { animation: none; }
 }
 
-/* Home sticker sheet: below the two-column width, only the first four demos show until "Show more" (components/sheet-grid.tsx). */
+/* home demos: first four until "Show more" below 64rem */
 @media (width < 64rem) {
   .home-sheet:not([data-open]) > :nth-child(n + 5) {
     display: none;
   }
 }
 
-/* Pages with the pinned header: jump links and keyboard focus stop below it, never underneath. */
+/* keep anchors clear of the sticky header */
 html:has([data-sticky-header]) {
   scroll-padding-top: 4.5rem;
 }
 
-/* Docs sidebar: room on both sides for focus rings and the tilted current-page pill;
-   a quiet scrollbar that only shows while you're over it (space reserved, so nothing shifts). */
+/* docs sidebar */
 .sidebar-scroll {
   scrollbar-color: transparent transparent;
   scrollbar-gutter: stable;
@@ -154,7 +192,7 @@ html:has([data-sticky-header]) {
   scrollbar-color: var(--yay-scrollbar-thumb) transparent;
 }
 
-/* While the theme, palette or style switches, nothing fades on its own timer (see lib/switch-look.ts). */
+/* pause transitions while the look switches (lib/switch-look.ts) */
 .yay-switching,
 .yay-switching *,
 .yay-switching *::before,

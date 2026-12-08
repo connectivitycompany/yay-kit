@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { isTouchDevice } from "../lib/input-modality";
 
 /* ==========================================================================
    Whiteboard — sticky notes, shapes, text, arrows and a pen on an endless board
@@ -412,7 +413,7 @@ export function Whiteboard({ items, onItemsChange, label, cursors = [], colors =
               >
                 {isEdit ? (
                   <textarea
-                    autoFocus
+                    autoFocus={!isTouchDevice()}
                     aria-label={`${kindName[s.kind]} text`}
                     defaultValue={s.text}
                     onPointerDown={(e) => e.stopPropagation()}

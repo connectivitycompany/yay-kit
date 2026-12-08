@@ -2,7 +2,7 @@
 
 import { Button, Field, Input, Textarea, toast } from "@yaykit/ui";
 
-export function ContactForm() {
+export const ContactForm = () => {
   return (
     <form
       className="flex flex-col gap-4"
@@ -23,4 +23,4 @@ export function ContactForm() {
       <Button type="submit" size="lg" className="self-start">Send it</Button>
     </form>
   );
-}
+};

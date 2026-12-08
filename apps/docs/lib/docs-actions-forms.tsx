@@ -30,7 +30,7 @@ const Plus = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
 );
 
-function SwitchControlled() {
+const SwitchControlled = () => {
   const [on, setOn] = useState(true);
   return (
     <div className="flex items-center gap-4">
@@ -39,9 +39,9 @@ function SwitchControlled() {
       <span className="w-8 font-display font-bold text-fg-muted">{on ? "On" : "Off"}</span>
     </div>
   );
-}
+};
 
-function CheckboxParent() {
+const CheckboxParent = () => {
   const [items, setItems] = useState({ stickers: true, posters: false, pins: false });
   const values = Object.values(items);
   const all = values.every(Boolean);
@@ -66,7 +66,7 @@ function CheckboxParent() {
       </div>
     </div>
   );
-}
+};
 
 export const actionsFormsDocs: Record<string, ComponentDoc> = {
   button: {

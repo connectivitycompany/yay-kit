@@ -77,11 +77,9 @@ const docs = {
   ...top12Docs,
 };
 
-export function hasDocs(slug: string) {
-  return slug in docs;
-}
+export const hasDocs = (slug: string) => slug in docs;
 
-export function ComponentDocs({ slug }: { slug: string }) {
+export const ComponentDocs = ({ slug }: { slug: string }) => {
   const doc = docs[slug];
   if (!doc) return null;
 
@@ -166,4 +164,4 @@ export function ComponentDocs({ slug }: { slug: string }) {
     </nav>
     </div>
   );
-}
+};

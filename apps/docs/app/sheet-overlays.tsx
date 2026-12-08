@@ -45,15 +45,13 @@ import {
   toast,
 } from "@yaykit/ui";
 
-/** Showcase for Tabs, Select, Popover, Dropdown Menu and Toast. */
-export function SheetOverlays() {
+export const SheetOverlays = () => {
   const [showGrid, setShowGrid] = useState(true);
   const [showGrain, setShowGrain] = useState(false);
   const [size, setSize] = useState("md");
 
   return (
     <>
-      {/* ── tabs ──────────────────────────────────────── */}
       <Card className="gap-6">
         <CardHeader>
           <div className="flex items-center gap-3">
@@ -90,7 +88,6 @@ export function SheetOverlays() {
         </CardContent>
       </Card>
 
-      {/* ── select ────────────────────────────────────── */}
       <Card tilt="right" className="gap-6">
         <CardHeader>
           <CardTitle>Select</CardTitle>
@@ -142,7 +139,6 @@ export function SheetOverlays() {
         </CardContent>
       </Card>
 
-      {/* ── popover + dropdown ────────────────────────── */}
       <Card tilt="left" className="gap-6">
         <CardHeader>
           <CardTitle>Popover &amp; Dropdown Menu</CardTitle>
@@ -226,7 +222,6 @@ export function SheetOverlays() {
         </CardContent>
       </Card>
 
-      {/* ── toast ─────────────────────────────────────── */}
       <Card className="gap-6">
         <CardHeader>
           <div className="flex items-center gap-3">
@@ -271,4 +266,4 @@ export function SheetOverlays() {
       </Card>
     </>
   );
-}
+};

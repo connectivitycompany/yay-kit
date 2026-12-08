@@ -11,7 +11,7 @@ const KEY = "yay-backpill-hidden";
  * scroll down (so it never sits on a template's own bottom bar), and can be
  * closed for the visit.
  */
-export function BackPill() {
+export const BackPill = () => {
   const [show, setShow] = useState(false);
   const [tucked, setTucked] = useState(false);
   const lastY = useRef(0);
@@ -61,4 +61,4 @@ export function BackPill() {
       </button>
     </nav>
   );
-}
+};

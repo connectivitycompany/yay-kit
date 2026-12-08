@@ -18,19 +18,14 @@ import {
 import type { CatalogEntry } from "@/lib/catalog";
 import { Glyph } from "./glyph";
 
-/* Static stand-ins for overlay components (they can't sit open inside a card). */
-
-function MiniSticker({ className = "", children }: { className?: string; children?: React.ReactNode }) {
-  return (
-    <div className={`rounded-[12px] border-[3px] border-edge bg-surface shadow-sticker ${className}`}>
-      {children}
-    </div>
-  );
-}
+const MiniSticker = ({ className = "", children }: { className?: string; children?: React.ReactNode }) => (
+  <div className={`rounded-[12px] border-[3px] border-edge bg-surface shadow-sticker ${className}`}>
+    {children}
+  </div>
+);
 
 const ink = (w: string, tone = "bg-fg/80") => <span className={`block h-1.5 rounded-pill ${tone} ${w}`} />;
 
-/* little coloured blocks for the layout diagrams */
 const blk = (c: string, cls = "size-6") => <span className={`rounded-[6px] border-2 border-edge shadow-sticker ${c} ${cls}`} />;
 const frame = (children: React.ReactNode, cls = "") => (
   <div className={`rounded-[10px] border-2 border-dashed border-fg-muted/40 p-2 ${cls}`}>{children}</div>
@@ -400,7 +395,7 @@ const previews: Record<string, React.ReactNode> = {
   ),
   "hover-card": (
     <div className="flex flex-col items-center gap-1.5">
-      <span className="font-display text-sm font-bold underline decoration-2 underline-offset-2">@ani</span>
+      <span className="font-display text-sm font-bold underline decoration-2 underline-offset-2">@amy</span>
       <MiniSticker className="flex w-32 items-center gap-2 p-2">
         <span className="size-6 shrink-0 rounded-full border-2 border-edge bg-success" />
         <span className="flex flex-col gap-1">{ink("w-12")}{ink("w-16", "bg-fg-muted/50")}</span>
@@ -1175,7 +1170,7 @@ const previews: Record<string, React.ReactNode> = {
     </div>
   ),
   token: (
-    <p className="w-40 text-[12px] leading-relaxed">Hi <span className="rounded-[6px] border-2 border-edge/80 bg-sky/70 px-1 font-semibold">@Ani</span>, your order <span className="rounded-[6px] border-2 border-edge/80 bg-accent/60 px-1 font-mono text-[10px] font-semibold">{"{id}"}</span> shipped</p>
+    <p className="w-40 text-[12px] leading-relaxed">Hi <span className="rounded-[6px] border-2 border-edge/80 bg-sky/70 px-1 font-semibold">@Amy</span>, your order <span className="rounded-[6px] border-2 border-edge/80 bg-accent/60 px-1 font-mono text-[10px] font-semibold">{"{id}"}</span> shipped</p>
   ),
   "overflow-list": (
     <div className="flex items-center gap-1">
@@ -1303,7 +1298,7 @@ const previews: Record<string, React.ReactNode> = {
   ),
   leaderboard: (
     <div className="flex w-32 flex-col gap-1 text-[7px] font-semibold">
-      {[["🥇", "Nare", 1840], ["🥈", "Mia", 1610], ["🥉", "Sam", 1595]].map(([m, n, s]) => <span key={String(n)} className="flex items-center gap-1 rounded-[4px] border border-line px-1 py-0.5"><span>{m}</span>{n}<span className="ms-auto font-extrabold">{s}</span></span>)}
+      {[["🥇", "Nora", 1840], ["🥈", "Mia", 1610], ["🥉", "Sam", 1595]].map(([m, n, s]) => <span key={String(n)} className="flex items-center gap-1 rounded-[4px] border border-line px-1 py-0.5"><span>{m}</span>{n}<span className="ms-auto font-extrabold">{s}</span></span>)}
     </div>
   ),
   "cookie-consent": (
@@ -1344,8 +1339,8 @@ const previews: Record<string, React.ReactNode> = {
   ),
   "expense-split": (
     <div className="flex w-32 flex-col gap-1 text-[7px] font-semibold">
-      {[["Ani", "+€60", "text-success"], ["Sam", "−€15", "text-danger"], ["Mia", "−€45", "text-danger"]].map(([n, v, c]) => <span key={n} className="flex items-center gap-1 rounded-[4px] border border-line px-1 py-0.5"><span className="size-2.5 rounded-full bg-chart-2" />{n}<span className={`ms-auto ${c}`}>{v}</span></span>)}
-      <span className="rounded-[4px] bg-sunken px-1 py-0.5">Mia pays Ani €45</span>
+      {[["Amy", "+€60", "text-success"], ["Sam", "−€15", "text-danger"], ["Mia", "−€45", "text-danger"]].map(([n, v, c]) => <span key={n} className="flex items-center gap-1 rounded-[4px] border border-line px-1 py-0.5"><span className="size-2.5 rounded-full bg-chart-2" />{n}<span className={`ms-auto ${c}`}>{v}</span></span>)}
+      <span className="rounded-[4px] bg-sunken px-1 py-0.5">Mia pays Amy €45</span>
     </div>
   ),
   "lesson-list": (
@@ -1363,8 +1358,8 @@ const previews: Record<string, React.ReactNode> = {
   ),
   "contact-card": (
     <div className="flex w-32 flex-col gap-1 rounded-[6px] border-2 border-line bg-surface p-1.5 text-[7px]">
-      <span className="flex items-center gap-1"><span className="grid size-5 place-items-center rounded-full bg-success text-[6px] font-bold text-on-success">NS</span><span className="font-bold">Nare S.</span></span>
-      <span>📞 +374 99 123 456</span><span>✉️ nare@example.com</span>
+      <span className="flex items-center gap-1"><span className="grid size-5 place-items-center rounded-full bg-success text-[6px] font-bold text-on-success">NS</span><span className="font-bold">Nora S.</span></span>
+      <span>📞 +374 99 123 456</span><span>✉️ nora@example.com</span>
       <span className="rounded-pill bg-primary py-0.5 text-center text-on-primary">＋ Save contact</span>
     </div>
   ),
@@ -1748,12 +1743,9 @@ const previews: Record<string, React.ReactNode> = {
   ),
 };
 
-export function hasLivePreview(slug: string) {
-  return slug in previews;
-}
+export const hasLivePreview = (slug: string) => slug in previews;
 
-/** The picture area of an album slot. */
-export function Thumb({ entry }: { entry: CatalogEntry }) {
+export const Thumb = ({ entry }: { entry: CatalogEntry }) => {
   const preview = entry.status === "ready" ? previews[entry.slug] : undefined;
 
   if (preview) {
@@ -1773,4 +1765,4 @@ export function Thumb({ entry }: { entry: CatalogEntry }) {
       <Glyph name={entry.glyph} className="h-14 w-20" />
     </div>
   );
-}
+};

@@ -18,7 +18,7 @@ import {
 } from "@yaykit/ui";
 import { company, incidents, maintenance, services } from "./_lib/data";
 
-function StatusPage() {
+const StatusPage = () => {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const today = services.map((s) => s.days.at(-1)!);
@@ -80,7 +80,7 @@ function StatusPage() {
       <p className="m-0 text-center text-xs text-fg-muted">Demo data. {company} is a made-up company.</p>
     </main>
   );
-}
+};
 
 export default function Page() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-10 h-[80dvh] max-w-3xl rounded-card" />}><StatusPage /></ClientOnly>;

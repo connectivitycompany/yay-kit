@@ -183,11 +183,14 @@ describe("Command", () => {
     const user = userEvent.setup();
     renderCommand();
     const input = screen.getByRole("combobox", { name: "Commands" });
-    const active = () => document.getElementById(input.getAttribute("aria-activedescendant")!)?.textContent;
-    expect(active()).toBe("New pack");
+    const active = () => document.getElementById(input.getAttribute("aria-activedescendant") ?? "")?.textContent;
+    // nothing is highlighted until you type or use the arrows
+    expect(input).not.toHaveAttribute("aria-activedescendant");
     await user.click(input);
     await user.keyboard("{ArrowUp}");
     expect(active()).toBe("Dark mode");
+    await user.keyboard("{ArrowDown}");
+    expect(active()).toBe("New pack");
     await user.type(input, "zzz");
     expect(screen.getByRole("status")).toHaveTextContent("Nothing found.");
   });

@@ -6,7 +6,7 @@ import { sampleCalendars, sampleEvents } from "./calendar-sample";
 import type { ComponentDoc } from "./doc-types";
 
 /** Calendars are built in the browser so "today" is the reader's today. */
-export function EditableCalendar({ view = "week", views }: { view?: CalendarView; views?: CalendarView[] }) {
+export const EditableCalendar = ({ view = "week", views }: { view?: CalendarView; views?: CalendarView[] }) => {
   const [events, setEvents] = useState<CalendarEvent[]>(() => sampleEvents());
   return (
     <EventCalendar
@@ -19,7 +19,7 @@ export function EditableCalendar({ view = "week", views }: { view?: CalendarView
       views={views}
     />
   );
-}
+};
 
 const loading = <Skeleton className="h-[560px] w-full rounded-card" />;
 

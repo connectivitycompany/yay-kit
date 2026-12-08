@@ -1,11 +1,10 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-/** Pins its child to the top of the page and draws a crisp line under it once the page has scrolled. */
-export function StickyBar({ children }: { children: React.ReactNode }) {
-  const [scrolled, setScrolled] = React.useState(false);
-  React.useEffect(() => {
+export const StickyBar = ({ children }: { children: ReactNode }) => {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
     const update = () => setScrolled(window.scrollY > 4);
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -20,4 +19,4 @@ export function StickyBar({ children }: { children: React.ReactNode }) {
       {children}
     </div>
   );
-}
+};

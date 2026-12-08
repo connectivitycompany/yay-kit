@@ -37,9 +37,9 @@ export const categories: Category[] = ["Animals", "Nature", "Food", "Space"];
 export const findProduct = (id: string) => products.find((p) => p.id === id);
 
 /** A simple generated product picture; `variant` shifts the pattern for gallery shots. */
-export function artFor(p: Product, variant = 0) {
+export const artFor = (p: Product, variant = 0) => {
   const [bg, fg] = p.colors;
   const dots = Array.from({ length: 10 }, (_, i) => `<circle cx="${(i * 89 + variant * 40) % 600}" cy="${(i * 61 + variant * 25) % 600}" r="${20 + (i % 3) * 14}" fill="${fg}" opacity=".14"/>`).join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="${bg}"/>${dots}<g transform="rotate(${variant * 8 - 6} 300 300)"><rect x="150" y="150" width="300" height="300" rx="70" fill="#fff"/><text x="300" y="320" font-size="170" text-anchor="middle" dominant-baseline="middle">${p.emoji}</text></g></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
+};

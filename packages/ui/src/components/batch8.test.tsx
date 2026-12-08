@@ -189,14 +189,14 @@ describe("Marquee", () => {
     const user = userEvent.setup();
     render(
       <Marquee label="Featured designers">
-        <span>Ani</span>
+        <span>Amy</span>
         <span>Leo</span>
       </Marquee>,
     );
     expect(screen.getByRole("region", { name: "Featured designers" })).toBeInTheDocument();
     // only one visible copy is exposed to assistive tech
-    expect(screen.getAllByText("Ani")).toHaveLength(2);
-    expect(screen.getByText("Ani", { selector: "[aria-hidden] span" })).toBeInTheDocument();
+    expect(screen.getAllByText("Amy")).toHaveLength(2);
+    expect(screen.getByText("Amy", { selector: "[aria-hidden] span" })).toBeInTheDocument();
     const btn = screen.getByRole("button", { name: "Pause scrolling" });
     await user.click(btn);
     expect(screen.getByRole("button", { name: "Play scrolling" })).toHaveAttribute("aria-pressed", "true");
@@ -210,7 +210,7 @@ describe("Typography", () => {
         <Heading level={1} size="md">Small h1</Heading>
         <Text tone="muted">Body copy</Text>
         <Link href="https://example.com" external>Docs</Link>
-        <Blockquote author="Ani" source="Sticker Weekly">Stick it everywhere.</Blockquote>
+        <Blockquote author="Amy" source="Sticker Weekly">Stick it everywhere.</Blockquote>
         <p>Run <Code>pnpm dev</Code></p>
         <List marker="check">
           <ListItem>Waterproof</ListItem>

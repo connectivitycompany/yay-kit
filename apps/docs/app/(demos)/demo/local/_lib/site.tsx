@@ -20,7 +20,7 @@ import { sites, type SitePack } from "./sites";
 const DAYS: [number, string][] = [[1, "Monday"], [2, "Tuesday"], [3, "Wednesday"], [4, "Thursday"], [5, "Friday"], [6, "Saturday"], [0, "Sunday"]];
 
 /** One small-business site. Every section comes from the SitePack. */
-export function Site({ site }: { site: SitePack }) {
+export const Site = ({ site }: { site: SitePack }) => {
   return (
     <div data-palette={site.palette} className="min-h-dvh bg-canvas text-fg">
       <header className="sticky top-0 z-30 border-b-2 border-dashed border-line bg-canvas/90 backdrop-blur">
@@ -171,4 +171,4 @@ export function Site({ site }: { site: SitePack }) {
       </footer>
     </div>
   );
-}
+};

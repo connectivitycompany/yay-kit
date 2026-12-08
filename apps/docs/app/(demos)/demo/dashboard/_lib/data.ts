@@ -4,7 +4,7 @@ export type OrderStatus = "New" | "Printing" | "Shipped" | "Refunded";
 export type Order = { id: string; customer: string; email: string; pack: string; qty: number; total: number; status: OrderStatus; date: string };
 
 const customers = [
-  ["Ana Petrosyan", "ana@example.com"],
+  ["Ana Perez", "ana@example.com"],
   ["Ben Okafor", "ben@example.com"],
   ["Cleo Martin", "cleo@example.com"],
   ["Dev Rao", "dev@example.com"],

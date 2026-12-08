@@ -12,7 +12,7 @@ const t = (id: string, title: string, artist: string, duration: number, cover: s
 export const playlists: Playlist[] = [
   {
     id: "morning", name: "Morning Coffee", by: "Nestle Radio", kind: "playlist", blurb: "Soft, warm songs for the first cup.", cover: ["#f4c7a1", "#e8a87c", "☕"],
-    tracks: [t("m1", "Golden Hour", "Sona & the Hills", 201, "a"), t("m2", "Apricot Trees", "Levon Band", 187, "h"), t("m3", "Slow Steam", "Mariam K.", 244, "g"), t("m4", "Window Seat", "The Quiet Club", 176, "f"), t("m5", "Cherry Street", "Ani Vardanyan", 212, "e", true), t("m6", "Sunday Ararat", "Narek", 265, "d")],
+    tracks: [t("m1", "Golden Hour", "Sofia & the Hills", 201, "a"), t("m2", "Apricot Trees", "Leo Band", 187, "h"), t("m3", "Slow Steam", "Maria K.", 244, "g"), t("m4", "Window Seat", "The Quiet Club", 176, "f"), t("m5", "Cherry Street", "Amy Vance", 212, "e", true), t("m6", "Sunday Ararat", "Nick", 265, "d")],
   },
   {
     id: "focus", name: "Deep Focus", by: "Nestle Radio", kind: "playlist", blurb: "No words, just a steady pulse.", cover: ["#a9cde0", "#7fb0c9", "🎧"],
@@ -20,6 +20,6 @@ export const playlists: Playlist[] = [
   },
   {
     id: "pod", name: "Small Business, Big Ideas", by: "Lemon Studio", kind: "podcast", blurb: "Short chats with people who run cafés, shops and studios.", cover: ["#f2dc8c", "#e3c35a", "🎙️"],
-    tracks: [t("p1", "Ep 42 · Pricing without panic", "with Sam Lee", 2460, "d"), t("p2", "Ep 41 · The till that saved us", "with Gayane", 1980, "g"), t("p3", "Ep 40 · Hiring your first barista", "with Levon", 2730, "a"), t("p4", "Ep 39 · Stickers as marketing", "with Ani", 1620, "e")],
+    tracks: [t("p1", "Ep 42 · Pricing without panic", "with Sam Lee", 2460, "d"), t("p2", "Ep 41 · The till that saved us", "with Grace", 1980, "g"), t("p3", "Ep 40 · Hiring your first barista", "with Leo", 2730, "a"), t("p4", "Ep 39 · Stickers as marketing", "with Amy", 1620, "e")],
   },
 ];

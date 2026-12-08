@@ -23,17 +23,15 @@ import {
 import { chatSeed, meetingTitle, participants, script } from "./_lib/call";
 
 /** A stand-in for a video feed — swap for a <video> from your WebRTC SDK. */
-function FakeFeed({ colors }: { colors: [string, string] }) {
-  return (
-    <div className="grid place-items-center" style={{ background: `radial-gradient(circle at 50% 35%, ${colors[1]}, ${colors[0]})` }}>
-      <span aria-hidden="true" className="text-[clamp(2.5rem,8vw,5rem)] opacity-90">🙂</span>
-    </div>
-  );
-}
+const FakeFeed = ({ colors }: { colors: [string, string] }) => (
+  <div className="grid place-items-center" style={{ background: `radial-gradient(circle at 50% 35%, ${colors[1]}, ${colors[0]})` }}>
+    <span aria-hidden="true" className="text-[clamp(2.5rem,8vw,5rem)] opacity-90">🙂</span>
+  </div>
+);
 
 const byId = (id: string) => participants.find((p) => p.id === id)!;
 
-function Meet() {
+const Meet = () => {
   const [state, setState] = useState<Partial<Record<CallControl, boolean>>>({ mic: true, camera: true, captions: true });
   const [line, setLine] = useState(0);
   const [seconds, setSeconds] = useState(0);
@@ -75,7 +73,7 @@ function Meet() {
   const speaking = script[line]!.who;
   const time = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   const people = participants.map((p) =>
-    p.id === "me" ? { ...p, muted: !state.mic, camera: !!state.camera, hand: !!state.hand } : { ...p, hand: p.id === "nare" },
+    p.id === "me" ? { ...p, muted: !state.mic, camera: !!state.camera, hand: !!state.hand } : { ...p, hand: p.id === "nora" },
   );
   const tile = (p: (typeof people)[number], className?: string) => (
     <VideoTile
@@ -160,7 +158,7 @@ function Meet() {
         <main className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
           {state.screen ? (
             <div className="flex min-h-0 flex-1 flex-col gap-3 lg:flex-row">
-              <VideoTile name="Ani Martirosyan" initials="AM" label="Your screen" className="min-h-0 flex-1 lg:aspect-auto">
+              <VideoTile name="Gor Meshinyan" initials="GM" label="Your screen" className="min-h-0 flex-1 lg:aspect-auto">
                 <div className="flex flex-col gap-3 bg-surface p-6 text-fg">
                   <span className="font-display text-2xl font-extrabold">Launch banner — v3</span>
                   <span className="h-24 rounded-[14px] bg-gradient-to-r from-primary to-accent" />
@@ -197,7 +195,7 @@ function Meet() {
       ) : null}
     </div>
   );
-}
+};
 
 export default function MeetPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Meet /></ClientOnly>;

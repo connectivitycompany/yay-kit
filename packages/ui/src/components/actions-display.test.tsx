@@ -81,13 +81,13 @@ describe("display components", () => {
         </Card>
         <AvatarGroup>
           <Avatar>
-            <AvatarFallback>AM</AvatarFallback>
+            <AvatarFallback>GM</AvatarFallback>
           </Avatar>
         </AvatarGroup>
       </div>,
     );
     expect(screen.getByRole("heading", { name: "Summer pack", level: 3 })).toBeInTheDocument();
-    expect(screen.getByText("AM")).toBeInTheDocument();
+    expect(screen.getByText("GM")).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
 });

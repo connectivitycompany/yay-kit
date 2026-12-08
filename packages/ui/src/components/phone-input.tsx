@@ -2,7 +2,10 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { CheckIcon } from "../lib/icons";
 import { useFieldControl } from "./field";
+import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "./command";
+import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { useLocale } from "./i18n";
 
 /**
@@ -12,6 +15,9 @@ import { useLocale } from "./i18n";
  *
  * Country names come from the reader's language (Intl.DisplayNames), and the
  * starting country from their locale unless you pass `defaultCountry`.
+ *
+ * The picker is a searchable list by default; pass `native` for the
+ * browser's own select.
  */
 
 // ISO code + calling code
@@ -67,6 +73,19 @@ export function formatNational(digits: string, dial: string) {
   return groups.join(" ");
 }
 
+const pickerClass =
+  "flex shrink-0 items-center gap-1.5 border-e-2 border-dashed border-line bg-sunken/60 ps-3 pe-2 font-display text-sm font-bold transition-colors";
+
+const PickerFace = ({ country }: { country: PhoneCountry }) => (
+  <>
+    <span aria-hidden="true" className="text-lg leading-none">{country.flag}</span>
+    <span aria-hidden="true" className="tabular-nums">+{country.dial}</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5 text-fg-muted" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  </>
+);
+
 export interface PhoneInputProps extends Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type"> {
   /** E.164, e.g. "+37491234567". */
   value?: string;
@@ -75,6 +94,10 @@ export interface PhoneInputProps extends Omit<React.ComponentProps<"input">, "va
   defaultCountry?: string;
   locale?: string;
   countryLabel?: string;
+  /** Use the browser's own select for the country instead of the searchable list. */
+  native?: boolean;
+  searchPlaceholder?: string;
+  emptyText?: React.ReactNode;
 }
 
 export function PhoneInput({
@@ -84,6 +107,9 @@ export function PhoneInput({
   defaultCountry,
   locale: localeProp,
   countryLabel = "Country calling code",
+  native = false,
+  searchPlaceholder = "Search countries…",
+  emptyText = "No countries found",
   className,
   name,
   ...props
@@ -151,6 +177,23 @@ export function PhoneInput({
     onValueChange?.(digits ? `+${c.dial}${digits}` : "", { country: code, national: digits });
   }
 
+  const [open, setOpen] = React.useState(false);
+  const listRef = React.useRef<HTMLDivElement>(null);
+  // show the chosen country in the middle of the list when it opens
+  React.useEffect(() => {
+    if (!open) return;
+    const id = requestAnimationFrame(() =>
+      listRef.current?.querySelector("[data-current]")?.scrollIntoView?.({ block: "center" }),
+    );
+    return () => cancelAnimationFrame(id);
+  }, [open]);
+
+  function pick(code: string) {
+    setCountry(code);
+    setOpen(false);
+    emit(code, national);
+  }
+
   return (
     <div
       data-slot="phone-input"
@@ -162,30 +205,57 @@ export function PhoneInput({
         className,
       )}
     >
-      <span className="relative flex shrink-0 items-center gap-1.5 border-e-2 border-dashed border-line bg-sunken/60 ps-3 pe-2 font-display text-sm font-bold">
-        <span aria-hidden="true" className="text-lg leading-none">{current.flag}</span>
-        <span aria-hidden="true" className="tabular-nums">+{current.dial}</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5 text-fg-muted" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-        <select
-          aria-label={countryLabel}
-          value={current.code}
-          disabled={control.disabled}
-          onChange={(e) => {
-            setCountry(e.target.value);
-            emit(e.target.value, national);
-            inputRef.current?.focus();
-          }}
-          className="absolute inset-0 cursor-pointer opacity-0"
-        >
-          {countries.map((c) => (
-            <option key={c.code} value={c.code}>
-              {c.flag} {c.name} (+{c.dial})
-            </option>
-          ))}
-        </select>
-      </span>
+      {native ? (
+        <span className={cn(pickerClass, "relative")}>
+          <PickerFace country={current} />
+          <select
+            aria-label={countryLabel}
+            value={current.code}
+            disabled={control.disabled}
+            onChange={(e) => pick(e.target.value)}
+            className="absolute inset-0 cursor-pointer opacity-0"
+          >
+            {countries.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.flag} {c.name} (+{c.dial})
+              </option>
+            ))}
+          </select>
+        </span>
+      ) : (
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger
+            type="button"
+            aria-label={`${countryLabel}: ${current.name} +${current.dial}`}
+            disabled={control.disabled}
+            className={cn(pickerClass, "cursor-pointer outline-none hover:bg-sunken disabled:cursor-not-allowed")}
+          >
+            <PickerFace country={current} />
+          </PopoverTrigger>
+          <PopoverContent align="start" arrow={false} className="flex max-h-(--radix-popover-content-available-height) w-76 flex-col p-0">
+            <Command label={countryLabel} className="min-h-0 flex-1 rounded-[inherit] border-0 bg-transparent shadow-none">
+              <CommandInput placeholder={searchPlaceholder} aria-label={searchPlaceholder} />
+              <CommandList ref={listRef} className="max-h-72 min-h-0">
+                <CommandEmpty>{emptyText}</CommandEmpty>
+                {countries.map((c) => (
+                  <CommandItem
+                    key={c.code}
+                    value={c.name}
+                    keywords={[c.code, `+${c.dial}`]}
+                    data-current={c.code === current.code ? "" : undefined}
+                    onSelect={() => pick(c.code)}
+                  >
+                    <span aria-hidden="true" className="text-lg leading-none">{c.flag}</span>
+                    <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                    <span className="tabular-nums opacity-70">+{c.dial}</span>
+                    <CheckIcon aria-hidden="true" className={cn("size-4 shrink-0", c.code !== current.code && "invisible")} />
+                  </CommandItem>
+                ))}
+              </CommandList>
+            </Command>
+          </PopoverContent>
+        </Popover>
+      )}
       <input
         ref={inputRef}
         type="tel"

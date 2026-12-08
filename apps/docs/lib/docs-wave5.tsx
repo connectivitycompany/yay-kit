@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Card, ContactCard, ExpenseSplit, LessonList, Quiz, ReviewSummary, WeatherCard, type LessonModule, type SplitExpense } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-function ReviewsDemo() {
+const ReviewsDemo = () => {
   const [stars, setStars] = useState<number | null>(null);
   return (
     <Card className="w-full max-w-xl gap-3 p-5">
@@ -12,17 +12,17 @@ function ReviewsDemo() {
       <p className="m-0 text-sm text-fg-muted" role="status">{stars ? `Showing ${stars}-star reviews` : "Showing all reviews"}</p>
     </Card>
   );
-}
+};
 
 const people = [
-  { id: "ani", name: "Ani", initials: "A", tone: "tomato" as const },
+  { id: "amy", name: "Amy", initials: "A", tone: "tomato" as const },
   { id: "sam", name: "Sam", initials: "S", tone: "sky" as const },
   { id: "mia", name: "Mia", initials: "M", tone: "berry" as const },
 ];
 
-function SplitDemo() {
+const SplitDemo = () => {
   const [ex, setEx] = useState<SplitExpense[]>([
-    { id: "1", what: "Guesthouse", amount: 180, paidBy: "ani" },
+    { id: "1", what: "Guesthouse", amount: 180, paidBy: "amy" },
     { id: "2", what: "Dinner", amount: 66, paidBy: "mia" },
     { id: "3", what: "Taxi", amount: 24, paidBy: "sam", split: ["sam", "mia"] },
   ]);
@@ -31,17 +31,17 @@ function SplitDemo() {
       <ExpenseSplit locale="en-US" currency="EUR" people={people} expenses={ex} onSettle={(s) => setEx((x) => [...x, { id: `p${x.length}`, what: "Payback", amount: s.amount, paidBy: s.from, split: [s.to], kind: "payment" }])} />
     </Card>
   );
-}
+};
 
 const modulesBase: LessonModule[] = [
   { id: "m1", title: "Getting started", lessons: [{ id: "a", title: "Welcome", minutes: 3, state: "done", kind: "video" }, { id: "b", title: "Tools you'll need", minutes: 6, state: "done", kind: "reading" }] },
   { id: "m2", title: "Your first sticker", lessons: [{ id: "c", title: "Big simple shapes", minutes: 9, state: "current", kind: "video" }, { id: "d", title: "The white edge", minutes: 7, state: "locked", kind: "video" }, { id: "e", title: "Quick check", minutes: 2, state: "locked", kind: "quiz" }] },
 ];
 
-function LessonsDemo() {
+const LessonsDemo = () => {
   const [v, setV] = useState("c");
   return <Card className="w-full max-w-sm p-5"><LessonList title="Sticker design" modules={modulesBase} value={v} onValueChange={setV} /></Card>;
-}
+};
 
 const day = (d: number) => new Date(2026, 11, 11 + d);
 
@@ -136,8 +136,8 @@ export const wave5Docs: Record<string, ComponentDoc> = {
   },
   "contact-card": {
     importLine: `import { ContactCard, toVCard } from "@yaykit/ui";`,
-    sections: [{ id: "card", title: "A contact", description: "Tap to call or email; Save contact downloads a .vcf; the QR saves it on a phone.", code: `<ContactCard name="Nare Sargsyan" initials="NS" role="Designer" phone="+374 99 123 456" email="nare@example.com" showQr />`, render: () => <ContactCard name="Nare Sargsyan" initials="NS" tone="mint" role="Sticker designer" company="Lemon Studio" phone="+374 99 123 456" email="nare@example.com" website="https://example.com" address="21 Teryan St, Yerevan" showQr /> }],
-    a11y: ["An article named “Nare Sargsyan's contact card”.", "Every way to reach them is a real link (tel:, mailto:, website, map) that says what it does.", "The QR code has its own name."],
+    sections: [{ id: "card", title: "A contact", description: "Tap to call or email; Save contact downloads a .vcf; the QR saves it on a phone.", code: `<ContactCard name="Nora Stone" initials="NS" role="Designer" phone="+374 99 123 456" email="nora@example.com" showQr />`, render: () => <ContactCard name="Nora Stone" initials="NS" tone="mint" role="Sticker designer" company="Lemon Studio" phone="+374 99 123 456" email="nora@example.com" website="https://example.com" address="21 Teryan St, Yerevan" showQr /> }],
+    a11y: ["An article named “Nora Stone's contact card”.", "Every way to reach them is a real link (tel:, mailto:, website, map) that says what it does.", "The QR code has its own name."],
     props: [
       { name: "name / initials / tone", type: "string", description: "Who." },
       { name: "role / company", type: "string", description: "Line under the name." },

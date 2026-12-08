@@ -8,7 +8,6 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
   display: "swap",
-  // only the sticker style uses it, so it loads when needed instead of on every page
   preload: false,
 });
 
@@ -16,11 +15,9 @@ const figtree = Figtree({
   subsets: ["latin"],
   variable: "--font-figtree",
   display: "swap",
-  // only the sticker style uses it, so it loads when needed instead of on every page
   preload: false,
 });
 
-/* fonts for the calm style (the site default) */
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
@@ -68,7 +65,6 @@ export const viewport: Viewport = {
   ],
 };
 
-/* Runs before paint so the saved/system theme never flashes. The site's default is the Sage palette with calm shapes; "sticker" means the original Sticker Pop colours. */
 const themeScript = `(function(){try{var t=localStorage.getItem("yay-theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;if(localStorage.getItem("yay-style")==="sticker")delete document.documentElement.dataset.style;var p=localStorage.getItem("yay-palette");if(p==="sticker")delete document.documentElement.dataset.palette;else if(p==="custom"){var c=localStorage.getItem("yay-custom-css");if(c){var st=document.createElement("style");st.id="yay-custom-palette";st.textContent=c;document.head.appendChild(st);document.documentElement.dataset.palette="custom"}}else if(p)document.documentElement.dataset.palette=p}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -82,8 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* A plain inline script, so it runs before the first paint. (next/script's beforeInteractive is queued
-            until Next's own JavaScript loads, so the page painted light first and then jumped to dark.) */}
+        {/* inline, not next/script: it must run before first paint to avoid a theme flash */}
         <script id="yay-theme" dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>

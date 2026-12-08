@@ -123,7 +123,7 @@ export function Link({ asChild, external, newTabLabel = "(opens in a new tab)", 
  *
  *   <LinkBox className="…card…">
  *     <h3><LinkOverlay href="/packs/summer">Summer stickers</LinkOverlay></h3>
- *     <p>12 stickers · <a href="/u/ani">by Ani</a></p>
+ *     <p>12 stickers · <a href="/u/amy">by Amy</a></p>
  *   </LinkBox>
  */
 export function LinkBox({ className, ...props }: React.ComponentProps<"div">) {

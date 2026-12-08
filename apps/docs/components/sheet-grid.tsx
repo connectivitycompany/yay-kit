@@ -1,17 +1,11 @@
 "use client";
 
-import * as React from "react";
+import { useId, useState, type ReactNode } from "react";
 
-/**
- * The home page's live demos, laid out like a sticker sheet: two masonry columns on wide screens,
- * so short cards don't leave holes next to tall ones.
- * On phones and tablets the first few demos show and the rest wait behind one button,
- * so the page doesn't turn into ten screens of scrolling.
- */
-export function SheetGrid({ total, children }: { total: number; children: React.ReactNode }) {
-  const shown = 4; // matches the :nth-child(n + 5) rule for .home-sheet in globals.css
-  const [open, setOpen] = React.useState(false);
-  const id = React.useId();
+export const SheetGrid = ({ total, children }: { total: number; children: ReactNode }) => {
+  const shown = 4;
+  const [open, setOpen] = useState(false);
+  const id = useId();
   const more = total - shown;
   return (
     <>
@@ -37,4 +31,4 @@ export function SheetGrid({ total, children }: { total: number; children: React.
       ) : null}
     </>
   );
-}
+};

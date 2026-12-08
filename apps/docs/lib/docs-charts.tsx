@@ -7,7 +7,7 @@ import type { ComponentDoc } from "./doc-types";
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
 const tableNote = "Focus the chart and use the arrow keys to read each part; Escape clears. A data table is always one click away.";
 
-function GaugeDemo() {
+const GaugeDemo = () => {
   const [v, setV] = useState(72);
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
@@ -15,7 +15,7 @@ function GaugeDemo() {
       <Slider aria-label="Score" min={0} max={100} value={[v]} onValueChange={(x) => setV(x[0] ?? 0)} />
     </div>
   );
-}
+};
 
 export const chartsDocs: Record<string, ComponentDoc> = {
   "donut-chart": {

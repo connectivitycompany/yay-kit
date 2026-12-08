@@ -990,7 +990,7 @@ export function PowerSearch({
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       setOpen(true);
-      if (suggestions.length) setActive((a) => (a + (e.key === "ArrowDown" ? 1 : -1) + suggestions.length) % suggestions.length);
+      if (suggestions.length) setActive((a) => (a < 0 ? (e.key === "ArrowDown" ? 0 : suggestions.length - 1) : (a + (e.key === "ArrowDown" ? 1 : -1) + suggestions.length) % suggestions.length));
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (showList && suggestions[active]) suggestions[active]!.apply();
@@ -1051,7 +1051,7 @@ export function PowerSearch({
           aria-expanded={showList}
           aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={showList ? optId(active) : undefined}
+          aria-activedescendant={showList && active >= 0 ? optId(active) : undefined}
           value={text}
           placeholder={chips.length ? "" : placeholder}
           onChange={(e) => {
@@ -1085,6 +1085,7 @@ export function PowerSearch({
               s.apply();
             }}
             onMouseEnter={() => setActive(i)}
+            onMouseLeave={() => setActive((a) => (a === i ? -1 : a))}
             className="flex cursor-pointer items-center justify-between gap-3 rounded-[10px] px-3 py-2 text-sm aria-selected:bg-sunken"
           >
             <span className="font-mono font-bold">{s.text}</span>

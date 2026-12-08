@@ -25,7 +25,7 @@ const CartContext = createContext<CartValue | null>(null);
 const KEY = "yay-demo-cart";
 
 /** Cart state, kept in this browser. Swap for your commerce backend's cart. */
-export function CartProvider({ children }: { children: React.ReactNode }) {
+export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [open, setOpen] = useState(false);
 
@@ -71,10 +71,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [lines, open]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
+};
 
-export function useCart() {
+export const useCart = () => {
   const c = useContext(CartContext);
   if (!c) throw new Error("useCart must be used inside <CartProvider>");
   return c;
-}
+};

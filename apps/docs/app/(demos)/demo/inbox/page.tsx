@@ -30,7 +30,7 @@ const FOLDERS: { id: Folder; name: string; icon: string }[] = [
   { id: "archive", name: "Archive", icon: "🗄️" },
 ];
 
-function Postbox() {
+const Postbox = () => {
   const [threads, setThreads] = useState<Thread[]>(seed);
   const [folder, setFolder] = useState<Folder>("inbox");
   const [label, setLabel] = useState<string | null>(null);
@@ -285,7 +285,7 @@ function Postbox() {
       {wide || open ? reader : null}
     </main>
   );
-}
+};
 
 export default function InboxPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Postbox /></ClientOnly>;

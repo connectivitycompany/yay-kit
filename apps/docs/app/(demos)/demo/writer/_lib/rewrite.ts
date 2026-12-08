@@ -34,7 +34,7 @@ const contractions: [RegExp, string][] = [
 const apply = (s: string, rules: [RegExp, string][]) => rules.reduce((t, [re, to]) => t.replace(re, to), s);
 const cap = (s: string) => s.replace(/(^|[.!?]\s+)([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
 
-export function rewrite(text: string, action: Action, attempt = 0): string {
+export const rewrite = (text: string, action: Action, attempt = 0): string => {
   let t = apply(text, typos);
   if (action === "fix") return cap(t.replace(/\s+([,.!?])/g, "$1"));
   if (action === "shorter") {
@@ -64,7 +64,7 @@ export function rewrite(text: string, action: Action, attempt = 0): string {
     " Regulars with a loyalty card still get their tenth coffee free.",
   ];
   return cap(t.trim()) + extras[attempt % extras.length];
-}
+};
 
 export const seedDoc = `Dear guests,
 

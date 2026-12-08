@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { DemoBlock } from "@/components/demo-block";
 import { blockComponents } from "@/lib/block-components";
 import { allBlocks, componentsUsed, findBlock } from "@/lib/blocks";
+import { JsonLd, breadcrumbList } from "@/components/json-ld";
 
 export function generateStaticParams() {
   return allBlocks.map((b) => ({ slug: b.slug }));
@@ -45,6 +46,12 @@ export default async function BlockPage({ params }: Params) {
 
   return (
     <article className="flex flex-col gap-12 pt-2">
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Blocks", path: "/blocks" },
+          { name: entry.name, path: `/blocks/${slug}` },
+        ])}
+      />
       <header className="flex flex-col gap-5 border-b-2 border-dashed border-line pb-10">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-fg-muted">
           <Link href="/blocks" className="rounded-[6px] hover:text-fg">Blocks</Link>

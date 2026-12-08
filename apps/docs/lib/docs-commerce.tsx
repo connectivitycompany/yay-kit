@@ -17,7 +17,7 @@ const steps = [
   { id: "done", label: "Enjoy!" },
 ];
 
-function TrackerDemo({ horizontal }: { horizontal?: boolean }) {
+const TrackerDemo = ({ horizontal }: { horizontal?: boolean }) => {
   const [i, setI] = useState(1);
   useEffect(() => {
     const t = setInterval(() => setI((x) => (x + 1) % steps.length), 2500);
@@ -35,7 +35,7 @@ function TrackerDemo({ horizontal }: { horizontal?: boolean }) {
       />
     </Card>
   );
-}
+};
 
 export const commerceDocs: Record<string, ComponentDoc> = {
   "item-options": {

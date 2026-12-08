@@ -18,14 +18,14 @@ const palettes: Record<string, [string, string][]> = {
   ink: [["#1d1a2b", "#4b4466"], ["#2e2a40", "#6d6489"], ["#1d1a2b", "#ff6b4a"], ["#3a3352", "#ffd23f"]],
 };
 
-function hash(s: string) {
+const hash = (s: string) => {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
-}
+};
 
 let n = 0;
-export function generate(prompt: string, style: string, ratio: string): Art[] {
+export const generate = (prompt: string, style: string, ratio: string): Art[] => {
   const p = prompt.toLowerCase();
   const found = words.filter(([re]) => re.test(p)).map(([, e]) => e);
   const pool = found.length ? found : ["✦", "🌈", "🍭", "🎈"];
@@ -46,6 +46,6 @@ export function generate(prompt: string, style: string, ratio: string): Art[] {
       tilt: ((h >>> 7) % 13) - 6,
     };
   });
-}
+};
 
 export const starters = ["A sleepy cat on a lemon", "Cosmic mushroom, glowing", "Dino drinking coffee", "Frog in the rain"];

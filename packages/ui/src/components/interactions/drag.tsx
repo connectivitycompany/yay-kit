@@ -74,11 +74,19 @@ export function SlideToConfirm({ onConfirm, label = "Slide to send", doneLabel =
       ref={track}
       data-slot="slide-to-confirm"
       data-done={done ? "" : undefined}
-      className={cn("relative h-14 w-full max-w-sm touch-none select-none overflow-hidden rounded-pill border-[3px] border-edge bg-sunken shadow-sticker", className)}
+      className={cn(
+        "relative h-14 w-full max-w-sm touch-none select-none overflow-hidden rounded-pill border-2 border-line bg-surface",
+        "shadow-[inset_0_2px_0_rgb(var(--yay-shadow-ink)/0.05)]",
+        className,
+      )}
       {...handlers}
       {...props}
     >
-      <span className="absolute inset-y-0 start-0 bg-success" style={{ width: `calc((100% - 3.25rem) * ${(p / 100).toFixed(3)} + 3rem)` }} aria-hidden="true" />
+      <span
+        aria-hidden="true"
+        className="absolute inset-y-1 start-1 rounded-pill bg-success transition-opacity duration-150"
+        style={{ width: `calc((100% - 3.25rem) * ${(p / 100).toFixed(3)} + 2.75rem)`, opacity: p > 0 || done ? 1 : 0 }}
+      />
       <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-display font-extrabold text-fg-muted transition-opacity" style={{ opacity: done ? 0 : 1 - p / 80 }}>
         {label} →
       </span>
@@ -102,7 +110,7 @@ export function SlideToConfirm({ onConfirm, label = "Slide to send", doneLabel =
             v >= 100 ? confirm() : setP(v);
           }
         }}
-        className={cn("absolute top-1 grid size-11 cursor-grab place-items-center rounded-full border-[3px] border-[#fff] bg-primary text-on-primary shadow-sticker active:cursor-grabbing", focusRing)}
+        className={cn("absolute top-1 grid size-11 cursor-grab place-items-center rounded-full border-2 border-edge shadow-sticker transition-colors active:cursor-grabbing", done ? "bg-surface text-success" : "bg-primary text-on-primary", focusRing)}
         style={{ insetInlineStart: `calc((100% - 3.25rem) * ${(p / 100).toFixed(3)} + 0.25rem)` }}
       >
         <svg viewBox="0 0 24 24" className="size-5 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

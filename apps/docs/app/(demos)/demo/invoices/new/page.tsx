@@ -9,7 +9,7 @@ import { PageHead } from "../_lib/shell";
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
-function Editor() {
+const Editor = () => {
   const router = useRouter();
   const [clientId, setClientId] = useState(clients[0]!.id);
   const [issued, setIssued] = useState(() => iso(new Date()));
@@ -79,7 +79,7 @@ function Editor() {
       </div>
     </>
   );
-}
+};
 
 export default function NewInvoice() {
   return <ClientOnly fallback={<Skeleton className="h-[640px] w-full rounded-card" />}><Editor /></ClientOnly>;

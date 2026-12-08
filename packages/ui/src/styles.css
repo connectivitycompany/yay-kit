@@ -201,6 +201,19 @@
   animation: yay-peel-off 650ms var(--yay-ease-settle) both;
 }
 
+/* PeelReveal: the corner is cut off the cover and the folded flap fills the cut */
+@property --yay-peel {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 30px;
+}
+@utility peel-cut {
+  mask-image: linear-gradient(to top left, transparent calc(var(--yay-peel) * 0.7071), #000 calc(var(--yay-peel) * 0.7071 + 0.5px));
+  &:dir(rtl) {
+    mask-image: linear-gradient(to top right, transparent calc(var(--yay-peel) * 0.7071), #000 calc(var(--yay-peel) * 0.7071 + 0.5px));
+  }
+}
+
 /* marquee: content is rendered twice, so sliding by half loops seamlessly */
 @keyframes yay-marquee {
   to {

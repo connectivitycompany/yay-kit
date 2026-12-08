@@ -102,7 +102,7 @@ export function MultiSelect({
   };
   const step = (d: number) => {
     if (!filtered.length) return;
-    const next = (active + d + filtered.length) % filtered.length;
+    const next = active < 0 ? (d > 0 ? 0 : filtered.length - 1) : (active + d + filtered.length) % filtered.length;
     setActive(next);
     inputRef.current?.ownerDocument.getElementById(`${listId}-${next}`)?.scrollIntoView?.({ block: "nearest" });
   };
@@ -209,6 +209,7 @@ export function MultiSelect({
                   data-disabled={off ? "" : undefined}
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseMove={() => setActive(i)}
+                  onMouseLeave={() => setActive((a) => (a === i ? -1 : a))}
                   onClick={() => toggle(o)}
                   className={menuItem}
                 >
@@ -499,7 +500,7 @@ export function EmojiPicker({ onSelect, recent = [], categories = EMOJI_CATEGORI
 
   let n = -1;
   return (
-    <div data-slot="emoji-picker" className={cn("flex w-[min(100%,22rem)] flex-col overflow-hidden rounded-card border-2 border-edge bg-surface shadow-sticker", className)} {...props}>
+    <div data-slot="emoji-picker" className={cn("flex w-[22rem] max-w-full flex-col overflow-hidden rounded-card border-2 border-edge bg-surface shadow-sticker", className)} {...props}>
       <div className="p-2">
         <input type="search" aria-label="Search emoji" placeholder="Search emoji…" value={q} onChange={(e) => { setQ(e.target.value); setFocus(0); }} className="h-9 w-full rounded-[10px] border-2 border-line bg-surface px-2.5 text-sm text-fg outline-none placeholder:text-fg-muted focus-visible:border-fg" />
       </div>
@@ -513,7 +514,7 @@ export function EmojiPicker({ onSelect, recent = [], categories = EMOJI_CATEGORI
         </nav>
       ) : null}
       <div ref={grid} onKeyDown={onKey} className="h-64 overflow-y-auto px-2 pb-2">
-        {flat.length === 0 ? <p role="status" className="m-0 py-10 text-center text-sm text-fg-muted">No emoji match “{q}”.</p> : null}
+        {flat.length === 0 ? <p role="status" className="m-0 px-2 py-10 text-center text-sm break-words text-fg-muted">No emoji match “{q}”.</p> : null}
         {sections.map((s) =>
           s.emojis.length ? (
             <div key={s.id} role="group" aria-labelledby={`${id}-${s.id}`}>

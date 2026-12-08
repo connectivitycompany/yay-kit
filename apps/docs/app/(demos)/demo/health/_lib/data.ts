@@ -3,7 +3,7 @@
  * and encryption: wire this to your clinical system, not a JSON file.
  */
 export const patient = {
-  name: "Karen Petrosyan",
+  name: "Kenji Park",
   initials: "KP",
   born: "1988-04-12",
   age: 38,

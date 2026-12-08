@@ -5,8 +5,8 @@
 export const BASE = "/demo/booking";
 export const business = {
   name: "Lemon Stickers Studio",
-  owner: "Ani Martirosyan",
-  initials: "AM",
+  owner: "Gor Meshinyan",
+  initials: "GM",
   place: "Studio 4, 12 Abovyan St, Yerevan — or a video call",
   intro: "Pick a time that suits you. You'll get a confirmation by email, and you can add it to your calendar in one click.",
 };

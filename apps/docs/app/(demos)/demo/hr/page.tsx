@@ -9,7 +9,7 @@ const teams = [...new Set(people.map((p) => p.team))];
 export default function HrOverview() {
   return (
     <>
-      <PageHead title="Hi Lusine" lead="48 people, 6 teams, 3 open roles." />
+      <PageHead title="Hi Lucy" lead="48 people, 6 teams, 3 open roles." />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="p-5"><Stat><StatLabel>Headcount</StatLabel><StatValue>48</StatValue><StatHelp><StatTrend direction="up">+3</StatTrend> this month</StatHelp></Stat></Card>
         <Card className="p-5"><Stat><StatLabel>Open roles</StatLabel><StatValue>3</StatValue><StatHelp>175 applicants</StatHelp></Stat></Card>

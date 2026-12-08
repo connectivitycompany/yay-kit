@@ -23,7 +23,7 @@ import { days, packing, passes, trip } from "./_lib/trip";
 
 const KEY = "wander-packing";
 
-function Trip() {
+const Trip = () => {
   const [packed, setPacked] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
@@ -119,7 +119,7 @@ function Trip() {
       </Tabs>
     </main>
   );
-}
+};
 
 export default function TravelPage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-4xl rounded-card" />}><Trip /></ClientOnly>;

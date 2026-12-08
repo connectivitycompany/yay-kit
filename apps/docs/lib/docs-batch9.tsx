@@ -54,8 +54,6 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- helpers --------------------------------------------------------------- */
-
 const Chip = ({ c = "bg-accent text-on-accent", children }: { c?: string; children: React.ReactNode }) => (
   <span className={`grid min-h-10 place-items-center rounded-[12px] border-[3px] border-edge px-3 font-display font-extrabold shadow-sticker ${c}`}>{children}</span>
 );
@@ -70,9 +68,7 @@ const Heart = () => (
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg>
 );
 
-/* ---- demos ------------------------------------------------------------------ */
-
-function PresenceDemo() {
+const PresenceDemo = () => {
   const [open, setOpen] = useState(true);
   return (
     <div className="flex flex-col items-center gap-4">
@@ -86,34 +82,32 @@ function PresenceDemo() {
       </div>
     </div>
   );
-}
+};
 
-function ThemeDemo() {
-  return (
-    <div className="grid w-full gap-4 sm:grid-cols-2">
-      {(["light", "dark"] as const).map((mode) => (
-        <Theme key={mode} appearance={mode} className="flex flex-col gap-4 rounded-card border-[3px] border-edge p-5 shadow-sticker">
-          <p className="font-display text-lg font-extrabold capitalize">{mode} sticker sheet</p>
-          <div className="flex items-center justify-between gap-3">
-            <Label htmlFor={`th-${mode}`}>Glitter</Label>
-            <Switch id={`th-${mode}`} defaultChecked />
-          </div>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button size="sm">Open a {mode} dialog</Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogTitle>I follow my Theme</DialogTitle>
-              <DialogDescription>Overlays opened inside a Theme wear the same theme.</DialogDescription>
-            </DialogContent>
-          </Dialog>
-        </Theme>
-      ))}
-    </div>
-  );
-}
+const ThemeDemo = () => (
+  <div className="grid w-full gap-4 sm:grid-cols-2">
+    {(["light", "dark"] as const).map((mode) => (
+      <Theme key={mode} appearance={mode} className="flex flex-col gap-4 rounded-card border-[3px] border-edge p-5 shadow-sticker">
+        <p className="font-display text-lg font-extrabold capitalize">{mode} sticker sheet</p>
+        <div className="flex items-center justify-between gap-3">
+          <Label htmlFor={`th-${mode}`}>Glitter</Label>
+          <Switch id={`th-${mode}`} defaultChecked />
+        </div>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button size="sm">Open a {mode} dialog</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogTitle>I follow my Theme</DialogTitle>
+            <DialogDescription>Overlays opened inside a Theme wear the same theme.</DialogDescription>
+          </DialogContent>
+        </Dialog>
+      </Theme>
+    ))}
+  </div>
+);
 
-function LocaleDemo() {
+const LocaleDemo = () => {
   const [locale, setLocale] = useState("de-DE");
   return (
     <div className="flex flex-col items-center gap-5">
@@ -141,9 +135,9 @@ function LocaleDemo() {
       </LocaleProvider>
     </div>
   );
-}
+};
 
-function EnvDemo() {
+const EnvDemo = () => {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   return (
     <div className="flex w-full flex-col gap-4">
@@ -161,9 +155,7 @@ function EnvDemo() {
       <div ref={setHost} className="relative h-64 overflow-hidden rounded-card border-2 border-dashed border-line [&_[data-slot=dialog-overlay]]:absolute" />
     </div>
   );
-}
-
-/* ---- docs -------------------------------------------------------------------- */
+};
 
 const one = (
   importLine: string,
@@ -325,7 +317,7 @@ export const batch9Docs: Record<string, ComponentDoc> = {
 </div>`,
     () => (
       <Flex gap={8} align="center">
-        <div className="relative"><Avatar size="lg"><AvatarFallback tone="sky">AM</AvatarFallback></Avatar><Float placement="top-end" offset="6px"><Badge variant="tomato">3</Badge></Float></div>
+        <div className="relative"><Avatar size="lg"><AvatarFallback tone="sky">GM</AvatarFallback></Avatar><Float placement="top-end" offset="6px"><Badge variant="tomato">3</Badge></Float></div>
         <div className="relative"><Chip c={tones[3]}>Inbox</Chip><Float placement="top-start"><span className="size-3.5 rounded-full border-2 border-edge bg-success" /></Float></div>
         <div className="relative h-16 w-24 rounded-[14px] border-2 border-dashed border-line"><Float placement="bottom-center"><Badge variant="mint">new</Badge></Float></div>
       </Flex>
@@ -431,7 +423,7 @@ export const batch9Docs: Record<string, ComponentDoc> = {
 </Show>`,
     () => (
       <Flex direction="column" gap={2} align="center">
-        <Show when={{ name: "Ani" }} fallback={<Text>Please sign in</Text>}>{(u) => <Text size="lg">Hi {u.name} 👋</Text>}</Show>
+        <Show when={{ name: "Amy" }} fallback={<Text>Please sign in</Text>}>{(u) => <Text size="lg">Hi {u.name} 👋</Text>}</Show>
         <Show when={false} fallback={<Text tone="muted">No packs yet</Text>}>never shown</Show>
       </Flex>
     ),
@@ -585,12 +577,12 @@ export const batch9Docs: Record<string, ComponentDoc> = {
     "A whole card, one link",
     `<LinkBox className="…card…">
   <h3><LinkOverlay href="/packs/summer">Summer stickers</LinkOverlay></h3>
-  <p>by <a href="/u/ani">Ani</a></p>
+  <p>by <a href="/u/amy">Amy</a></p>
 </LinkBox>`,
     () => (
       <LinkBox className="w-full max-w-xs rounded-card border-[3px] border-edge bg-surface p-5 shadow-sticker transition-[translate,box-shadow] hover:-translate-y-1 hover:shadow-sticker-lift">
         <p className="font-display text-xl font-extrabold"><LinkOverlay href="#example">Summer stickers</LinkOverlay></p>
-        <p className="mt-1 text-sm text-fg-muted">12 stickers · by <a href="#example" className="font-semibold text-fg underline" onClick={(e) => { e.preventDefault(); toast("Opened Ani’s profile"); }}>Ani</a></p>
+        <p className="mt-1 text-sm text-fg-muted">12 stickers · by <a href="#example" className="font-semibold text-fg underline" onClick={(e) => { e.preventDefault(); toast("Opened Amy’s profile"); }}>Amy</a></p>
       </LinkBox>
     ),
     ["Screen readers hear one link (the title), not a link wrapping the whole card.", "Nested links stay clickable on top; the focus ring wraps the whole card."],

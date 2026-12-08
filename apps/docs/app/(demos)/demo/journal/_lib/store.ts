@@ -14,7 +14,7 @@ export const PROMPTS = [
 export const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /** About 4 months of sample entries with a few gaps, ending yesterday. */
-export function seed(): Entry[] {
+export const seed = (): Entry[] => {
   const t = new Date();
   const texts = [
     "Long walk by the river. Felt lighter after.",
@@ -31,9 +31,9 @@ export function seed(): Entry[] {
     out.push({ date: iso(d), mood: (ago * 3) % 5, text: texts[ago % texts.length]!, voice: ago === 2 });
   }
   return out;
-}
+};
 
-export function streak(entries: Entry[], today: string): number {
+export const streak = (entries: Entry[], today: string): number => {
   const have = new Set(entries.map((e) => e.date));
   const d = new Date();
   if (!have.has(today)) d.setDate(d.getDate() - 1);
@@ -43,4 +43,4 @@ export function streak(entries: Entry[], today: string): number {
     d.setDate(d.getDate() - 1);
   }
   return n;
-}
+};

@@ -2,10 +2,10 @@
 import type { AvatarTone, KanbanColumn } from "@yaykit/ui";
 
 export const members: Record<string, { name: string; tone: AvatarTone }> = {
-  ani: { name: "Ani Martirosyan", tone: "tomato" },
+  gor: { name: "Gor Meshinyan", tone: "tomato" },
   mia: { name: "Mia Chen", tone: "berry" },
   tom: { name: "Tom Weber", tone: "sky" },
-  nare: { name: "Nare Sargsyan", tone: "sunny" },
+  nora: { name: "Nora Stone", tone: "sunny" },
 };
 
 export type Priority = "low" | "medium" | "high";
@@ -38,14 +38,14 @@ export const initialColumns: KanbanColumn[] = [
   {
     id: "backlog",
     title: "Backlog",
-    cards: [tk("STK-31", "Holo foil for the cat pack", "nare", "low", ["design"]), tk("STK-34", "Gift wrap option at checkout", "tom", "medium", ["shop"])],
+    cards: [tk("STK-31", "Holo foil for the cat pack", "nora", "low", ["design"]), tk("STK-34", "Gift wrap option at checkout", "tom", "medium", ["shop"])],
   },
   {
     id: "todo",
     title: "To do",
     cards: [
       tk("STK-28", "Fix blurry previews on retina", "mia", "high", ["bug", "web"], "Product images look soft on 2× screens.\n\n- Export at 2×\n- Use `srcset`\n- [ ] Check Safari"),
-      tk("STK-29", "Winter sticker drop", "ani", "medium", ["design", "launch"]),
+      tk("STK-29", "Winter sticker drop", "gor", "medium", ["design", "launch"]),
     ],
   },
   {
@@ -58,8 +58,8 @@ export const initialColumns: KanbanColumn[] = [
       ]),
     ],
   },
-  { id: "review", title: "Review", cards: [tk("STK-22", "Matte vs gloss photo set", "nare", "low", ["design"])] },
-  { id: "done", title: "Done", cards: [tk("STK-19", "Dark mode for the shop", "mia", "medium", ["web"]), tk("STK-17", "Faster label printing", "ani", "high", ["studio"])] },
+  { id: "review", title: "Review", cards: [tk("STK-22", "Matte vs gloss photo set", "nora", "low", ["design"])] },
+  { id: "done", title: "Done", cards: [tk("STK-19", "Dark mode for the shop", "mia", "medium", ["web"]), tk("STK-17", "Faster label printing", "gor", "high", ["studio"])] },
 ];
 
 export const priorityTone = { low: "paper", medium: "sunny", high: "tomato" } as const;

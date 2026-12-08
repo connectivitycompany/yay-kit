@@ -35,7 +35,7 @@ const icon = (d: string) => <svg viewBox="0 0 24 24" fill="none" stroke="current
 const reply =
   "Here's a plan for your holo pack: six cats, each with a 3 mm white edge, printed on rainbow vinyl. I'd keep the tails chunky so the cut stays clean, and add one surprise sticker as a thank-you.";
 
-function ChatDemo() {
+const ChatDemo = () => {
   const [draft, setDraft] = useState("");
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -81,18 +81,18 @@ function ChatDemo() {
       />
     </div>
   );
-}
+};
 
-function KanbanDemo() {
+const KanbanDemo = () => {
   const [cols, setCols] = useState<KanbanColumn[]>([
     { id: "todo", title: "To do", cards: [{ id: "1", title: "Draw holo cats" }, { id: "2", title: "Pick vinyl" }] },
     { id: "doing", title: "Printing", cards: [{ id: "3", title: "Fern pack ×40" }] },
     { id: "done", title: "Shipped", cards: [{ id: "4", title: "Night stars ×12" }] },
   ]);
   return <Kanban label="Studio board" columns={cols} onColumnsChange={setCols} />;
-}
+};
 
-function SlotsDemo() {
+const SlotsDemo = () => {
   const [t, setT] = useState<string | null>("10:30");
   return (
     <div className="flex w-full max-w-lg flex-col gap-2">
@@ -100,7 +100,7 @@ function SlotsDemo() {
       <p className="m-0 text-sm text-fg-muted">Picked: {t ?? "—"}</p>
     </div>
   );
-}
+};
 
 const classes: ScheduleEvent[] = [
   { id: "1", title: "Reformer", day: 0, start: "08:00", end: "09:00", tone: "tomato", note: "Ana" },
@@ -111,8 +111,6 @@ const classes: ScheduleEvent[] = [
   { id: "6", title: "Mat flow", day: 4, start: "17:00", end: "18:00", tone: "mint" },
   { id: "7", title: "Weekend jam", day: 5, start: "10:00", end: "12:00", tone: "berry" },
 ];
-
-/* ---- docs -------------------------------------------------------------------- */
 
 export const phase2Docs: Record<string, ComponentDoc> = {
   "device-scroll": {

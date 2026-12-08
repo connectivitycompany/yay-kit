@@ -31,11 +31,9 @@ import {
   TooltipProvider,
 } from "@yaykit/ui";
 
-/** Showcase for forms, choices, people, feedback and overlays. */
-export function SheetMore() {
+export const SheetMore = () => {
   return (
     <TooltipProvider>
-        {/* ── forms ─────────────────────────────────────── */}
         <Card className="gap-6">
           <CardHeader>
             <div className="flex items-center gap-3">
@@ -60,7 +58,6 @@ export function SheetMore() {
           </CardContent>
         </Card>
 
-        {/* ── choices ───────────────────────────────────── */}
         <Card tilt="right" className="gap-6">
           <CardHeader>
             <CardTitle>Checkbox, Switch, Radio</CardTitle>
@@ -122,7 +119,6 @@ export function SheetMore() {
           </CardContent>
         </Card>
 
-        {/* ── people + feedback ─────────────────────────── */}
         <Card tilt="left" className="gap-6">
           <CardHeader>
             <CardTitle>Avatar, Spinner, Skeleton</CardTitle>
@@ -134,7 +130,7 @@ export function SheetMore() {
           <CardContent className="flex flex-col gap-7">
             <div className="flex flex-wrap items-center gap-6">
               <AvatarGroup>
-                <Avatar><AvatarFallback tone="tomato">AM</AvatarFallback></Avatar>
+                <Avatar><AvatarFallback tone="tomato">GM</AvatarFallback></Avatar>
                 <Avatar><AvatarFallback tone="sunny">LK</AvatarFallback></Avatar>
                 <Avatar><AvatarFallback tone="mint">JS</AvatarFallback></Avatar>
                 <Avatar><AvatarFallback tone="sky">RT</AvatarFallback></Avatar>
@@ -167,7 +163,6 @@ export function SheetMore() {
           </CardContent>
         </Card>
 
-        {/* ── overlays ──────────────────────────────────── */}
         <Card className="gap-6">
           <CardHeader>
             <CardTitle>Tooltip &amp; Dialog</CardTitle>
@@ -212,4 +207,4 @@ export function SheetMore() {
         </Card>
     </TooltipProvider>
   );
-}
+};

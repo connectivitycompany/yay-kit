@@ -11,7 +11,7 @@ export const weekSteps = (() => {
 })();
 
 /** Last night, starting 23:10 yesterday. */
-export function lastNight(): SleepSegment[] {
+export const lastNight = (): SleepSegment[] => {
   const t = new Date();
   const start = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 1, 23, 10).getTime();
   const plan: [SleepSegment["stage"], number][] = [
@@ -23,7 +23,7 @@ export function lastNight(): SleepSegment[] {
     at += min * 60_000;
     return seg;
   });
-}
+};
 
 export const food = [
   { label: "Protein", value: 92, goal: 120 },

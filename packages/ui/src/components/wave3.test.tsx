@@ -9,7 +9,7 @@ import { PostCard, StoryRing, StoryViewer, type Story } from "./social";
 import { IncidentTimeline, UptimeBars, uptimePercent, type UptimeDay } from "./uptime";
 import { AudioPlayer, NutritionBars, SleepChart, sleepTotals } from "./wellness";
 
-const author = { name: "Ani Martirosyan", initials: "AM", tone: "tomato" as const, handle: "ani" };
+const author = { name: "Gor Meshinyan", initials: "GM", tone: "tomato" as const, handle: "gor" };
 
 describe("stories", () => {
   const stories: Story[] = [
@@ -30,8 +30,8 @@ describe("stories", () => {
     }
     render(<H />);
     expect(screen.getByRole("button", { name: "Sam Lee's story, 1 part, seen" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Ani Martirosyan's story/ }));
-    expect(screen.getByRole("dialog", { name: "Ani Martirosyan's story, part 1 of 2" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Gor Meshinyan's story/ }));
+    expect(screen.getByRole("dialog", { name: "Gor Meshinyan's story, part 1 of 2" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "A lemon sticker on a laptop" })).toBeInTheDocument();
     expect(seen).toHaveBeenCalledWith("s1");
     await user.keyboard("{ArrowRight}");
@@ -54,7 +54,7 @@ describe("PostCard", () => {
         post={{ id: "p", author, at: new Date(), likes: 1200, comments: 34, text: "x".repeat(200), media: [{ content: <div />, label: "Holo cats" }, { content: <div />, label: "Matte foxes" }] }}
       />,
     );
-    expect(screen.getByRole("article", { name: "Ani Martirosyan's post" })).toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "Gor Meshinyan's post" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Like, 1.2K likes" }));
     expect(onLike).toHaveBeenCalledWith(true);
     expect(screen.getByRole("button", { name: /^Like, 1\.2K likes/ })).toHaveAttribute("aria-pressed", "true");

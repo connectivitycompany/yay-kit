@@ -28,24 +28,22 @@ const bomb = bombColors.map(([t, c], i) => (
 
 const tones = ["bg-sky text-ink", "bg-accent text-on-accent", "bg-primary text-on-primary"];
 
-function Laptop({ stickers }: { stickers: number }) {
-  return (
-    <div className="flex flex-col items-center">
-      <div className="relative h-40 w-60 rounded-t-[22px] sm:h-52 sm:w-80 border-[6px] border-edge bg-ink shadow-sticker-lift">
-        {story.slice(0, stickers).map((_, k) => (
-          <span
-            key={k}
-            className={`absolute grid size-16 animate-yay-pop-in sm:size-20 place-items-center rounded-full border-4 border-[#fff] font-display text-2xl font-extrabold shadow-sticker motion-reduce:animate-none ${tones[k]}`}
-            style={{ left: `${14 + k * 26}%`, top: `${18 + (k % 2) * 34}%`, rotate: `${(k - 1) * 14}deg` }}
-          >
-            {["✦", "♥", "yay"][k]}
-          </span>
-        ))}
-      </div>
-      <div className="h-3 w-72 rounded-b-[12px] sm:w-96 border-[3px] border-t-0 border-edge bg-sunken" />
+const Laptop = ({ stickers }: { stickers: number }) => (
+  <div className="flex flex-col items-center">
+    <div className="relative h-40 w-60 rounded-t-[22px] sm:h-52 sm:w-80 border-[6px] border-edge bg-ink shadow-sticker-lift">
+      {story.slice(0, stickers).map((_, k) => (
+        <span
+          key={k}
+          className={`absolute grid size-16 animate-yay-pop-in sm:size-20 place-items-center rounded-full border-4 border-[#fff] font-display text-2xl font-extrabold shadow-sticker motion-reduce:animate-none ${tones[k]}`}
+          style={{ left: `${14 + k * 26}%`, top: `${18 + (k % 2) * 34}%`, rotate: `${(k - 1) * 14}deg` }}
+        >
+          {["✦", "♥", "yay"][k]}
+        </span>
+      ))}
     </div>
-  );
-}
+    <div className="h-3 w-72 rounded-b-[12px] sm:w-96 border-[3px] border-t-0 border-edge bg-sunken" />
+  </div>
+);
 
 export default function MotionLanding() {
   return (

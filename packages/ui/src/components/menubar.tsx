@@ -26,7 +26,8 @@ export function Menubar({ className, ...props }: React.ComponentProps<typeof Men
   );
 }
 
-export const MenubarMenu = MenubarPrimitive.Menu;
+// annotated so the published type definitions can name it
+export const MenubarMenu: typeof MenubarPrimitive.Menu = MenubarPrimitive.Menu;
 export const MenubarGroup = MenubarPrimitive.Group;
 export const MenubarSub = MenubarPrimitive.Sub;
 export const MenubarRadioGroup = MenubarPrimitive.RadioGroup;
@@ -160,7 +161,7 @@ export function MenubarSubTrigger({
   return (
     <MenubarPrimitive.SubTrigger
       data-slot="menubar-sub-trigger"
-      className={cn(menuItem, "data-[state=open]:bg-sunken", inset && "ps-9", className)}
+      className={cn(menuItem, "data-[state=open]:bg-accent data-[state=open]:text-on-accent", inset && "ps-9", className)}
       {...props}
     >
       {children}

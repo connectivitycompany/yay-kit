@@ -45,7 +45,7 @@ const offsite: Run = {
     },
     { at: 6000, kind: "tool", id: "f1", name: "files.write", input: { path: "offsite-plan.md" }, output: "Saved (14 lines)", status: "done" },
     { at: 6100, kind: "step", index: 3, status: "done", note: "offsite-plan.md" },
-    { at: 6300, kind: "approval", step: 4, action: "Send calendar invites to 6 people", description: "Adds “Team offsite” on Mar 12–13 to everyone's calendar and emails them the plan.", details: "To: ani@, sam@, mia@, levon@, nare@, karen@\nWhen: Mar 12, 10:00 – Mar 13, 15:00\nAttach: offsite-plan.md", risk: "medium" },
+    { at: 6300, kind: "approval", step: 4, action: "Send calendar invites to 6 people", description: "Adds “Team offsite” on Mar 12–13 to everyone's calendar and emails them the plan.", details: "To: amy@, sam@, mia@, leo@, nora@, kenji@\nWhen: Mar 12, 10:00 – Mar 13, 15:00\nAttach: offsite-plan.md", risk: "medium" },
   ],
   afterApproval: {
     approved: [
@@ -82,7 +82,7 @@ const tickets: Run = {
 
 export const suggestions = [offsite.title, tickets.title, "Write a friendly launch email for Friday"];
 
-export function runFor(prompt: string): Run {
+export const runFor = (prompt: string): Run => {
   if (prompt === offsite.title) return offsite;
   if (prompt === tickets.title) return tickets;
   return {
@@ -102,4 +102,4 @@ export function runFor(prompt: string): Run {
       { at: 4200, kind: "say", text: "Here's a first draft in draft.md, written in your brand voice. Tell me what to change — shorter, warmer, or with a clear call to action?" },
     ],
   };
-}
+};

@@ -5,7 +5,7 @@
 export const BASE = "/demo/finance";
 export const appName = "Lemon Ledger";
 export const logo = { letter: "L", tone: "bg-accent text-on-accent" };
-export const user = { name: "Ana Petrosyan", initials: "AP" };
+export const user = { name: "Ana Perez", initials: "AP" };
 export const nav = [
   { href: "", label: "Overview" },
   { href: "/transactions", label: "Transactions" },

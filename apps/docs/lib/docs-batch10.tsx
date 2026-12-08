@@ -30,9 +30,7 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- demos ---------------------------------------------------------------------- */
-
-function ChatDemo() {
+const ChatDemo = () => {
   const [messages, setMessages] = useState([
     { id: 1, me: false, text: "Your pack is printed! Want holo or matte for the next one?" },
     { id: 2, me: true, text: "Holo, obviously ✨" },
@@ -74,9 +72,9 @@ function ChatDemo() {
       </form>
     </div>
   );
-}
+};
 
-function TraceDemo() {
+const TraceDemo = () => {
   const [steps, setSteps] = useState<TraceStep[]>([
     { id: "a", title: "Read your request", status: "done", duration: "0.1 s", detail: "“Make me a cat sticker pack”" },
     { id: "b", title: "Search the sticker library", status: "running" },
@@ -96,9 +94,9 @@ function TraceDemo() {
     return () => clearInterval(t);
   }, []);
   return <Trace steps={steps} className="w-full max-w-md" />;
-}
+};
 
-function ActionBarDemo() {
+const ActionBarDemo = () => {
   const items = ["Smug cats", "Tiny cacti", "Pizza party", "Sleepy foxes"];
   const [sel, setSel] = useState<string[]>(["Smug cats", "Pizza party"]);
   return (
@@ -118,7 +116,7 @@ function ActionBarDemo() {
       </ActionBar>
     </div>
   );
-}
+};
 
 const tree: TreeNode[] = [
   {
@@ -136,8 +134,6 @@ const tree: TreeNode[] = [
   { id: "readme", label: "Read me.txt", icon: "📄" },
 ];
 
-/* ---- docs -------------------------------------------------------------------------- */
-
 export const batch10Docs: Record<string, ComponentDoc> = {
   sticker: {
     importLine: `import { Sticker } from "@yaykit/ui";`,
@@ -150,12 +146,19 @@ export const batch10Docs: Record<string, ComponentDoc> = {
 <Sticker shape="circle" edge="thin">…</Sticker>`,
         render: () => (
           <Flex gap={8} align="center" wrap justify="center">
-            <Sticker tilt="left" peel className="bg-primary px-6 py-4 font-display text-2xl font-extrabold text-on-primary">yay!</Sticker>
-            <Sticker shape="circle" peel className="grid size-28 place-items-center bg-accent text-5xl">★</Sticker>
+            <Sticker tilt="left" peel className="bg-primary px-7 pb-5 pt-4 font-display text-3xl font-extrabold tracking-[-0.03em] text-on-primary">yay!</Sticker>
+            <Sticker shape="circle" peel className="grid size-28 place-items-center bg-accent text-on-accent">
+              <svg viewBox="0 0 24 24" className="size-12" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+              </svg>
+            </Sticker>
             <Sticker shape="pill" tilt="right" edge="thin" className="bg-success px-5 py-2 font-display font-extrabold text-on-success">fresh</Sticker>
-            <Sticker peel className="max-w-48 p-4">
-              <p className="font-display font-extrabold">Any content</p>
-              <p className="text-sm text-fg-muted">Wrap a photo, a card, a whole section.</p>
+            <Sticker peel tilt="right" className="w-48">
+              <div aria-hidden="true" className="grid h-20 place-items-center rounded-t-[16px] bg-[linear-gradient(135deg,var(--yay-color-accent),var(--yay-color-primary))] text-3xl">🌿</div>
+              <div className="flex flex-col gap-0.5 p-4">
+                <p className="m-0 font-display font-extrabold">Any content</p>
+                <p className="m-0 text-sm leading-snug text-fg-muted">Wrap a photo, a card, a whole section.</p>
+              </div>
             </Sticker>
           </Flex>
         ),
@@ -340,7 +343,7 @@ confetti({ x, y, count: 50 });`,
           <div className="flex w-full flex-col gap-6">
             <Marker>Yesterday</Marker>
             <Marker tone="new">New messages</Marker>
-            <Marker tone="info">Ani joined</Marker>
+            <Marker tone="info">Amy joined</Marker>
           </div>
         ),
       },

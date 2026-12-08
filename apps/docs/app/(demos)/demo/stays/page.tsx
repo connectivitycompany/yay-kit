@@ -10,15 +10,13 @@ import { kinds, stays, type Stay } from "./_lib/stays";
 const eur = (n: number) => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 const NIGHTS = 3;
 
-function Photo({ s, className = "" }: { s: Stay; className?: string }) {
-  return (
-    <div aria-hidden="true" className={`relative grid place-items-center overflow-hidden ${className}`} style={{ background: `linear-gradient(140deg, ${s.tint}, color-mix(in oklab, ${s.tint} 55%, #1f1f1f 8%))` }}>
-      <span className="text-6xl drop-shadow-sm">{s.emoji}</span>
-    </div>
-  );
-}
+const Photo = ({ s, className = "" }: { s: Stay; className?: string }) => (
+  <div aria-hidden="true" className={`relative grid place-items-center overflow-hidden ${className}`} style={{ background: `linear-gradient(140deg, ${s.tint}, color-mix(in oklab, ${s.tint} 55%, #1f1f1f 8%))` }}>
+    <span className="text-6xl drop-shadow-sm">{s.emoji}</span>
+  </div>
+);
 
-function Stays() {
+const Stays = () => {
   const [kind, setKind] = useState<(typeof kinds)[number]>("All");
   const [price, setPrice] = useState<[number, number]>([30, 300]);
   const [guests, setGuests] = useState(2);
@@ -170,7 +168,7 @@ function Stays() {
       </Dialog>
     </main>
   );
-}
+};
 
 export default function StaysPage() {
   return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Stays /></ClientOnly>;

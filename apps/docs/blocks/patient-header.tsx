@@ -15,7 +15,7 @@ export default function PatientHeaderBlock() {
       <Card className="flex-row flex-wrap items-center gap-5 p-6">
         <Avatar size="lg"><AvatarFallback tone="sunny">KP</AvatarFallback></Avatar>
         <div className="min-w-0 flex-1">
-          <h3 className="m-0 font-display text-2xl font-extrabold tracking-[-0.02em]">Karen Petrosyan</h3>
+          <h3 className="m-0 font-display text-2xl font-extrabold tracking-[-0.02em]">Kenji Park</h3>
           <p className="m-0 mt-1 text-fg-muted">38 years · blood A+ · ID CC-20417</p>
         </div>
         <div className="flex flex-wrap gap-1.5" aria-label="Allergies" role="group">

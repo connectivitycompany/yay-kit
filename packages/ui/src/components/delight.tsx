@@ -7,6 +7,9 @@ import { useCalm } from "./motion/hooks";
 import { useFieldControl } from "./field";
 import { Avatar, AvatarFallback, AvatarImage, type AvatarTone } from "./avatar";
 
+// Bundlers (Next.js, Vite, …) replace this at build time; declared here so the kit needs no Node types.
+declare const process: { env: { NODE_ENV?: string } };
+
 const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 
 /* ---- DynamicIsland ------------------------------------------------------------- */

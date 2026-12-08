@@ -12,14 +12,9 @@ const kindTone: Record<SearchEntry["kind"], string> = {
   Page: "bg-surface text-fg border-2 border-line",
 };
 
-/**
- * Search everything on the site. Opens with ⌘K / Ctrl+K or "/", and from the header button.
- * `compact` shows just the icon, for pages that already have a filter box in the sidebar.
- */
-export function SiteSearch({ compact = false }: { compact?: boolean }) {
+export const SiteSearch = ({ compact = false }: { compact?: boolean }) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  // ⌘ on Apple devices, Ctrl elsewhere — decided after load so server and browser agree
   const [isMac, setIsMac] = useState(true);
   useEffect(() => {
     setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
@@ -27,7 +22,6 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const results = useMemo(() => search(query), [query]);
 
-  // ⌘K / Ctrl+K anywhere; "/" when you're not typing in a field
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const t = e.target as HTMLElement | null;
@@ -117,7 +111,6 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
         label="Search results"
         search={query}
         onSearchChange={setQuery}
-        // ranking happens in lib/search — show exactly what it returns, in its order
         filter={() => true}
       >
         <CommandInput placeholder="Search components, blocks, templates…" />
@@ -144,4 +137,4 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
       </CommandDialog>
     </>
   );
-}
+};

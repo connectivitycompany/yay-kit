@@ -18,7 +18,7 @@ export interface Post {
   body: React.ReactNode;
 }
 
-const mariam: Author = { name: "Mariam K.", role: "Founder", initials: "MK", tone: "tomato" };
+const maria: Author = { name: "Maria K.", role: "Founder", initials: "MK", tone: "tomato" };
 const jonas: Author = { name: "Jonas W.", role: "Illustrator", initials: "JW", tone: "mint" };
 
 export const posts: Post[] = [
@@ -28,7 +28,7 @@ export const posts: Post[] = [
     excerpt: "The thin white border isn't decoration. It's what makes a sticker read as a sticker from across the room.",
     date: "2026-11-20",
     tags: ["Design", "Printing"],
-    author: mariam,
+    author: maria,
     minutes: 4,
     cover: "bg-primary text-on-primary",
     body: (
@@ -76,7 +76,7 @@ export const posts: Post[] = [
     excerpt: "Shine sells, but matte is easier to write on and photographs better. A quick guide to picking.",
     date: "2026-10-29",
     tags: ["Printing", "Guide"],
-    author: mariam,
+    author: maria,
     minutes: 3,
     cover: "bg-accent text-on-accent",
     body: (
@@ -95,7 +95,7 @@ export const posts: Post[] = [
     excerpt: "From a kitchen-table cutter to a small studio — a month-by-month look back.",
     date: "2026-10-12",
     tags: ["Studio"],
-    author: mariam,
+    author: maria,
     minutes: 5,
     cover: "bg-sky text-ink",
     body: (

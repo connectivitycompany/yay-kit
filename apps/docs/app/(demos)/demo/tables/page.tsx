@@ -43,7 +43,7 @@ const tables: Record<string, { name: string; icon: string; columns: GridColumn[]
       { id: "o3", order: "#1044", customer: "Fern Ceramics", item: "Logo labels", qty: 500, total: 210, status: "Shipped", due: "2026-12-08", paid: true },
       { id: "o4", order: "#1045", customer: "Sam Lee", item: "Moon cat", qty: 2, total: 9, status: "Delivered", due: "2026-12-04", paid: true },
       { id: "o5", order: "#1046", customer: "Crumb & Co", item: "Bakery box seals", qty: 1000, total: 320, status: "New", due: "2026-12-15", paid: false },
-      { id: "o6", order: "#1047", customer: "Nare S.", item: "Sketch sticker set", qty: 10, total: 60, status: "Printing", due: "2026-12-10", paid: true },
+      { id: "o6", order: "#1047", customer: "Nora S.", item: "Sketch sticker set", qty: 10, total: 60, status: "Printing", due: "2026-12-10", paid: true },
     ],
   },
   customers: {
@@ -66,7 +66,7 @@ const tables: Record<string, { name: string; icon: string; columns: GridColumn[]
   },
 };
 
-function Tables() {
+const Tables = () => {
   const [data, setData] = useState(() => Object.fromEntries(Object.entries(tables).map(([k, t]) => [k, t.rows])) as Record<string, GridRow[]>);
   const [loaded, setLoaded] = useState(false);
   const [table, setTable] = useState("orders");
@@ -179,7 +179,7 @@ function Tables() {
       </main>
     </div>
   );
-}
+};
 
 export default function TablesPage() {
   return <ClientOnly fallback={<Skeleton className="m-6 h-[70dvh] rounded-card" />}><Tables /></ClientOnly>;

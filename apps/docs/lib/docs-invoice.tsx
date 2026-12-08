@@ -10,7 +10,7 @@ const lines: InvoiceLine[] = [
   { id: "c", description: "Delivery", quantity: 1, unitPrice: 6, taxRate: 0 },
 ];
 
-function EditorDemo() {
+const EditorDemo = () => {
   const [ls, setLs] = useState(lines);
   const t = invoiceTotals(ls);
   return (
@@ -19,7 +19,7 @@ function EditorDemo() {
       <p className="m-0 text-end font-display text-lg font-extrabold tabular-nums">Total {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(t.total)}</p>
     </Card>
   );
-}
+};
 
 const statuses: InvoiceStatus[] = ["draft", "sent", "viewed", "paid", "overdue", "failed", "refunded", "void"];
 
@@ -85,6 +85,7 @@ export const invoiceDocs: Record<string, ComponentDoc> = {
     props: [
       { name: "lines / onLinesChange", type: "InvoiceLine[]", description: "Controlled list." },
       { name: "taxRates", type: "number[]", default: "[0, 10, 20]", description: "Rates people can pick." },
+      { name: "native", type: "boolean", default: "false", description: "Use the browser's own select for the tax rate." },
       { name: "presets", type: "Omit<InvoiceLine, \"id\">[]", description: "One-click common items." },
       { name: "currency / locale", type: "string", description: "Formatting." },
     ],

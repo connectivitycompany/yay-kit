@@ -2,7 +2,7 @@
 export const pr = {
   number: 128,
   title: "Add calm style and Sage palette",
-  author: "Ani Martirosyan",
+  author: "Gor Meshinyan",
   from: "feat/calm-style",
   into: "main",
   opened: "2 hours ago",

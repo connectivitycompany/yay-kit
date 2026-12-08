@@ -6,7 +6,7 @@ import { VIP_EXTRA, cinema, films, hall, type Film } from "./_lib/data";
 
 type Ticket = { film: Film; time: string; seats: string[]; code: string; total: number };
 
-function Cinema() {
+const Cinema = () => {
   const [film, setFilm] = useState<Film | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [seats, setSeats] = useState<string[]>([]);
@@ -117,7 +117,7 @@ function Cinema() {
       ) : null}
     </main>
   );
-}
+};
 
 export default function Page() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-4xl rounded-card" />}><Cinema /></ClientOnly>;

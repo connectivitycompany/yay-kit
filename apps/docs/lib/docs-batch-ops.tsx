@@ -13,7 +13,7 @@ const seed: LogLine[] = [
   { id: "5", at: new Date(base.getTime() + 5300), level: "error", source: "POST /v1/payments", message: "500 Internal error · 1004 ms", meta: { requestId: "req_8k2", error: "ConnectionTimeout" } },
 ];
 
-function LogDemo() {
+const LogDemo = () => {
   const [lines, setLines] = useState(seed);
   const [paused, setPaused] = useState(true);
   useEffect(() => {
@@ -22,9 +22,9 @@ function LogDemo() {
     return () => clearInterval(t);
   }, [paused]);
   return <LogViewer className="h-72 w-full" title="Requests" live paused={paused} onPausedChange={setPaused} lines={lines} locale="en-GB" />;
-}
+};
 
-function TicketDemo() {
+const TicketDemo = () => {
   const [items, setItems] = useState<TicketItem[]>([
     { qty: 2, name: "Lahmajo", mods: ["No onion"] },
     { qty: 1, name: "Flat white", mods: ["Oat milk"], done: true },
@@ -37,7 +37,7 @@ function TicketDemo() {
       <OrderTicket number="39" where="Takeaway" placed={new Date(now.getTime() - 17 * 60_000)} now={now} items={[{ qty: 3, name: "Khachapuri" }]} onBump={() => {}} />
     </div>
   );
-}
+};
 
 export const opsDocs: Record<string, ComponentDoc> = {
   "log-viewer": {

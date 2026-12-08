@@ -1,7 +1,7 @@
 // Loads the YaYKit registry and answers questions about it. No MCP code here,
 // so it's easy to test.
 
-const DEFAULT_SOURCE = "https://yaykit.dev/registry.json";
+const DEFAULT_SOURCE = "https://yay-kit.vercel.app/registry.json";
 
 /** @param {string} [source] URL or local file path (YAYKIT_REGISTRY). */
 export async function loadRegistry(source = process.env.YAYKIT_REGISTRY || DEFAULT_SOURCE) {
@@ -51,7 +51,7 @@ export function setupText(reg) {
   return [
     "# Set up YaYKit",
     "",
-    `1. Install: \`pnpm add ${reg.install.packages.join(" ")}\` (Next.js with Tailwind CSS 4).`,
+    `1. Install: \`pnpm add ${reg.install.packages.join(" ")}\` (any React 19 app with Tailwind CSS 4: Next.js, Vite and others).`,
     "2. In your global CSS:",
     "```css",
     ...reg.install.css,
@@ -60,7 +60,7 @@ export function setupText(reg) {
   ].join("\n");
 }
 
-export function componentText(c, base = "https://yaykit.dev") {
+export function componentText(c, base = "https://yay-kit.vercel.app") {
   return [
     `# ${c.name}`,
     c.description,
@@ -84,11 +84,11 @@ export function componentText(c, base = "https://yaykit.dev") {
   ].join("\n");
 }
 
-export function blockText(b, base = "https://yaykit.dev") {
+export function blockText(b, base = "https://yay-kit.vercel.app") {
   return [`# ${b.name} block`, b.description, "", `Save as \`components/${b.slug}.tsx\` (it only imports from @yaykit/ui):`, "", "```tsx", b.source.trim(), "```", "", `Preview: ${base}${b.url}`].join("\n");
 }
 
-export function templateText(t, file, base = "https://yaykit.dev") {
+export function templateText(t, file, base = "https://yay-kit.vercel.app") {
   if (file) {
     const f = t.files.find((x) => x.path === file);
     if (!f) return `No file "${file}" in the ${t.name} template. Files: ${t.files.map((x) => x.path).join(", ")}`;

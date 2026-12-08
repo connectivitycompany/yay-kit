@@ -23,38 +23,36 @@ import { defaultHours, loadBookings, loadHours, saveBookings, saveHours, type Bo
 
 const DAYS: [number, string][] = [[1, "Monday"], [2, "Tuesday"], [3, "Wednesday"], [4, "Thursday"], [5, "Friday"], [6, "Saturday"], [0, "Sunday"]];
 
-function HoursEditor({ hours, onChange }: { hours: WeeklyHours; onChange: (h: WeeklyHours) => void }) {
-  return (
-    <ul className="m-0 flex list-none flex-col gap-3 p-0">
-      {DAYS.map(([d, name]) => {
-        const ranges = hours[d as 0] ?? [];
-        const open = ranges.length > 0;
-        const first = ranges[0] ?? ["09:00", "17:00"];
-        const set = (r: [string, string][]) => onChange({ ...hours, [d]: r });
-        return (
-          <li key={d} className="flex flex-wrap items-center gap-3">
-            <label className="flex w-36 items-center gap-3 font-semibold">
-              <Switch checked={open} onCheckedChange={(v) => set(v ? [["09:00", "17:00"]] : [])} />
-              {name}
-            </label>
-            {open ? (
-              <span className="flex flex-wrap items-center gap-2 text-sm">
-                <TimePicker aria-label={`${name} opens`} value={first[0]} minuteStep={15} onValueChange={(v) => v && set([[v, first[1]], ...ranges.slice(1)])} />
-                <span aria-hidden="true">–</span>
-                <TimePicker aria-label={`${name} closes`} value={first[1]} minuteStep={15} onValueChange={(v) => v && set([[first[0], v], ...ranges.slice(1)])} />
-                {ranges.length > 1 ? <span className="text-fg-muted">+ {ranges.length - 1} more</span> : null}
-              </span>
-            ) : (
-              <span className="text-sm text-fg-muted">Closed</span>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
+const HoursEditor = ({ hours, onChange }: { hours: WeeklyHours; onChange: (h: WeeklyHours) => void }) => (
+  <ul className="m-0 flex list-none flex-col gap-3 p-0">
+    {DAYS.map(([d, name]) => {
+      const ranges = hours[d as 0] ?? [];
+      const open = ranges.length > 0;
+      const first = ranges[0] ?? ["09:00", "17:00"];
+      const set = (r: [string, string][]) => onChange({ ...hours, [d]: r });
+      return (
+        <li key={d} className="flex flex-wrap items-center gap-3">
+          <label className="flex w-36 items-center gap-3 font-semibold">
+            <Switch checked={open} onCheckedChange={(v) => set(v ? [["09:00", "17:00"]] : [])} />
+            {name}
+          </label>
+          {open ? (
+            <span className="flex flex-wrap items-center gap-2 text-sm">
+              <TimePicker aria-label={`${name} opens`} value={first[0]} minuteStep={15} onValueChange={(v) => v && set([[v, first[1]], ...ranges.slice(1)])} />
+              <span aria-hidden="true">–</span>
+              <TimePicker aria-label={`${name} closes`} value={first[1]} minuteStep={15} onValueChange={(v) => v && set([[first[0], v], ...ranges.slice(1)])} />
+              {ranges.length > 1 ? <span className="text-fg-muted">+ {ranges.length - 1} more</span> : null}
+            </span>
+          ) : (
+            <span className="text-sm text-fg-muted">Closed</span>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+);
 
-function Admin() {
+const Admin = () => {
   const [bookings, setBookings] = useState<Booking[]>(() => loadBookings());
   const [hours, setHours] = useState<WeeklyHours>(() => loadHours());
   useEffect(() => saveBookings(bookings), [bookings]);
@@ -147,7 +145,7 @@ function Admin() {
       </Card>
     </main>
   );
-}
+};
 
 export default function AdminPage() {
   return (

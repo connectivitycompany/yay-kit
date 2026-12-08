@@ -29,7 +29,7 @@ const channelIcon = { email: "✉", chat: "💬", instagram: "📷" } as const;
 const priorityTone = { low: "paper", normal: "sunny", urgent: "tomato" } as const;
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("");
 
-function Helpdesk() {
+const Helpdesk = () => {
   const [tickets, setTickets] = useState<Ticket[]>(seedTickets);
   const [filter, setFilter] = useState<TicketStatus>("open");
   const [query, setQuery] = useState("");
@@ -53,7 +53,7 @@ function Helpdesk() {
   const patch = (p: Partial<Ticket>) => t && setTickets((all) => all.map((x) => (x.id === t.id ? { ...x, ...p } : x)));
   const send = () => {
     if (!t || !draft.trim()) return;
-    patch({ messages: [...t.messages, { from: internal ? "note" : "agent", who: "Ani", text: draft.trim(), at: new Date().toISOString() }], status: internal ? t.status : "waiting" });
+    patch({ messages: [...t.messages, { from: internal ? "note" : "agent", who: "Amy", text: draft.trim(), at: new Date().toISOString() }], status: internal ? t.status : "waiting" });
     toast.success(internal ? "Note added (only your team sees it)" : `Reply sent to ${cust!.name}`);
     setDraft("");
   };
@@ -221,7 +221,7 @@ function Helpdesk() {
       )}
     </div>
   );
-}
+};
 
 export default function SupportPage() {
   return <ClientOnly fallback={<Skeleton className="m-6 h-[80dvh] rounded-card" />}><Helpdesk /></ClientOnly>;

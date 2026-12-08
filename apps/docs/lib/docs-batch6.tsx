@@ -58,8 +58,6 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- data ------------------------------------------------------------------ */
-
 const packs = [
   { name: "Summer stickers", stickers: 12, price: 9, status: "online" as const },
   { name: "Smug cats", stickers: 8, price: 7, status: "online" as const },
@@ -72,9 +70,7 @@ const countries = [
   "Japan", "Kenya", "Mexico", "Nigeria", "Norway", "Peru", "Portugal", "South Korea", "Spain", "Vietnam",
 ].map((c) => ({ value: c.toLowerCase().replace(/\s/g, "-"), label: c }));
 
-/* ---- demos ----------------------------------------------------------------- */
-
-function SortableTable() {
+const SortableTable = () => {
   const [sortKey, setSortKey] = useState<"name" | "stickers" | "price">("name");
   const [dir, setDir] = useState<"ascending" | "descending">("ascending");
   const [selected, setSelected] = useState<Set<string>>(new Set(["Smug cats"]));
@@ -154,9 +150,9 @@ function SortableTable() {
       </TableFooter>
     </Table>
   );
-}
+};
 
-function TagsDemo() {
+const TagsDemo = () => {
   const [tags, setTags] = useState(["cats", "pizza"]);
   return (
     <Field label="Keywords" hint="Press Enter or comma after each one. Max 6." className="w-full max-w-md">
@@ -168,9 +164,9 @@ function TagsDemo() {
       />
     </Field>
   );
-}
+};
 
-function ComboboxDemo() {
+const ComboboxDemo = () => {
   const [country, setCountry] = useState<string | null>("armenia");
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
@@ -180,9 +176,9 @@ function ComboboxDemo() {
       <p className="text-sm text-fg-muted">Value: <span className="font-mono text-fg">{String(country)}</span></p>
     </div>
   );
-}
+};
 
-function CommandPaletteDemo() {
+const CommandPaletteDemo = () => {
   const [open, setOpen] = useState(false);
   const toggle = useCallback(() => setOpen((o) => !o), []);
   useCommandShortcut(toggle);
@@ -217,9 +213,9 @@ function CommandPaletteDemo() {
       </CommandDialog>
     </>
   );
-}
+};
 
-function ContextDemo() {
+const ContextDemo = () => {
   const [grid, setGrid] = useState(true);
   return (
     <ContextMenu>
@@ -237,9 +233,9 @@ function ContextDemo() {
       </ContextMenuContent>
     </ContextMenu>
   );
-}
+};
 
-function MenubarDemo() {
+const MenubarDemo = () => {
   const [grid, setGrid] = useState(true);
   return (
     <Menubar>
@@ -275,7 +271,7 @@ function MenubarDemo() {
       </MenubarMenu>
     </Menubar>
   );
-}
+};
 
 const sampleCode = `import { Button, toast } from "@yaykit/ui";
 
@@ -286,8 +282,6 @@ export function SayYay() {
     </Button>
   );
 }`;
-
-/* ---- docs ----------------------------------------------------------------- */
 
 export const batch6Docs: Record<string, ComponentDoc> = {
   table: {

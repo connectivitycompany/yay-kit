@@ -17,7 +17,7 @@ import { BASE, money, shopName } from "./config";
 import { CartProvider, useCart } from "./cart";
 import { artFor, findProduct, unitPrice } from "./products";
 
-function CartDrawer() {
+const CartDrawer = () => {
   const cart = useCart();
   return (
     <Drawer open={cart.open} onOpenChange={cart.setOpen}>
@@ -72,9 +72,9 @@ function CartDrawer() {
       </DrawerContent>
     </Drawer>
   );
-}
+};
 
-function Header() {
+const Header = () => {
   const cart = useCart();
   return (
     <header className="sticky top-0 z-30 border-b-2 border-dashed border-line bg-canvas/90 backdrop-blur">
@@ -91,16 +91,14 @@ function Header() {
       </div>
     </header>
   );
-}
+};
 
-export function ShopChrome({ children }: { children: React.ReactNode }) {
-  return (
-    <CartProvider>
-      <div className="min-h-dvh bg-canvas text-fg">
-        <Header />
-        <main className="mx-auto max-w-6xl px-5 py-10 pb-24 sm:px-8">{children}</main>
-        <CartDrawer />
-      </div>
-    </CartProvider>
-  );
-}
+export const ShopChrome = ({ children }: { children: React.ReactNode }) => (
+  <CartProvider>
+    <div className="min-h-dvh bg-canvas text-fg">
+      <Header />
+      <main className="mx-auto max-w-6xl px-5 py-10 pb-24 sm:px-8">{children}</main>
+      <CartDrawer />
+    </div>
+  </CartProvider>
+);

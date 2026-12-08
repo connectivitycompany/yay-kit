@@ -12,10 +12,10 @@ const start: WbItem[] = [
   { id: "x", kind: "arrow", from: "b", to: "c" },
 ];
 
-function Demo() {
+const Demo = () => {
   const [items, setItems] = useState(start);
   return <Whiteboard className="h-[460px] w-full" label="Ideas board" items={items} onItemsChange={setItems} cursors={[{ id: "s", name: "Sam", x: 300, y: 250, color: "#1f6f6c" }]} />;
-}
+};
 
 export const whiteboardDocs: Record<string, ComponentDoc> = {
   whiteboard: {

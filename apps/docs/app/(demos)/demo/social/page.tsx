@@ -8,7 +8,7 @@ const icon = (d: string) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 );
 
-function App() {
+const App = () => {
   const [tab, setTab] = useState("home");
   const [stories, setStories] = useState(seedStories);
   const [open, setOpen] = useState<number | null>(null);
@@ -81,7 +81,7 @@ function App() {
       />
     </div>
   );
-}
+};
 
 /** Times like “2 hours ago” come from the reader's clock, so the app renders in the browser. */
 export default function SocialPage() {

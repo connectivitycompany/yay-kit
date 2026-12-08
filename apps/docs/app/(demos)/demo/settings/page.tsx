@@ -45,21 +45,19 @@ const SECTIONS = [
 ] as const;
 type SectionId = (typeof SECTIONS)[number]["id"];
 
-function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
-  return (
-    <section aria-labelledby="section-title" className="flex flex-col gap-5">
-      <div>
-        <h1 id="section-title" className="m-0 font-display text-2xl font-extrabold tracking-[-0.02em]">{title}</h1>
-        {description ? <p className="m-0 mt-1 text-fg-muted">{description}</p> : null}
-      </div>
-      {children}
-    </section>
-  );
-}
+const Section = ({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) => (
+  <section aria-labelledby="section-title" className="flex flex-col gap-5">
+    <div>
+      <h1 id="section-title" className="m-0 font-display text-2xl font-extrabold tracking-[-0.02em]">{title}</h1>
+      {description ? <p className="m-0 mt-1 text-fg-muted">{description}</p> : null}
+    </div>
+    {children}
+  </section>
+);
 
 const card = "flex flex-col gap-4 rounded-card border-2 border-line bg-surface p-5";
 
-function Settings() {
+const Settings = () => {
   const [section, setSection] = useState<SectionId>("team");
   const [members, setMembers] = useState<Member[]>(seedMembers);
   const [grants, setGrants] = useState(defaultGrants);
@@ -156,7 +154,7 @@ function Settings() {
                   <th scope="row" className="px-4 py-3 text-start font-normal">
                     <span className="flex items-center gap-3">
                       <Avatar size="sm" aria-hidden="true"><AvatarFallback tone={m.tone}>{m.initials}</AvatarFallback></Avatar>
-                      <span className="min-w-0"><span className="block font-semibold">{m.name}{m.id === "ani" ? " (you)" : ""}</span><span className="block text-xs text-fg-muted">{m.email}</span></span>
+                      <span className="min-w-0"><span className="block font-semibold">{m.name}{m.id === "gor" ? " (you)" : ""}</span><span className="block text-xs text-fg-muted">{m.email}</span></span>
                     </span>
                   </th>
                   <td className="px-4 py-3">
@@ -375,7 +373,7 @@ function Settings() {
       </AlertDialog>
     </div>
   );
-}
+};
 
 export default function SettingsPage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Settings /></ClientOnly>;

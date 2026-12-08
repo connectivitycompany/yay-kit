@@ -64,11 +64,18 @@ export function PinInput({
   const refs = React.useRef<(HTMLInputElement | null)[]>([]);
   const pattern = type === "numeric" ? /[0-9]/ : /[0-9a-zA-Z]/;
 
+  const isComplete = (code: string) => code.length === length && !code.includes(" ");
+
   function update(next: string) {
     const clipped = next.slice(0, length);
     if (valueProp === undefined) setInner(clipped);
     onValueChange?.(clipped);
-    if (clipped.length === length && !clipped.includes(" ")) onComplete?.(clipped);
+    if (isComplete(clipped)) onComplete?.(clipped);
+    return clipped;
+  }
+
+  function finish() {
+    refs.current.forEach((el) => el?.blur());
   }
 
   function focusSlot(i: number) {
@@ -80,7 +87,7 @@ export function PinInput({
   function setChar(i: number, ch: string) {
     const chars = value.padEnd(length, " ").split("");
     chars[i] = ch;
-    update(chars.join("").replace(/\s+$/, ""));
+    return update(chars.join("").replace(/\s+$/, ""));
   }
 
   function handleChange(i: number, raw: string) {
@@ -91,8 +98,9 @@ export function PinInput({
       handlePasteText(i, chars.join(""));
       return;
     }
-    setChar(i, type === "alphanumeric" ? chars[0]!.toUpperCase() : chars[0]!);
-    focusSlot(i + 1);
+    const next = setChar(i, type === "alphanumeric" ? chars[0]!.toUpperCase() : chars[0]!);
+    if (i === length - 1 && isComplete(next)) finish();
+    else focusSlot(i + 1);
   }
 
   function handlePasteText(start: number, text: string) {
@@ -104,8 +112,9 @@ export function PinInput({
     if (!clean) return;
     const chars = value.padEnd(length, " ").split("");
     for (let k = 0; k < clean.length && start + k < length; k++) chars[start + k] = clean[k]!;
-    update(chars.join("").replace(/\s+$/, ""));
-    focusSlot(Math.min(length - 1, start + clean.length));
+    const next = update(chars.join("").replace(/\s+$/, ""));
+    if (isComplete(next)) finish();
+    else focusSlot(Math.min(length - 1, start + clean.length));
   }
 
   function handleKeyDown(i: number, e: React.KeyboardEvent<HTMLInputElement>) {
@@ -171,12 +180,12 @@ export function PinInput({
                 handlePasteText(i, e.clipboardData.getData("text"));
               }}
               className={cn(
-                "h-12 w-12 min-w-0 shrink rounded-[12px] border-2 border-line bg-surface text-center font-display text-xl font-extrabold text-fg caret-transparent",
+                "h-12 w-12 min-w-0 shrink rounded-[12px] border-2 border-line bg-surface text-center font-display text-xl font-extrabold text-fg caret-transparent selection:bg-transparent selection:text-fg",
                 "shadow-[inset_0_2px_0_rgb(var(--yay-shadow-ink)/0.05)]",
-                "transition-[border-color,box-shadow,rotate,translate] duration-(--yay-duration-quick) ease-pop",
-                "data-filled:border-edge data-filled:border-[3px] data-filled:shadow-sticker data-filled:-translate-y-0.5",
-                i % 2 ? "data-filled:rotate-[1.5deg]" : "data-filled:-rotate-[1.5deg]",
-                "motion-reduce:data-filled:rotate-0 motion-reduce:data-filled:translate-y-0",
+                "transition-[border-color,box-shadow,rotate] duration-(--yay-duration-quick) ease-pop",
+                "data-filled:border-edge data-filled:border-[3px] data-filled:shadow-sticker",
+                i % 2 ? "pointer-fine:data-filled:rotate-[1.5deg]" : "pointer-fine:data-filled:-rotate-[1.5deg]",
+                "motion-reduce:data-filled:rotate-0",
                 "outline-none focus-visible:border-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
                 "aria-invalid:border-danger",
                 "disabled:cursor-not-allowed disabled:opacity-55",

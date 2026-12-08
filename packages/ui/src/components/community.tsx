@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { isTouchDevice } from "../lib/input-modality";
 import { Avatar, AvatarFallback } from "./avatar";
 import { Button } from "./button";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
@@ -54,7 +55,7 @@ function ReplyBox({ label, onSend, onCancel, autoFocus }: { label: string; onSen
       <textarea
         id={id}
         rows={2}
-        autoFocus={autoFocus}
+        autoFocus={autoFocus && !isTouchDevice()}
         value={text}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
@@ -117,7 +118,7 @@ function CommentItem({ c, depth, ctx }: { c: Comment; depth: number; ctx: { onRe
           </div>
           {replying && ctx.onReply ? (
             <ReplyBox
-              autoFocus
+              autoFocus={!isTouchDevice()}
               label={`Reply to ${c.author.name}`}
               onCancel={() => setReplying(false)}
               onSend={(t) => {

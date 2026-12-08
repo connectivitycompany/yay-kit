@@ -3,6 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@yaykit/ui";
 import { SiteHeader } from "@/components/site-header";
 import { CodeView } from "@/components/demo-block";
 import { SITE_URL } from "@/lib/site";
+import { PageHero } from "@/components/page-hero";
 
 const description = "Connect YaYKit to Claude, Cursor, VS Code or Codex so your AI assistant can find, add and check YaYKit components, blocks and templates.";
 
@@ -38,7 +39,7 @@ const tools = [
   ["get_template", "A whole site: the file list, then each file's code."],
   ["get_theme", "The colour tokens and the built-in palettes, to match or customise the look."],
   ["check_usage", "Paste your code: it spots names that don't exist and missing labels or titles screen readers need."],
-  ["get_setup", "Install steps and the CSS a Next.js project needs."],
+  ["get_setup", "Install steps and the CSS a React project needs."],
 ];
 
 const asks = [
@@ -49,35 +50,30 @@ const asks = [
   "Switch my site to the YaYKit riso palette.",
 ];
 
-function Setup({ items }: { items: typeof hosted }) {
-  return (
-    <Tabs defaultValue={items[0]!.id}>
-      <TabsList className="flex-wrap">
-        {items.map((i) => (
-          <TabsTrigger key={i.id} value={i.id}>{i.label}</TabsTrigger>
-        ))}
-      </TabsList>
+const Setup = ({ items }: { items: typeof hosted }) => (
+  <Tabs defaultValue={items[0]!.id}>
+    <TabsList className="flex-wrap">
       {items.map((i) => (
-        <TabsContent key={i.id} value={i.id} className="flex flex-col gap-2 pt-3">
-          <p className="m-0 text-fg-muted">{i.how}</p>
-          <CodeView code={i.code} />
-        </TabsContent>
+        <TabsTrigger key={i.id} value={i.id}>{i.label}</TabsTrigger>
       ))}
-    </Tabs>
-  );
-}
+    </TabsList>
+    {items.map((i) => (
+      <TabsContent key={i.id} value={i.id} className="flex flex-col gap-2 pt-3">
+        <p className="m-0 text-fg-muted">{i.how}</p>
+        <CodeView code={i.code} />
+      </TabsContent>
+    ))}
+  </Tabs>
+);
 
 export default function McpPage() {
   return (
     <div className="flex min-h-dvh flex-col">
-      <SiteHeader wide sticky />
+      <SiteHeader />
       <main className="isolate mx-auto flex w-full max-w-3xl flex-col gap-12 px-5 pb-24 sm:px-8">
-        <header className="flex flex-col gap-4 pt-2">
-          <h1 className="m-0 font-display text-[clamp(2.5rem,6vw,4rem)] font-extrabold leading-[0.92] tracking-[-0.045em]">YaYKit for AI agents</h1>
-          <p className="m-0 text-lg leading-relaxed text-fg-muted">
-            Ask your assistant for “a pricing section with a yearly switch” and it pulls the real YaYKit block — not a guess. It works through MCP, the standard way AI apps connect to tools.
-          </p>
-        </header>
+        <PageHero label="MCP" title="YaYKit for AI agents">
+          Ask your assistant for “a pricing section with a yearly switch” and it pulls the real YaYKit block — not a guess. It works through MCP, the standard way AI apps connect to tools.
+        </PageHero>
 
         <section className="flex flex-col gap-3" aria-labelledby="connect">
           <h2 id="connect" className="m-0 font-display text-2xl font-extrabold">Connect it — nothing to install</h2>

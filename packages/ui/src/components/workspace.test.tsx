@@ -6,7 +6,7 @@ import { expectNoA11yViolations } from "../../test/axe";
 import { ApprovalCard, GanttChart, MentionComposer, MessageRow, type ApprovalStatus, type Person } from "./workspace";
 
 const people: Person[] = [
-  { id: "a", name: "Ani Martirosyan", initials: "AM", tone: "tomato" },
+  { id: "a", name: "Gor Meshinyan", initials: "GM", tone: "tomato" },
   { id: "s", name: "Sam Lee", initials: "SL", tone: "sky" },
   { id: "m", name: "Mia Chen", initials: "MC", tone: "berry" },
 ];
@@ -23,10 +23,10 @@ describe("MessageRow", () => {
         </MessageRow>
       </div>,
     );
-    expect(screen.getByRole("article", { name: /Ani Martirosyan/ })).toHaveTextContent("Shipped the new board!");
+    expect(screen.getByRole("article", { name: /Gor Meshinyan/ })).toHaveTextContent("Shipped the new board!");
     await user.click(screen.getByRole("button", { name: "3 replies" }));
     expect(thread).toHaveBeenCalled();
-    await user.click(screen.getByRole("button", { name: "React to Ani Martirosyan's message with thumbs up" }));
+    await user.click(screen.getByRole("button", { name: "React to Gor Meshinyan's message with thumbs up" }));
     expect(react).toHaveBeenCalledWith("👍");
     await expectNoA11yViolations(container);
   });

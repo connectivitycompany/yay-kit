@@ -31,7 +31,7 @@ const PLACES: { id: Place; name: string; icon: string }[] = [
 ];
 const LIMIT = 25 * 1024 * 1024;
 
-function Shelf() {
+const Shelf = () => {
   const [items, setItems] = useState<Item[]>(seed);
   const [place, setPlace] = useState<Place>("mine");
   const [folder, setFolder] = useState<string | null>(null);
@@ -291,7 +291,7 @@ function Shelf() {
       </main>
     </div>
   );
-}
+};
 
 export default function DrivePage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Shelf /></ClientOnly>;

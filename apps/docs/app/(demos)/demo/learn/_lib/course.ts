@@ -1,7 +1,7 @@
 /** The course, its lessons and quizzes. Swap for your LMS or CMS. */
 import type { LeaderboardEntry, LessonModule, QuizQuestion } from "@yaykit/ui";
 
-export const course = { title: "Sticker design for beginners", teacher: "Nare S.", students: 2140 };
+export const course = { title: "Sticker design for beginners", teacher: "Nora S.", students: 2140 };
 
 export const VIDEO = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm";
 
@@ -52,6 +52,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
 export const classmates: LeaderboardEntry[] = [
   { id: "mia", name: "Mia Chen", initials: "MC", tone: "berry", score: 860, change: 1 },
   { id: "sam", name: "Sam Lee", initials: "SL", tone: "sky", score: 790, change: -1 },
-  { id: "karen", name: "Karen P.", initials: "KP", tone: "sunny", score: 640 },
-  { id: "levon", name: "Levon A.", initials: "LA", tone: "mint", score: 420, change: 2 },
+  { id: "kenji", name: "Kenji P.", initials: "KP", tone: "sunny", score: 640 },
+  { id: "leo", name: "Leo A.", initials: "LA", tone: "mint", score: 420, change: 2 },
 ];

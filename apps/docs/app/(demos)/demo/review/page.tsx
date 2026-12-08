@@ -25,7 +25,7 @@ import { files, pr } from "./_lib/pr";
 type Note = { who: string; initials: string; text: string };
 type Verdict = "comment" | "approve" | "changes";
 
-function Review() {
+const Review = () => {
   const [notes, setNotes] = useState<Record<string, Note[]>>({
     "packages/tokens/src/themes.css|new:9": [{ who: "Sam Lee", initials: "SL", text: "Does burgundy as accent clash with danger red? Maybe check contrast." }],
   });
@@ -72,7 +72,7 @@ function Review() {
                 }}
               >
                 <label htmlFor="line-comment" className="sr-only">Comment on this line</label>
-                <Textarea id="line-comment" autoFocus rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Leave a comment" onKeyDown={(e) => { if (e.key === "Escape") setDraftAt(null); }} />
+                <Textarea id="line-comment" rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Leave a comment" onKeyDown={(e) => { if (e.key === "Escape") setDraftAt(null); }} />
                 <span className="flex justify-end gap-2"><Button size="sm" variant="ghost" type="button" onClick={() => setDraftAt(null)}>Cancel</Button><Button size="sm" type="submit">Comment</Button></span>
               </form>
             ) : null}
@@ -199,7 +199,7 @@ function Review() {
       </Tabs>
     </main>
   );
-}
+};
 
 export default function ReviewPage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Review /></ClientOnly>;

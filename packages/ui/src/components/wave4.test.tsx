@@ -6,7 +6,7 @@ import { expectNoA11yViolations } from "../../test/axe";
 import { CommentThread, CookieConsent, Leaderboard, NotificationCenter, Poll, addReply, type Comment } from "./community";
 import { BoardingPass, HabitGrid, IngredientList, formatAmount, habitStreak, type Habit } from "./lifestyle";
 
-const a = { name: "Ani M.", initials: "AM", tone: "tomato" as const };
+const a = { name: "Gor M.", initials: "GM", tone: "tomato" as const };
 const b = { name: "Sam Lee", initials: "SL", tone: "sky" as const };
 
 describe("CommentThread", () => {
@@ -18,9 +18,9 @@ describe("CommentThread", () => {
     }
     const { container } = render(<H />);
     expect(screen.getByRole("heading", { name: "Comments (2)" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Like Ani M.'s comment, 2 likes" }));
-    expect(screen.getByRole("button", { name: "Like Ani M.'s comment, 3 likes" })).toHaveAttribute("aria-pressed", "true");
-    await user.click(screen.getByRole("button", { name: "Reply to Ani M." }));
+    await user.click(screen.getByRole("button", { name: "Like Gor M.'s comment, 2 likes" }));
+    expect(screen.getByRole("button", { name: "Like Gor M.'s comment, 3 likes" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByRole("button", { name: "Reply to Gor M." }));
     await user.keyboard("Thanks!");
     await user.click(screen.getAllByRole("button", { name: "Post" })[1]!);
     expect(screen.getByText("Thanks!")).toBeInTheDocument();
@@ -111,7 +111,7 @@ describe("lifestyle", () => {
     await expectNoA11yViolations(container);
   });
   it("BoardingPass reads as a named ticket", () => {
-    render(<BoardingPass carrier="Lemon Air" from={{ code: "EVN", name: "Yerevan" }} to={{ code: "TBS", name: "Tbilisi" }} passenger="Ani M." details={[["Seat", "14C"]]} code="LA123" status={{ label: "On time", tone: "ok" }} />);
+    render(<BoardingPass carrier="Lemon Air" from={{ code: "EVN", name: "Yerevan" }} to={{ code: "TBS", name: "Tbilisi" }} passenger="Gor M." details={[["Seat", "14C"]]} code="LA123" status={{ label: "On time", tone: "ok" }} />);
     expect(screen.getByRole("article", { name: "Lemon Air ticket, Yerevan to Tbilisi" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Ticket code LA123" })).toBeInTheDocument();
   });

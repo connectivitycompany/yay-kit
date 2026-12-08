@@ -5,18 +5,13 @@ import { catalog } from "@/lib/catalog";
 import { templateCatalog, templateInfo } from "@/lib/templates";
 import { ALIASES } from "@/lib/search";
 
-/**
- * /registry.json — a machine-readable index of YaYKit for tools and AI agents
- * (the @yaykit/mcp server reads it). Built once at build time.
- */
 export const dynamic = "force-static";
 
 const root = process.cwd();
 const uiSrc = join(root, "..", "..", "packages", "ui", "src");
 const tokensSrc = join(root, "..", "..", "packages", "tokens", "src");
 
-/** Every name the package exports (follows `export * from` one level). */
-async function exportedNames() {
+const exportedNames = async () => {
   const names = new Set<string>();
   const read = async (file: string) => {
     const src = await readFile(file, "utf8");
@@ -29,13 +24,9 @@ async function exportedNames() {
   };
   await read(join(uiSrc, "index.ts"));
   return [...names].sort();
-}
+};
 
-/**
- * Source files per exported name, plus the relative files they import
- * (lib/cn, hooks…), so an assistant can copy a component without the package.
- */
-async function sourceMap() {
+const sourceMap = async () => {
   const files = (await readdir(uiSrc, { recursive: true, withFileTypes: true }))
     .filter((e) => e.isFile() && /\.tsx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name) && e.name !== "index.ts")
     .map((e) => join(e.parentPath, e.name));
@@ -58,10 +49,9 @@ async function sourceMap() {
     return seen;
   };
   return { code, owner, deps };
-}
+};
 
-/** Pull importLine + example code + a11y notes out of the docs-*.tsx files. */
-async function docsBySlug() {
+const docsBySlug = async () => {
   const dir = join(root, "lib");
   const files = (await readdir(dir)).filter((f) => /^docs-.*\.tsx$/.test(f));
   type Prop = { name: string; type: string; default?: string; description: string };
@@ -79,7 +69,6 @@ async function docsBySlug() {
       const chunk = src.slice(m.index!, starts[i + 1]?.index ?? src.length);
       const strings = (re: RegExp) => [...chunk.matchAll(re)].map((x) => x[1]!);
       if (m[0].endsWith("one(")) {
-        // one(importLine, title, code, render, a11y[], props[])
         const ticks = strings(/`([\s\S]*?)`/g);
         const a11yBlock = chunk.match(/\n\s*\[("(?:[^"\\]|\\.)*"(?:,\s*"(?:[^"\\]|\\.)*")*)\],\n/)?.[1] ?? "";
         if (!ticks[0]) return;
@@ -96,13 +85,13 @@ async function docsBySlug() {
     });
   }
   return out;
-}
+};
 
-async function filesIn(dir: string) {
+const filesIn = async (dir: string) => {
   const entries = await readdir(dir, { recursive: true, withFileTypes: true });
   const paths = entries.filter((e) => e.isFile() && /\.(tsx?|css)$/.test(e.name)).map((e) => relative(dir, join(e.parentPath, e.name))).sort();
   return Promise.all(paths.map(async (path) => ({ path, code: await readFile(join(dir, path), "utf8") })));
-}
+};
 
 export async function GET() {
   const docs = await docsBySlug();
@@ -165,7 +154,7 @@ export async function GET() {
     version: 1,
     install: {
       packages: ["@yaykit/ui", "@yaykit/tokens"],
-      css: ['@import "tailwindcss";', '@import "@yaykit/tokens/tokens.css";', '@import "@yaykit/ui/styles.css";', '@source "../node_modules/@yaykit/ui/src";'],
+      css: ['@import "tailwindcss";', '@import "@yaykit/tokens/tokens.css";', '@import "@yaykit/ui/styles.css";', '@source "../node_modules/@yaykit/ui/dist";'],
     },
     exports,
     theme: {
@@ -176,7 +165,6 @@ export async function GET() {
       themesCss,
     },
     components,
-    // source of every file a component needs, keyed by path under packages/ui/src
     sources: Object.fromEntries([...used].sort().map((f) => [f, code[f]!])),
     blocks,
     templates,

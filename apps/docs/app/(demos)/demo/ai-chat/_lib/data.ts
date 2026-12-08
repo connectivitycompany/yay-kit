@@ -23,6 +23,4 @@ const answers: Record<string, { thinking: string; tool?: { name: string; input: 
   },
 };
 
-export function reply(prompt: string) {
-  return /price|cost|\$|bulk|200/i.test(prompt) ? answers.price! : answers.default!;
-}
+export const reply = (prompt: string) => /price|cost|\$|bulk|200/i.test(prompt) ? answers.price! : answers.default!;

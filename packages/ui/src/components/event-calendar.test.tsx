@@ -11,7 +11,7 @@ const at = (day: number, h: number, m = 0) => new Date(2026, 10, day, h, m);
 const sample: CalendarEvent[] = [
   { id: "standup", title: "Stand-up", start: at(23, 9), end: at(23, 9, 30), calendarId: "work", repeat: { every: "day", until: at(27, 23) } },
   { id: "review", title: "Design review", start: at(24, 10), end: at(24, 11), calendarId: "work", location: "Room 2" },
-  { id: "lunch", title: "Lunch with Ani", start: at(24, 10, 30), end: at(24, 11, 30), calendarId: "home" },
+  { id: "lunch", title: "Lunch with Amy", start: at(24, 10, 30), end: at(24, 11, 30), calendarId: "home" },
   { id: "trip", title: "Gyumri trip", start: at(26, 0), end: at(28, 0), allDay: true, calendarId: "home" },
 ];
 const calendars = [

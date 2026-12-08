@@ -1,7 +1,7 @@
 /** One trip. Swap for your bookings API. */
 export const trip = {
   name: "Tbilisi long weekend",
-  traveller: "Ani Martirosyan",
+  traveller: "Gor Meshinyan",
   dates: "Fri 11 – Mon 14 Dec",
   budget: { planned: 640, spent: 412, currency: "EUR" },
 };

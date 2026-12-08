@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
+import { isTouchDevice } from "../lib/input-modality";
 import { floatingSurface } from "../lib/surfaces";
 import { Button } from "./button";
 import { useFieldControl, useFieldLabelId } from "./field";
@@ -247,7 +248,7 @@ export function RichTextEditor({
                 }}
               >
                 <label htmlFor={`${editorId}-url`} className="font-display text-sm font-bold">Link address</label>
-                <Input id={`${editorId}-url`} type="url" value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} autoFocus />
+                <Input id={`${editorId}-url`} type="url" value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} autoFocus={!isTouchDevice()} />
                 <div className="flex justify-end gap-2">
                   <Button size="sm" variant="ghost" onClick={() => setLinkOpen(false)}>Cancel</Button>
                   <Button size="sm" type="submit">Add link</Button>

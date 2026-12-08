@@ -25,27 +25,25 @@ import { assistant, reply, suggestions, threads } from "./_lib/data";
 
 type Turn = { id: number; role: "user" | "assistant"; text: string; thinking?: string; tool?: { name: string; input: unknown; output: unknown }; done?: boolean };
 
-function Threads({ active, onPick, onNew }: { active: string; onPick: (id: string) => void; onNew: () => void }) {
-  return (
-    <div className="flex h-full flex-col gap-4">
-      <Button onClick={onNew} className="w-full">+ New chat</Button>
-      <nav aria-label="Chats" className="flex flex-col gap-1">
-        {threads.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            aria-current={active === t.id ? "page" : undefined}
-            onClick={() => onPick(t.id)}
-            className={cn("flex flex-col rounded-[12px] px-3 py-2 text-start hover:bg-fg/6 aria-[current=page]:-rotate-[0.6deg] aria-[current=page]:bg-accent aria-[current=page]:text-on-accent")}
-          >
-            <span className="truncate text-sm font-semibold">{t.title}</span>
-            <span className="text-xs opacity-70">{t.when}</span>
-          </button>
-        ))}
-      </nav>
-    </div>
-  );
-}
+const Threads = ({ active, onPick, onNew }: { active: string; onPick: (id: string) => void; onNew: () => void }) => (
+  <div className="flex h-full flex-col gap-4">
+    <Button onClick={onNew} className="w-full">+ New chat</Button>
+    <nav aria-label="Chats" className="flex flex-col gap-1">
+      {threads.map((t) => (
+        <button
+          key={t.id}
+          type="button"
+          aria-current={active === t.id ? "page" : undefined}
+          onClick={() => onPick(t.id)}
+          className={cn("flex flex-col rounded-[12px] px-3 py-2 text-start hover:bg-fg/6 aria-[current=page]:-rotate-[0.6deg] aria-[current=page]:bg-accent aria-[current=page]:text-on-accent")}
+        >
+          <span className="truncate text-sm font-semibold">{t.title}</span>
+          <span className="text-xs opacity-70">{t.when}</span>
+        </button>
+      ))}
+    </nav>
+  </div>
+);
 
 export default function AiChat() {
   const [turns, setTurns] = useState<Turn[]>([]);

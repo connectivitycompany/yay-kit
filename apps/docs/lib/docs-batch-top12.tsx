@@ -11,7 +11,7 @@ import {
 import type { ComponentDoc } from "./doc-types";
 
 /** A drawn stand-in photo (no image files needed). */
-export function art(bg: string, fg: string, shape: "tote" | "mug" | "cap" | "portrait" = "tote", w = 800, h = 800) {
+export const art = (bg: string, fg: string, shape: "tote" | "mug" | "cap" | "portrait" = "tote", w = 800, h = 800) => {
   const s = {
     tote: `<path d="M260 330h280l30 330H230z" fill="${fg}"/><path d="M320 330c0-90 160-90 160 0" fill="none" stroke="${fg}" stroke-width="26"/>`,
     mug: `<rect x="250" y="300" width="250" height="300" rx="30" fill="${fg}"/><path d="M500 360h50a60 60 0 0 1 0 120h-50" fill="none" stroke="${fg}" stroke-width="30"/>`,
@@ -22,14 +22,14 @@ export function art(bg: string, fg: string, shape: "tote" | "mug" | "cap" | "por
   const vh = shape === "portrait" ? h : 800;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${vw} ${vh}"><rect width="100%" height="100%" fill="${bg}"/><circle cx="${vw * 0.8}" cy="${vh * 0.18}" r="${vh * 0.1}" fill="#fff" opacity=".35"/>${s}</svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-}
+};
 
 const TAGS = ["Design", "Engineering", "Marketing", "Sales", "Support", "Finance", "Legal", "People"].map((l) => ({ value: l.toLowerCase(), label: l }));
 
-function MultiDemo() {
+const MultiDemo = () => {
   const [v, setV] = useState(["design", "support"]);
   return <Field label="Teams" hint="Pick up to 4." className="w-full max-w-sm"><MultiSelect options={TAGS} value={v} onValueChange={setV} max={4} /></Field>;
-}
+};
 
 const ROWS = [
   { name: "Fix login redirect", status: "open", owner: "ana", tag: "bug" },
@@ -39,7 +39,7 @@ const ROWS = [
   { name: "Export to CSV", status: "open", owner: "sam", tag: "feature" },
   { name: "Typo on invoices", status: "done", owner: "ana", tag: "bug" },
 ];
-function FilterDemo() {
+const FilterDemo = () => {
   const [v, setV] = useState<FilterValue>({ status: ["open"] });
   const [q, setQ] = useState("");
   const hits = ROWS.filter((r) => (!v.status?.length || v.status.includes(r.status)) && (!v.owner?.length || v.owner.includes(r.owner)) && (!v.tag?.length || v.tag.includes(r.tag)) && r.name.toLowerCase().includes(q.toLowerCase()));
@@ -58,11 +58,11 @@ function FilterDemo() {
       </ul>
     </div>
   );
-}
+};
 
 const ORDER = { id: "ord_8F2K", status: "paid", total: 18.4, currency: "EUR", customer: { name: "Test Customer", vip: false }, items: [{ sku: "LAT-OAT", qty: 2, price: 4.2 }, { sku: "BAG-SES", qty: 1, price: 3.5 }], refunds: [], note: null };
 
-function EmojiDemo() {
+const EmojiDemo = () => {
   const [picked, setPicked] = useState<string[]>(["👍", "🎉", "❤️"]);
   return (
     <div className="flex flex-col items-center gap-3">
@@ -70,19 +70,19 @@ function EmojiDemo() {
       <EmojiPicker recent={picked} onSelect={(e) => setPicked([e.char, ...picked.filter((c) => c !== e.char)].slice(0, 8))} />
     </div>
   );
-}
+};
 
 const MODELS = [
   { id: "swift", name: "Swift S", description: "Quick answers, drafts and short chats.", speed: 3 as const, cost: 1 as const, context: 32000 },
   { id: "balanced", name: "Balanced M", description: "Good at most things. A safe default.", speed: 2 as const, cost: 2 as const, context: 128000, badge: "Default" },
   { id: "deep", name: "Deep L", description: "Long documents, careful reasoning and code.", speed: 1 as const, cost: 3 as const, context: 200000 },
 ];
-function ModelDemo() {
+const ModelDemo = () => {
   const [m, setM] = useState("balanced");
   return <div className="flex flex-col items-start gap-2"><ModelPicker models={MODELS} value={m} onValueChange={setM} locale="en-US" /><p className="m-0 text-sm text-fg-muted">Using <strong className="text-fg">{MODELS.find((x) => x.id === m)?.name}</strong></p></div>;
-}
+};
 
-function WorkspaceDemo() {
+const WorkspaceDemo = () => {
   const [w, setW] = useState("studio");
   const [said, setSaid] = useState("");
   return (
@@ -94,9 +94,9 @@ function WorkspaceDemo() {
       <p className="m-0 px-2 text-xs text-fg-muted" role="status">{said}</p>
     </div>
   );
-}
+};
 
-function PricingDemo() {
+const PricingDemo = () => {
   const [b, setB] = useState<Billing>("year");
   const [chosen, setChosen] = useState("");
   return (
@@ -118,9 +118,9 @@ function PricingDemo() {
       {chosen ? <p className="m-0 text-sm" role="status">Chose: {chosen}</p> : null}
     </div>
   );
-}
+};
 
-function StepperDemo() {
+const StepperDemo = () => {
   const [n, setN] = useState(2);
   const [gone, setGone] = useState(false);
   return gone ? <Button variant="paper" size="sm" onClick={() => { setGone(false); setN(1); }}>Add it back</Button> : (
@@ -129,9 +129,9 @@ function StepperDemo() {
       <QuantityStepper size="sm" label="Small stepper" value={n} onValueChange={setN} max={9} />
     </div>
   );
-}
+};
 
-function ProductDemo() {
+const ProductDemo = () => {
   const [wish, setWish] = useState<Record<string, boolean>>({ mug: true });
   const [added, setAdded] = useState<Record<string, boolean>>({});
   const [col, setCol] = useState("Sand");
@@ -146,9 +146,9 @@ function ProductDemo() {
       <ProductCard name="Six-panel cap" href="#" image={art("#e6e4f7", "#5a4fc4", "cap")} price={22} currency="EUR" locale="en-IE" rating={4} reviews={9} soldOut onAdd={() => {}} />
     </div>
   );
-}
+};
 
-function CartDemo() {
+const CartDemo = () => {
   const [lines, setLines] = useState<CartLine[]>([
     { id: "tote", name: "Canvas tote", options: "Sand", price: 24, qty: 1, image: art("#f1e6d0", "#c9a66b", "tote", 200, 200) },
     { id: "mug", name: "Stoneware mug", options: "Green", price: 16, qty: 2, image: art("#e3efe4", "#3e8e5a", "mug", 200, 200), max: 5 },
@@ -164,9 +164,9 @@ function CartDemo() {
       {done ? <p role="status" className="m-0 text-sm">Checkout pressed (demo).</p> : null}
     </div>
   );
-}
+};
 
-function StrengthDemo() {
+const StrengthDemo = () => {
   const [pw, setPw] = useState("");
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
@@ -174,9 +174,9 @@ function StrengthDemo() {
       <PasswordStrength value={pw} personal={["Sam Test", "sam@example.com"]} />
     </div>
   );
-}
+};
 
-function LoginDemo() {
+const LoginDemo = () => {
   const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
   const [ok, setOk] = useState("");
   return ok ? (
@@ -187,9 +187,9 @@ function LoginDemo() {
       footer={<p className="m-0 text-center text-xs text-fg-muted">Demo: any email works; the password “demo-pass-1” signs in.</p>}
       onSubmit={async (v) => { await new Promise((r) => setTimeout(r, 600)); if (mode === "sign-in" && v.password !== "demo-pass-1") return "That email and password don't match."; setOk(mode === "sign-in" ? "Signed in (demo)." : `Account made for ${v.name} (demo).`); }} />
   );
-}
+};
 
-function TwoFactorDemo() {
+const TwoFactorDemo = () => {
   const [done, setDone] = useState(false);
   const [key, setKey] = useState(0);
   return done ? (
@@ -201,9 +201,9 @@ function TwoFactorDemo() {
       <p className="m-0 text-xs text-fg-muted">Demo: the code 123456 works.</p>
     </div>
   );
-}
+};
 
-function CropDemo() {
+const CropDemo = () => {
   const src = art("#ffd9c7", "#e5533d", "portrait", 900, 700);
   const [area, setArea] = useState<CropArea | null>(null);
   const [out, setOut] = useState("");
@@ -217,7 +217,7 @@ function CropDemo() {
       </div>
     </div>
   );
-}
+};
 
 export const top12Docs: Record<string, ComponentDoc> = {
   "multi-select": {

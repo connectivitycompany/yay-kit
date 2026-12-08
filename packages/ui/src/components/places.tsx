@@ -179,7 +179,7 @@ const spokenDuration = (s: number) => {
 
 /**
  * TrackList — a numbered list of songs or episodes. One button per row
- * (“Play Golden Hour by Sona”, or “Pause …” on the one playing); the
+ * (“Play Golden Hour by Sofia”, or “Pause …” on the one playing); the
  * playing row has aria-current and a small equaliser that stops when
  * motion is reduced.
  */

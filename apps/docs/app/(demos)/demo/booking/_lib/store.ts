@@ -25,18 +25,18 @@ export const defaultHours: WeeklyHours = {
   5: [["09:00", "13:00"]],
 };
 
-function seed(): Booking[] {
+const seed = (): Booking[] => {
   const t = new Date();
   const d = (days: number, h: number, m = 0) => new Date(t.getFullYear(), t.getMonth(), t.getDate() + days, h, m);
   return [
     { id: "b1", serviceId: "consult", start: d(1, 10), end: d(1, 10, 30), name: "Sam Lee", email: "sam@example.com", notes: "Holographic cat stickers for a café." },
     { id: "b2", serviceId: "review", start: d(1, 14), end: d(1, 15), name: "Mia Chen", email: "mia@example.com" },
-    { id: "b3", serviceId: "visit", start: d(2, 11), end: d(2, 11, 45), name: "Karen Petrosyan", email: "karen@example.com" },
-    { id: "b4", serviceId: "consult", start: d(4, 9, 30), end: d(4, 10), name: "Nare Sargsyan", email: "nare@example.com" },
+    { id: "b3", serviceId: "visit", start: d(2, 11), end: d(2, 11, 45), name: "Kenji Park", email: "kenji@example.com" },
+    { id: "b4", serviceId: "consult", start: d(4, 9, 30), end: d(4, 10), name: "Nora Stone", email: "nora@example.com" },
   ];
-}
+};
 
-export function loadBookings(): Booking[] {
+export const loadBookings = (): Booking[] => {
   try {
     const raw = localStorage.getItem(BOOKINGS);
     if (!raw) return seed();
@@ -44,26 +44,26 @@ export function loadBookings(): Booking[] {
   } catch {
     return seed();
   }
-}
-export function saveBookings(b: Booking[]) {
+};
+export const saveBookings = (b: Booking[]) => {
   try {
     localStorage.setItem(BOOKINGS, JSON.stringify(b));
   } catch {
     /* blocked — this visit only */
   }
-}
-export function loadHours(): WeeklyHours {
+};
+export const loadHours = (): WeeklyHours => {
   try {
     const raw = localStorage.getItem(HOURS);
     return raw ? (JSON.parse(raw) as WeeklyHours) : defaultHours;
   } catch {
     return defaultHours;
   }
-}
-export function saveHours(h: WeeklyHours) {
+};
+export const saveHours = (h: WeeklyHours) => {
   try {
     localStorage.setItem(HOURS, JSON.stringify(h));
   } catch {
     /* blocked — this visit only */
   }
-}
+};

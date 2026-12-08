@@ -8,6 +8,7 @@ import { CodeView } from "@/components/demo-block";
 import { TemplatePreview } from "@/components/template-frame";
 import { componentsUsed } from "@/lib/blocks";
 import { allTemplates, demoPath, findTemplate } from "@/lib/templates";
+import { JsonLd, breadcrumbList } from "@/components/json-ld";
 
 const SETUP = `pnpm add @yaykit/ui @yaykit/tokens
 
@@ -15,7 +16,7 @@ const SETUP = `pnpm add @yaykit/ui @yaykit/tokens
 @import "tailwindcss";
 @import "@yaykit/tokens/tokens.css";
 @import "@yaykit/ui/styles.css";
-@source "../node_modules/@yaykit/ui/src";`;
+@source "../node_modules/@yaykit/ui/dist";`;
 
 export function generateStaticParams() {
   return allTemplates.map((t) => ({ slug: t.slug }));
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-async function templateFiles(slug: string) {
+const templateFiles = async (slug: string) => {
   const dir = join(process.cwd(), "app", "(demos)", "demo", slug);
   const entries = await readdir(dir, { recursive: true, withFileTypes: true });
   const files = entries
@@ -47,7 +48,7 @@ async function templateFiles(slug: string) {
     .map((e) => relative(dir, join(e.parentPath, e.name)))
     .sort((a, b) => (a.startsWith("_lib") === b.startsWith("_lib") ? a.localeCompare(b) : a.startsWith("_lib") ? 1 : -1));
   return Promise.all(files.map(async (path) => ({ path, code: await readFile(join(dir, path), "utf8") })));
-}
+};
 
 export default async function TemplatePage({ params }: Params) {
   const { slug } = await params;
@@ -60,6 +61,12 @@ export default async function TemplatePage({ params }: Params) {
 
   return (
     <article className="flex flex-col gap-12 pt-2">
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Templates", path: "/templates" },
+          { name: entry.name, path: `/templates/${slug}` },
+        ])}
+      />
       <header className="flex flex-col gap-5 border-b-2 border-dashed border-line pb-10">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-fg-muted">
           <Link href="/templates" className="rounded-[6px] hover:text-fg">Templates</Link>

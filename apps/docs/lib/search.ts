@@ -206,8 +206,9 @@ export const ALIASES: Record<string, string[]> = {
   theme: ["dark mode", "light mode", "color scheme"],
 };
 
-function buildIndex(): SearchEntry[] {
+const buildIndex = (): SearchEntry[] => {
   const entries: SearchEntry[] = [
+    { kind: "Page", title: "Getting started", href: "/getting-started", description: "Install YaYKit in Next.js, Vite or any React 19 app.", group: "Site", aliases: ["install", "setup", "set up", "quick start", "vite", "next.js", "tailwind", "npm", "pnpm"] },
     { kind: "Page", title: "Components", href: "/components", description: "The sticker album: every component.", group: "Site", aliases: ["all components", "album", "library"] },
     { kind: "Page", title: "Blocks", href: "/blocks", description: "Ready-made page sections to copy.", group: "Site", aliases: ["sections", "snippets"] },
     { kind: "Page", title: "Templates", href: "/templates", description: "Whole sites to start a project from.", group: "Site", aliases: ["starter", "starter kit", "themes"] },
@@ -233,21 +234,21 @@ function buildIndex(): SearchEntry[] {
     for (const e of cat.items)
       entries.push({ kind: "Template", title: e.name, href: `/templates/${e.slug}`, description: e.description, group: cat.title, aliases: [e.slug, "template", "starter"] });
   return entries;
-}
+};
 
 export const searchIndex = buildIndex();
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 /** Edit distance ≤ 1 (one typo: wrong, missing or extra letter, or swapped pair). */
-function oneTypo(a: string, b: string) {
+const oneTypo = (a: string, b: string) => {
   if (Math.abs(a.length - b.length) > 1) return false;
   if (a === b) return true;
   let i = 0;
   while (i < a.length && i < b.length && a[i] === b[i]) i++;
   const swap = a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
   return swap || a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
-}
+};
 
 /** Short forms people type. */
 const SHORT: Record<string, string> = {
@@ -257,27 +258,26 @@ const SHORT: Record<string, string> = {
 };
 
 /** How well one query word matches an entry. 0 = not at all. */
-function wordScore(w: string, title: string, titleWords: string[], aliases: string[], aliasWords: string[], rest: string) {
+const wordScore = (w: string, title: string, titleWords: string[], aliases: string[], aliasWords: string[], rest: string) => {
   if (title === w) return 100;
   if (title.startsWith(w)) return 85;
   if (titleWords.some((t) => t.startsWith(w))) return 75;
   if (aliases.some((a) => a === w)) return 72;
   if (aliasWords.some((a) => a.startsWith(w))) return 58;
   if (title.includes(w)) return 50;
-  // a swapped pair ("tabel" → table) is the most common typo, so it beats a wrong letter
   const sorted = (x: string) => [...x].sort().join("");
   if (w.length >= 4 && titleWords.some((t) => t.length === w.length && sorted(t) === sorted(w) && oneTypo(w, t))) return 45;
   if (w.length >= 4 && titleWords.some((t) => oneTypo(w, t.slice(0, w.length + 1)) || oneTypo(w, t))) return 40;
   if (w.length >= 3 && rest.includes(w)) return 18;
   if (w.length >= 5 && aliasWords.some((a) => oneTypo(w, a))) return 25;
   return 0;
-}
+};
 
 export interface SearchResult extends SearchEntry {
   score: number;
 }
 
-export function search(query: string, limit = 30): SearchResult[] {
+export const search = (query: string, limit = 30): SearchResult[] => {
   const q = norm(query);
   if (!q) return [];
   const words = q.split(" ");
@@ -288,7 +288,6 @@ export function search(query: string, limit = 30): SearchResult[] {
     const aliases = e.aliases.map(norm);
     const aliasWords = aliases.flatMap((a) => a.split(" "));
     const rest = norm(`${e.description} ${e.group}`);
-    // the whole query as one phrase in the title or an alias counts most
     let score = title === q ? 220 : title.startsWith(q) ? 160 : aliases.includes(q) ? 150 : aliases.some((a) => a.startsWith(q)) ? 110 : 0;
     let all = true;
     for (const w of words) {
@@ -304,15 +303,14 @@ export function search(query: string, limit = 30): SearchResult[] {
       score += s;
     }
     if (!all && !score) continue;
-    if (!all) score -= 60; // matched the phrase but not every word: keep it, lower
+    if (!all) score -= 60;
     if (score <= 0) continue;
     if (e.kind === "Component") score += e.planned ? -30 : 6;
     if (e.kind === "Page") score += 4;
     out.push({ ...e, score });
   }
-  // ties: the shorter, more basic name first (Dialog before Alert Dialog)
   return out.sort((a, b) => b.score - a.score || a.title.length - b.title.length || a.title.localeCompare(b.title)).slice(0, limit);
-}
+};
 
 /** Shown before anything is typed. */
 export const suggestions = ["/components", "/blocks", "/templates", "/components/button", "/components/dialog", "/components/data-table", "/components/date-picker", "/templates/dashboard"]

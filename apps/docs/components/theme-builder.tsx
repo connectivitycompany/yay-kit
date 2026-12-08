@@ -34,7 +34,6 @@ const presets: Record<string, { label: string; light: Palette }> = {
   mono: { label: "Mono", light: { canvas: "#f4f4f2", surface: "#ffffff", fg: "#111111", "fg-muted": "#5b5b5b", primary: "#111111", "on-primary": "#ffffff", accent: "#ffd84d", "on-accent": "#111111", success: "#16743f", "on-success": "#ffffff" } },
 };
 
-/* ---- colour maths: WCAG contrast + colour-blind simulation in OKLab ---------- */
 const toLin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number];
 const lum = (h: string) => {
@@ -64,11 +63,9 @@ const dE = (a: string, b: string, m: number[][]) => {
 };
 
 const PALETTE_KEY = "yay-palette";
-/** The docs site uses Sage unless someone picks another palette. */
 const SITE_DEFAULT = "sage";
 
-/** Calm (flat, straight, Outfit + IBM Plex Sans) or the original tilted Sticker Pop shapes. */
-function ShapeSwitch() {
+const ShapeSwitch = () => {
   const [style, setStyle] = useState<"calm" | "sticker">("calm");
   useEffect(() => {
     setStyle(document.documentElement.dataset.style === "calm" ? "calm" : "sticker");
@@ -83,7 +80,6 @@ function ShapeSwitch() {
       if (v === "calm") localStorage.removeItem("yay-style");
       else localStorage.setItem("yay-style", "sticker");
     } catch {
-      /* ignore */
     }
   };
   return (
@@ -97,9 +93,9 @@ function ShapeSwitch() {
       ))}
     </fieldset>
   );
-}
+};
 
-export function ThemeBuilder() {
+export const ThemeBuilder = () => {
   const [preset, setPreset] = useState(SITE_DEFAULT);
   const [p, setP] = useState<Palette>(presets[SITE_DEFAULT]!.light);
   const [site, setSite] = useState<string | null>(null);
@@ -108,7 +104,6 @@ export function ThemeBuilder() {
     try {
       setSite(localStorage.getItem(PALETTE_KEY));
     } catch {
-      /* ignore */
     }
   }, []);
 
@@ -147,13 +142,11 @@ export function ThemeBuilder() {
   const css = `:root {\n${Object.entries(p).map(([k, v]) => `  --yay-color-${k}: ${v};`).join("\n")}\n  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);\n  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);\n  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);\n}`;
 
   const applySite = (k: string | null) => {
-    // Mono is the site's default, so it isn't stored; "sticker" is stored so it beats the default.
     const pick = k ?? SITE_DEFAULT;
     try {
       if (pick === SITE_DEFAULT) localStorage.removeItem(PALETTE_KEY);
       else localStorage.setItem(PALETTE_KEY, pick);
     } catch {
-      /* ignore */
     }
     switchLook(() => {
       if (pick === "sticker") delete document.documentElement.dataset.palette;
@@ -273,4 +266,4 @@ export function ThemeBuilder() {
       </section>
     </div>
   );
-}
+};

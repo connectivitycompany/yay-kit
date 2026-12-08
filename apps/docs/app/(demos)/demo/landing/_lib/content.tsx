@@ -34,7 +34,7 @@ export const steps = [
 ];
 
 export const testimonials = [
-  { quote: "Our café stickers are on every laptop in town now. The holo ones sold out in a week.", name: "Mariam K.", role: "Paper Cat Café", tone: "tomato" as const },
+  { quote: "Our café stickers are on every laptop in town now. The holo ones sold out in a week.", name: "Maria K.", role: "Paper Cat Café", tone: "tomato" as const },
   { quote: "I sent a pencil sketch and got back something I'd frame. The white edge is so clean.", name: "Jonas W.", role: "Illustrator", tone: "mint" as const },
   { quote: "We order 2,000 a month for our shop. Never once had a bad batch.", name: "Ana P.", role: "Holo Records", tone: "sunny" as const },
 ];

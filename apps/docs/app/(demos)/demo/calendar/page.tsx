@@ -20,7 +20,7 @@ import { appName, calendars } from "./_lib/config";
 import { load, save, starterEvents } from "./_lib/data";
 import { EventForm, type EventDraft } from "./_lib/event-form";
 
-function CalendarApp() {
+const CalendarApp = () => {
   const [events, setEvents] = useState<CalendarEvent[]>(() => load() ?? starterEvents());
   const [loaded, setLoaded] = useState(false);
   const [date, setDate] = useState(() => new Date());
@@ -185,7 +185,7 @@ function CalendarApp() {
       />
     </div>
   );
-}
+};
 
 /** Dates depend on the reader's clock and time zone, so the app renders in the browser. */
 export default function CalendarPage() {

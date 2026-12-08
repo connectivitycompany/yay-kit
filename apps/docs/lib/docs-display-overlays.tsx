@@ -55,7 +55,7 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-function ConfirmDelete() {
+const ConfirmDelete = () => {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -83,9 +83,9 @@ function ConfirmDelete() {
       </DialogContent>
     </Dialog>
   );
-}
+};
 
-function MenuDemo() {
+const MenuDemo = () => {
   const [grid, setGrid] = useState(true);
   const [size, setSize] = useState("md");
   return (
@@ -122,7 +122,7 @@ function MenuDemo() {
       </DropdownMenuContent>
     </DropdownMenu>
   );
-}
+};
 
 const tones = ["tomato", "sunny", "mint", "sky", "berry"] as const;
 
@@ -526,7 +526,7 @@ toast.danger("Upload failed");`,
         title: "Group",
         description: "Each one is slapped on at its own angle. Hover lifts it to the front.",
         code: `<AvatarGroup>
-  <Avatar><AvatarFallback tone="tomato">AM</AvatarFallback></Avatar>
+  <Avatar><AvatarFallback tone="tomato">GM</AvatarFallback></Avatar>
   …
 </AvatarGroup>`,
         render: () => (
@@ -557,7 +557,7 @@ toast.danger("Upload failed");`,
         title: "Status dot",
         description: "Each state has its own shape, not only its own colour.",
         code: `<AvatarStatus status="busy">
-  <Avatar><AvatarFallback>AM</AvatarFallback></Avatar>
+  <Avatar><AvatarFallback>GM</AvatarFallback></Avatar>
 </AvatarStatus>`,
         render: () => (
           <div className="flex flex-wrap items-end gap-6">
@@ -577,13 +577,13 @@ toast.danger("Upload failed");`,
         title: "Image with fallback",
         description: "If the image fails to load, the initials show instead.",
         code: `<Avatar>
-  <AvatarImage src="/photo.jpg" alt="Ani M." />
-  <AvatarFallback>AM</AvatarFallback>
+  <AvatarImage src="/photo.jpg" alt="Gor M." />
+  <AvatarFallback>GM</AvatarFallback>
 </Avatar>`,
         render: () => (
           <Avatar size="lg">
-            <AvatarImage src="/missing-photo.jpg" alt="Ani M." />
-            <AvatarFallback tone="berry">AM</AvatarFallback>
+            <AvatarImage src="/missing-photo.jpg" alt="Gor M." />
+            <AvatarFallback tone="berry">GM</AvatarFallback>
           </Avatar>
         ),
       },

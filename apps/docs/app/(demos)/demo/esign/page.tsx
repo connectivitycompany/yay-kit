@@ -6,7 +6,7 @@ import { Button, ClientOnly, Dialog, DialogContent, DialogDescription, DialogFoo
 type FieldKind = "signature" | "initials" | "date" | "name";
 interface Field { id: string; kind: FieldKind; page: number; label: string; value?: string; image?: string | null }
 
-const me = "Ani Martirosyan";
+const me = "Gor Meshinyan";
 const seedFields: Field[] = [
   { id: "f1", kind: "initials", page: 1, label: "Initials on page 1" },
   { id: "f2", kind: "name", page: 2, label: "Your full name" },
@@ -16,10 +16,10 @@ const seedFields: Field[] = [
 const signers = [
   { name: "Sam Lee", role: "Lemon Studio", status: "Signed", when: "Today, 09:14" },
   { name: me, role: "Café Lavash", status: "You", when: "" },
-  { name: "Levon Avagyan", role: "Witness", status: "Waiting for you", when: "" },
+  { name: "Leo Adler", role: "Witness", status: "Waiting for you", when: "" },
 ];
 
-function Inkwell() {
+const Inkwell = () => {
   const [fields, setFields] = useState(seedFields);
   const [active, setActive] = useState<string | null>(null);
   const [drawn, setDrawn] = useState<{ image: string | null; typed: string | null }>({ image: null, typed: null });
@@ -68,11 +68,11 @@ function Inkwell() {
       <main className="mx-auto flex max-w-xl flex-col items-center gap-4 px-4 py-16 text-center">
         <span aria-hidden="true" className="text-6xl">✅</span>
         <h1 ref={doneRef} tabIndex={-1} className="m-0 font-display text-3xl font-extrabold outline-none">You've signed</h1>
-        <p className="m-0 text-fg-muted">We emailed you a copy. Levon Avagyan is next, then everyone gets the final document.</p>
+        <p className="m-0 text-fg-muted">We emailed you a copy. Leo Adler is next, then everyone gets the final document.</p>
         <ol className="m-0 flex w-full list-none flex-col gap-2 rounded-card border-2 border-line bg-surface p-4 text-start text-sm">
           <li><strong>Sam Lee</strong> signed · Today, 09:14</li>
           <li><strong>{me}</strong> signed · {new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date())} · Chrome on Mac</li>
-          <li className="text-fg-muted"><strong>Levon Avagyan</strong> · invited to sign</li>
+          <li className="text-fg-muted"><strong>Leo Adler</strong> · invited to sign</li>
         </ol>
         <Button variant="paper" onClick={() => { setDone(false); setFields(seedFields); }}>Start the demo again</Button>
       </main>
@@ -147,7 +147,7 @@ function Inkwell() {
       </Dialog>
     </div>
   );
-}
+};
 
 export default function EsignPage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Inkwell /></ClientOnly>;

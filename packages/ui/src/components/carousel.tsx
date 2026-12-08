@@ -153,8 +153,8 @@ export function Carousel({ label, children, perView = 1, autoplay, loop = false,
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i === index ? "true" : undefined}
               className={cn(
-                "h-3 rounded-pill border-2 border-edge transition-[width,background-color] duration-(--yay-duration-base) ease-pop motion-reduce:transition-none",
-                i === index ? "w-7 bg-primary" : "w-3 bg-sunken hover:bg-accent",
+                "relative h-2.5 rounded-pill after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] transition-[width,background-color] duration-(--yay-duration-base) ease-pop motion-reduce:transition-none",
+                i === index ? "w-7 bg-primary" : "w-2.5 bg-fg/30 hover:bg-fg/55",
                 "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
               )}
             />

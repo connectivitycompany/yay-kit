@@ -1,4 +1,5 @@
 import * as React from "react";
+import { focusPanelOnPointerOpen } from "./input-modality";
 
 type AutoFocusHandler = ((event: Event) => void) | undefined;
 
@@ -17,6 +18,7 @@ export function useReturnFocus(onOpenAutoFocus: AutoFocusHandler, onCloseAutoFoc
       const a = document.activeElement;
       opener.current = a instanceof HTMLElement && a !== document.body ? a : null;
       onOpenAutoFocus?.(e);
+      focusPanelOnPointerOpen(e);
     },
     onCloseAutoFocus: (e: Event) => {
       onCloseAutoFocus?.(e);

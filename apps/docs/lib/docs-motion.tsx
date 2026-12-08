@@ -36,9 +36,7 @@ const Tile = ({ children, tone = "bg-surface" }: { children: React.ReactNode; to
   <div className={`grid h-24 w-36 place-items-center rounded-card border-[4px] border-[#fff] font-display text-lg font-extrabold shadow-sticker ${tone}`}>{children}</div>
 );
 
-/* ---- demos ------------------------------------------------------------------- */
-
-function RevealDemo() {
+const RevealDemo = () => {
   const effects: RevealEffect[] = ["slap", "peel", "stamp", "toss", "rise", "fade"];
   const tones = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink", "bg-berry text-ink", "bg-surface"];
   return (
@@ -50,9 +48,9 @@ function RevealDemo() {
       ))}
     </div>
   );
-}
+};
 
-function PageTransitionDemo() {
+const PageTransitionDemo = () => {
   const [page, setPage] = useState("home");
   const pages: Record<string, { title: string; tone: string }> = {
     home: { title: "Home", tone: "bg-primary text-on-primary" },
@@ -67,14 +65,14 @@ function PageTransitionDemo() {
       </PageTransition>
     </div>
   );
-}
+};
 
 const story = [
   { title: "Upload your art", body: "Drop in a PNG or a photo of a doodle." },
   { title: "Pick a finish", body: "Holo, matte or vinyl." },
   { title: "Peel and stick", body: "At your door in about three days." },
 ];
-function StoryVisual({ i }: { i: number }) {
+const StoryVisual = ({ i }: { i: number }) => {
   const tones = ["bg-sky text-ink", "bg-accent text-on-accent", "bg-primary text-on-primary"];
   return (
     <div className="relative grid h-56 w-72 place-items-center rounded-[28px] border-[6px] border-edge bg-ink shadow-sticker-lift">
@@ -89,7 +87,7 @@ function StoryVisual({ i }: { i: number }) {
       ))}
     </div>
   );
-}
+};
 
 const bombStickers = [
   ["yay!", "bg-primary text-on-primary"],
@@ -104,16 +102,12 @@ const bombStickers = [
   <span key={i} className={`grid size-24 place-items-center rounded-full border-[5px] border-[#fff] font-display text-xl font-extrabold shadow-sticker-lift ${c}`}>{t}</span>
 ));
 
-function ScrollProgressDemo() {
-  return (
-    <div className="flex w-full flex-col gap-3">
-      <p className="m-0 text-sm text-fg-muted">This one tracks the whole page — scroll and watch the star.</p>
-      <ScrollProgress fixed={false} />
-    </div>
-  );
-}
-
-/* ---- docs -------------------------------------------------------------------- */
+const ScrollProgressDemo = () => (
+  <div className="flex w-full flex-col gap-3">
+    <p className="m-0 text-sm text-fg-muted">This one tracks the whole page — scroll and watch the star.</p>
+    <ScrollProgress fixed={false} />
+  </div>
+);
 
 export const motionDocs: Record<string, ComponentDoc> = {
   reveal: {

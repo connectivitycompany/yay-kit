@@ -4,6 +4,7 @@ import { LinkBox, LinkOverlay } from "@yaykit/ui";
 import { TemplateMiniature } from "@/components/template-frame";
 import { TEMPLATES_DESCRIPTION } from "@/lib/site";
 import { allTemplates, demoPath, templateCatalog } from "@/lib/templates";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
   title: "Templates",
@@ -15,14 +16,10 @@ export const metadata: Metadata = {
 
 export default function TemplatesIndex() {
   return (
-    <div className="flex flex-col gap-12 pt-2">
-      <header className="flex flex-col gap-4">
-        <h1 className="m-0 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em]">Templates</h1>
-        <p className="m-0 max-w-[62ch] text-lg leading-relaxed text-fg-muted text-pretty">
-          Whole multi-page sites to start a project from. Every template is a folder of normal Next.js routes that only imports
-          from @yaykit/ui — try the live demo, then copy the folder into your app. {allTemplates.length} templates so far.
-        </p>
-      </header>
+    <div className="flex flex-col gap-12">
+      <PageHero label={`${allTemplates.length} templates`} title="Templates">
+        Whole multi-page sites to start a project from. Every template is a folder of normal Next.js routes that only imports from @yaykit/ui — try the live demo, then copy the folder into your app.
+      </PageHero>
       {templateCatalog.map((cat) => (
         <section key={cat.id} id={cat.id} aria-labelledby={`${cat.id}-title`} className="flex scroll-mt-6 flex-col gap-5">
           <div className="flex items-baseline gap-3">

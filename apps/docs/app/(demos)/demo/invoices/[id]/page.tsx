@@ -33,7 +33,7 @@ import { clientOf, loadInvoices, saveInvoices, type Invoice } from "../_lib/stor
 
 const when = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
-function Detail() {
+const Detail = () => {
   const { id } = useParams<{ id: string }>();
   const [list, setList] = useState<Invoice[]>(() => loadInvoices());
   useEffect(() => saveInvoices(list), [list]);
@@ -126,7 +126,7 @@ function Detail() {
       </div>
     </>
   );
-}
+};
 
 export default function InvoicePage() {
   return <ClientOnly fallback={<Skeleton className="h-[640px] w-full rounded-card" />}><Detail /></ClientOnly>;

@@ -5,7 +5,7 @@ export const company = "Lemonpay";
 
 type Bad = Record<number, { status: "down" | "degraded"; minutesDown: number; note: string }>;
 
-function history(bad: Bad, days = 90): UptimeDay[] {
+const history = (bad: Bad, days = 90): UptimeDay[] => {
   const t = new Date();
   return Array.from({ length: days }, (_, i) => {
     const ago = days - 1 - i;
@@ -13,7 +13,7 @@ function history(bad: Bad, days = 90): UptimeDay[] {
     const b = bad[ago];
     return b ? { date, ...b } : { date, status: "up" as const };
   });
-}
+};
 
 export const services = [
   { id: "web", name: "Website", days: history({ 41: { status: "degraded", minutesDown: 50, note: "Slow pages in Europe" } }) },

@@ -26,7 +26,7 @@ import { pages, sectionsInOrder } from "./pages";
 
 const href = (slug: string) => (slug ? `${BASE}/${slug}` : BASE);
 
-function Nav({ onNavigate }: { onNavigate?: () => void }) {
+const Nav = ({ onNavigate }: { onNavigate?: () => void }) => {
   const pathname = usePathname();
   return (
     <nav aria-label="Docs" className="flex flex-col gap-6">
@@ -60,9 +60,9 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
       ))}
     </nav>
   );
-}
+};
 
-function Search() {
+const Search = () => {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const toggle = useCallback(() => setOpen((o) => !o), []);
@@ -102,9 +102,9 @@ function Search() {
       </CommandDialog>
     </>
   );
-}
+};
 
-export function DocsChrome({ children }: { children: React.ReactNode }) {
+export const DocsChrome = ({ children }: { children: React.ReactNode }) => {
   const [menu, setMenu] = useState(false);
   return (
     <div className="min-h-dvh bg-canvas text-fg">
@@ -142,4 +142,4 @@ export function DocsChrome({ children }: { children: React.ReactNode }) {
       </div>
     </div>
   );
-}
+};

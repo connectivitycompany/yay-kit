@@ -23,7 +23,7 @@ import { VIDEO, classmates, course, notes, outline, quizzes } from "./_lib/cours
 
 const KEY = "doodle-school-done";
 
-function Learn() {
+const Learn = () => {
   const [done, setDone] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [current, setCurrent] = useState("welcome");
@@ -129,7 +129,7 @@ function Learn() {
       </div>
     </div>
   );
-}
+};
 
 export default function Page() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Learn /></ClientOnly>;

@@ -22,7 +22,7 @@ describe("freeSlots", () => {
     expect(freeSlots({ day: at(29, 0), hours, minutes: 30, now: at(20, 9) })).toEqual([]); // Sunday: closed
   });
   it("makes a calendar file", () => {
-    const ics = bookingIcs({ service: { id: "c", name: "Consult", minutes: 30 }, start: at(23, 9), end: at(23, 9, 30), name: "Ani", email: "a@b.co", notes: "Bring samples, please" });
+    const ics = bookingIcs({ service: { id: "c", name: "Consult", minutes: 30 }, start: at(23, 9), end: at(23, 9, 30), name: "Amy", email: "a@b.co", notes: "Bring samples, please" });
     expect(ics).toMatch(/BEGIN:VEVENT[\s\S]*SUMMARY:Consult[\s\S]*DESCRIPTION:Bring samples\\, please[\s\S]*END:VCALENDAR/);
   });
 });
@@ -62,11 +62,11 @@ describe("BookingPicker", () => {
     expect(screen.getByRole("heading", { name: "Your details" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Confirm booking" }));
     expect(screen.getByRole("alert")).toHaveTextContent(/name and a working email/);
-    await user.type(screen.getByRole("textbox", { name: /Your name/ }), "Ani");
-    await user.type(screen.getByRole("textbox", { name: /Email/ }), "ani@example.com");
+    await user.type(screen.getByRole("textbox", { name: /Your name/ }), "Amy");
+    await user.type(screen.getByRole("textbox", { name: /Email/ }), "amy@example.com");
     await user.click(screen.getByRole("button", { name: "Confirm booking" }));
 
-    expect(onBook).toHaveBeenCalledWith(expect.objectContaining({ start: at(23, 9, 30), end: at(23, 10), name: "Ani", email: "ani@example.com" }));
+    expect(onBook).toHaveBeenCalledWith(expect.objectContaining({ start: at(23, 9, 30), end: at(23, 10), name: "Amy", email: "amy@example.com" }));
     expect(screen.getByRole("heading", { name: "You're booked" })).toHaveFocus();
     expect(screen.getByRole("link", { name: "Add to my calendar" })).toHaveAttribute("download", "booking.ics");
   });

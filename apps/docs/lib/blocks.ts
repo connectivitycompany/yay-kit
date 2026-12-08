@@ -147,19 +147,19 @@ export const blockCatalog: CatalogCategory[] = [
 
 export const allBlocks = blockCatalog.flatMap((c) => c.items);
 
-export function findBlock(slug: string) {
+export const findBlock = (slug: string) => {
   for (const category of blockCatalog) {
     const entry = category.items.find((i) => i.slug === slug);
     if (entry) return { entry, category };
   }
   return null;
-}
+};
 
 /** Which kit components a block's source imports, linked to their docs pages. */
 /** Parts whose docs live under a different page. */
 const ALIASES: Record<string, string> = { "link-box": "link-overlay", "confetti-button": "confetti" };
 
-export function componentsUsed(...sources: string[]) {
+export const componentsUsed = (...sources: string[]) => {
   const names = sources
     .flatMap((src) => [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*"@yaykit\/ui"/g)].map((m) => m[1]!))
     .flatMap((list) => list.split(","))
@@ -168,9 +168,7 @@ export function componentsUsed(...sources: string[]) {
   const seen = new Set<string>();
   const out: { name: string; slug: string }[] = [];
   for (const n of names) {
-    // Button → button, DataTable → data-table, StatValue → stat (part of a family)
     const kebab = n.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-    // exact name first, then a few known pairs, else the longest name it starts with (StatValue → stat)
     const entry =
       allEntries.find((e) => e.slug === (ALIASES[kebab] ?? kebab)) ??
       allEntries
@@ -182,4 +180,4 @@ export function componentsUsed(...sources: string[]) {
     }
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
-}
+};

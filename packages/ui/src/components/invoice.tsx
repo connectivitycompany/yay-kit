@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
 
 /* ==========================================================================
    Types + maths (pure, exported, tested)
@@ -230,7 +231,11 @@ export interface LineItemsEditorProps extends Omit<React.ComponentProps<"div">, 
   taxRates?: number[];
   /** Typical items to add in one click. */
   presets?: Omit<InvoiceLine, "id">[];
+  /** Use the browser's own select for the tax rate. */
+  native?: boolean;
 }
+
+const rateLabel = (rate: number) => (rate ? `${rate}%` : "None");
 
 let lineSeq = 0;
 const newId = () => `line-${Date.now().toString(36)}-${(lineSeq++).toString(36)}`;
@@ -240,7 +245,7 @@ const newId = () => `line-${Date.now().toString(36)}-${(lineSeq++).toString(36)}
  * labelled input; adding a line moves focus to its description; removing
  * one is announced.
  */
-export function LineItemsEditor({ lines, onLinesChange, currency = "USD", locale: localeProp, taxRates = [0, 10, 20], presets = [], className, ...props }: LineItemsEditorProps) {
+export function LineItemsEditor({ lines, onLinesChange, currency = "USD", locale: localeProp, taxRates = [0, 10, 20], presets = [], native = false, className, ...props }: LineItemsEditorProps) {
   const locale = useLocale(localeProp);
   const money = new Intl.NumberFormat(locale, { style: "currency", currency });
   const [msg, setMsg] = React.useState("");
@@ -291,9 +296,23 @@ export function LineItemsEditor({ lines, onLinesChange, currency = "USD", locale
             </label>
             <label>
               <span className="mb-1 block text-xs font-semibold text-fg-muted sm:hidden">Tax</span>
-              <select aria-label={`Line ${i + 1} tax`} className={cell} value={l.taxRate ?? 0} onChange={(e) => set(l.id, { taxRate: Number(e.target.value) })}>
-                {taxRates.map((r) => <option key={r} value={r}>{r ? `${r}%` : "None"}</option>)}
-              </select>
+              {native ? (
+                <select aria-label={`Line ${i + 1} tax`} className={cell} value={l.taxRate ?? 0} onChange={(e) => set(l.id, { taxRate: Number(e.target.value) })}>
+                  {taxRates.map((r) => <option key={r} value={r}>{rateLabel(r)}</option>)}
+                </select>
+              ) : (
+                <Select value={String(l.taxRate ?? 0)} onValueChange={(v) => set(l.id, { taxRate: Number(v) })}>
+                  <SelectTrigger
+                    aria-label={`Line ${i + 1} tax`}
+                    className="h-10 rounded-[calc(8px*var(--yay-radius-scale,1))] ps-2.5 pe-1 text-sm shadow-none [&>span:last-child]:size-7 [&>span:last-child]:rounded-[7px]"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {taxRates.map((r) => <SelectItem key={r} value={String(r)}>{rateLabel(r)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              )}
             </label>
             <span className="self-end pb-2 text-end font-semibold tabular-nums sm:self-center sm:pb-0">
               {money.format(r2(l.quantity * l.unitPrice))}

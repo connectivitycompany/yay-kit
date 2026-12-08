@@ -101,6 +101,9 @@ describe("PinInput", () => {
     await user.click(screen.getByRole("textbox", { name: "Character 1 of 6" }));
     await user.paste("98-76-54");
     expect(screen.getByText("987654")).toBeInTheDocument();
+    // a full code lets go of focus; come back to the last slot to edit
+    expect(document.activeElement).toBe(document.body);
+    await user.click(screen.getByRole("textbox", { name: "Character 6 of 6" }));
     await user.keyboard("{Backspace}{Backspace}");
     expect(screen.getByText("9876")).toBeInTheDocument();
   });

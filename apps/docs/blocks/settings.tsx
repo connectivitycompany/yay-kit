@@ -2,29 +2,25 @@
 
 import { Avatar, AvatarFallback, Button, Field, Input, NativeSelect, Separator, Switch, Textarea, toast } from "@yaykit/ui";
 
-function Row({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
-  return (
-    <div className="grid gap-4 py-6 md:grid-cols-[14rem_1fr]">
-      <div>
-        <h3 className="m-0 font-display text-base font-extrabold">{title}</h3>
-        <p className="m-0 mt-1 text-sm text-fg-muted">{hint}</p>
-      </div>
-      <div className="flex max-w-lg flex-col gap-4">{children}</div>
+const Row = ({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) => (
+  <div className="grid gap-4 py-6 md:grid-cols-[14rem_1fr]">
+    <div>
+      <h3 className="m-0 font-display text-base font-extrabold">{title}</h3>
+      <p className="m-0 mt-1 text-sm text-fg-muted">{hint}</p>
     </div>
-  );
-}
+    <div className="flex max-w-lg flex-col gap-4">{children}</div>
+  </div>
+);
 
-function Toggle({ id, label, hint, on }: { id: string; label: string; hint: string; on?: boolean }) {
-  return (
-    <div className="flex items-start justify-between gap-4">
-      <label htmlFor={id} className="flex flex-col">
-        <span className="font-semibold">{label}</span>
-        <span className="text-sm text-fg-muted">{hint}</span>
-      </label>
-      <Switch id={id} defaultChecked={on} />
-    </div>
-  );
-}
+const Toggle = ({ id, label, hint, on }: { id: string; label: string; hint: string; on?: boolean }) => (
+  <div className="flex items-start justify-between gap-4">
+    <label htmlFor={id} className="flex flex-col">
+      <span className="font-semibold">{label}</span>
+      <span className="text-sm text-fg-muted">{hint}</span>
+    </label>
+    <Switch id={id} defaultChecked={on} />
+  </div>
+);
 
 export default function SettingsBlock() {
   return (

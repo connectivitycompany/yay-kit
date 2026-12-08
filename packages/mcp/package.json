@@ -1,21 +1,36 @@
 {
   "name": "@yaykit/mcp",
   "version": "0.2.0",
-  "description": "An MCP server so AI assistants (Claude, Cursor, Codex\u2026) can search YaYKit and add its components, blocks and templates.",
+  "description": "An MCP server so AI assistants (Claude, Cursor, Codex…) can search YaYKit and add its components, blocks and templates.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "claude",
+    "cursor",
+    "codex",
+    "react",
+    "ui-kit",
+    "yaykit"
+  ],
   "license": "MIT",
+  "homepage": "https://yay-kit.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/connectivitycompany/yay-kit.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/connectivitycompany/yay-kit/issues"
+  },
   "type": "module",
+  "files": [
+    "src",
+    "!src/**/*.test.mjs",
+    "!src/fixture.registry.json"
+  ],
   "bin": {
     "yaykit-mcp": "./src/index.mjs"
-  },
-  "files": [
-    "src"
-  ],
-  "scripts": {
-    "test": "node --test src/*.test.mjs"
-  },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "zod": "4.6.7"
   },
   "exports": {
     ".": "./src/tools.mjs",
@@ -25,5 +40,15 @@
       "default": "./src/http.mjs"
     },
     "./registry": "./src/registry.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test src/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
   }
 }

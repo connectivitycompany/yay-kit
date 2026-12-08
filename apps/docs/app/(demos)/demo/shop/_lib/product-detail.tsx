@@ -8,7 +8,7 @@ import { BASE, money } from "./config";
 import { artFor, finishes, unitPrice, type Product } from "./products";
 
 
-export function ProductDetail({ product: p }: { product: Product }) {
+export const ProductDetail = ({ product: p }: { product: Product }) => {
   const cart = useCart();
   const [finish, setFinish] = useState("holo");
   const [qty, setQty] = useState(1);
@@ -71,4 +71,4 @@ export function ProductDetail({ product: p }: { product: Product }) {
       </div>
     </div>
   );
-}
+};

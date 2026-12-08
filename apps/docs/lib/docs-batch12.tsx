@@ -20,8 +20,6 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-/* ---- tiny icons for demos ---------------------------------------------------- */
-
 const ic = (d: string) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
     <path d={d} />
@@ -39,12 +37,10 @@ const icons = {
   spark: ic("M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"),
 };
 
-/* ---- demo data --------------------------------------------------------------- */
-
-function stickerArt(bg: string, fg: string, h: number, text: string) {
+const stickerArt = (bg: string, fg: string, h: number, text: string) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 ${h}"><rect width="400" height="${h}" fill="${bg}"/><g fill="${fg}" opacity=".18">${Array.from({ length: 12 }, (_, i) => `<circle cx="${(i * 97) % 400}" cy="${(i * 53) % h}" r="${18 + (i % 4) * 8}"/>`).join("")}</g><text x="200" y="${h / 2}" font-family="system-ui, sans-serif" font-size="44" font-weight="800" fill="${fg}" text-anchor="middle" dominant-baseline="middle">${text}</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
+};
 const gallery: GalleryImage[] = [
   ["#d7381b", "#fff", 520, "Holo cats", "Holo cats — our best seller"],
   ["#ffc531", "#1d1a2b", 300, "Suns", "Vinyl suns"],
@@ -57,9 +53,7 @@ const gallery: GalleryImage[] = [
 
 const fruits = ["Holo cats", "Matte foxes", "Vinyl suns", "Glitter stars", "Puffy hearts", "Night stars", "Tiny tomatoes", "Ferns"].map((t) => ({ value: t, label: t }));
 
-/* ---- demos ------------------------------------------------------------------- */
-
-function TransferDemo() {
+const TransferDemo = () => {
   const [chosen, setChosen] = useState<string[]>(["Vinyl suns"]);
   return (
     <div className="flex w-full flex-col gap-3">
@@ -67,9 +61,9 @@ function TransferDemo() {
       <p className="text-sm text-fg-muted">In the box: {chosen.join(", ") || "nothing yet"}</p>
     </div>
   );
-}
+};
 
-function BottomNavDemo() {
+const BottomNavDemo = () => {
   const [tab, setTab] = useState("home");
   return (
     <div className="flex h-[26rem] w-80 flex-col overflow-hidden rounded-[34px] border-[6px] border-edge bg-canvas shadow-sticker-lift">
@@ -88,9 +82,9 @@ function BottomNavDemo() {
       />
     </div>
   );
-}
+};
 
-function TimeDemo() {
+const TimeDemo = () => {
   const [t, setT] = useState<string | null>("09:30");
   return (
     <div className="flex flex-wrap items-end gap-6">
@@ -106,9 +100,9 @@ function TimeDemo() {
       <p className="w-full text-sm text-fg-muted">Value: <code className="font-mono text-fg">{t ?? "null"}</code></p>
     </div>
   );
-}
+};
 
-function RangeDemo() {
+const RangeDemo = () => {
   const [r, setR] = useState<DateRange>({ from: null, to: null });
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
@@ -117,10 +111,10 @@ function RangeDemo() {
       </Field>
     </div>
   );
-}
+};
 
 type Task = { id: string; title: string; note: string };
-function SortDemo() {
+const SortDemo = () => {
   const [items, setItems] = useState<Task[]>([
     { id: "1", title: "Design the holo pack", note: "Due Monday" },
     { id: "2", title: "Print test sheet", note: "Matte + holo" },
@@ -146,9 +140,9 @@ function SortDemo() {
       )}
     />
   );
-}
+};
 
-function PhoneDemo() {
+const PhoneDemo = () => {
   const [v, setV] = useState("");
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
@@ -158,9 +152,9 @@ function PhoneDemo() {
       <p className="text-sm text-fg-muted">Stored as: <code className="font-mono text-fg">{v || "—"}</code></p>
     </div>
   );
-}
+};
 
-function CountdownDemo() {
+const CountdownDemo = () => {
   const launch = useMemo(() => new Date(Date.now() + ((2 * 24 + 5) * 60 + 42) * 60_000 + 17_000), []);
   const soon = useMemo(() => new Date(Date.now() + 15_000), []);
   return (
@@ -174,9 +168,9 @@ function CountdownDemo() {
       />
     </div>
   );
-}
+};
 
-function BannerDemo() {
+const BannerDemo = () => {
   const [key, setKey] = useState(0);
   return (
     <div className="flex w-full flex-col gap-4">
@@ -194,9 +188,7 @@ function BannerDemo() {
       </div>
     </div>
   );
-}
-
-/* ---- docs -------------------------------------------------------------------- */
+};
 
 export const batch12Docs: Record<string, ComponentDoc> = {
   "speed-dial": {
@@ -410,11 +402,12 @@ export const batch12Docs: Record<string, ComponentDoc> = {
         render: () => <PhoneDemo />,
       },
     ],
-    a11y: ["The country picker is a real select, so it works with every screen reader and on phones.", "The number is a tel input with the right keyboard and autocomplete."],
+    a11y: ["The country picker is a button that opens a searchable list; type a name, ISO code or +code. Pass `native` for the browser's own select.", "The number is a tel input with the right keyboard and autocomplete."],
     props: [
       { name: "value / defaultValue", type: "string", description: "E.164, e.g. “+37491234567”." },
       { name: "onValueChange", type: "(e164, { country, national }) => void", description: "Fires on every change." },
       { name: "defaultCountry", type: "string", description: "ISO code; default from the locale." },
+      { name: "native", type: "boolean", default: "false", description: "Use the browser's own select for the country instead of the searchable list." },
       { name: "name", type: "string", description: "Adds a hidden input with the E.164 value." },
     ],
   },

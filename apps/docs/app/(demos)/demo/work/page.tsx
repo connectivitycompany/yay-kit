@@ -30,7 +30,7 @@ import {
 import { KEY, fromIso, iso, meId, person, projects, sections, seed, team, type Priority, type Section, type Task } from "./_lib/data";
 
 /** Priority keeps the same meaning in every palette: red, amber, grey — with a symbol too. */
-function Prio({ p, className = "" }: { p: Priority; className?: string }) {
+const Prio = ({ p, className = "" }: { p: Priority; className?: string }) => {
   const look = {
     high: "bg-danger text-on-danger",
     medium: "bg-[var(--yay-color-warning,var(--yay-color-accent))] text-[var(--yay-color-on-warning,var(--yay-color-on-accent))]",
@@ -44,11 +44,11 @@ function Prio({ p, className = "" }: { p: Priority; className?: string }) {
       <span className="sr-only"> priority</span>
     </span>
   );
-}
+};
 const dayFmt = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
 const todayIso = () => iso(new Date());
 
-function Due({ task }: { task: Task }) {
+const Due = ({ task }: { task: Task }) => {
   const late = task.section !== "done" && task.due < todayIso();
   const today = task.due === todayIso();
   return (
@@ -58,9 +58,9 @@ function Due({ task }: { task: Task }) {
       {late ? <span className="sr-only"> (late)</span> : null}
     </span>
   );
-}
+};
 
-function Who({ id, size = "size-6 text-[9px]" }: { id?: string; size?: string }) {
+const Who = ({ id, size = "size-6 text-[9px]" }: { id?: string; size?: string }) => {
   const p = person(id);
   if (!p) return <span className="text-xs text-fg-muted">No one</span>;
   return (
@@ -69,9 +69,9 @@ function Who({ id, size = "size-6 text-[9px]" }: { id?: string; size?: string })
       <span className="sr-only">{p.name}</span>
     </span>
   );
-}
+};
 
-function TaskDetail({ task, onChange, onClose }: { task: Task; onChange: (t: Task) => void; onClose: () => void }) {
+const TaskDetail = ({ task, onChange, onClose }: { task: Task; onChange: (t: Task) => void; onClose: () => void }) => {
   const done = task.section === "done";
   const sub = task.subtasks.filter((s) => s.done).length;
   return (
@@ -139,9 +139,9 @@ function TaskDetail({ task, onChange, onClose }: { task: Task; onChange: (t: Tas
       <Button variant="ghost" onClick={onClose} className="self-start">Close</Button>
     </div>
   );
-}
+};
 
-function Tasklane() {
+const Tasklane = () => {
   const [tasks, setTasks] = useState<Task[]>(seed);
   const [loaded, setLoaded] = useState(false);
   const [project, setProject] = useState("web");
@@ -337,7 +337,7 @@ function Tasklane() {
       </Drawer>
     </div>
   );
-}
+};
 
 export default function WorkPage() {
   return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Tasklane /></ClientOnly>;

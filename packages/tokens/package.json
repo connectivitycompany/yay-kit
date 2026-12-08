@@ -1,10 +1,31 @@
 {
   "name": "@yaykit/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "YaYKit design tokens — primitive, semantic and component layers as CSS variables + Tailwind v4 theme.",
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "tailwindcss",
+    "tailwind",
+    "theme",
+    "dark-mode",
+    "yaykit"
+  ],
   "license": "MIT",
+  "homepage": "https://yay-kit.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/connectivitycompany/yay-kit.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/connectivitycompany/yay-kit/issues"
+  },
   "sideEffects": [
     "*.css"
+  ],
+  "files": [
+    "src"
   ],
   "exports": {
     "./tokens.css": {
@@ -19,5 +40,8 @@
       "style": "./src/colors.css",
       "default": "./src/colors.css"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

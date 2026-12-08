@@ -19,16 +19,16 @@ interface Note {
 const h = (n: number) => new Date(Date.now() - n * 3_600_000);
 const sam = { name: "Sam Lee", initials: "SL", tone: "sky" as const };
 const mia = { name: "Mia Chen", initials: "MC", tone: "berry" as const };
-const levon = { name: "Levon Avagyan", initials: "LA", tone: "mint" as const };
-const nare = { name: "Nare Sargsyan", initials: "NS", tone: "sunny" as const };
+const leo = { name: "Leo Adler", initials: "LA", tone: "mint" as const };
+const nora = { name: "Nora Stone", initials: "NS", tone: "sunny" as const };
 
 const seed: Note[] = [
-  { id: "n1", kind: "mention", who: sam, text: "mentioned you: “@ani can you check the banner copy before 3?”", where: "Website relaunch", at: h(0.3), read: false },
-  { id: "n2", kind: "access", who: nare, text: "asked to join Brand refresh as an Editor", where: "Brand refresh", at: h(1.2), read: false },
-  { id: "n3", kind: "assigned", who: levon, text: "assigned you “Accessibility pass”, due Friday", where: "Website relaunch", at: h(3), read: false },
+  { id: "n1", kind: "mention", who: sam, text: "mentioned you: “@amy can you check the banner copy before 3?”", where: "Website relaunch", at: h(0.3), read: false },
+  { id: "n2", kind: "access", who: nora, text: "asked to join Brand refresh as an Editor", where: "Brand refresh", at: h(1.2), read: false },
+  { id: "n3", kind: "assigned", who: leo, text: "assigned you “Accessibility pass”, due Friday", where: "Website relaunch", at: h(3), read: false },
   { id: "n4", kind: "comment", who: mia, text: "commented on “New sticker mascot”: “Love the second version!”", where: "Brand refresh", at: h(5), read: true },
   { id: "n5", kind: "system", who: null, text: "Your export “November report.csv” is ready to download", where: "Reports", at: h(20), read: false },
-  { id: "n6", kind: "mention", who: mia, text: "mentioned you in “Launch plan”: “@ani owns the email”", where: "Pages", at: h(27), read: true },
+  { id: "n6", kind: "mention", who: mia, text: "mentioned you in “Launch plan”: “@amy owns the email”", where: "Pages", at: h(27), read: true },
   { id: "n7", kind: "assigned", who: sam, text: "asked you to review “Pricing page copy”", where: "Website relaunch", at: h(30), read: true },
   { id: "n8", kind: "system", who: null, text: "Payment received — thanks! Invoice INV-0012 is paid", where: "Billing", at: h(80), read: true },
 ];
@@ -41,14 +41,14 @@ const TABS = [
   { id: "updates", label: "Updates", match: (n: Note) => n.kind === "comment" || n.kind === "system" },
 ];
 
-function group(d: Date) {
+const group = (d: Date) => {
   const t = new Date();
   const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const diff = (day(t) - day(d)) / 86_400_000;
   return diff === 0 ? "Today" : diff === 1 ? "Yesterday" : "Earlier";
-}
+};
 
-function Inbox() {
+const Inbox = () => {
   const [notes, setNotes] = useState(seed);
   const [tab, setTab] = useState("all");
   const [unreadOnly, setUnreadOnly] = useState(false);
@@ -120,7 +120,7 @@ function Inbox() {
                   <span className="text-xs text-fg-muted">{n.where} · <Timestamp date={n.at} /></span>
                   {n.kind === "access" ? (
                     n.answer ? (
-                      <p role="status" className={`m-0 text-sm font-semibold ${n.answer === "approved" ? "text-success" : "text-fg-muted"}`}>{n.answer === "approved" ? "✓ Approved — Nare can edit now" : "Declined"}</p>
+                      <p role="status" className={`m-0 text-sm font-semibold ${n.answer === "approved" ? "text-success" : "text-fg-muted"}`}>{n.answer === "approved" ? "✓ Approved — Nora can edit now" : "Declined"}</p>
                     ) : (
                       <span className="flex gap-2">
                         <Button size="sm" onClick={() => set([n.id], { answer: "approved", read: true })}>Approve</Button>
@@ -145,7 +145,7 @@ function Inbox() {
       </div>
     </main>
   );
-}
+};
 
 export default function NotificationsPage() {
   return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><Inbox /></ClientOnly>;

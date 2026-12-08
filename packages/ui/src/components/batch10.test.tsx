@@ -69,7 +69,7 @@ describe("Chat & AI", () => {
     const { container } = render(
       <div>
         <Marker tone="new">New messages</Marker>
-        <Message author="Ani" meta={<time dateTime="2026-11-28T09:14">09:14</time>}>Hi! 👋</Message>
+        <Message author="Amy" meta={<time dateTime="2026-11-28T09:14">09:14</time>}>Hi! 👋</Message>
         <Message side="end">Hello back</Message>
         <Attachment name="sheet.png" size={1_200_000} />
         <Attachment name="big.mov" progress={40} />
@@ -84,11 +84,11 @@ describe("Chat & AI", () => {
 
   it("MessageScroller is a named log", () => {
     render(
-      <MessageScroller label="Chat with Ani">
+      <MessageScroller label="Chat with Amy">
         <Message>One</Message>
       </MessageScroller>,
     );
-    expect(screen.getByRole("log", { name: "Chat with Ani" })).toHaveAttribute("aria-live", "polite");
+    expect(screen.getByRole("log", { name: "Chat with Amy" })).toHaveAttribute("aria-live", "polite");
   });
 
   it("Questionnaire walks through steps and returns answers", async () => {

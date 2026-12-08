@@ -6,21 +6,26 @@ import type { ComponentDoc } from "./doc-types";
 
 const names: SoundName[] = ["pop", "peel", "slap", "stamp", "tick", "success", "error"];
 
-function Pads() {
+const Pads = () => {
   const play = useSound();
   return (
     <div className="flex flex-wrap justify-center gap-2">
       {names.map((n) => <Button key={n} variant="paper" onClick={() => play(n)}>{n}</Button>)}
     </div>
   );
-}
+};
 
-function SoundsDemo() {
+const SoundsDemo = () => {
   const [on, setOn] = useState(false);
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <label className="flex items-center gap-3 font-display font-extrabold">
-        <Switch checked={on} onCheckedChange={setOn} /> Sounds {on ? "on" : "off"}
+        <Switch checked={on} onCheckedChange={setOn} />
+        <svg viewBox="0 0 24 24" className={on ? "size-6 text-success" : "size-6 text-fg-muted"} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fillOpacity="0.18" />
+          {on ? <path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
+        </svg>
+        Sounds {on ? "on" : "off"}
       </label>
       <SoundProvider enabled={on}>
         <Pads />
@@ -33,7 +38,7 @@ function SoundsDemo() {
       <p className="m-0 text-sm text-fg-muted">If your system asks for reduced motion, they stay silent even when switched on.</p>
     </div>
   );
-}
+};
 
 export const soundsDocs: Record<string, ComponentDoc> = {
   sounds: {

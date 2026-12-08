@@ -3,7 +3,7 @@
 import { Avatar, AvatarFallback, Masonry } from "@yaykit/ui";
 
 const quotes = [
-  ["Mariam K.", "Paper Cat Café", "Our café stickers are on every laptop in town.", "tomato"],
+  ["Maria K.", "Paper Cat Café", "Our café stickers are on every laptop in town.", "tomato"],
   ["Jonas W.", "Illustrator", "I sent a pencil sketch and got back something I'd frame. The white edge is so clean.", "mint"],
   ["Ana P.", "Holo Records", "2,000 a month, never a bad batch.", "sunny"],
   ["Dev R.", "Tiny Tomato", "The holo finish made our launch. People literally tilted them at the counter for minutes.", "sky"],

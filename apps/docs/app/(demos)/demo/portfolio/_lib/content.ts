@@ -26,8 +26,8 @@ export const experience = [
 
 export const skills = ["Illustration", "Brand mascots", "Sticker design", "Packaging", "Procreate", "Figma", "Print production"];
 
-export function projectArt(p: (typeof projects)[number]) {
+export const projectArt = (p: (typeof projects)[number]) => {
   const [bg, fg] = p.colors;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 ${p.h}"><rect width="400" height="${p.h}" fill="${bg}"/>${Array.from({ length: 9 }, (_, i) => `<circle cx="${(i * 97) % 400}" cy="${(i * 71) % p.h}" r="${18 + (i % 3) * 12}" fill="${fg}" opacity=".15"/>`).join("")}<text x="200" y="${p.h / 2}" font-size="120" text-anchor="middle" dominant-baseline="middle">${p.emoji}</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
+};

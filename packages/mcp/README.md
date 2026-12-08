@@ -4,10 +4,10 @@ An MCP server so AI assistants — Claude, Claude Code, Cursor, VS Code, Codex a
 
 ## Use the hosted server (nothing to install)
 
-Point your assistant at `https://yaykit.dev/api/mcp` (Streamable HTTP). For example, in Claude Code:
+Point your assistant at `https://yay-kit.vercel.app/api/mcp` (Streamable HTTP). For example, in Claude Code:
 
 ```sh
-claude mcp add --transport http yaykit https://yaykit.dev/api/mcp
+claude mcp add --transport http yaykit https://yay-kit.vercel.app/api/mcp
 ```
 
 ## Or run it locally
@@ -16,7 +16,7 @@ claude mcp add --transport http yaykit https://yaykit.dev/api/mcp
 { "mcpServers": { "yaykit": { "command": "npx", "args": ["-y", "@yaykit/mcp"] } } }
 ```
 
-It reads https://yaykit.dev/registry.json. Set `YAYKIT_REGISTRY` to a URL or a local file to use your own copy.
+It reads https://yay-kit.vercel.app/registry.json. Set `YAYKIT_REGISTRY` to a URL or a local file to use your own copy.
 
 ## Tools
 

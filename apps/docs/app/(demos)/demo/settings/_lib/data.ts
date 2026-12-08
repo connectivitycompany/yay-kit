@@ -2,7 +2,7 @@
 import type { Plan } from "@yaykit/ui";
 
 export const workspace = { name: "Lemon Studio", slug: "lemon-studio" };
-export const me = { name: "Ani Martirosyan", email: "ani@lemon.studio", initials: "AM", tone: "tomato" as const };
+export const me = { name: "Gor Meshinyan", email: "gor@lemon.studio", initials: "GM", tone: "tomato" as const };
 
 export type Role = "owner" | "admin" | "editor" | "viewer";
 export const roles: { id: Role; label: string; description: string }[] = [
@@ -14,11 +14,11 @@ export const roles: { id: Role; label: string; description: string }[] = [
 
 export interface Member { id: string; name: string; email: string; initials: string; tone: "tomato" | "sky" | "berry" | "mint" | "sunny"; role: Role; lastActive: string; pending?: boolean }
 export const members: Member[] = [
-  { id: "ani", ...me, role: "owner", lastActive: "Now" },
+  { id: "gor", ...me, role: "owner", lastActive: "Now" },
   { id: "sam", name: "Sam Lee", email: "sam@lemon.studio", initials: "SL", tone: "sky", role: "admin", lastActive: "2 hours ago" },
   { id: "mia", name: "Mia Chen", email: "mia@lemon.studio", initials: "MC", tone: "berry", role: "editor", lastActive: "Yesterday" },
-  { id: "levon", name: "Levon Avagyan", email: "levon@lemon.studio", initials: "LA", tone: "mint", role: "editor", lastActive: "3 days ago" },
-  { id: "inv1", name: "nare@studio.am", email: "nare@studio.am", initials: "NS", tone: "sunny", role: "viewer", lastActive: "Invite sent 2 days ago", pending: true },
+  { id: "leo", name: "Leo Adler", email: "leo@lemon.studio", initials: "LA", tone: "mint", role: "editor", lastActive: "3 days ago" },
+  { id: "inv1", name: "nora@studio.am", email: "nora@studio.am", initials: "NS", tone: "sunny", role: "viewer", lastActive: "Invite sent 2 days ago", pending: true },
 ];
 
 export const permissions = [
@@ -60,8 +60,8 @@ export const apiKeys: ApiKey[] = [
 
 export const audit = [
   { id: "a1", who: "Sam Lee", what: "changed Mia Chen's role to Editor", when: "Today, 10:42", kind: "people" },
-  { id: "a2", who: "Ani Martirosyan", what: "created API key “Website”", when: "Oct 3, 09:15", kind: "security" },
-  { id: "a3", who: "Ani Martirosyan", what: "upgraded to the Team plan", when: "Sep 30, 16:02", kind: "billing" },
-  { id: "a4", who: "Sam Lee", what: "invited nare@studio.am as Viewer", when: "Dec 5, 11:20", kind: "people" },
-  { id: "a5", who: "Levon Avagyan", what: "signed in from a new device (Chrome, Yerevan)", when: "Dec 4, 08:03", kind: "security" },
+  { id: "a2", who: "Gor Meshinyan", what: "created API key “Website”", when: "Oct 3, 09:15", kind: "security" },
+  { id: "a3", who: "Gor Meshinyan", what: "upgraded to the Team plan", when: "Sep 30, 16:02", kind: "billing" },
+  { id: "a4", who: "Sam Lee", what: "invited nora@studio.am as Viewer", when: "Dec 5, 11:20", kind: "people" },
+  { id: "a5", who: "Leo Adler", what: "signed in from a new device (Chrome, Yerevan)", when: "Dec 4, 08:03", kind: "security" },
 ];
