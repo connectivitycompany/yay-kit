@@ -23,10 +23,12 @@ utilities made from them (`bg-primary`, `border-edge`, `shadow-sticker`, `rounde
 | File | What it adds |
 | --- | --- |
 | `tokens.css` | Everything you need: light and dark colours, type, shape, motion. |
-| `themes.css` | Optional palettes: set `data-palette="riso"`, `pastel`, `night-market`, `mono`, `rosewood`, `spring`, `vivid` or `earth`. |
+| `themes.css` | Optional palettes and shapes: set `data-palette="sage"` (or `rosewood`, `spring`, `vivid`, `earth`, `riso`, `pastel`, `night-market`, `mono`), and `data-style="calm"` for flat, straight shapes. |
 | `colors.css` | Optional colour ramps: 13 hues × 12 steps, as Tailwind classes (`bg-rosewood-600`) and variables (`--yay-rosewood-600`). |
 
-Dark mode switches on with `data-theme="dark"` on `<html>` or any element.
+Dark mode switches on with `data-theme="dark"` on `<html>` or any element. The docs site uses
+`data-palette="sage" data-style="calm"`; browse and build palettes on the
+[Themes](https://yay-kit.vercel.app/themes) and [Colors](https://yay-kit.vercel.app/colors) pages.
 
 ## Three layers
 
