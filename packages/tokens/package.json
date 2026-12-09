@@ -1,6 +1,6 @@
 {
   "name": "@yaykit/tokens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "YaYKit design tokens — primitive, semantic and component layers as CSS variables + Tailwind v4 theme.",
   "keywords": [
     "design-tokens",
