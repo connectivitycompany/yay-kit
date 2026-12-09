@@ -51,7 +51,7 @@ The **easy** way to make glossy, die-cut stickers at home.
 border = 3mm, bleed = 1mm
 \`\`\`
 
-Read more on [the YaYKit site](https://yaykit.dev).`;
+Read more on [the YaYKit site](https://yay-kit.vercel.app).`;
 
 const SheetDemo = () => {
   const [ship, setShip] = useState(true);

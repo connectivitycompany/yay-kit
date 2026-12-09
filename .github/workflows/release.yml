@@ -1,0 +1,41 @@
+name: Release
+
+# On every push to main: if there are changesets, open (or update) a "Version packages"
+# pull request. When that pull request is merged, publish the new versions to npm
+# using trusted publishing (OIDC), so no npm token is stored in GitHub.
+on:
+  push:
+    branches: [main]
+
+concurrency: release-${{ github.ref }}
+
+permissions:
+  contents: write # push the version commit and tags
+  pull-requests: write # open the "Version packages" pull request
+  id-token: write # npm trusted publishing (OIDC) and provenance; needs a public repository
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      # trusted publishing needs npm 11.5.1 or newer (pnpm 10 publishes through the npm CLI)
+      - run: npm install -g npm@latest
+      - run: pnpm install --frozen-lockfile
+      - name: Version pull request or publish
+        uses: changesets/action@v1
+        with:
+          version: pnpm version-packages
+          publish: pnpm release
+          title: "Version packages"
+          commit: "Version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # no npm token: each package lists this workflow as its trusted publisher on npmjs.com,
+          # and npm adds provenance automatically when publishing that way
