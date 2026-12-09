@@ -1,6 +1,6 @@
 {
   "name": "@yaykit/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "An MCP server so AI assistants (Claude, Cursor, Codex…) can search YaYKit and add its components, blocks and templates.",
   "keywords": [
     "mcp",
