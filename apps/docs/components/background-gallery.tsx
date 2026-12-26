@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { CuttingMat, Fireworks, GlyphField, GradientWash, Halftone, HexGrid, HoloFoil, PaintBlobs, Starfield, StickerField, Topography, Tunnel } from "@yaykit/ui";
+import { BlurIn } from "./blur-in";
 import { catalog } from "@/lib/catalog";
 
 const fill = "absolute inset-0";
@@ -23,13 +24,15 @@ const live: Record<string, ReactNode> = {
 
 export const BackgroundGallery = () => (
   <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
-    {catalog.find((c) => c.title === "Backgrounds")!.items.map((e) => (
-      <li key={e.slug} className="flex flex-col gap-3">
-        <div className="relative h-56 overflow-hidden rounded-card border-2 border-line bg-surface">{live[e.slug]}</div>
-        <div className="flex flex-col gap-0.5">
-          <Link href={`/primitives/${e.slug}`} prefetch={false} className="w-fit rounded-[6px] font-display text-lg font-extrabold underline decoration-line decoration-2 underline-offset-4 outline-none hover:decoration-primary focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus">{e.name}</Link>
-          <p className="m-0 text-fg-muted">{e.description}</p>
-        </div>
+    {catalog.find((c) => c.title === "Backgrounds")!.items.map((e, i) => (
+      <li key={e.slug}>
+        <BlurIn order={i % 3} className="flex flex-col gap-3">
+          <div className="relative h-56 overflow-hidden rounded-card border-2 border-line bg-surface">{live[e.slug]}</div>
+          <div className="flex flex-col gap-0.5">
+            <Link href={`/primitives/${e.slug}`} prefetch={false} className="w-fit rounded-[6px] font-display text-lg font-extrabold underline decoration-line decoration-2 underline-offset-4 outline-none hover:decoration-primary focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus">{e.name}</Link>
+            <p className="m-0 text-fg-muted">{e.description}</p>
+          </div>
+        </BlurIn>
       </li>
     ))}
   </ul>

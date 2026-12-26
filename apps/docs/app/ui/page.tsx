@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LinkBox, LinkOverlay } from "@yaykit/ui";
 import { PageHero } from "@/components/page-hero";
+import { BlurIn } from "@/components/blur-in";
 import { TemplateMiniature } from "@/components/template-frame";
 import { allScreens, screenCatalog, screenDemo } from "@/lib/screens";
 
@@ -28,19 +29,21 @@ export default function ScreensIndex() {
             <p className="m-0 text-sm text-fg-muted">{cat.blurb}</p>
           </div>
           <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-8 p-0 sm:gap-x-8 md:grid-cols-3">
-            {cat.items.map((item) => (
+            {cat.items.map((item, i) => (
               <li key={item.slug}>
-                <LinkBox className="group flex h-full flex-col gap-4">
-                  <div className="overflow-hidden rounded-[22px] border-4 border-fg bg-sunken shadow-sticker transition-[box-shadow] duration-(--yay-duration-base) ease-pop group-hover:shadow-sticker-lift sm:rounded-[30px] sm:border-6">
-                    <TemplateMiniature src={screenDemo(item.slug)} title={`${item.name} preview`} width={390} height={780} />
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <LinkOverlay asChild>
-                      <Link href={`/ui/${item.slug}`} prefetch={false} className="font-display text-lg font-extrabold">{item.name}</Link>
-                    </LinkOverlay>
-                    <span className="text-sm text-fg-muted">{item.description}</span>
-                  </div>
-                </LinkBox>
+                <BlurIn order={i % 3} className="h-full">
+                  <LinkBox className="group flex h-full flex-col gap-4">
+                    <div className="overflow-hidden rounded-[22px] border-4 border-fg bg-sunken shadow-sticker transition-[box-shadow] duration-(--yay-duration-base) ease-pop group-hover:shadow-sticker-lift sm:rounded-[30px] sm:border-6">
+                      <TemplateMiniature src={screenDemo(item.slug)} title={`${item.name} preview`} width={390} height={780} />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <LinkOverlay asChild>
+                        <Link href={`/ui/${item.slug}`} prefetch={false} className="font-display text-lg font-extrabold">{item.name}</Link>
+                      </LinkOverlay>
+                      <span className="text-sm text-fg-muted">{item.description}</span>
+                    </div>
+                  </LinkBox>
+                </BlurIn>
               </li>
             ))}
           </ul>

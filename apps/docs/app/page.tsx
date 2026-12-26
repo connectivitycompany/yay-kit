@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@yaykit/ui";
 import Link from "next/link";
+import { BlurIn } from "@/components/blur-in";
 import { InstallCommand } from "@/components/install-command";
 import { JsonLd } from "@/components/json-ld";
 import { SheetGrid } from "@/components/sheet-grid";
@@ -146,20 +147,28 @@ export default function Home() {
             <h2 id="inside" className="m-0 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Everything for a real product</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <BentoCard eyebrow="Primitives" title="The album" caption="Buttons to calendars, charts, invoices and seat maps — with docs and live examples." href="/primitives" colSpan={2}>
-              <AlbumPreview />
-            </BentoCard>
-            <BentoCard tone="primary" eyebrow="Templates" title="Whole apps" caption="Shops, dashboards, booking, cinema, courses — copy one and make it yours." href="/templates">
-              <ChipRow items={["Shop", "Dashboard", "Booking", "Cinema", "Courses"]} className="border-on-primary/35" />
-            </BentoCard>
-            <BentoCard tone="sunken" eyebrow="For AI assistants" title="MCP server" caption="Claude, Cursor and Codex can search the kit and use it correctly." href="/mcp">
-              <p aria-hidden="true" className="m-0 mt-2 truncate rounded-[10px] border border-line bg-surface px-3 py-2 font-mono text-xs text-fg-muted">
-                <span className="text-primary">›</span> find a date picker for bookings
-              </p>
-            </BentoCard>
-            <BentoCard tone="accent" eyebrow="Colors" title="Your brand, in one colour" caption="Pick one colour and get 117 accessible shades and a full light and dark theme." href="/colors" colSpan={2}>
-              <SwatchRow />
-            </BentoCard>
+            <BlurIn order={0} className="grid sm:col-span-2">
+              <BentoCard eyebrow="Primitives" title="The album" caption="Buttons to calendars, charts, invoices and seat maps — with docs and live examples." href="/primitives">
+                <AlbumPreview />
+              </BentoCard>
+            </BlurIn>
+            <BlurIn order={1} className="grid">
+              <BentoCard tone="primary" eyebrow="Templates" title="Whole apps" caption="Shops, dashboards, booking, cinema, courses — copy one and make it yours." href="/templates">
+                <ChipRow items={["Shop", "Dashboard", "Booking", "Cinema", "Courses"]} className="border-on-primary/35" />
+              </BentoCard>
+            </BlurIn>
+            <BlurIn order={2} className="grid">
+              <BentoCard tone="sunken" eyebrow="For AI assistants" title="MCP server" caption="Claude, Cursor and Codex can search the kit and use it correctly." href="/mcp">
+                <p aria-hidden="true" className="m-0 mt-2 truncate rounded-[10px] border border-line bg-surface px-3 py-2 font-mono text-xs text-fg-muted">
+                  <span className="text-primary">›</span> find a date picker for bookings
+                </p>
+              </BentoCard>
+            </BlurIn>
+            <BlurIn order={3} className="grid sm:col-span-2">
+              <BentoCard tone="accent" eyebrow="Colors" title="Your brand, in one colour" caption="Pick one colour and get 117 accessible shades and a full light and dark theme." href="/colors">
+                <SwatchRow />
+              </BentoCard>
+            </BlurIn>
           </div>
         </section>
 
@@ -181,7 +190,7 @@ export default function Home() {
                 <Badge variant="paper">5 variants</Badge>
               </div>
               <CardDescription>
-                Lifts a little when you hover and presses down when you click. Motion turns off for
+                Keeps still when you point at it and presses down when you click. Motion turns off for
                 anyone with reduced motion on.
               </CardDescription>
             </CardHeader>
@@ -222,21 +231,23 @@ export default function Home() {
 
         <section aria-labelledby="closing" className="flex flex-col gap-10 pb-24">
           <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
-            {promises.map((item) => (
+            {promises.map((item, i) => (
               <li key={item.title} className="flex">
-                <Card tilt={item.tilt} interactive className="flex-1">
-                  <CardHeader>
-                    <CardTitle>{item.title}</CardTitle>
-                    <CardDescription>{item.body}</CardDescription>
-                  </CardHeader>
-                  <CardFooter className="mt-auto">
-                    <Button variant="ghost" size="sm" asChild>
-                      <Link href={item.href} prefetch={false}>
-                        {item.cta} <span aria-hidden="true">→</span>
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
+                <BlurIn order={i} className="flex flex-1">
+                  <Card tilt={item.tilt} interactive className="flex-1">
+                    <CardHeader>
+                      <CardTitle>{item.title}</CardTitle>
+                      <CardDescription>{item.body}</CardDescription>
+                    </CardHeader>
+                    <CardFooter className="mt-auto">
+                      <Button variant="ghost" size="sm" asChild>
+                        <Link href={item.href} prefetch={false}>
+                          {item.cta} <span aria-hidden="true">→</span>
+                        </Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </BlurIn>
               </li>
             ))}
           </ul>

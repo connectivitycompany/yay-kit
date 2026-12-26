@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { guides } from "@/lib/guides";
+import { BlurIn } from "./blur-in";
 import { PageHero } from "./page-hero";
 import { SiteHeader } from "./site-header";
 
@@ -23,12 +24,14 @@ export const GuidePage = ({ href, label, title, lead, wide = false, children }: 
       <nav aria-labelledby="more-guides" className="flex flex-col gap-3">
         <h2 id="more-guides" className="m-0 font-display text-2xl font-extrabold">More guides</h2>
         <ul className={`m-0 grid list-none gap-2 p-0 sm:grid-cols-2 ${wide ? "lg:grid-cols-4" : ""}`}>
-          {guides.filter((g) => g.href !== href).map((g) => (
+          {guides.filter((g) => g.href !== href).map((g, i) => (
             <li key={g.href}>
-              <Link href={g.href} prefetch={false} className="flex h-full flex-col gap-1 rounded-[14px] border-2 border-line bg-surface px-4 py-3 outline-none transition-colors hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
-                <span className="font-display font-extrabold">{g.label}</span>
-                <span className="text-sm text-fg-muted">{g.body}</span>
-              </Link>
+              <BlurIn order={i % 4} className="h-full">
+                <Link href={g.href} prefetch={false} className="flex h-full flex-col gap-1 rounded-[14px] border-2 border-line bg-surface px-4 py-3 outline-none transition-colors hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+                  <span className="font-display font-extrabold">{g.label}</span>
+                  <span className="text-sm text-fg-muted">{g.body}</span>
+                </Link>
+              </BlurIn>
             </li>
           ))}
         </ul>

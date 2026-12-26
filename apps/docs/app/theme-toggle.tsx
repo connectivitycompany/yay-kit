@@ -1,8 +1,8 @@
 "use client";
 
-import { switchLook } from "@/lib/switch-look";
 import { useEffect, useState } from "react";
-import { cn } from "@yaykit/ui";
+import { cn, themeWipe } from "@yaykit/ui";
+import { themePreviews } from "@/lib/theme-previews";
 
 type Theme = "light" | "dark";
 
@@ -21,14 +21,15 @@ export const ThemeToggle = () => {
 
   function handleToggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    switchLook(() => {
+    themeWipe(() => {
       document.documentElement.dataset.theme = next;
-    });
+      themePreviews(next);
+      setTheme(next);
+    }, "left");
     try {
       localStorage.setItem("yay-theme", next);
     } catch {
     }
-    setTheme(next);
   }
 
   const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";

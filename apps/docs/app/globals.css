@@ -204,3 +204,37 @@ html:has([data-sticky-header]) {
   animation-duration: 260ms;
   animation-timing-function: var(--yay-ease-settle, ease);
 }
+
+/* cards and live previews coming into focus */
+@keyframes come-into-focus { from { opacity: 0; filter: blur(14px); } }
+@keyframes loader-light { to { translate: 100% 0; } }
+.blur-in {
+  animation: come-into-focus 520ms ease-out backwards;
+  animation-delay: calc(var(--order, 0) * 100ms);
+}
+.blur-in[data-wait] {
+  animation: none;
+  opacity: 0;
+}
+.live-frame { opacity: 0; }
+.live-frame[data-ready] {
+  opacity: 1;
+  animation: come-into-focus 600ms ease-out backwards;
+}
+.frame-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: -100% 0;
+  background: linear-gradient(100deg, transparent 25%, color-mix(in oklab, var(--yay-color-surface) 70%, transparent) 50%, transparent 75%);
+  animation: loader-light 1.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blur-in,
+  .live-frame[data-ready] { animation: none; }
+  .blur-in[data-wait] { opacity: 1; }
+  .frame-loader::after { display: none; }
+}
+@media print {
+  .blur-in[data-wait] { opacity: 1; }
+}

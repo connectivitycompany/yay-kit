@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LinkBox, LinkOverlay } from "@yaykit/ui";
+import { BlurIn } from "@/components/blur-in";
 import { TemplateMiniature } from "@/components/template-frame";
 import { TEMPLATES_DESCRIPTION } from "@/lib/site";
 import { allTemplates, demoPath, templateCatalog } from "@/lib/templates";
@@ -27,19 +28,21 @@ export default function TemplatesIndex() {
             <p className="m-0 text-sm text-fg-muted">{cat.blurb}</p>
           </div>
           <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
-            {cat.items.map((item) => (
+            {cat.items.map((item, i) => (
               <li key={item.slug}>
-                <LinkBox className="group flex h-full flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker transition-[box-shadow] duration-(--yay-duration-base) ease-pop hover:shadow-sticker-lift">
-                  <div className="border-b-2 border-dashed border-line bg-sunken">
-                    <TemplateMiniature src={demoPath(item.slug)} title={`${item.name} preview`} />
-                  </div>
-                  <div className="flex flex-col gap-1 p-5">
-                    <LinkOverlay asChild>
-                      <Link href={`/templates/${item.slug}`} className="font-display text-lg font-extrabold">{item.name}</Link>
-                    </LinkOverlay>
-                    <span className="text-sm text-fg-muted">{item.description}</span>
-                  </div>
-                </LinkBox>
+                <BlurIn order={i % 2} className="h-full">
+                  <LinkBox className="group flex h-full flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker transition-[box-shadow] duration-(--yay-duration-base) ease-pop hover:shadow-sticker-lift">
+                    <div className="border-b-2 border-dashed border-line bg-sunken">
+                      <TemplateMiniature src={demoPath(item.slug)} title={`${item.name} preview`} />
+                    </div>
+                    <div className="flex flex-col gap-1 p-5">
+                      <LinkOverlay asChild>
+                        <Link href={`/templates/${item.slug}`} className="font-display text-lg font-extrabold">{item.name}</Link>
+                      </LinkOverlay>
+                      <span className="text-sm text-fg-muted">{item.description}</span>
+                    </div>
+                  </LinkBox>
+                </BlurIn>
               </li>
             ))}
           </ul>

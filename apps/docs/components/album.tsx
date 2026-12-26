@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge, Input, cn } from "@yaykit/ui";
 import type { CatalogCategory, CatalogEntry } from "@/lib/catalog";
+import { BlurIn } from "./blur-in";
 import { Thumb } from "./thumb";
 import { allGestures, gestureLabels, gesturesFor, type Gesture } from "@/lib/gestures";
 
@@ -37,6 +38,9 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
     [catalog, filter, q, gesture],
   );
   const shown = visible.reduce((n, c) => n + c.items.length, 0);
+  // cards that come back while you search or filter are just there
+  const [sifted, setSifted] = useState(false);
+  if (!sifted && (query || gesture || filter !== "all")) setSifted(true);
   const total = catalog.reduce((n, c) => n + c.items.length, 0);
 
   return (
@@ -115,13 +119,13 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
           <p className="text-fg-muted">Try a shorter word, or switch the filter to Everything.</p>
         </div>
       ) : (
-        visible.map((cat) => <AlbumPage key={cat.id} category={cat} full={catalog.find((c) => c.id === cat.id)!} />)
+        visible.map((cat) => <AlbumPage key={cat.id} category={cat} full={catalog.find((c) => c.id === cat.id)!} still={sifted} />)
       )}
     </div>
   );
 };
 
-const AlbumPage = ({ category, full }: { category: CatalogCategory; full: CatalogCategory }) => {
+const AlbumPage = ({ category, full, still }: { category: CatalogCategory; full: CatalogCategory; still: boolean }) => {
   const collected = full.items.filter((i) => i.status === "ready").length;
   return (
     <section id={category.id} aria-labelledby={`${category.id}-title`} className="scroll-mt-6">
@@ -139,7 +143,9 @@ const AlbumPage = ({ category, full }: { category: CatalogCategory; full: Catalo
       <ul className="grid gap-x-6 gap-y-7 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {category.items.map((item, i) => (
           <li key={item.slug}>
-            <Slot entry={item} index={i} />
+            <BlurIn order={i % 3} off={still} className="h-full">
+              <Slot entry={item} index={i} />
+            </BlurIn>
           </li>
         ))}
       </ul>
