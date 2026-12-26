@@ -585,7 +585,7 @@ export const batch7Docs: Record<string, ComponentDoc> = {
       {
         id: "links",
         title: "Clickable rows",
-        description: "With asChild the whole row becomes your link; sticker rows lift on hover.",
+        description: "With asChild the whole row becomes your link; sticker rows get a deeper shadow on hover.",
         code: `<Item asChild variant="sticker">
   <a href="/designers/gor">…</a>
 </Item>`,

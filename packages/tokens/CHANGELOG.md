@@ -1,5 +1,11 @@
 # @yaykit/tokens
 
+## 0.1.2
+
+### Patch Changes
+
+- The README and comments use the same words as the docs site. No values changed.
+
 ## 0.1.1
 
 ### Patch Changes

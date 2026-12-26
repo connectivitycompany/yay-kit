@@ -105,7 +105,7 @@ export function TransferList({
       <path d={d} />
     </svg>
   );
-  const moveBtn = "grid size-10 place-items-center rounded-[12px] border-[3px] border-edge bg-surface text-fg shadow-sticker transition-[translate,rotate] duration-(--yay-duration-quick) ease-pop hover:-translate-y-0.5 hover:-rotate-3 active:translate-y-0 disabled:pointer-events-none disabled:opacity-40 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
+  const moveBtn = "grid size-10 place-items-center rounded-[12px] border-[3px] border-edge bg-surface text-fg shadow-sticker transition-[background-color] duration-(--yay-duration-quick) hover:bg-sunken disabled:pointer-events-none disabled:opacity-40 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
 
   return (
     <div data-slot="transfer-list" className={cn("grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]", className)} {...props}>

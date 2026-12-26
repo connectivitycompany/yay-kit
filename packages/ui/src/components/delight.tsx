@@ -294,12 +294,14 @@ export function ExpandableTabs({ items, value: valueProp, defaultValue, onValueC
 export interface RollLinkProps extends React.ComponentProps<"a"> {
   /** Merge onto your router's Link. */
   asChild?: boolean;
+  /** Roll letter by letter, or the whole line at once. */
+  by?: "letter" | "line";
   /** The words; required so they can roll letter by letter. */
   children: string;
 }
 
 /** RollLink — nav text that rolls up letter by letter on hover or focus. */
-export function RollLink({ asChild, className, children, ...props }: RollLinkProps) {
+export function RollLink({ asChild, by = "letter", className, children, ...props }: RollLinkProps) {
   const Comp = asChild ? Slot.Root : "a";
   const letters = Array.from(children);
   const row = () =>
@@ -307,7 +309,7 @@ export function RollLink({ asChild, className, children, ...props }: RollLinkPro
       <span
         key={i}
         className="inline-block transition-transform duration-300 ease-pop group-hover/roll:-translate-y-full group-focus-visible/roll:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover/roll:translate-y-0"
-        style={{ transitionDelay: `${i * 18}ms` }}
+        style={{ transitionDelay: by === "line" ? undefined : `${i * 18}ms` }}
       >
         {ch === " " ? "\u00a0" : ch}
       </span>
@@ -467,7 +469,7 @@ export function ThemeSwitch({ dark: darkProp, defaultDark = false, onDarkChange,
       }}
       className={cn(
         "grid size-11 place-items-center rounded-sticker border-[3px] border-edge bg-surface text-fg shadow-sticker outline-none transition-[transform,background-color] duration-200 ease-pop",
-        "hover:-rotate-6 aria-pressed:bg-[#1d1a2b] aria-pressed:text-accent motion-reduce:hover:rotate-0",
+        "hover:bg-sunken aria-pressed:bg-[#1d1a2b] aria-pressed:text-accent",
         "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}
@@ -579,9 +581,9 @@ export function StickerPreloader({ duration = 1600, onDone, className, children,
     >
       <div className="flex flex-col items-center gap-4">
         {children}
-        <span className="font-display text-[clamp(4rem,18vw,10rem)] font-extrabold leading-none tabular-nums tracking-[-0.05em]">
+        <span className="flex items-center gap-[0.04em] font-display text-[clamp(4rem,18vw,10rem)] font-extrabold leading-none tabular-nums tracking-[-0.05em]">
           {n}
-          <span className="text-[0.4em] align-top">%</span>
+          <span className="text-[0.4em]">%</span>
         </span>
       </div>
       <span className="absolute bottom-0 end-0 size-24 rounded-ss-[32px] bg-surface shadow-[-6px_-6px_0_0_rgb(var(--yay-shadow-ink)/0.15)]" />

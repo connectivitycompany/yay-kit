@@ -102,7 +102,7 @@ export function SpeedDial({
         onClick={() => setOpen(!open)}
         className={cn(
           "relative z-10 grid size-14 shrink-0 place-items-center rounded-full border-[4px] border-edge bg-primary text-on-primary shadow-sticker-lift",
-          "transition-[translate,rotate,box-shadow] duration-(--yay-duration-base) ease-pop hover:-translate-y-0.5 active:translate-y-0 active:shadow-sticker-press",
+          "transition-[background-color,box-shadow] duration-(--yay-duration-base) hover:bg-primary-hover active:shadow-sticker-press",
           "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus",
         )}
       >
@@ -135,7 +135,7 @@ export function SpeedDial({
               className={cn(
                 "peer grid size-11 place-items-center rounded-full border-[3px] border-edge shadow-sticker [&_svg]:size-5",
                 i % 2 ? "rotate-6" : "-rotate-6",
-                "transition-[rotate,translate] duration-(--yay-duration-quick) ease-pop hover:rotate-0 hover:-translate-y-0.5 focus-visible:rotate-0 motion-reduce:rotate-0",
+                "transition-[rotate] duration-(--yay-duration-quick) ease-pop focus-visible:rotate-0 motion-reduce:rotate-0",
                 "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
                 tones[i % tones.length],
               )}

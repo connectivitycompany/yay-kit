@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Banner,
   BottomNavigation,
@@ -71,6 +71,35 @@ const BottomNavDemo = () => {
         <p className="font-display text-3xl font-extrabold capitalize">{tab}</p>
       </div>
       <BottomNavigation
+        value={tab}
+        onValueChange={setTab}
+        items={[
+          { value: "home", label: "Home", icon: icons.home },
+          { value: "search", label: "Search", icon: icons.search },
+          { value: "inbox", label: "Inbox", icon: icons.chat, badge: 3 },
+          { value: "me", label: "Me", icon: icons.user },
+        ]}
+      />
+    </div>
+  );
+};
+
+const BottomNavScroll = ({ whileScrolling, labels }: { whileScrolling: "hide" | "minimize"; labels?: "all" | "active" }) => {
+  const [tab, setTab] = useState("home");
+  const scrollRef = useRef<HTMLDivElement>(null);
+  return (
+    <div className="relative h-[26rem] w-72 overflow-hidden rounded-[34px] border-[6px] border-edge bg-canvas shadow-sticker-lift">
+      <div ref={scrollRef} role="region" tabIndex={0} aria-label={`Example page, bar set to ${whileScrolling}`} className="h-full overflow-y-auto outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:-outline-offset-4 focus-visible:outline-focus">
+        <ul className="m-0 flex list-none flex-col gap-3 p-4 pb-24">
+          {Array.from({ length: 12 }, (_, i) => <li key={i} className="rounded-[14px] border-2 border-line bg-surface px-4 py-5 font-semibold">Sticker sheet {i + 1}</li>)}
+        </ul>
+      </div>
+      <BottomNavigation
+        className="absolute inset-x-0 bottom-0"
+        aria-label={`Main, ${whileScrolling}`}
+        whileScrolling={whileScrolling}
+        labels={labels}
+        scrollRef={scrollRef}
         value={tab}
         onValueChange={setTab}
         items={[
@@ -285,13 +314,24 @@ export const batch12Docs: Record<string, ComponentDoc> = {
 />`,
         render: () => <BottomNavDemo />,
       },
+      {
+        id: "scrolling",
+        title: "Out of the way while reading",
+        description: "Scroll the phone. The first bar slides away, the second gets smaller. Both come back on the way up.",
+        code: `<BottomNavigation fixed whileScrolling="hide" … />
+<BottomNavigation fixed whileScrolling="minimize" labels="active" … />`,
+        render: () => <><BottomNavScroll whileScrolling="hide" /><BottomNavScroll whileScrolling="minimize" labels="active" /></>,
+      },
     ],
-    a11y: ["A nav landmark; the current item has aria-current=\"page\".", "Badges are read out (“Inbox, 3 new”).", "Respects the iPhone home-bar safe area."],
+    a11y: ["A nav landmark; the current item has aria-current=\"page\".", "Badges are read out (“Inbox, 3 new”).", "Respects the iPhone home-bar safe area.", "A hidden bar comes back as soon as something in it gets keyboard focus."],
     props: [
       { name: "items", type: "{ value; label; icon; href?; badge? }[]", description: "3–5 tabs." },
       { name: "value", type: "string", description: "The current tab." },
       { name: "onValueChange", type: "(value) => void", description: "Called on press." },
       { name: "fixed", type: "boolean", default: "false", description: "Pin to the bottom edge." },
+      { name: "labels", type: `"all" | "active"`, default: `"all"`, description: "Show every label, or only the current tab's. Screen readers get them all." },
+      { name: "whileScrolling", type: `"stay" | "hide" | "minimize"`, default: `"stay"`, description: "What it does as people scroll down." },
+      { name: "scrollRef", type: "RefObject<HTMLElement>", description: "The scrolling element, when it isn't the page." },
       { name: "renderLink", type: "(item, props) => ReactNode", description: "Use your router's Link." },
     ],
   },

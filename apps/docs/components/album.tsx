@@ -64,8 +64,8 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
         <div className="relative w-full sm:w-72">
           <Input
             type="search"
-            aria-label="Search components"
-            placeholder={`Search ${total} components…`}
+            aria-label="Search primitives"
+            placeholder={`Search ${total} primitives…`}
             value={query}
             onChange={(ev) => setQuery(ev.target.value)}
             className="ps-10"
@@ -106,7 +106,7 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {shown} components shown
+        {shown} primitives shown
       </p>
 
       {visible.length === 0 ? (
@@ -153,7 +153,7 @@ const Slot = ({ entry, index }: { entry: CatalogEntry; index: number }) => {
   const ready = entry.status === "ready";
   return (
     <Link
-      href={`/components/${entry.slug}`}
+      href={`/primitives/${entry.slug}`}
       className={cn(
         "group relative flex h-full flex-col overflow-visible rounded-card outline-none",
         "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus",
@@ -161,9 +161,9 @@ const Slot = ({ entry, index }: { entry: CatalogEntry; index: number }) => {
           ? [
               "border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker",
               tilts[index % tilts.length],
-              "transition-[translate,rotate,box-shadow] duration-(--yay-duration-base) ease-pop",
-              "hover:-translate-y-1 hover:rotate-0 hover:shadow-sticker-lift",
-              "motion-reduce:rotate-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+              "transition-[box-shadow] duration-(--yay-duration-base) ease-pop",
+              "hover:shadow-sticker-lift",
+              "motion-reduce:rotate-0 motion-reduce:transition-none",
             ]
           : [
               "border-2 border-dashed border-line bg-transparent",

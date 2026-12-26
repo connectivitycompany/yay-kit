@@ -6,7 +6,7 @@ import { jitter, motionScale, useArmed, useCalm, useInView, useScrollProgress } 
 
 /* ---- Reveal ------------------------------------------------------------------ */
 
-export type RevealEffect = "slap" | "peel" | "stamp" | "toss" | "rise" | "fade";
+export type RevealEffect = "slap" | "peel" | "stamp" | "toss" | "rise" | "fade" | "blur" | "zoom" | "slide-left" | "slide-right" | "drop";
 
 export interface RevealProps extends React.ComponentProps<"div"> {
   effect?: RevealEffect;
@@ -199,12 +199,19 @@ export function ScrollStory({ steps, renderVisual, label, className, ...props }:
 
 /* ---- PageTransition ---------------------------------------------------------- */
 
+export interface PageTransitionProps extends React.ComponentProps<"div"> {
+  id: string;
+  effect?: "slap" | "slide" | "fade" | "blur" | "zoom";
+  /** Going back? Slides come from the other side. */
+  back?: boolean;
+}
+
 /**
  * PageTransition — new pages get slapped on. Give it something that changes per
  * page (e.g. the pathname) as `id`. For same-page swaps, use `withViewTransition`.
  */
-export function PageTransition({ id, className, ...props }: React.ComponentProps<"div"> & { id: string }) {
-  return <div key={id} data-slot="page-transition" className={cn("yay-page-in", className)} {...props} />;
+export function PageTransition({ id, effect = "slap", back = false, className, ...props }: PageTransitionProps) {
+  return <div key={id} data-slot="page-transition" data-effect={effect} data-back={back ? "" : undefined} className={cn("yay-page-in", className)} {...props} />;
 }
 
 /** Runs a DOM update inside the browser's View Transition when supported. */
@@ -295,92 +302,5 @@ export function StickerBomb({ stickers, children, length = 2.6, hint = "Scroll �
         </div>
       </div>
     </section>
-  );
-}
-
-/* ---- ScrollMarquee ----------------------------------------------------------- */
-
-export interface ScrollMarqueeProps extends React.ComponentProps<"div"> {
-  /** Names the row for screen readers. */
-  label: string;
-  /** px per second at rest. */
-  speed?: number;
-  reverse?: boolean;
-  pauseLabel?: string;
-  playLabel?: string;
-}
-
-/**
- * ScrollMarquee — a row that drifts on its own, then speeds up and leans while
- * you scroll fast. Pausable; in calm mode it's a still row you can scroll sideways.
- */
-export function ScrollMarquee({ label, speed = 40, reverse = false, pauseLabel = "Pause", playLabel = "Play", className, children, ...props }: ScrollMarqueeProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const trackRef = React.useRef<HTMLDivElement>(null);
-  const calm = useCalm(ref);
-  const [paused, setPaused] = React.useState(false);
-  const [hover, setHover] = React.useState(false);
-
-  React.useEffect(() => {
-    if (calm) return;
-    const track = trackRef.current;
-    if (!track) return;
-    let x = 0, last = performance.now(), lastY = window.scrollY, boost = 0, raf = 0;
-    const tick = (now: number) => {
-      const dt = Math.min(64, now - last) / 1000;
-      last = now;
-      const dy = window.scrollY - lastY;
-      lastY = window.scrollY;
-      boost += (Math.min(40, Math.abs(dy)) * 30 - boost) * 0.1;
-      const scale = motionScale(track);
-      const v = paused || hover ? 0 : (speed + boost) / scale;
-      const half = track.scrollWidth / 2 || 1;
-      x = (x + v * dt) % half;
-      const skew = paused || hover ? 0 : Math.max(-12, Math.min(12, dy * 0.6));
-      track.style.translate = `${reverse ? x - half : -x}px 0`;
-      track.style.setProperty("--skew", `${skew.toFixed(2)}deg`);
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [calm, paused, hover, speed, reverse]);
-
-  const items = React.Children.toArray(children);
-  return (
-    <div
-      ref={ref}
-      data-slot="scroll-marquee"
-      role="region"
-      aria-label={label}
-      onPointerEnter={() => setHover(true)}
-      onPointerLeave={() => setHover(false)}
-      onFocusCapture={() => setHover(true)}
-      onBlurCapture={() => setHover(false)}
-      className={cn("relative flex items-center gap-3", className)}
-      {...props}
-    >
-      <div tabIndex={calm ? 0 : undefined} className={cn("min-w-0 flex-1 rounded-card outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus", calm ? "overflow-x-auto" : "overflow-hidden")}>
-        <div ref={trackRef} className="flex w-max items-center gap-6 py-3" style={{ willChange: "translate" }}>
-          {[0, 1].map((copy) => (
-            <div key={copy} aria-hidden={copy === 1 || undefined} className="flex items-center gap-6 [&>*]:transition-transform [&>*]:[transform:skewX(var(--skew,0deg))]">
-              {copy === 1 && calm ? null : items}
-            </div>
-          ))}
-        </div>
-      </div>
-      {calm ? null : (
-        <button
-          type="button"
-          onClick={() => setPaused((v) => !v)}
-          aria-pressed={paused}
-          aria-label={paused ? playLabel : pauseLabel}
-          className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-edge bg-surface shadow-sticker outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
-        >
-          <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
-            {paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h4v14H7zM13 5h4v14h-4z" />}
-          </svg>
-        </button>
-      )}
-    </div>
   );
 }

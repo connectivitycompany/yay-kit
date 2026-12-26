@@ -672,6 +672,14 @@ useCommandShortcut(() => setOpen((o) => !o));
           </div>
         ),
       },
+      {
+        id: "typing",
+        title: "Types itself",
+        description: "Starts when it scrolls into view. Its full size is reserved, and Copy always copies all of it.",
+        code: `<CodeBlock typing filename="stick.ts" language="ts" code={source} />`,
+        render: () => <CodeBlock typing className="w-full max-w-lg" filename="stick.ts" language="ts" code={`const pack = await order({\n  finish: "holo",\n  sheets: 3,\n});\n\nconsole.log(pack.status);`} />,
+        motion: true,
+      },
     ],
     a11y: [
       "A <figure> named by its filename; the code area is focusable so keyboard users can scroll it.",
@@ -679,6 +687,7 @@ useCommandShortcut(() => setOpen((o) => !o));
       "Line numbers are hidden from screen readers and from text selection.",
     ],
     props: [
+      { name: "typing", type: "boolean", default: "false", description: "Type the code out when it scrolls into view." },
       { name: "code", type: "string", description: "Required. The code." },
       { name: "filename", type: "string", description: "Shown on the yellow tab." },
       { name: "language", type: "string", description: "Small label next to the filename." },

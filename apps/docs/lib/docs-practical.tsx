@@ -28,18 +28,18 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-const recipe = `# Lemon stickers
+const recipe = `## Lemon stickers
 
 The **easy** way to make glossy, die-cut stickers at home.
 
-## What you need
+### What you need
 
 - Sticker paper (glossy)
 - A cutting mat and a *sharp* knife
 - [x] A printer
 - [ ] Patience
 
-## Steps
+### Steps
 
 1. Print at 300 dpi.
 2. Leave a ==3 mm== white border.
@@ -213,7 +213,12 @@ export const practicalDocs: Record<string, ComponentDoc> = {
         description: "markdownHeadings() reads the headings out of the same text you render.",
         code: `<Outline items={markdownHeadings(text)} />
 <Markdown>{text}</Markdown>`,
-        render: () => <Outline className="w-56" title="Recipe" items={markdownHeadings(recipe)} />,
+        render: () => (
+          <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[14rem_minmax(0,1fr)]">
+            <Outline title="Recipe" items={markdownHeadings(recipe)} />
+            <Card className="p-6"><Markdown>{recipe}</Markdown></Card>
+          </div>
+        ),
       },
     ],
     a11y: ["A nav landmark named by its title.", "The current link has aria-current=\"location\", not just a colour.", "Links are ordinary anchors, so they work without JavaScript."],
@@ -245,7 +250,7 @@ export const practicalDocs: Record<string, ComponentDoc> = {
     ],
     props: [
       { name: "children", type: "string", description: "The Markdown." },
-      { name: "externalLinksInNewTab", type: "boolean", default: "false", description: "Open http(s) links in a new tab." },
+      { name: "externalLinksInNewTab", type: "boolean", default: "true", description: "Open http(s) links in a new tab." },
     ],
   },
   citation: {

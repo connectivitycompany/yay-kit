@@ -69,7 +69,7 @@ export function TabsContent({
       className={cn(
         "flex-1 rounded-[14px] outline-none",
         "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus",
-        "data-[state=active]:animate-yay-fade-in motion-reduce:animate-none",
+        "data-[state=active]:animate-yay-fade-in motion-reduce:animate-none!",
         className,
       )}
       {...props}

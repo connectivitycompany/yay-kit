@@ -54,8 +54,8 @@ export function Tag({ className, tone, size, onRemove, removeLabel, children, ..
           onClick={onRemove}
           aria-label={removeLabel ?? (text ? `Remove ${text}` : "Remove")}
           className={cn(
-            "grid size-5 shrink-0 place-items-center rounded-full bg-current/12 transition-[background-color,rotate] duration-150",
-            "hover:rotate-90 hover:bg-current/22 motion-reduce:hover:rotate-0",
+            "grid size-5 shrink-0 place-items-center rounded-full bg-current/12 transition-[background-color] duration-150",
+            "hover:bg-current/22",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
           )}
         >

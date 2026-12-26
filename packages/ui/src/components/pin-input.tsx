@@ -179,7 +179,9 @@ export function PinInput({
                 e.preventDefault();
                 handlePasteText(i, e.clipboardData.getData("text"));
               }}
+              data-fx=""
               className={cn(
+                ch && !mask && "yay-pin-char",
                 "h-12 w-12 min-w-0 shrink rounded-[12px] border-2 border-line bg-surface text-center font-display text-xl font-extrabold text-fg caret-transparent selection:bg-transparent selection:text-fg",
                 "shadow-[inset_0_2px_0_rgb(var(--yay-shadow-ink)/0.05)]",
                 "transition-[border-color,box-shadow,rotate] duration-(--yay-duration-quick) ease-pop",

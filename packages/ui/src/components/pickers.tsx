@@ -533,7 +533,7 @@ export function EmojiPicker({ onSelect, recent = [], categories = EMOJI_CATEGORI
                       onFocus={() => { setFocus(i); setHover(e); }}
                       onMouseEnter={() => setHover(e)}
                       onClick={() => onSelect(e)}
-                      className="grid aspect-square place-items-center rounded-[8px] text-[1.35rem] outline-none transition-transform hover:scale-110 hover:bg-sunken focus-visible:bg-accent focus-visible:outline-2 focus-visible:outline-edge motion-reduce:transition-none motion-reduce:hover:scale-100"
+                      className="grid aspect-square place-items-center rounded-[8px] text-[1.35rem] outline-none hover:bg-sunken focus-visible:bg-accent focus-visible:outline-2 focus-visible:outline-edge motion-reduce:transition-none"
                     >
                       <span aria-hidden="true">{e.char}</span>
                     </button>

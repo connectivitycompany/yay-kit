@@ -146,7 +146,7 @@ export function WeekSchedule({ start, days = 7, events, hours = [8, 20], onSelec
                       <button
                         type="button"
                         onClick={() => onSelect?.(e)}
-                        className={cn("flex size-full flex-col overflow-hidden rounded-[10px] border-2 border-[#fff] px-2 py-1 text-start text-xs shadow-sticker transition-[rotate] hover:-rotate-1", evTone[e.tone ?? "sky"], focusRing)}
+                        className={cn("flex size-full flex-col overflow-hidden rounded-[10px] border-2 border-[#fff] px-2 py-1 text-start text-xs shadow-sticker transition-[box-shadow] hover:shadow-sticker-lift", evTone[e.tone ?? "sky"], focusRing)}
                       >
                         <span className="truncate font-bold">{e.title}</span>
                         <span className="truncate">{t(e.start)}–{t(e.end)}{e.note ? ` · ${e.note}` : ""}</span>

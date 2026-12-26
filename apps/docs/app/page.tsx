@@ -17,9 +17,9 @@ import { JsonLd } from "@/components/json-ld";
 import { SheetGrid } from "@/components/sheet-grid";
 import { SiteHeader } from "@/components/site-header";
 import { palettes2026 } from "@/lib/colors";
-import { allBlocks } from "@/lib/blocks";
 import { counts } from "@/lib/catalog";
 import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { footerGroups } from "@/lib/nav";
 import { allTemplates } from "@/lib/templates";
 import { SheetMore } from "./sheet-more";
 import { SheetOverlays } from "./sheet-overlays";
@@ -46,16 +46,16 @@ const structuredData = {
   ],
 };
 const capabilities = [
-  { label: "Accessible", href: "/components/field" },
-  { label: "Every language", href: "/components/locale-provider" },
+  { label: "Accessible", href: "/primitives/field" },
+  { label: "Every language", href: "/primitives/locale-provider" },
   { label: "Dark mode", href: "/themes" },
   { label: "10 palettes", href: "/colors" },
-  { label: "Charts", href: "/components/chart" },
-  { label: "Forms", href: "/components/form-layout" },
-  { label: "Motion", href: "/components/peel-reveal" },
-  { label: "AI chat", href: "/components/prompt-input" },
-  { label: "Calendars", href: "/components/calendar" },
-  { label: "Payments UI", href: "/blocks/cart" },
+  { label: "Charts", href: "/primitives/chart" },
+  { label: "Forms", href: "/primitives/form-layout" },
+  { label: "Motion", href: "/primitives/holo-card" },
+  { label: "AI chat", href: "/primitives/prompt-input" },
+  { label: "Calendars", href: "/primitives/calendar" },
+  { label: "Payments UI", href: "/primitives/cart-summary" },
   { label: "MCP server", href: "/mcp" },
   { label: "Copy & own", href: "/templates" },
 ];
@@ -64,19 +64,9 @@ const chipTilt = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
 const chipInk = ["text-primary", "text-accent", "text-success"];
 
 const promises = [
-  { title: "Accessible", body: "Keyboard paths, visible focus and contrast checked on every component.", tilt: "left" as const, href: "/components/field", cta: "See it in Field" },
-  { title: "Global", body: "Logical CSS and RTL support, so it works in every language.", tilt: "none" as const, href: "/components/direction-provider", cta: "See Direction Provider" },
-  { title: "Yours", body: "Copy any block or template into your project and change anything. MIT licensed.", tilt: "right" as const, href: "/templates", cta: "Copy a template" },
-];
-
-const footerLinks = [
-  { label: "Get started", href: "/getting-started" },
-  { label: "Components", href: "/components" },
-  { label: "Blocks", href: "/blocks" },
-  { label: "Templates", href: "/templates" },
-  { label: "Colors", href: "/colors" },
-  { label: "Themes", href: "/themes" },
-  { label: "MCP", href: "/mcp" },
+  { title: "Accessible", body: "Keyboard paths, visible focus and contrast checked on every primitive.", tilt: "left" as const, href: "/primitives/field", cta: "See it in Field" },
+  { title: "Global", body: "Logical CSS and RTL support, so it works in every language.", tilt: "none" as const, href: "/primitives/direction-provider", cta: "See Direction Provider" },
+  { title: "Yours", body: "Copy any primitive or template into your project and change anything. MIT licensed.", tilt: "right" as const, href: "/templates", cta: "Copy a template" },
 ];
 
 const Count = ({ value, label }: { value: number | string; label: string }) => (
@@ -98,7 +88,7 @@ export default function Home() {
             id="hero-title"
             className="m-0 max-w-[12em] font-display text-[clamp(2.75rem,7.5vw,5.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-balance"
           >
-            Components that make people say{" "}
+            Primitives that make people say{" "}
             <span className="hero-word">
               <span className="sr-only">yay.</span>
               <span aria-hidden="true" className="hero-word-stack">
@@ -111,22 +101,21 @@ export default function Home() {
             </span>
           </h1>
           <p className="home-rise m-0 max-w-[34em] text-lg leading-relaxed text-fg-muted text-pretty sm:text-xl" style={stagger(1)}>
-            Accessible components, page blocks and templates for shops, dashboards, bookings and AI apps.{" "}
+            Accessible primitives and templates for shops, dashboards, bookings and AI apps.{" "}
             <span className="text-fg">Ready for every language, and yours to change.</span>
           </p>
-          <div className="home-rise flex w-full flex-col items-center gap-3 sm:w-auto lg:flex-row lg:items-stretch" style={stagger(2)}>
-            <Button size="lg" className="lg:h-auto" asChild>
+          <div className="home-rise flex w-full flex-col items-center gap-5" style={stagger(2)}>
+            <InstallCommand variant="hero" pkg="@yaykit/ui @yaykit/tokens" />
+            <Button size="lg" asChild>
               <Link href="/getting-started">
                 Start building <span aria-hidden="true">→</span>
               </Link>
             </Button>
-            <InstallCommand variant="inline" pkg="@yaykit/ui @yaykit/tokens" />
           </div>
         </section>
 
-        <section aria-label="What's in the kit" className="grid grid-cols-2 divide-line border-y border-line py-6 sm:grid-cols-4 sm:divide-x rtl:divide-x-reverse">
-          <Count value={counts.ready} label="components" />
-          <Count value={allBlocks.length} label="page blocks" />
+        <section aria-label="What's in the kit" className="grid grid-cols-3 divide-line border-y border-line py-6 sm:divide-x rtl:divide-x-reverse">
+          <Count value={counts.ready} label="primitives" />
           <Count value={allTemplates.length} label="templates" />
           <Count value={palettes} label="palettes" />
         </section>
@@ -142,7 +131,7 @@ export default function Home() {
                 key={c.label}
                 href={c.href}
                 prefetch={false}
-                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-pill border-2 border-edge bg-surface px-3.5 py-1.5 font-display text-sm font-bold text-fg shadow-sticker outline-none transition-[translate,rotate,background-color] duration-200 ease-pop hover:-translate-y-0.5 hover:rotate-0 hover:bg-canvas focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none ${chipTilt[i % chipTilt.length]}`}
+                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-pill border-2 border-edge bg-surface px-3.5 py-1.5 font-display text-sm font-bold text-fg shadow-sticker outline-none transition-[background-color] duration-200 ease-pop hover:bg-canvas focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none ${chipTilt[i % chipTilt.length]}`}
               >
                 <Star className={`size-3.5 ${chipInk[i % chipInk.length]}`} />
                 {c.label}
@@ -157,22 +146,19 @@ export default function Home() {
             <h2 id="inside" className="m-0 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Everything for a real product</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <BentoCard eyebrow="Components" title="The album" caption="Buttons to calendars, charts, invoices and seat maps — with docs and live examples." href="/components" colSpan={2}>
+            <BentoCard eyebrow="Primitives" title="The album" caption="Buttons to calendars, charts, invoices and seat maps — with docs and live examples." href="/primitives" colSpan={2}>
               <AlbumPreview />
             </BentoCard>
             <BentoCard tone="primary" eyebrow="Templates" title="Whole apps" caption="Shops, dashboards, booking, cinema, courses — copy one and make it yours." href="/templates">
               <ChipRow items={["Shop", "Dashboard", "Booking", "Cinema", "Courses"]} className="border-on-primary/35" />
             </BentoCard>
-            <BentoCard eyebrow="Blocks" title="Page sections" caption="Heroes, pricing, FAQ, dashboards — paste in a section at a time." href="/blocks">
-              <BlocksPreview />
-            </BentoCard>
-            <BentoCard tone="accent" eyebrow="Colors" title="Your brand, in one colour" caption="Pick one colour and get 117 accessible shades and a full light and dark theme." href="/colors">
-              <SwatchRow />
-            </BentoCard>
             <BentoCard tone="sunken" eyebrow="For AI assistants" title="MCP server" caption="Claude, Cursor and Codex can search the kit and use it correctly." href="/mcp">
               <p aria-hidden="true" className="m-0 mt-2 truncate rounded-[10px] border border-line bg-surface px-3 py-2 font-mono text-xs text-fg-muted">
                 <span className="text-primary">›</span> find a date picker for bookings
               </p>
+            </BentoCard>
+            <BentoCard tone="accent" eyebrow="Colors" title="Your brand, in one colour" caption="Pick one colour and get 117 accessible shades and a full light and dark theme." href="/colors" colSpan={2}>
+              <SwatchRow />
             </BentoCard>
           </div>
         </section>
@@ -183,7 +169,7 @@ export default function Home() {
               A few of them, live
             </h2>
             <p className="max-w-[24em] text-fg-muted">
-              Try them right here. The rest are in the <Link href="/components" className="font-semibold text-fg underline underline-offset-4">album</Link>.
+              Try them right here. The rest are in the <Link href="/primitives" className="font-semibold text-fg underline underline-offset-4">album</Link>.
             </p>
           </div>
 
@@ -202,15 +188,15 @@ export default function Home() {
             <CardContent className="flex flex-col gap-6">
               <div className="flex flex-wrap items-center gap-4">
                 <Button>Solid</Button>
-                <Button variant="sunny" tilt="right">Sunny</Button>
+                <Button variant="sunny">Sunny</Button>
                 <Button variant="mint">Mint</Button>
-                <Button variant="paper" tilt="right">Paper</Button>
+                <Button variant="paper">Paper</Button>
                 <Button variant="ghost">Ghost</Button>
               </div>
               <div className="flex flex-wrap items-center gap-4 rounded-[16px] bg-sunken p-4">
                 <Button size="sm">Small</Button>
                 <Button size="md" variant="sunny">Medium</Button>
-                <Button size="lg" variant="mint" tilt="right">Large</Button>
+                <Button size="lg" variant="mint">Large</Button>
                 <Button disabled>Disabled</Button>
               </div>
             </CardContent>
@@ -281,7 +267,7 @@ export default function Home() {
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <Button size="lg" variant="paper" asChild>
-                    <Link href="/components">Browse components <span aria-hidden="true">→</span></Link>
+                    <Link href="/primitives">Browse primitives <span aria-hidden="true">→</span></Link>
                   </Button>
                   <Link
                     href="/templates"
@@ -302,21 +288,27 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[calc(80rem-4rem)] flex-col gap-6 border-t-2 sm:w-[calc(100%-4rem)] border-dashed border-line py-10 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[calc(80rem-4rem)] flex-col gap-10 border-t-2 border-dashed border-line py-12 text-sm text-fg-muted sm:w-[calc(100%-4rem)] lg:flex-row lg:justify-between">
         <div className="flex flex-col gap-1">
           <span className="font-display text-base font-bold text-fg">Say yay. ✦</span>
           <span>Free and open source · MIT licensed</span>
         </div>
-        <nav aria-label="Footer">
-          <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
-            {footerLinks.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} prefetch={false} className="rounded-[6px] font-semibold text-fg underline decoration-transparent decoration-2 underline-offset-4 outline-none transition-[text-decoration-color] hover:decoration-primary focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:gap-x-16">
+          {footerGroups.map(({ label, links }) => (
+            <div key={label} className="flex flex-col gap-3">
+              <h2 id={`footer-${label}`} className="m-0 font-display text-sm font-bold text-fg-muted">{label}</h2>
+              <ul aria-labelledby={`footer-${label}`} className="m-0 flex list-none flex-col gap-2 p-0">
+                {links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} prefetch={false} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="rounded-[6px] font-semibold text-fg underline decoration-transparent decoration-2 underline-offset-4 outline-none transition-[text-decoration-color] hover:decoration-primary focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus">
+                      {l.label}
+                      {l.href.startsWith("http") ? <span className="sr-only"> (opens in a new tab)</span> : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
       </footer>
     </div>
@@ -336,7 +328,7 @@ const ChipRow = ({ items, className }: { items: string[]; className?: string }) 
 const AlbumPreview = () => (
   <div aria-hidden="true" inert className="mt-3 flex flex-wrap items-center gap-3">
     <Button size="sm" tabIndex={-1}>Save</Button>
-    <Button size="sm" variant="sunny" tilt="right" tabIndex={-1}>Sunny</Button>
+    <Button size="sm" variant="sunny" tabIndex={-1}>Sunny</Button>
     <Badge variant="mint">Shipped</Badge>
     <Badge variant="paper" tilt="left">Draft</Badge>
     <span className="flex h-6 w-11 items-center rounded-full bg-success p-0.5">
@@ -347,18 +339,6 @@ const AlbumPreview = () => (
         <span key={i} className="w-2 rounded-t-[3px] bg-primary" style={{ height: h }} />
       ))}
     </span>
-  </div>
-);
-
-const BlocksPreview = () => (
-  <div aria-hidden="true" className="mt-2 flex flex-col gap-1.5">
-    <span className="h-5 rounded-[6px] bg-primary/80" />
-    <span className="grid grid-cols-3 gap-1.5">
-      <span className="h-7 rounded-[6px] bg-sunken" />
-      <span className="h-7 rounded-[6px] bg-accent/70" />
-      <span className="h-7 rounded-[6px] bg-sunken" />
-    </span>
-    <span className="h-3 w-2/3 rounded-[6px] bg-sunken" />
   </div>
 );
 

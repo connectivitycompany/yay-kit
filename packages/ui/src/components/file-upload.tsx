@@ -149,7 +149,7 @@ export function FileUpload({
           aria-describedby={controlProps["aria-describedby"]}
           aria-labelledby={labelId ? `${labelId} ${browseId}` : undefined}
           id={controlProps.id}
-          className={buttonVariants({ variant: "paper", size: "sm", tilt: "right" })}
+          className={buttonVariants({ variant: "paper", size: "sm" })}
         >
           <span id={browseId}>{browseLabel}</span>
         </button>
@@ -205,7 +205,7 @@ export function FileUpload({
                 type="button"
                 onClick={() => remove(i)}
                 aria-label={`Remove ${f.name}`}
-                className="grid size-8 place-items-center rounded-full text-fg-muted transition-[background-color,rotate] hover:rotate-90 hover:bg-fg/8 hover:text-fg outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus motion-reduce:hover:rotate-0"
+                className="grid size-8 place-items-center rounded-full text-fg-muted transition-[background-color] hover:bg-fg/8 hover:text-fg outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus"
               >
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
                   <path d="M7 7l10 10M17 7L7 17" />

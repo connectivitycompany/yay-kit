@@ -1,0 +1,37 @@
+import { CodeView } from "@/components/demo-block";
+import { GuidePage, GuideRows, GuideSection, guideMetadata } from "@/components/guide-page";
+
+export const metadata = guideMetadata("Command line", "Find YaYKit primitives and copy their source, or a whole template, into your project from the terminal.", "/cli");
+
+const commands = [
+  ["search date picker", "Find primitives, sections, screens and templates in plain words."],
+  ["list", "Every category. Add a name, like list Forms, to see what's in it."],
+  ["show date-picker", "Import line, props, examples and accessibility notes."],
+  ["add gauge", "Copy a primitive's source, and the files it uses, into components/yaykit."],
+  ["section live-receipt", "Copy a page section into components/sections."],
+  ["screen fuse-box", "Copy an app screen into components/screens."],
+  ["template dashboard", "Copy a whole site into app/dashboard."],
+  ["skill", "Teach Claude Code YaYKit."],
+  ["check app/page.tsx", "Find names that don't exist and labels that are missing."],
+  ["setup", "How to install YaYKit in a project."],
+] as const;
+
+export default function CliPage() {
+  return (
+    <GuidePage href="/cli" label="Command line" title="YaYKit in your terminal" lead="Look things up and copy code without leaving your project. Nothing to install: npx fetches it.">
+      <GuideSection id="first" title="Copy your first primitive">
+        <CodeView code="npx -y @yaykit/mcp add gauge" />
+        <p className="m-0 text-fg-muted">
+          Do this when you want to own the code and change it. Otherwise, import from <code className="font-mono">@yaykit/ui</code> and get updates. Copied primitives still need the YaYKit styles in your CSS.
+        </p>
+      </GuideSection>
+      <GuideSection id="commands" title="Every command">
+        <p className="m-0 text-fg-muted">Each one goes after <code className="font-mono">npx -y @yaykit/mcp</code>.</p>
+        <GuideRows rows={commands} />
+      </GuideSection>
+      <GuideSection id="options" title="Options">
+        <GuideRows rows={[["--dir src/ui", "Copy somewhere else."], ["--dry-run", "Say what would be written, and write nothing."], ["--force", "Replace files you have changed. Without it, yours are kept."]]} />
+      </GuideSection>
+    </GuidePage>
+  );
+}

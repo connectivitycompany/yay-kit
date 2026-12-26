@@ -104,8 +104,8 @@ export function ColorPickerPanel({
         }}
         onPointerMove={(e) => e.buttons === 1 && setFromPointer(e)}
         onKeyDown={handleAreaKey}
-        className="relative h-40 cursor-crosshair touch-none rounded-[16px] border-[3px] border-edge shadow-sticker outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus"
-        style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${pureHue})` }}
+        className="relative h-40 cursor-crosshair touch-none bg-origin-border rounded-[16px] border-[3px] border-edge shadow-sticker outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus"
+        style={{ backgroundImage: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${pureHue})` }}
       >
         <span
           aria-hidden="true"
@@ -124,8 +124,8 @@ export function ColorPickerPanel({
         className="relative flex h-6 touch-none select-none items-center"
       >
         <SliderPrimitive.Track
-          className="relative h-4 grow rounded-pill border-2 border-edge shadow-[0_0_0_1px_var(--yay-color-cutline)]"
-          style={{ background: "linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}
+          className="relative h-4 grow rounded-pill bg-origin-border border-2 border-edge shadow-[0_0_0_1px_var(--yay-color-cutline)]"
+          style={{ backgroundImage: "linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}
         />
         <SliderPrimitive.Thumb
           aria-label={labels?.hue ?? "Hue"}
@@ -176,7 +176,7 @@ export function ColorPickerPanel({
                 onClick={() => commit(hexToHsv(normalizeHex(p.color)!))}
                 className={cn(
                   "grid size-8 place-items-center rounded-full border-[3px] border-edge shadow-sticker",
-                  "transition-[rotate,scale] duration-(--yay-duration-base) ease-pop hover:-rotate-12 hover:scale-110 motion-reduce:hover:rotate-0 motion-reduce:hover:scale-100",
+                  "transition-[box-shadow] duration-(--yay-duration-base) hover:shadow-sticker-lift",
                   "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
                   readableOn(p.color) === "dark" ? "text-[#1d1a2b]" : "text-white",
                 )}

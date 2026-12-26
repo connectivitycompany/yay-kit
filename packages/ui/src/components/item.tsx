@@ -22,7 +22,7 @@ export const itemVariants = cva(
         plain: "",
         outline: "border-2 border-dashed border-line",
         sticker:
-          "border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker [a&]:hover:-translate-y-0.5 [a&]:hover:bg-surface [a&]:hover:shadow-sticker-lift motion-reduce:[a&]:hover:translate-y-0",
+          "border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker [a&]:hover:bg-surface [a&]:hover:shadow-sticker-lift",
       },
       size: {
         sm: "p-2.5 gap-3",
@@ -53,7 +53,7 @@ export function ItemMedia({
       className={cn(
         "flex shrink-0 items-center justify-center",
         variant === "icon" &&
-          "size-11 rounded-[13px] border-2 border-edge bg-sunken shadow-sticker transition-[rotate,background-color] duration-(--yay-duration-base) ease-pop group-hover/item:-rotate-6 group-hover/item:bg-accent group-hover/item:text-on-accent motion-reduce:group-hover/item:rotate-0 [&_svg]:size-5",
+          "size-11 rounded-[13px] border-2 border-edge bg-sunken shadow-sticker [&_svg]:size-5",
         variant === "image" && "size-12 overflow-hidden rounded-[12px] border-2 border-edge shadow-sticker [&_img]:size-full [&_img]:object-cover",
         className,
       )}

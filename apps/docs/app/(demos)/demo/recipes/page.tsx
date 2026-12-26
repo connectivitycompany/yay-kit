@@ -32,7 +32,7 @@ export default function RecipesPage() {
       <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((r) => (
           <li key={r.id}>
-            <Link href={`${BASE}/${r.id}`} className="group flex h-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface no-underline outline-none hover:-translate-y-0.5 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:translate-y-0">
+            <Link href={`${BASE}/${r.id}`} className="group flex h-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface no-underline outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
               <span aria-hidden="true" className="grid aspect-[4/3] place-items-center text-7xl" style={{ background: `linear-gradient(135deg, ${r.colors[0]}, ${r.colors[1]})` }}>{r.emoji}</span>
               <span className="flex flex-1 flex-col gap-2 p-4">
                 <span className="font-display text-lg font-extrabold">{r.title}</span>

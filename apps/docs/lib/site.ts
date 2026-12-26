@@ -3,19 +3,16 @@ export const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
 
 export const SITE_NAME = "YaYKit";
 export const REPO_URL = "https://github.com/connectivitycompany/yay-kit";
-export const SITE_TAGLINE = "Components that make you say yay";
+export const SITE_TAGLINE = "Primitives that make you say yay";
 
 export const SITE_DESCRIPTION =
-  "YaYKit is a free, open-source React UI kit for Next.js, Vite and any React 19 app: 300+ accessible components, 50+ page blocks and 60+ templates with a playful sticker look. Copy, paste and make your users say yay.";
+  "A free, open-source React UI kit: 300+ accessible primitives, ready-made sections, app screens and 60+ Next.js templates.";
 
 export const COMPONENTS_DESCRIPTION =
-  "Browse every YaYKit component, from buttons and forms to charts, tables and editors. Live demos, code and accessibility notes for each.";
-
-export const BLOCKS_DESCRIPTION =
-  "Ready-made page sections built from YaYKit components: sign-in, hero, features, pricing, FAQ, cart, dashboard and more. Copy them into your app.";
+  "Browse 300+ React primitives, from buttons and forms to charts and editors. Live demos, code and accessibility notes.";
 
 export const TEMPLATES_DESCRIPTION =
-  "60+ free Next.js templates built with YaYKit: shops, dashboards, booking, cinema, courses, landing pages and more. Try the live demo, copy the folder.";
+  "60+ free Next.js templates: shops, dashboards, booking, courses and landing pages. Try the live demo, copy the folder.";
 
 export const KEYWORDS = [
   "React UI kit",
@@ -30,10 +27,33 @@ export const KEYWORDS = [
   "YaYKit",
 ];
 
-export const componentDescription = (name: string, blurb: string) => {
-  const sentence = blurb.replace(/\.$/, "");
-  return `${name}: ${sentence.charAt(0).toLowerCase()}${sentence.slice(1)}. Accessible React component from YaYKit, with live demos and code.`;
+/** Social previews cut descriptions at about 125 characters, search results at about 155. */
+export const DESCRIPTION_LIMIT = 125;
+
+/** Ends a list early, at a comma, when a sentence is too long. */
+const shorten = (text: string, limit: number) => {
+  if (text.length <= limit) return text;
+  const ending = " and more.";
+  const room = text.slice(0, limit - ending.length + 1);
+  const cut = room.lastIndexOf(", ");
+  if (cut > limit * 0.4) return `${room.slice(0, cut)}${ending}`;
+  return `${room.slice(0, room.lastIndexOf(" ")).replace(/[,:;—–-]$/, "").trimEnd()}…`;
 };
+
+/** A sentence about the page, then the longest ending that still fits. */
+export const pageDescription = (text: string, endings: string[]) => {
+  const start = shorten(text, DESCRIPTION_LIMIT);
+  const ending = endings.find((e) => start.length + 1 + e.length <= DESCRIPTION_LIMIT);
+  return ending ? `${start} ${ending}` : start;
+};
+
+export const componentDescription = (name: string, blurb: string) =>
+  pageDescription(`${name}: ${blurb.charAt(0).toLowerCase()}${blurb.slice(1)}`, [
+    "An accessible React primitive from YaYKit, with live demos and code.",
+    "An accessible React primitive with demos and code.",
+    "Accessible React primitive from YaYKit.",
+    "A free React primitive.",
+  ]);
 
 export const BRAND = {
   cream: "#FFF6E9",

@@ -134,7 +134,7 @@ export default function OnboardingPage() {
           <Button type="submit">{step === 4 ? (form.invites.length ? `Send ${form.invites.length} invite${form.invites.length > 1 ? "s" : ""} and finish` : "Finish") : step === 0 ? "Create account" : "Continue"}</Button>
         </div>
       </form>
-      {step === 0 ? <p className="m-0 text-center text-sm text-fg-muted">Already have an account? <a href="/blocks/sign-in" className="font-semibold text-fg underline underline-offset-4">Sign in</a></p> : null}
+      {step === 0 ? <p className="m-0 text-center text-sm text-fg-muted">Already have an account? <a href="/demo/dashboard/sign-in" className="font-semibold text-fg underline underline-offset-4">Sign in</a></p> : null}
     </main>
   );
 }

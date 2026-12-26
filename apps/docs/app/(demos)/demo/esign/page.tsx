@@ -49,16 +49,17 @@ const Inkwell = () => {
 
   const box = (f: Field) => {
     const has = f.value || f.image;
+    const ask = f.kind === "signature" ? "Sign here" : f.kind === "initials" ? "Initial" : f.kind === "date" ? "Add date" : "Add name";
     return (
       <button
         key={f.id}
         ref={(el) => { if (el) refs.current.set(f.id, el); }}
         type="button"
         onClick={() => fill(f)}
-        aria-label={has ? `${f.label}: filled${f.value ? ` (${f.value})` : ""}. Change` : `${f.label}: required, not filled`}
+        aria-label={has ? `${f.label}: filled${f.value ? ` (${f.value})` : ""}. Change` : `${ask}: ${f.label}, required`}
         className={`relative inline-flex min-h-12 min-w-40 items-end rounded-[8px] border-2 px-3 py-1 text-start align-middle outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus ${has ? "border-success bg-success/10" : "animate-pulse border-dashed border-[var(--yay-color-warning,var(--yay-color-accent))] bg-[var(--yay-color-warning,var(--yay-color-accent))]/15 motion-reduce:animate-none"}`}
       >
-        {f.image ? <img src={f.image} alt="" className="h-12 max-w-56 object-contain" /> : f.value ? <span className={f.kind === "signature" || f.kind === "initials" ? "font-[cursive] text-2xl" : "font-semibold"}>{f.value}</span> : <span className="text-sm font-bold">✍ {f.kind === "signature" ? "Sign here" : f.kind === "initials" ? "Initial" : f.kind === "date" ? "Add date" : "Add name"}</span>}
+        {f.image ? <img src={f.image} alt="" className="h-12 max-w-56 object-contain" /> : f.value ? <span className={f.kind === "signature" || f.kind === "initials" ? "font-[cursive] text-2xl" : "font-semibold"}>{f.value}</span> : <span className="text-sm font-bold"><span aria-hidden="true">✍ </span>{ask}</span>}
       </button>
     );
   };

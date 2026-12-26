@@ -4,7 +4,7 @@ import { cn } from "../lib/cn";
 
 /**
  * Card — a big paper sticker. `tilt` gives it a hand-placed angle;
- * `interactive` makes it peel up on hover (use when the whole card is a link).
+ * `interactive` deepens its shadow on hover (use when the whole card is a link).
  */
 export const cardVariants = cva(
   [
@@ -21,10 +21,10 @@ export const cardVariants = cva(
       },
       interactive: {
         true: [
-          "transition-[translate,rotate,box-shadow] duration-(--yay-duration-base) ease-pop",
-          "hover:-translate-y-1 hover:rotate-0 hover:shadow-sticker-lift",
+          "transition-[box-shadow] duration-(--yay-duration-base) ease-pop",
+          "hover:shadow-sticker-lift",
           "has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-dashed has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-focus",
-          "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+          "motion-reduce:transition-none",
         ],
         false: "",
       },

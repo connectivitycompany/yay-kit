@@ -6,7 +6,9 @@ const DEFAULT_SOURCE = "https://yay-kit.vercel.app/registry.json";
 /** @param {string} [source] URL or local file path (YAYKIT_REGISTRY). */
 export async function loadRegistry(source = process.env.YAYKIT_REGISTRY || DEFAULT_SOURCE) {
   if (/^https?:\/\//.test(source)) {
-    const res = await fetch(source, { headers: { accept: "application/json" } });
+    const res = await fetch(source, { headers: { accept: "application/json" } }).catch(() => {
+      throw new Error(`Couldn't reach ${source}. Check your internet connection and try again.`);
+    });
     if (!res.ok) throw new Error(`Couldn't load the YaYKit registry from ${source} (${res.status}).`);
     return res.json();
   }
@@ -16,14 +18,15 @@ export async function loadRegistry(source = process.env.YAYKIT_REGISTRY || DEFAU
 
 export const norm = (s) => String(s ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
 
-/** Rank components, blocks and templates for a query. */
+/** Rank primitives, sections, screens and templates for a query. */
 export function search(reg, query, kind = "all", limit = 12) {
   const q = norm(query);
   if (!q) return [];
   const words = q.split(" ");
   const pools = [
-    ["component", reg.components ?? []],
-    ["block", reg.blocks ?? []],
+    ["primitive", reg.components ?? []],
+    ["section", reg.sections ?? []],
+    ["screen", reg.screens ?? []],
     ["template", reg.templates ?? []],
   ].filter(([k]) => kind === "all" || kind === k);
   const out = [];
@@ -45,7 +48,10 @@ export function search(reg, query, kind = "all", limit = 12) {
   return out.sort((a, b) => b.score - a.score || a.name.length - b.name.length).slice(0, limit);
 }
 
-export const find = (reg, kind, slug) => (reg[`${kind}s`] ?? []).find((x) => x.slug === slug);
+/** Everything of one kind. The registry file keeps primitives under its original "components" key. */
+export const itemsOf = (reg, kind) => (kind === "primitive" ? reg.components : reg[`${kind}s`]) ?? [];
+
+export const find = (reg, kind, slug) => itemsOf(reg, kind).find((x) => x.slug === slug);
 
 export function setupText(reg) {
   return [
@@ -56,11 +62,11 @@ export function setupText(reg) {
     "```css",
     ...reg.install.css,
     "```",
-    "3. Import components from `@yaykit/ui`.",
+    "3. Import primitives from `@yaykit/ui`.",
   ].join("\n");
 }
 
-export function componentText(c, base = "https://yay-kit.vercel.app") {
+export function primitiveText(c, base = "https://yay-kit.vercel.app") {
   return [
     `# ${c.name}`,
     c.description,
@@ -84,10 +90,6 @@ export function componentText(c, base = "https://yay-kit.vercel.app") {
   ].join("\n");
 }
 
-export function blockText(b, base = "https://yay-kit.vercel.app") {
-  return [`# ${b.name} block`, b.description, "", `Save as \`components/${b.slug}.tsx\` (it only imports from @yaykit/ui):`, "", "```tsx", b.source.trim(), "```", "", `Preview: ${base}${b.url}`].join("\n");
-}
-
 export function templateText(t, file, base = "https://yay-kit.vercel.app") {
   if (file) {
     const f = t.files.find((x) => x.path === file);
@@ -107,13 +109,30 @@ export function templateText(t, file, base = "https://yay-kit.vercel.app") {
   ].join("\n");
 }
 
+/** Where a section's or screen's file goes when it's copied into a project. */
+export const PIECE_DIR = { section: "components/sections", screen: "components/screens" };
+
+export function pieceText(kind, s, base = "https://yay-kit.vercel.app") {
+  return [
+    `# ${s.name} ${kind}`,
+    s.description,
+    "",
+    `Live demo: ${base}${s.demo}`,
+    `Save this as \`${PIECE_DIR[kind]}/${s.slug}.tsx\` and render it ${kind === "screen" ? "as a page of its own" : "full width in a page"}. The ${kind === "screen" ? "example data" : "words"} to change ${kind === "screen" ? "is" : "are"} at the top of the file.`,
+    "",
+    "```tsx",
+    s.code.trim(),
+    "```",
+  ].join("\n");
+}
+
 /* ---- new in v0.1: source, theme, suggest, check ------------------------------- */
 
 /**
- * The component's own file(s) in full, plus a list of the helper files it
+ * The primitive's own file(s) in full, plus a list of the helper files it
  * imports (fetch each with `file`), so one call never floods the context.
  */
-export function componentSourceText(reg, c, file) {
+export function primitiveSourceText(reg, c, file) {
   const files = c.sourceFiles ?? [];
   if (!files.length) return `No source files are listed for ${c.name}.`;
   const lines = (f) => (reg.sources?.[f] ?? "").split("\n").length;
@@ -128,11 +147,11 @@ export function componentSourceText(reg, c, file) {
   return [
     `# ${c.name} — source`,
     "",
-    "Easiest: install `@yaykit/ui` and import it (see get_component). To own the code instead, copy these files into e.g. `components/yaykit/`, keeping the folder structure so the relative imports keep working.",
+    "Easiest: install `@yaykit/ui` and import it (see get_primitive). To own the code instead, copy these files into e.g. `components/yaykit/`, keeping the folder structure so the relative imports keep working.",
     "Peer packages these files may import: react, radix-ui, class-variance-authority, tailwind-merge, clsx.",
     "",
     ...main.flatMap((f) => [`## ${f} (${lines(f)} lines)`, "```tsx", (reg.sources?.[f] ?? "// missing").trim(), "```", ""]),
-    ...(helpers.length ? ["## Helper files it imports (fetch each with get_component_source + file)", ...helpers.map((f) => `- ${f} (${lines(f)} lines)`)] : []),
+    ...(helpers.length ? ["## Helper files it imports (fetch each with get_primitive_source + file)", ...helpers.map((f) => `- ${f} (${lines(f)} lines)`)] : []),
   ].join("\n");
 }
 
@@ -161,7 +180,7 @@ export function suggest(reg, description) {
   if (!words.length) return null;
   const stem = (w) => w.replace(/(ies|es|s)$/, "");
   const lookup = new Map();
-  for (const [k, items] of [["component", reg.components ?? []], ["block", reg.blocks ?? []], ["template", reg.templates ?? []]])
+  for (const [k, items] of [["primitive", reg.components ?? []], ["section", reg.sections ?? []], ["screen", reg.screens ?? []], ["template", reg.templates ?? []]])
     for (const it of items) lookup.set(`${k}:${it.slug}`, it);
   const tally = new Map();
   const add = (hits, weight, why) => {
@@ -187,11 +206,11 @@ export function suggest(reg, description) {
   }
   // synonyms the docs site uses ("toc" → outline, "pie" → donut chart…)
   const d = ` ${norm(description)} `;
-  for (const c of reg.components ?? []) {
+  for (const [kind, c] of [...(reg.components ?? []).map((c) => ["primitive", c]), ...(reg.sections ?? []).map((c) => ["section", c]), ...(reg.screens ?? []).map((c) => ["screen", c])]) {
     const hit = (c.aliases ?? []).find((a) => d.includes(` ${norm(a)} `));
     if (hit) {
-      const key = `component:${c.slug}`;
-      const cur = tally.get(key) ?? { kind: "component", slug: c.slug, name: c.name, description: c.description, score: 0, why: new Set() };
+      const key = `${kind}:${c.slug}`;
+      const cur = tally.get(key) ?? { kind, slug: c.slug, name: c.name, description: c.description, score: 0, why: new Set() };
       cur.score += 90;
       cur.why.add(`"${hit}"`);
       tally.set(key, cur);
@@ -199,7 +218,7 @@ export function suggest(reg, description) {
   }
   const all = [...tally.values()].sort((a, b) => b.score - a.score);
   const pick = (k, n) => all.filter((x) => x.kind === k).slice(0, n);
-  return { templates: pick("template", 2), blocks: pick("block", 4), components: pick("component", 8) };
+  return { templates: pick("template", 2), screens: pick("screen", 3), sections: pick("section", 4), primitives: pick("primitive", 8) };
 }
 
 export function suggestText(reg, description) {
@@ -208,13 +227,14 @@ export function suggestText(reg, description) {
   const line = (x) => `- ${x.name} (${x.kind}, slug: ${x.slug}) — ${x.description}`;
   const out = ["# Suggested pieces", ""];
   if (s.templates.length) out.push("## Start from a template", ...s.templates.map(line), "");
-  if (s.blocks.length) out.push("## Ready-made sections", ...s.blocks.map(line), "");
-  if (s.components.length) out.push("## Components", ...s.components.map(line), "");
-  out.push("Fetch details with get_template, get_block or get_component.");
+  if (s.screens.length) out.push("## App screens", ...s.screens.map(line), "");
+  if (s.sections.length) out.push("## Page sections", ...s.sections.map(line), "");
+  if (s.primitives.length) out.push("## Primitives", ...s.primitives.map(line), "");
+  out.push("Fetch details with get_template, get_screen, get_section or get_primitive.");
   return out.join("\n");
 }
 
-/** Props a component must have to be accessible, as alternatives ("one of"). */
+/** Props a primitive must have to be accessible, as alternatives ("one of"). */
 const RULES = {
   Chart: [["title"]], DonutChart: [["title"]], RadialRings: [["title"]], Gauge: [["title"]], FunnelChart: [["title"]], SankeyChart: [["title"]],
   Sparkline: [["label"]], DataTable: [["caption"]], VideoPlayer: [["title"]], BottomSheetContent: [["title"]],
@@ -288,8 +308,8 @@ export function checkText(reg, code) {
 }
 
 /** Categories with counts, or everything in one category. */
-export function browseText(reg, kind = "component", category) {
-  const items = reg[`${kind}s`] ?? [];
+export function browseText(reg, kind = "primitive", category) {
+  const items = itemsOf(reg, kind);
   const cats = new Map();
   for (const it of items) cats.set(it.category, [...(cats.get(it.category) ?? []), it]);
   if (!category) {

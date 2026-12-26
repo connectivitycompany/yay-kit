@@ -87,7 +87,10 @@ const FairShare = () => {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setExpenses(JSON.parse(raw) as Expense[]);
+      const saved = raw ? (JSON.parse(raw) as Expense[]) : [];
+      // an older visit may have saved people who are no longer in the group
+      const known = (id: string) => people.some((p) => p.id === id);
+      if (raw && saved.every((e) => known(e.paidBy) && (e.split ?? []).every(known))) setExpenses(saved);
     } catch {}
     setLoaded(true);
   }, []);

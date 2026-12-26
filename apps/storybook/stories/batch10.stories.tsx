@@ -6,7 +6,6 @@ import {
   Marker,
   Message,
   MessageScroller,
-  PeelReveal,
   Prose,
   Stamp,
   Sticker,
@@ -29,7 +28,6 @@ export const Originals: Story = {
       <Sticker peel tilt="left" className="bg-primary px-5 py-3 font-display text-xl font-extrabold text-on-primary">yay!</Sticker>
       <ConfettiButton>Celebrate</ConfettiButton>
       <div className="flex gap-4"><Stamp>Approved</Stamp><Stamp tone="sold" angle="right">Sold out</Stamp></div>
-      <PeelReveal cover="Peel me">YAY-42</PeelReveal>
     </>
   ),
 };

@@ -61,7 +61,7 @@ export function ContextMenuItem({
       className={cn(
         menuItem,
         inset && "ps-9",
-        tone === "danger" && "text-danger data-highlighted:bg-danger data-highlighted:text-on-danger",
+        tone === "danger" && "text-danger data-highlighted:bg-danger/10",
         className,
       )}
       {...props}

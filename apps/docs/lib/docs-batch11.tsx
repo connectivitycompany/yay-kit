@@ -229,9 +229,30 @@ export const batch11Docs: Record<string, ComponentDoc> = {
             {slides.map((s) => <Slide key={s.t} s={s} />)}
           </Carousel>
         ),
+      },      {
+        id: "stage",
+        title: "Centre stage",
+        description: "The current slide is full size; its neighbours grow as you drag them in.",
+        code: `<Carousel label="Sticker packs" perView={1.7} scale={0.8} counter>…</Carousel>`,
+        render: () => (
+          <Carousel label="Sticker packs" perView={1.7} scale={0.8} counter className="w-full">
+            {slides.map((s) => <Slide key={s.t} s={s} />)}
+          </Carousel>
+        ),
+      },
+      {
+        id: "vertical",
+        title: "Up and down",
+        code: `<Carousel label="News" orientation="vertical" height="13rem">…</Carousel>`,
+        render: () => (
+          <Carousel label="News" orientation="vertical" height="13rem" className="w-full max-w-md">
+            {slides.map((s) => <Slide key={s.t} s={s} />)}
+          </Carousel>
+        ),
       },
     ],
     a11y: [
+      "Sizes, dots and the counter follow the scroll. Reduced motion keeps every slide full size.",
       "Region with aria-roledescription “carousel”; each slide is a group named “2 of 4”.",
       "The current dot has aria-current; autoplay has a visible pause control (WCAG 2.2.2).",
     ],
@@ -240,6 +261,10 @@ export const batch11Docs: Record<string, ComponentDoc> = {
       { name: "perView", type: "number", default: "1", description: "Slides visible at once." },
       { name: "autoplay", type: "number", description: "Milliseconds between slides." },
       { name: "loop", type: "boolean", default: "false", description: "Wrap around at the ends." },
+      { name: "scale", type: "number", description: "Centres the current slide and shrinks its neighbours, e.g. 0.8." },
+      { name: "counter", type: "boolean", default: "false", description: "Show “2 / 4” by the dots." },
+      { name: "orientation", type: `"horizontal" | "vertical"`, default: `"horizontal"`, description: "Which way it moves. Vertical uses ↑ ↓." },
+      { name: "height", type: "string", default: `"20rem"`, description: "Height of the slide area when vertical." },
       { name: "labels", type: "object", description: "Translate the control labels." },
     ],
   },

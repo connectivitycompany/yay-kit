@@ -1,17 +1,18 @@
 # YaYKit
 
-> Components that make people say yay.
+> Primitives that make people say yay.
 
 A free, open-source React UI kit for Next.js, Vite and any React 19 app: **300+ accessible
-components, 50+ page blocks and 60+ templates** with a playful sticker look. Copy, paste and make
+primitives and 60+ templates** with a playful sticker look. Copy, paste and make
 your users say yay.
 
 **Docs and live demos:** https://yay-kit.vercel.app
 
 | | |
 | --- | --- |
-| [Components](https://yay-kit.vercel.app/components) | Every component with live demos, props and accessibility notes. |
-| [Blocks](https://yay-kit.vercel.app/blocks) | Ready-made page sections: sign-in, hero, pricing, FAQ, cart, dashboard… |
+| [Primitives](https://yay-kit.vercel.app/primitives) | Every primitive with live demos, props and accessibility notes. |
+| [Sections](https://yay-kit.vercel.app/sections) | Parts of a page in one file each: openings, prices, questions, contact, footers. |
+| [UI screens](https://yay-kit.vercel.app/ui) | Whole app screens in one file each: money, health, home, travel and work. |
 | [Templates](https://yay-kit.vercel.app/templates) | Whole Next.js sites: shops, dashboards, booking, courses, landing pages… |
 | [Themes](https://yay-kit.vercel.app/themes) | 10 palettes, or build your own with contrast and colour-blind checks. |
 | [Colors](https://yay-kit.vercel.app/colors) | 13 extra colour ramps for charts, tags and illustrations. |
@@ -20,7 +21,7 @@ your users say yay.
 ## Getting started
 
 YaYKit works in any React 19 app that uses Tailwind CSS 4. One install, three lines of CSS, and
-you're importing components. The same steps, with Next.js, Vite and other tabs, are on the
+you're importing primitives. The same steps, with Next.js, Vite and other tabs, are on the
 [Getting started](https://yay-kit.vercel.app/getting-started) page.
 
 **1. Install**
@@ -37,7 +38,7 @@ npm install @yaykit/ui @yaykit/tokens
 @import "@yaykit/tokens/tokens.css";
 @import "@yaykit/ui/styles.css";
 
-/* let Tailwind see the classes the components use */
+/* let Tailwind see the classes the primitives use */
 @source "../node_modules/@yaykit/ui/dist";
 ```
 
@@ -81,7 +82,7 @@ import `themes.css` and put both on `<html>`:
 
 | Package | What |
 | --- | --- |
-| [`@yaykit/ui`](packages/ui) | The React components. |
+| [`@yaykit/ui`](packages/ui) | The React primitives. |
 | [`@yaykit/tokens`](packages/tokens) | Design tokens as CSS variables, plus the Tailwind CSS 4 theme. |
 | [`@yaykit/mcp`](packages/mcp) | MCP server so AI assistants can find, add and check YaYKit parts. |
 
@@ -89,9 +90,9 @@ import `themes.css` and put both on `<html>`:
 
 | Path | What |
 | --- | --- |
-| `apps/docs` | Next.js 16 docs site with live demos, blocks and templates (port 3100). |
-| `apps/storybook` | Storybook 10: every component state, theme switcher, axe panel (port 6006). |
-| `packages/ui` | React components (`@yaykit/ui`). |
+| `apps/docs` | Next.js 16 docs site with live demos and templates (port 3100). |
+| `apps/storybook` | Storybook 10: every primitive state, theme switcher, axe panel (port 6006). |
+| `packages/ui` | React primitives (`@yaykit/ui`). |
 | `packages/tokens` | Design tokens (`@yaykit/tokens`). |
 | `packages/mcp` | MCP server (`@yaykit/mcp`). |
 | `packages/config` | Shared TypeScript config. |
@@ -109,7 +110,7 @@ pnpm typecheck
 
 - **Behaviour tests** (`packages/ui/src/**/*.test.tsx`) use Testing Library with real keyboard and
   mouse events: focus handling, Escape, arrow keys, ARIA wiring.
-- **Accessibility:** `expectNoA11yViolations()` runs axe on rendered components. Colour contrast
+- **Accessibility:** `expectNoA11yViolations()` runs axe on rendered primitives. Colour contrast
   can't be measured in jsdom, so it's checked in Storybook's Accessibility panel instead.
 
 ## Releasing
@@ -124,9 +125,9 @@ Releases use [Changesets](https://github.com/changesets/changesets) and npm trus
 
 Three layers:
 
-1. **Primitives:** raw values such as `--yay-tomato-600`. Components never use them directly.
+1. **Raw values:** colours and sizes such as `--yay-tomato-600`. Primitives never use them directly.
 2. **Semantic:** roles such as `--yay-color-primary` and `--yay-color-edge`, swapped per theme and palette.
-3. **Component:** details such as `--yay-edge-width` and `--yay-shadow-sticker`.
+3. **Details:** fine-tuning such as `--yay-edge-width` and `--yay-shadow-sticker`.
 
 Tailwind utilities (`bg-primary`, `border-edge`, `shadow-sticker`, `rounded-sticker`, `ease-pop`,
 `font-display`) are generated from the semantic layer.

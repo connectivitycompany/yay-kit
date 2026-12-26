@@ -57,7 +57,7 @@ export function StoryRing({ stories, onOpenStory, label = "Stories", className, 
           >
             <span className={cn("rounded-full p-[3px]", s.seen ? "bg-line" : "bg-[conic-gradient(from_200deg,var(--yay-chart-1),var(--yay-color-accent),var(--yay-chart-4),var(--yay-chart-1))]")}>
               <span className="block rounded-full bg-canvas p-[2px]">
-                <Avatar size="lg" className="shadow-none"><AvatarFallback tone={s.author.tone}>{s.author.initials}</AvatarFallback></Avatar>
+                <Avatar size="lg" aria-hidden="true" className="shadow-none"><AvatarFallback tone={s.author.tone}>{s.author.initials}</AvatarFallback></Avatar>
               </span>
             </span>
             <span className={cn("max-w-full truncate text-xs", s.seen ? "text-fg-muted" : "font-semibold")}>{s.author.name}</span>
@@ -138,7 +138,7 @@ export function StoryViewer({ stories, openIndex, onOpenIndexChange, onSeen, onR
   return (
     <DialogPrimitive.Root open={openIndex !== null} onOpenChange={(o) => !o && onOpenIndexChange(null)}>
       <DialogPrimitive.Portal container={usePortalContainer()}>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[rgb(10_10_14/0.92)] data-[state=open]:animate-yay-fade-in" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[rgb(10_10_14/0.92)] data-[state=open]:animate-yay-fade-in motion-reduce:animate-none!" />
         <DialogPrimitive.Content
           ref={rootRef}
           data-slot="story-viewer"

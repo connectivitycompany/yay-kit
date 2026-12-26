@@ -20,7 +20,7 @@ export const PostList = () => {
       <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
         {shown.map((p, i) => (
           <li key={p.slug}>
-            <LinkBox className="group flex h-full flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker transition-[translate,box-shadow] duration-(--yay-duration-base) ease-pop hover:-translate-y-1 hover:shadow-sticker-lift motion-reduce:hover:translate-y-0">
+            <LinkBox className="group flex h-full flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker transition-[box-shadow] duration-(--yay-duration-base) ease-pop hover:shadow-sticker-lift">
               <div className={`grid h-32 place-items-center ${p.cover}`}>
                 <span aria-hidden="true" className={`font-display text-5xl font-extrabold opacity-90 ${i % 2 ? "rotate-3" : "-rotate-3"}`}>{p.tags[0]}</span>
               </div>

@@ -68,13 +68,13 @@ export function ClipboardButton({
           if (await copy(value)) onCopied?.(value);
         }}
         className={cn(
-          buttonVariants({ variant: copied ? "mint" : "sunny", size, tilt: copied ? "right" : "left" }),
+          buttonVariants({ variant: copied ? "mint" : "sunny", size }),
           copied && "rotate-2 motion-reduce:rotate-0",
           className,
         )}
         {...props}
       >
-        {copied ? <CheckIcon /> : (
+        {copied ? <CheckIcon className="animate-yay-stamp motion-reduce:animate-none" /> : (
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="8" y="8" width="12" height="12" rx="2.5" />
             <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />

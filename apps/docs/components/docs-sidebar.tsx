@@ -9,9 +9,9 @@ import type { CatalogCategory } from "@/lib/catalog";
 export const DocsSidebar = ({
   catalog,
   onNavigate,
-  base = "/components",
-  label = "Components",
-  allLabel = "All components",
+  base = "/primitives",
+  label = "Primitives",
+  allLabel = "All primitives",
 }: {
   catalog: CatalogCategory[];
   onNavigate?: () => void;
@@ -149,7 +149,7 @@ export const DocsSidebar = ({
           <div key={cat.id} className="flex flex-col gap-1">
             <p className="mb-1 flex items-baseline justify-between gap-2 px-3 font-display text-[0.72rem] font-bold uppercase tracking-[0.12em] text-fg-muted">
               <span>{cat.title}</span>
-              <span className="font-mono text-[0.68rem] font-semibold tracking-normal tabular-nums opacity-80">
+              <span className="font-mono text-[0.68rem] font-semibold tracking-normal tabular-nums">
                 {cat.items.length}
               </span>
             </p>
@@ -210,10 +210,10 @@ const SideLink = ({
     aria-current={active ? "page" : undefined}
     className={cn(
       "group/link flex items-center justify-between gap-2 rounded-[10px] px-3 py-1.5 text-[0.95rem] outline-none",
-      "transition-[background-color,color,rotate,translate] duration-150 ease-settle",
-      "hover:translate-x-0.5 hover:bg-fg/5 rtl:hover:-translate-x-0.5 motion-reduce:hover:translate-x-0",
+      "transition-[background-color] duration-150 ease-settle",
+      "hover:bg-fg/5",
       planned ? "text-fg-muted" : "font-semibold text-fg",
-      active && "-rotate-[0.8deg] bg-accent font-bold text-on-accent shadow-sticker hover:translate-x-0 hover:bg-accent motion-reduce:rotate-0",
+      active && "-rotate-[0.8deg] bg-accent font-bold text-on-accent shadow-sticker hover:bg-accent motion-reduce:rotate-0",
       "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
     )}
   >

@@ -41,7 +41,7 @@ export const Layout: Story = {
       <Stack separator gap={3} className="w-64"><span>One</span><span>Two</span><span>Three</span></Stack>
       <Grid minChildWidth="6rem" gap={3} className="w-full">{[1, 2, 3, 4, 5].map((n) => <Center key={n} className="h-16 rounded-[12px] border-2 border-edge bg-accent">{n}</Center>)}</Grid>
       <Wrap>{["a", "b", "c", "d"].map((x) => <Badge key={x}>{x}</Badge>)}</Wrap>
-      <Group attached><Button variant="paper" tilt="none">A</Button><Button variant="paper" tilt="none">B</Button></Group>
+      <Group attached><Button variant="paper">A</Button><Button variant="paper">B</Button></Group>
       <div className="relative inline-block"><Button variant="paper">Inbox</Button><Float><Badge variant="tomato">3</Badge></Float></div>
       <div className="w-64"><AspectRatio ratio={16 / 9} className="rounded-[12px] bg-sky" /></div>
       <Flex gap={3}><Checkmark checked /><Radiomark checked /></Flex>

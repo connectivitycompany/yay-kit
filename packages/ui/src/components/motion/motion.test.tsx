@@ -14,7 +14,6 @@ import {
   Reveal,
   RevealGroup,
   RollingNumber,
-  ScrollMarquee,
   ScrollStory,
   SlapText,
   StickerBomb,
@@ -60,15 +59,6 @@ describe("scroll pieces", () => {
       </div>,
     );
     expect(screen.getByRole("heading", { name: "Hello" })).toBeVisible();
-  });
-
-  it("ScrollMarquee is a named region with a pause toggle", async () => {
-    const user = userEvent.setup();
-    render(<ScrollMarquee label="Partners"><span>Cats</span><span>Suns</span></ScrollMarquee>);
-    expect(screen.getByRole("region", { name: "Partners" })).toBeInTheDocument();
-    const btn = screen.getByRole("button", { name: "Pause" });
-    await user.click(btn);
-    expect(screen.getByRole("button", { name: "Play" })).toHaveAttribute("aria-pressed", "true");
   });
 });
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    YaYKit tokens — "Sticker Pop"
-   Layer 1  primitives  (--yay-<hue>-<step>)     never used by components
+   Layer 1  raw values  (--yay-<hue>-<step>)     never used by primitives
    Layer 2  semantic    (--yay-color-<role>)     swapped per theme
    Layer 3  component   (--yay-<component>-*)    optional fine-tuning
    Tailwind v4 utilities are generated from the @theme block at the bottom.
@@ -8,7 +8,7 @@
 
 :root,
 [data-theme="light"] {
-  /* ---- Layer 1: primitives ------------------------------------------- */
+  /* ---- Layer 1: raw values ------------------------------------------- */
   --yay-cream-50: #fffbf4;
   --yay-cream-100: #fff6e9;
   --yay-cream-200: #f7eedf;

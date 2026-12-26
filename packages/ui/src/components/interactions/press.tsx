@@ -107,7 +107,7 @@ export function EmojiReactions({ reactions, onReact, choices, addLabel = "Add re
             aria-label={`${r.label}: ${r.count}`}
             onClick={() => onReact(r.emoji)}
             className={cn(
-              "inline-flex h-8 items-center gap-1.5 rounded-pill border-2 border-line bg-surface px-2.5 text-sm font-bold tabular-nums transition-[rotate,scale] duration-150 hover:-rotate-3 active:scale-90",
+              "inline-flex h-8 items-center gap-1.5 rounded-pill border-2 border-line bg-surface px-2.5 text-sm font-bold tabular-nums transition-[scale,border-color] hover:border-fg-muted/60 duration-150 active:scale-90",
               "aria-pressed:-rotate-2 aria-pressed:border-edge aria-pressed:bg-accent aria-pressed:text-on-accent aria-pressed:shadow-sticker",
               focusRing,
             )}
@@ -134,7 +134,7 @@ export function EmojiReactions({ reactions, onReact, choices, addLabel = "Add re
                     onReact(c.emoji);
                     setOpen(false);
                   }}
-                  className={cn("grid size-10 place-items-center rounded-[10px] text-2xl transition-[scale] hover:scale-125", focusRing)}
+                  className={cn("grid size-10 place-items-center rounded-[10px] text-2xl transition-[background-color] hover:bg-sunken", focusRing)}
                 >
                   <span aria-hidden="true">{c.emoji}</span>
                 </button>

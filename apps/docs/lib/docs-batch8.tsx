@@ -308,7 +308,7 @@ export const batch8Docs: Record<string, ComponentDoc> = {
             </DownloadTrigger>
             <DownloadTrigger
               variant="solid"
-              tilt="right"
+             
               fileName="yaykit-sticker.svg"
               mimeType="image/svg+xml"
               data={() => new Promise<string>((r) => setTimeout(() => r(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffc531" stroke="#fff" stroke-width="8"/></svg>`), 1200))}
@@ -433,11 +433,11 @@ export const batch8Docs: Record<string, ComponentDoc> = {
         id: "links",
         title: "Links",
         description: "A tomato underline; hovering adds a stroke of highlighter.",
-        code: `<Link href="/components">Browse components</Link>
+        code: `<Link href="/primitives">Browse primitives</Link>
 <Link href="https://github.com" external>GitHub</Link>`,
         render: () => (
           <Text size="lg">
-            Read the <Link href="/components">component album</Link> or star us on{" "}
+            Read the <Link href="/primitives">primitive album</Link> or star us on{" "}
             <Link href="https://github.com" external>GitHub</Link>.
           </Text>
         ),

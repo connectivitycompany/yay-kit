@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { blockText, checkUsage, componentSourceText, componentText, find, loadRegistry, search, suggest, templateText, themeText } from "./registry.mjs";
+import { checkUsage, primitiveSourceText, primitiveText, find, loadRegistry, search, pieceText, suggest, templateText, themeText } from "./registry.mjs";
 import { handleMcpRequest } from "./http.mjs";
 import { registerTools } from "./tools.mjs";
 
@@ -10,34 +10,42 @@ const reg = await loadRegistry(fileURLToPath(new URL("./fixture.registry.json", 
 
 test("search finds the obvious thing first", () => {
   assert.equal(search(reg, "date picker")[0].slug, "date-picker");
-  assert.equal(search(reg, "pricing", "block")[0].kind, "block");
+  assert.equal(search(reg, "crm", "template")[0].kind, "template");
   assert.equal(search(reg, "dashboard", "template")[0].slug, "dashboard");
   assert.deepEqual(search(reg, "qwxzzy"), []);
 });
 
-test("component text has the import, examples and props", () => {
-  assert.match(componentText(find(reg, "component", "gauge")), /\| `zones` \|/);
-  const t = componentText(find(reg, "component", "kanban"));
+test("primitive text has the import, examples and props", () => {
+  assert.match(primitiveText(find(reg, "primitive", "gauge")), /\| `zones` \|/);
+  const t = primitiveText(find(reg, "primitive", "kanban"));
   assert.match(t, /import \{ Kanban \} from "@yaykit\/ui";/);
   assert.match(t, /## Examples/);
 });
 
-test("block text contains the source; template lists then returns files", () => {
-  assert.match(blockText(find(reg, "block", "pricing")), /export default function PricingBlock/);
+test("sections are found by what they're for, and come as one file", () => {
+  assert.equal(search(reg, "pricing", "section")[0].slug, "live-receipt");
+  assert.ok(suggest(reg, "landing page with a pricing calculator").sections.some((s) => s.slug === "live-receipt"));
+  assert.match(pieceText("section", find(reg, "section", "live-receipt")), /components\/sections\/live-receipt\.tsx[\s\S]*export default function LiveReceipt/);
+  assert.equal(search(reg, "smart home", "screen")[0].slug, "fuse-box");
+  assert.match(pieceText("screen", find(reg, "screen", "fuse-box")), /components\/screens\/fuse-box\.tsx/);
+  assert.deepEqual(search({ ...reg, sections: undefined }, "receipt", "section"), [], "older registries have no sections");
+});
+
+test("template lists then returns files", () => {
   const tpl = find(reg, "template", "crm");
   assert.match(templateText(tpl), /_lib\/config\.ts/);
   assert.match(templateText(tpl, "_lib/config.ts"), /export const BASE/);
 });
 
-test("component source gives the own file in full and lists helpers to fetch", () => {
-  const gauge = find(reg, "component", "gauge");
-  const t = componentSourceText(reg, gauge);
+test("primitive source gives the own file in full and lists helpers to fetch", () => {
+  const gauge = find(reg, "primitive", "gauge");
+  const t = primitiveSourceText(reg, gauge);
   assert.match(t, /## components\/charts\.tsx \(\d+ lines\)/);
   assert.match(t, /export function Gauge/);
   assert.match(t, /- lib\/cn\.ts \(\d+ lines\)/);
   assert.doesNotMatch(t, /export function cn\b/, "helpers aren't inlined");
-  assert.match(componentSourceText(reg, gauge, "lib/cn.ts"), /export function cn/);
-  assert.match(componentSourceText(reg, gauge, "nope.ts"), /doesn't use "nope.ts"/);
+  assert.match(primitiveSourceText(reg, gauge, "lib/cn.ts"), /export function cn/);
+  assert.match(primitiveSourceText(reg, gauge, "nope.ts"), /doesn't use "nope.ts"/);
 });
 
 test("theme lists palettes and returns one palette's overrides", () => {
@@ -47,10 +55,10 @@ test("theme lists palettes and returns one palette's overrides", () => {
 });
 
 test("suggest maps a description to pieces, using synonyms", () => {
-  const s = suggest(reg, "settings page with a table of orders and a pie chart");
-  assert.ok(s.blocks.some((b) => b.slug === "settings"));
-  assert.ok(s.components.some((c) => c.slug === "data-table"));
-  assert.ok(s.components.some((c) => c.slug === "donut-chart")); // "pie" is a synonym
+  const s = suggest(reg, "dashboard page with a table of orders and a pie chart");
+  assert.ok(s.templates.some((t) => t.slug === "dashboard"));
+  assert.ok(s.primitives.some((c) => c.slug === "data-table"));
+  assert.ok(s.primitives.some((c) => c.slug === "donut-chart")); // "pie" is a synonym
   assert.equal(suggest(reg, "the a with"), null);
 });
 
@@ -76,7 +84,7 @@ test("every tool is registered", () => {
   const server = new McpServer({ name: "t", version: "0" });
   registerTools(server, async () => reg);
   const names = Object.keys(server._registeredTools).sort();
-  assert.deepEqual(names, ["browse", "check_usage", "get_block", "get_component", "get_component_source", "get_setup", "get_template", "get_theme", "search", "suggest"]);
+  assert.deepEqual(names, ["browse", "check_usage", "get_primitive", "get_primitive_source", "get_screen", "get_section", "get_setup", "get_template", "get_theme", "search", "suggest"]);
 });
 
 test("the hosted HTTP handler speaks MCP", async () => {
@@ -93,7 +101,7 @@ test("the hosted HTTP handler speaks MCP", async () => {
   assert.equal(init.status, 200);
   assert.equal((await init.json()).result.serverInfo.name, "yaykit");
   const list = await post({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-  assert.equal((await list.json()).result.tools.length, 10);
+  assert.equal((await list.json()).result.tools.length, 11);
   const call = await post({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search", arguments: { query: "date picker" } } });
   assert.match((await call.json()).result.content[0].text, /date-picker/);
 });

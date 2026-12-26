@@ -6,7 +6,8 @@ import { notFound } from "next/navigation";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button } from "@yaykit/ui";
 import { CodeView } from "@/components/demo-block";
 import { TemplatePreview } from "@/components/template-frame";
-import { componentsUsed } from "@/lib/blocks";
+import { pageDescription } from "@/lib/site";
+import { componentsUsed } from "@/lib/components-used";
 import { allTemplates, demoPath, findTemplate } from "@/lib/templates";
 import { JsonLd, breadcrumbList } from "@/components/json-ld";
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const found = findTemplate((await params).slug);
   if (!found) return {};
   const { name, slug, description: blurb } = found.entry;
-  const description = `${name} template for Next.js: ${blurb.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}. Free, built with YaYKit.`;
+  const description = pageDescription(blurb, ["A free Next.js template built with YaYKit.", "A free Next.js template.", "Free for Next.js."]);
   const url = `/templates/${slug}`;
   return {
     title: `${name} template`,
@@ -92,7 +93,7 @@ export default async function TemplatePage({ params }: Params) {
             <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
               {uses.map((u) => (
                 <li key={u.slug}>
-                  <Link href={`/components/${u.slug}`} className="inline-flex rounded-pill border-2 border-line bg-surface px-2.5 py-0.5 text-sm font-semibold hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+                  <Link href={`/primitives/${u.slug}`} className="inline-flex rounded-pill border-2 border-line bg-surface px-2.5 py-0.5 text-sm font-semibold hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
                     {u.name}
                   </Link>
                 </li>

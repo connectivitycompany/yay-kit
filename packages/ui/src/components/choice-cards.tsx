@@ -35,7 +35,7 @@ function Stamp({ round }: { round?: boolean }) {
         "group-data-[state=checked]:border-edge group-data-[state=checked]:bg-success group-data-[state=checked]:text-on-success group-data-[state=checked]:shadow-sticker",
       )}
     >
-      <CheckIcon className="size-3.5 group-data-[state=checked]:animate-yay-stamp motion-reduce:animate-none" />
+      <CheckIcon className="size-3.5 group-data-[state=checked]:animate-yay-stamp motion-reduce:animate-none!" />
     </span>
   );
 }

@@ -84,9 +84,9 @@ export const actionsFormsDocs: Record<string, ComponentDoc> = {
         render: () => (
           <>
             <Button>Solid</Button>
-            <Button variant="sunny" tilt="right">Sunny</Button>
+            <Button variant="sunny">Sunny</Button>
             <Button variant="mint">Mint</Button>
-            <Button variant="paper" tilt="right">Paper</Button>
+            <Button variant="paper">Paper</Button>
             <Button variant="ghost">Ghost</Button>
           </>
         ),
@@ -102,22 +102,7 @@ export const actionsFormsDocs: Record<string, ComponentDoc> = {
           <>
             <Button size="sm">Small</Button>
             <Button size="md" variant="sunny">Medium</Button>
-            <Button size="lg" variant="mint" tilt="right">Large</Button>
-          </>
-        ),
-      },
-      {
-        id: "tilt",
-        title: "Tilt",
-        description: "Which way the sticker leans when it peels up. Mix them in a row so it looks hand-placed.",
-        code: `<Button tilt="left">Left</Button>
-<Button tilt="right">Right</Button>
-<Button tilt="none">None</Button>`,
-        render: () => (
-          <>
-            <Button variant="paper" tilt="left">Left</Button>
-            <Button variant="paper" tilt="right">Right</Button>
-            <Button variant="paper" tilt="none">None</Button>
+            <Button size="lg" variant="mint">Large</Button>
           </>
         ),
       },
@@ -144,11 +129,11 @@ export const actionsFormsDocs: Record<string, ComponentDoc> = {
         title: "As a link",
         description: "asChild passes the button styles to your own element, such as a Next.js Link.",
         code: `<Button asChild>
-  <Link href="/components">Browse components</Link>
+  <Link href="/primitives">Browse primitives</Link>
 </Button>`,
         render: () => (
           <Button asChild>
-            <a href="/components">Browse components</a>
+            <a href="/primitives">Browse primitives</a>
           </Button>
         ),
       },
@@ -156,13 +141,12 @@ export const actionsFormsDocs: Record<string, ComponentDoc> = {
     a11y: [
       "Renders a real <button> with type=\"button\" by default, so it never submits a form by accident.",
       "Activates with Enter and Space; the dashed cut-line focus ring shows for keyboard users only.",
-      "The hover tilt and lift switch off when the user prefers reduced motion.",
+      "Nothing moves on hover; only the colour and shadow change.",
       "When loading, add aria-busy and keep a text label next to the spinner.",
     ],
     props: [
       { name: "variant", type: `"solid" | "sunny" | "mint" | "paper" | "ghost"`, default: `"solid"`, description: "Colour and weight." },
       { name: "size", type: `"sm" | "md" | "lg" | "icon"`, default: `"md"`, description: "Height and padding." },
-      { name: "tilt", type: `"left" | "right" | "none"`, default: `"left"`, description: "Lean direction on hover." },
       { name: "asChild", type: "boolean", default: "false", description: "Style your own child element instead of a <button>." },
       { name: "...props", type: "ComponentProps<\"button\">", description: "Any native button attribute." },
     ],
@@ -184,7 +168,7 @@ export const actionsFormsDocs: Record<string, ComponentDoc> = {
         render: () => (
           <>
             <Button size="icon" variant="sunny" aria-label="Add to favourites"><Star /></Button>
-            <Button size="icon" variant="paper" tilt="right" aria-label="New pack"><Plus /></Button>
+            <Button size="icon" variant="paper" aria-label="New pack"><Plus /></Button>
             <Button size="icon" aria-label="Add"><Plus /></Button>
             <Button size="icon" variant="ghost" aria-label="Favourite"><Star /></Button>
           </>
@@ -199,7 +183,7 @@ export const actionsFormsDocs: Record<string, ComponentDoc> = {
         render: () => (
           <>
             <Button size="icon" variant="mint" className="rounded-full" aria-label="Add"><Plus /></Button>
-            <Button size="icon" variant="sunny" tilt="right" className="rounded-full" aria-label="Star"><Star /></Button>
+            <Button size="icon" variant="sunny" className="rounded-full" aria-label="Star"><Star /></Button>
           </>
         ),
       },

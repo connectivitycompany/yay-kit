@@ -7,10 +7,10 @@ import { DocsSidebar } from "./docs-sidebar";
 
 export const MobileNav = ({
   catalog,
-  base = "/components",
-  label = "Components",
-  allLabel = "All components",
-  buttonLabel = "Browse components",
+  base = "/primitives",
+  label = "Primitives",
+  allLabel = "All primitives",
+  buttonLabel = "Browse primitives",
 }: {
   catalog: CatalogCategory[];
   base?: string;

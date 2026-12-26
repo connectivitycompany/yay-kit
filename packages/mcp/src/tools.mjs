@@ -2,15 +2,15 @@
 // (HTTP) endpoint on the docs site, so both always behave the same.
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { blockText, browseText, checkText, componentSourceText, componentText, find, norm, search, setupText, suggestText, templateText, themeText } from "./registry.mjs";
+import { browseText, checkText, itemsOf, primitiveSourceText, primitiveText, find, norm, pieceText, search, setupText, suggestText, templateText, themeText } from "./registry.mjs";
 import { VERSION } from "./version.mjs";
 
 /** Sent to the assistant when it connects: how to use YaYKit well. */
-export const INSTRUCTIONS = `YaYKit is a React/Next.js UI kit (Tailwind 4, "Sticker Pop" style) with components, blocks (page sections) and templates (whole apps).
+export const INSTRUCTIONS = `YaYKit is a React/Next.js UI kit (Tailwind 4, "Sticker Pop" style) with primitives, sections (parts of a page, one file each), app screens (one file each) and templates (whole apps).
 How to work with it:
 1. For a whole screen or feature, call suggest first; for one thing, call search. Use browse to list a category.
-2. Prefer the biggest ready piece: a template, then a block, then components. Copy block and template code as-is, then edit.
-3. Before using a component, call get_component for its import line, props and accessibility notes. Import from "@yaykit/ui"; only use get_component_source when the user wants to own the code.
+2. Prefer the biggest ready piece: a template, then an app screen or page sections, then primitives. Copy template, screen and section code as-is, then edit.
+3. Before using a primitive, call get_primitive for its import line, props and accessibility notes. Import from "@yaykit/ui"; only use get_primitive_source when the user wants to own the code.
 4. If the project doesn't have YaYKit yet, follow get_setup.
 5. Every chart, table, carousel and dialog needs its title/label/caption; icon-only buttons need aria-label. Run check_usage on code you wrote before you finish.
 6. To change the look, use get_theme (palettes and CSS variables) instead of hard-coding colours.`;
@@ -37,8 +37,8 @@ export function registerTools(server, registry, base = "https://yay-kit.vercel.a
     "search",
     {
       title: "Search YaYKit",
-      description: "Find YaYKit components, blocks (page sections) and templates (whole sites). Understands plain words, e.g. 'date picker', 'pricing', 'dashboard'.",
-      inputSchema: { query: z.string().describe("What you're looking for"), kind: z.enum(["all", "component", "block", "template"]).default("all") },
+      description: "Find YaYKit primitives, sections (hero, pricing, FAQ, footer…), app screens and templates (whole sites). Understands plain words, e.g. 'date picker', 'invoice', 'dashboard'.",
+      inputSchema: { query: z.string().describe("What you're looking for"), kind: z.enum(["all", "primitive", "section", "screen", "template"]).default("all") },
       annotations: { readOnlyHint: true },
     },
     async ({ query, kind }) => {
@@ -52,7 +52,7 @@ export function registerTools(server, registry, base = "https://yay-kit.vercel.a
     "suggest",
     {
       title: "Suggest pieces for a screen",
-      description: "Describe a screen or feature in plain words ('settings page with a save bar', 'checkout with address form') and get the templates, blocks and components to build it from.",
+      description: "Describe a screen or feature in plain words ('settings page with a save bar', 'checkout with address form') and get the templates, screens, sections and primitives to build it from.",
       inputSchema: { description: z.string().describe("What you want to build") },
       annotations: { readOnlyHint: true },
     },
@@ -63,53 +63,67 @@ export function registerTools(server, registry, base = "https://yay-kit.vercel.a
     "browse",
     {
       title: "Browse YaYKit by category",
-      description: "List the categories (with counts), or everything in one category, e.g. 'Charts' components or 'Pricing' blocks.",
-      inputSchema: { kind: z.enum(["component", "block", "template"]).default("component"), category: z.string().optional().describe("A category name from the list") },
+      description: "List the categories (with counts), or everything in one category, e.g. 'Charts' primitives.",
+      inputSchema: { kind: z.enum(["primitive", "section", "screen", "template"]).default("primitive"), category: z.string().optional().describe("A category name from the list") },
       annotations: { readOnlyHint: true },
     },
     async ({ kind, category }) => text(browseText(await registry(), kind, category)),
   );
 
   server.registerTool(
-    "get_component",
+    "get_primitive",
     {
-      title: "Get a YaYKit component",
-      description: "Import line, usage examples, props table and accessibility notes for one component.",
-      inputSchema: { slug: z.string().describe("Component slug, e.g. 'date-picker'") },
+      title: "Get a YaYKit primitive",
+      description: "Import line, usage examples, props table and accessibility notes for one primitive.",
+      inputSchema: { slug: z.string().describe("Primitive slug, e.g. 'date-picker'") },
       annotations: { readOnlyHint: true },
     },
     async ({ slug }) => {
-      const c = find(await registry(), "component", slug);
-      return c ? text(componentText(c, base)) : notFound("component", slug);
+      const c = find(await registry(), "primitive", slug);
+      return c ? text(primitiveText(c, base)) : notFound("primitive", slug);
     },
   );
 
   server.registerTool(
-    "get_component_source",
+    "get_primitive_source",
     {
-      title: "Get a component's source code",
-      description: "Source code of a component, for projects that want to own and edit the code instead of installing @yaykit/ui. Without `file` it returns the component's own file and lists the helper files; with `file` it returns that helper.",
-      inputSchema: { slug: z.string().describe("Component slug, e.g. 'gauge'"), file: z.string().optional().describe("A helper path from the list, e.g. 'lib/cn.ts'") },
+      title: "Get a primitive's source code",
+      description: "Source code of a primitive, for projects that want to own and edit the code instead of installing @yaykit/ui. Without `file` it returns the primitive's own file and lists the helper files; with `file` it returns that helper.",
+      inputSchema: { slug: z.string().describe("Primitive slug, e.g. 'gauge'"), file: z.string().optional().describe("A helper path from the list, e.g. 'lib/cn.ts'") },
       annotations: { readOnlyHint: true },
     },
     async ({ slug, file }) => {
       const reg = await registry();
-      const c = find(reg, "component", slug);
-      return c ? text(componentSourceText(reg, c, file)) : notFound("component", slug);
+      const c = find(reg, "primitive", slug);
+      return c ? text(primitiveSourceText(reg, c, file)) : notFound("primitive", slug);
     },
   );
 
   server.registerTool(
-    "get_block",
+    "get_section",
     {
-      title: "Get a YaYKit block",
-      description: "Full source of a ready-made page section (hero, pricing, sign-in…), ready to save into the project.",
-      inputSchema: { slug: z.string().describe("Block slug, e.g. 'pricing'") },
+      title: "Get a YaYKit page section",
+      description: "One part of a page (an opening, features, prices, questions, contact, a footer) as a single file to copy.",
+      inputSchema: { slug: z.string().describe("Section slug, e.g. 'live-receipt'") },
       annotations: { readOnlyHint: true },
     },
     async ({ slug }) => {
-      const b = find(await registry(), "block", slug);
-      return b ? text(blockText(b, base)) : notFound("block", slug);
+      const s = find(await registry(), "section", slug);
+      return s ? text(pieceText("section", s, base)) : notFound("section", slug);
+    },
+  );
+
+  server.registerTool(
+    "get_screen",
+    {
+      title: "Get a YaYKit app screen",
+      description: "One working app screen (savings, budget, sales, health, smart home, timetable, music, messages, shifts) as a single file to copy.",
+      inputSchema: { slug: z.string().describe("Screen slug, e.g. 'fuse-box'") },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ slug }) => {
+      const s = find(await registry(), "screen", slug);
+      return s ? text(pieceText("screen", s, base)) : notFound("screen", slug);
     },
   );
 
@@ -165,23 +179,23 @@ export function registerPrompts(server) {
     ({ description }) =>
       say(`Build this page with YaYKit: ${description}
 
-Steps: call suggest with the description; start from the best template or block if one fits (get_template / get_block), otherwise compose components (get_component for each — use its props and accessibility notes). If YaYKit isn't installed, follow get_setup. When the code is written, run check_usage on it and fix what it finds. Keep the YaYKit look: no hard-coded colours (use get_theme if needed).`),
+Steps: call suggest with the description; start from the best template if one fits (get_template), or an app screen (get_screen), otherwise combine sections (get_section) and primitives (get_primitive for each — use its props and accessibility notes). If YaYKit isn't installed, follow get_setup. When the code is written, run check_usage on it and fix what it finds. Keep the YaYKit look: no hard-coded colours (use get_theme if needed).`),
   );
   server.registerPrompt(
-    "add-component",
+    "add-primitive",
     {
-      title: "Add a YaYKit component",
-      description: "Add one YaYKit component to the current file or page.",
-      argsSchema: { component: z.string().describe("Name or slug, e.g. 'date picker'"), where: z.string().optional().describe("Where it goes, e.g. 'the signup form'") },
+      title: "Add a YaYKit primitive",
+      description: "Add one YaYKit primitive to the current file or page.",
+      argsSchema: { primitive: z.string().describe("Name or slug, e.g. 'date picker'"), where: z.string().optional().describe("Where it goes, e.g. 'the signup form'") },
     },
-    ({ component, where }) =>
-      say(`Add the YaYKit "${component}" component${where ? ` to ${where}` : ""}. Find it with search, read get_component for the import line, props and accessibility notes, then add it with sensible props and a real label. Run check_usage on the changed code.`),
+    ({ primitive, where }) =>
+      say(`Add the YaYKit "${primitive}" primitive${where ? ` to ${where}` : ""}. Find it with search, read get_primitive for the import line, props and accessibility notes, then add it with sensible props and a real label. Run check_usage on the changed code.`),
   );
   server.registerPrompt(
     "review-accessibility",
     { title: "Review YaYKit code for accessibility", description: "Check code that uses YaYKit for missing labels, titles and other problems.", argsSchema: { code: z.string().describe("The code to review") } },
     ({ code }) =>
-      say(`Review this code for accessibility. Run check_usage on it first, then look further: keyboard use, focus order, colour-only meaning, and text alternatives. For each YaYKit component involved, compare against the accessibility notes from get_component. List problems most serious first, each with a fix.
+      say(`Review this code for accessibility. Run check_usage on it first, then look further: keyboard use, focus order, colour-only meaning, and text alternatives. For each YaYKit primitive involved, compare against the accessibility notes from get_primitive. List problems most serious first, each with a fix.
 
 \`\`\`tsx
 ${code}
@@ -195,12 +209,13 @@ ${code}
   );
 }
 
-/** Components, blocks and templates as resources apps can attach to a chat. */
+/** Primitives, sections, screens and templates as resources apps can attach to a chat. */
 export function registerResources(server, registry, base = "https://yay-kit.vercel.app") {
   const md = (uri, t) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: t }] });
   const kinds = [
-    ["component", (reg, x) => componentText(x, base)],
-    ["block", (reg, x) => blockText(x, base)],
+    ["primitive", (reg, x) => primitiveText(x, base)],
+    ["section", (reg, x) => pieceText("section", x, base)],
+    ["screen", (reg, x) => pieceText("screen", x, base)],
     ["template", (reg, x) => templateText(x, undefined, base)],
   ];
   for (const [kind, render] of kinds) {
@@ -208,9 +223,9 @@ export function registerResources(server, registry, base = "https://yay-kit.verc
       `yaykit-${kind}`,
       new ResourceTemplate(`yaykit://${kind}/{slug}`, {
         list: async () => ({
-          resources: ((await registry())[`${kind}s`] ?? []).map((x) => ({ uri: `yaykit://${kind}/${x.slug}`, name: x.slug, title: x.name, description: x.description, mimeType: "text/markdown" })),
+          resources: itemsOf(await registry(), kind).map((x) => ({ uri: `yaykit://${kind}/${x.slug}`, name: x.slug, title: x.name, description: x.description, mimeType: "text/markdown" })),
         }),
-        complete: { slug: async (v) => ((await registry())[`${kind}s`] ?? []).map((x) => x.slug).filter((sl) => sl.startsWith(norm(v).replace(/ /g, "-"))).slice(0, 20) },
+        complete: { slug: async (v) => itemsOf(await registry(), kind).map((x) => x.slug).filter((sl) => sl.startsWith(norm(v).replace(/ /g, "-"))).slice(0, 20) },
       }),
       { title: `YaYKit ${kind}`, description: `One YaYKit ${kind}, as Markdown.`, mimeType: "text/markdown" },
       async (uri, { slug }) => {

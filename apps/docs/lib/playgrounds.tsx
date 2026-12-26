@@ -210,12 +210,11 @@ export const playgrounds: Record<string, PlaygroundSpec> = {
     controls: [
       { name: "variant", type: "select", options: ["solid", "sunny", "mint", "paper", "ghost"], default: "solid" },
       { name: "size", type: "select", options: ["sm", "md", "lg"], default: "md" },
-      { name: "tilt", type: "select", options: ["none", "left", "right"], default: "none" },
       { name: "disabled", type: "toggle", default: false },
       { name: "children", type: "text", default: "Start a pack" },
     ],
-    render: (v) => <Button variant={s(v, "variant") as "solid"} size={s(v, "size") as "md"} tilt={s(v, "tilt") as "none"} disabled={b(v, "disabled")}>{s(v, "children")}</Button>,
-    code: (v) => `<Button${attrs([["variant", v.variant, "solid"], ["size", v.size, "md"], ["tilt", v.tilt, "none"], ["disabled", v.disabled, false]])}>${v.children}</Button>`,
+    render: (v) => <Button variant={s(v, "variant") as "solid"} size={s(v, "size") as "md"} disabled={b(v, "disabled")}>{s(v, "children")}</Button>,
+    code: (v) => `<Button${attrs([["variant", v.variant, "solid"], ["size", v.size, "md"], ["disabled", v.disabled, false]])}>${v.children}</Button>`,
   },
   badge: {
     controls: [

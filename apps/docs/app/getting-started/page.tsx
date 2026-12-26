@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { guides } from "@/lib/guides";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@yaykit/ui";
 import { SiteHeader } from "@/components/site-header";
 import { CodeView } from "@/components/demo-block";
@@ -7,7 +8,7 @@ import { InstallCommand } from "@/components/install-command";
 import { PageHero } from "@/components/page-hero";
 
 const description =
-  "Install YaYKit in a Next.js, Vite or any React 19 app with Tailwind CSS 4: one install, three CSS lines, then import components.";
+  "Add YaYKit to a Next.js or Vite app: install two packages, add two lines of CSS and use your first primitive.";
 
 export const metadata: Metadata = {
   title: "Getting started",
@@ -22,14 +23,14 @@ const css = (file: string) => `/* ${file} */
 @import "@yaykit/tokens/tokens.css";
 @import "@yaykit/ui/styles.css";
 
-/* let Tailwind see the classes the components use */
+/* let Tailwind see the classes the primitives use */
 @source "../node_modules/@yaykit/ui/dist";`;
 
 const frameworks = [
   {
     id: "next",
     label: "Next.js",
-    note: "App Router or Pages Router. Components that need the browser already say \"use client\", so you can use them in server components.",
+    note: "App Router or Pages Router. Primitives that need the browser already say \"use client\", so you can use them in server components.",
     file: "app/globals.css",
     usage: `// app/page.tsx
 import { Button, Badge } from "@yaykit/ui";
@@ -107,12 +108,12 @@ export default function GettingStartedPage() {
       <SiteHeader />
       <main className="isolate mx-auto flex w-full max-w-3xl flex-col gap-12 px-5 pb-24 sm:px-8">
         <PageHero label="Three steps" title="Getting started">
-          YaYKit works in any React 19 app that uses Tailwind CSS 4. One install, three lines of CSS, and you're importing components.
+          YaYKit works in any React 19 app that uses Tailwind CSS 4. One install, three lines of CSS, and you're importing primitives.
         </PageHero>
 
         <Step n={1} id="install" title="Install">
           <p className="m-0 text-fg-muted">
-            The components and the design tokens they're built on. You need <code className="font-mono">react</code> 19 and Tailwind CSS 4 already set up.
+            The primitives and the design tokens they're built on. You need <code className="font-mono">react</code> 19 and Tailwind CSS 4 already set up.
           </p>
           <InstallCommand pkg="@yaykit/ui @yaykit/tokens" className="w-full max-w-[30rem]" />
         </Step>
@@ -155,10 +156,9 @@ export default function GettingStartedPage() {
           <h2 id="next" className="m-0 font-display text-2xl font-extrabold">Where next</h2>
           <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
             {[
-              { href: "/components", title: "Components", body: "Every component with live demos, props and accessibility notes." },
-              { href: "/blocks", title: "Blocks", body: "Ready-made page sections to copy into your app." },
+              { href: "/primitives", title: "Primitives", body: "Every primitive with live demos, props and accessibility notes." },
               { href: "/templates", title: "Templates", body: "Whole sites to start a project from." },
-              { href: "/mcp", title: "For AI agents", body: "Let Claude, Cursor or Codex add YaYKit parts for you." },
+              ...guides.filter((g) => g.href !== "/getting-started").map((g) => ({ href: g.href, title: g.label, body: g.body })),
             ].map((l) => (
               <li key={l.href}>
                 <Link

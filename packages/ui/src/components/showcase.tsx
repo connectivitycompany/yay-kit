@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { useScrolls } from "../lib/use-scrolls";
 import { Marquee } from "./marquee";
 
 /* ---- DeviceFrame ------------------------------------------------------------- */
@@ -112,6 +113,8 @@ export interface ComparisonTableProps extends Omit<React.ComponentProps<"div">, 
 
 /** ComparisonTable — plans across the top, features down the side, ticks and crosses that are read out properly. */
 export function ComparisonTable({ plans, rows, caption, className, ...props }: ComparisonTableProps) {
+  const box = React.useRef<HTMLDivElement>(null);
+  const scrolls = useScrolls(box);
   const cell = (v: boolean | string) =>
     typeof v === "string" ? (
       <span className="font-semibold">{v}</span>
@@ -127,7 +130,7 @@ export function ComparisonTable({ plans, rows, caption, className, ...props }: C
       </>
     );
   return (
-    <div data-slot="comparison-table" className={cn("relative overflow-x-auto rounded-card border-2 border-line bg-surface", className)} {...props}>
+    <div ref={box} tabIndex={scrolls ? 0 : undefined} data-slot="comparison-table" className={cn("relative overflow-x-auto rounded-card border-2 border-line bg-surface outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus", className)} {...props}>
       <table className="w-full min-w-[36rem] border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>

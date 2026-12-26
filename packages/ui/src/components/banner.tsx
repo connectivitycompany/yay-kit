@@ -88,7 +88,7 @@ export function Banner({
             }
             onDismiss?.();
           }}
-          className="absolute end-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full transition-[background-color,rotate] duration-(--yay-duration-quick) hover:rotate-90 hover:bg-[currentColor]/15 motion-reduce:hover:rotate-0 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-current"
+          className="absolute end-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full transition-[background-color] duration-(--yay-duration-quick) hover:bg-[currentColor]/15 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-current"
         >
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />

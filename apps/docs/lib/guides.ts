@@ -1,0 +1,12 @@
+/** The guide pages, in one place: the header menu, search, the sitemap and the footer all read this list. */
+export const guides = [
+  { href: "/getting-started", label: "Get started", body: "Install YaYKit in Next.js, Vite or any React 19 app.", aliases: ["install", "installation", "introduction", "setup", "set up", "quick start", "vite", "next.js", "tailwind", "npm", "pnpm"] },
+  { href: "/icons", label: "Icons", body: "Every animated icon, with search. Click one to copy it.", aliases: ["icon", "animated icons", "svg", "lucide"] },
+  { href: "/backgrounds", label: "Backgrounds", body: "Living backgrounds for heroes and sections, side by side.", aliases: ["background", "hero", "canvas", "stars", "gradient"] },
+  { href: "/shaders", label: "Shaders", body: "Foil, glitter and wet ink, painted live behind your content.", aliases: ["shader", "webgl", "glsl", "background", "foil", "glitter"] },
+  { href: "/cli", label: "Command line", body: "Find primitives and copy their code from your terminal.", aliases: ["cli", "terminal", "npx", "add", "copy source"] },
+  { href: "/mcp", label: "For AI agents", body: "Connect Claude, Cursor or Codex to YaYKit.", aliases: ["mcp", "ai", "claude", "cursor", "codex", "agent"] },
+  { href: "/skills", label: "Skills", body: "Teach your AI assistant to build the YaYKit way.", aliases: ["skill", "claude code", "ai", "agent skill"] },
+  { href: "/accessibility", label: "Accessibility", body: "Keyboard, screen readers, contrast and calm mode.", aliases: ["a11y", "reduced motion", "keyboard", "screen reader", "calm mode", "wcag"] },
+  { href: "/changelog", label: "Changelog", body: "What changed in each release, and what's coming next.", aliases: ["releases", "versions", "what's new", "updates"] },
+] as const;

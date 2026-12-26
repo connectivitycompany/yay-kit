@@ -176,7 +176,7 @@ export const SheetMore = () => {
               <Button variant="paper">Hover or focus me</Button>
             </Tooltip>
             <Tooltip content="Below, for a change" side="bottom">
-              <Button variant="mint" tilt="right">Tooltip below</Button>
+              <Button variant="mint">Tooltip below</Button>
             </Tooltip>
 
             <Dialog>
@@ -195,7 +195,7 @@ export const SheetMore = () => {
                 </Field>
                 <DialogFooter>
                   <DialogClose asChild>
-                    <Button variant="paper" tilt="right">Cancel</Button>
+                    <Button variant="paper">Cancel</Button>
                   </DialogClose>
                   <DialogClose asChild>
                     <Button>Save pack</Button>

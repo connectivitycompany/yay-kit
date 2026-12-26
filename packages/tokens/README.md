@@ -32,9 +32,9 @@ Dark mode switches on with `data-theme="dark"` on `<html>` or any element. The d
 
 ## Three layers
 
-1. **Primitives:** raw values such as `--yay-tomato-600`. Components never use them directly.
+1. **Raw values:** colours and sizes such as `--yay-tomato-600`. Primitives never use them directly.
 2. **Semantic:** roles such as `--yay-color-primary`, swapped per theme and palette.
-3. **Component:** details such as `--yay-edge-width` and `--yay-shadow-sticker`.
+3. **Details:** fine-tuning such as `--yay-edge-width` and `--yay-shadow-sticker`.
 
 Change a semantic variable to re-theme the whole kit.
 

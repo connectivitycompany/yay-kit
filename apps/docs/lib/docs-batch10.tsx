@@ -15,7 +15,6 @@ import {
   Marker,
   Message,
   MessageScroller,
-  PeelReveal,
   Prose,
   Questionnaire,
   Stamp,
@@ -140,8 +139,8 @@ export const batch10Docs: Record<string, ComponentDoc> = {
     sections: [
       {
         id: "shapes",
-        title: "Shapes, tilt and peel",
-        description: "Hover the peel stickers — a corner curls up.",
+        title: "Shapes, tilt and lift",
+        description: "Hover the stickers with peel on: they straighten and lift off the page.",
         code: `<Sticker tilt="left" peel>…</Sticker>
 <Sticker shape="circle" edge="thin">…</Sticker>`,
         render: () => (
@@ -169,7 +168,7 @@ export const batch10Docs: Record<string, ComponentDoc> = {
       { name: "shape", type: `"rounded" | "circle" | "pill"`, default: `"rounded"`, description: "Outline." },
       { name: "edge", type: `"thin" | "thick"`, default: `"thick"`, description: "White border width." },
       { name: "tilt", type: `"none" | "left" | "right"`, default: `"none"`, description: "Resting angle." },
-      { name: "peel", type: "boolean", default: "false", description: "Lift and curl a corner on hover." },
+      { name: "peel", type: "boolean", default: "false", description: "A deeper shadow on hover." },
     ],
   },
 
@@ -187,7 +186,7 @@ confetti({ x, y, count: 50 });`,
         render: () => (
           <Flex gap={4} wrap justify="center">
             <ConfettiButton onClick={() => toast.success("Pack published. Yay!")}>Publish pack</ConfettiButton>
-            <Button variant="paper" tilt="right" onClick={() => confetti({ count: 80, spread: 320 })}>Big burst</Button>
+            <Button variant="paper" onClick={() => confetti({ count: 80, spread: 320 })}>Big burst</Button>
           </Flex>
         ),
       },
@@ -228,39 +227,6 @@ confetti({ x, y, count: 50 });`,
       { name: "size", type: `"sm" | "md" | "lg"`, default: `"md"`, description: "Size." },
       { name: "angle", type: `"left" | "right" | "none"`, default: `"left"`, description: "Rotation." },
       { name: "animate", type: "boolean", default: "true", description: "Thump in on mount." },
-    ],
-  },
-
-  "peel-reveal": {
-    importLine: `import { PeelReveal } from "@yaykit/ui";`,
-    sections: [
-      {
-        id: "coupon",
-        title: "Peel for a prize",
-        code: `<PeelReveal cover="Peel for a surprise">
-  <p>Your code: <Code>YAY-42</Code></p>
-</PeelReveal>`,
-        render: () => (
-          <PeelReveal cover="Peel for a surprise ✨" onReveal={() => confetti({ count: 40 })} className="w-72">
-            <div className="flex flex-col items-center gap-2">
-              <Stamp tone="new" size="sm" angle="none">You won</Stamp>
-              <p className="font-display text-2xl font-extrabold">20% off</p>
-              <p className="font-mono text-sm">Code: YAY-42</p>
-            </div>
-          </PeelReveal>
-        ),
-      },
-    ],
-    a11y: [
-      "The cover is a button (“Peel to reveal”); Enter or Space peels it.",
-      "Hidden content is invisible to everyone until revealed; then focus moves to it.",
-      "Under reduced motion it reveals instantly, without the peel animation.",
-    ],
-    props: [
-      { name: "children", type: "ReactNode", description: "The hidden content." },
-      { name: "cover", type: "ReactNode", default: `"Peel me"`, description: "Printed on the sticker." },
-      { name: "peelLabel", type: "string", default: `"Peel to reveal"`, description: "Button name." },
-      { name: "revealed / defaultRevealed / onReveal", type: "boolean / boolean / () => void", description: "State." },
     ],
   },
 

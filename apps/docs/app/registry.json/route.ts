@@ -1,8 +1,9 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
-import { blockCatalog } from "@/lib/blocks";
 import { catalog } from "@/lib/catalog";
 import { templateCatalog, templateInfo } from "@/lib/templates";
+import { screenAliases, screenCatalog, screenDemo } from "@/lib/screens";
+import { sectionAliases, sectionCatalog, sectionDemo } from "@/lib/sections";
 import { ALIASES } from "@/lib/search";
 
 export const dynamic = "force-static";
@@ -62,7 +63,10 @@ const docsBySlug = async () => {
   const propsIn = (chunk: string): Prop[] =>
     [...chunk.matchAll(propRe)].map((m) => ({ name: unq(m[1])!, type: unq(m[2])!, ...(m[3] ? { default: unq(m[3]) } : {}), description: unq(m[4])! }));
   for (const f of files) {
-    const src = await readFile(join(dir, f), "utf8");
+    const raw = await readFile(join(dir, f), "utf8");
+    // shared lines such as `calmLine` are written once at the top of a file: put their text back in place
+    const shared = Object.fromEntries([...raw.matchAll(/^const (\w+Line) = ("(?:[^"\\]|\\.)*");$/gm)].map((m) => [m[1]!, m[2]!]));
+    const src = raw.replace(/^( *a11y: \[)(.*)(\],)$/gm, (_, a: string, b: string, c: string) => a + b.replace(/"(?:[^"\\]|\\.)*"|\b\w+Line\b/g, (w) => shared[w] ?? w) + c);
     const starts = [...src.matchAll(/^ {2}(?:"([a-z0-9-]+)"|([a-z0-9-]+)): (?:\{|one\()$/gm)];
     starts.forEach((m, i) => {
       const slug = m[1] ?? m[2]!;
@@ -116,24 +120,11 @@ export async function GET() {
       description: e.description,
       category: cat.title,
       status: e.status,
-      url: `/components/${e.slug}`,
+      url: `/primitives/${e.slug}`,
       aliases: ALIASES[e.slug] ?? [],
       ...(docs[e.slug] ?? { examples: [], a11y: [], props: [] }),
       sourceFiles: sourceFor(docs[e.slug]?.importLine),
     })),
-  );
-  const blocks = await Promise.all(
-    blockCatalog.flatMap((cat) =>
-      cat.items.map(async (e) => ({
-        slug: e.slug,
-        name: e.name,
-        description: e.description,
-        category: cat.title,
-        url: `/blocks/${e.slug}`,
-        file: `blocks/${e.slug}.tsx`,
-        source: await readFile(join(root, "blocks", `${e.slug}.tsx`), "utf8"),
-      })),
-    ),
   );
   const templates = await Promise.all(
     templateCatalog.flatMap((cat) =>
@@ -146,6 +137,34 @@ export async function GET() {
         demo: `/demo/${e.slug}`,
         start: templateInfo[e.slug]?.start,
         files: await filesIn(join(root, "app", "(demos)", "demo", e.slug)),
+      })),
+    ),
+  );
+  const sections = await Promise.all(
+    sectionCatalog.flatMap((cat) =>
+      cat.items.map(async (e) => ({
+        slug: e.slug,
+        name: e.name,
+        description: e.description,
+        category: cat.title,
+        url: `/sections/${e.slug}`,
+        demo: sectionDemo(e.slug),
+        aliases: sectionAliases[e.slug] ?? [],
+        code: await readFile(join(root, "sections", `${e.slug}.tsx`), "utf8"),
+      })),
+    ),
+  );
+  const screens = await Promise.all(
+    screenCatalog.flatMap((cat) =>
+      cat.items.map(async (e) => ({
+        slug: e.slug,
+        name: e.name,
+        description: e.description,
+        category: cat.title,
+        url: `/ui/${e.slug}`,
+        demo: screenDemo(e.slug),
+        aliases: screenAliases[e.slug] ?? [],
+        code: await readFile(join(root, "screens", `${e.slug}.tsx`), "utf8"),
       })),
     ),
   );
@@ -164,9 +183,11 @@ export async function GET() {
       tokensCss,
       themesCss,
     },
+    // the key stays "components" so already-installed versions of @yaykit/mcp keep working
     components,
     sources: Object.fromEntries([...used].sort().map((f) => [f, code[f]!])),
-    blocks,
+    sections,
+    screens,
     templates,
   });
 }

@@ -1,10 +1,10 @@
 # @yaykit/ui
 
-> Components that make people say yay.
+> Primitives that make people say yay.
 
-300+ accessible React 19 components with a playful sticker look, styled with Tailwind CSS 4.
+300+ accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
 Works in Next.js, Vite and any other React 19 app. Right-to-left languages, dark mode and
-keyboard use are built in. Pair them with 50+ page blocks and 60+ templates from the docs site.
+keyboard use are built in. Pair them with 60+ templates from the docs site.
 
 **Docs and live demos:** https://yay-kit.vercel.app
 
@@ -25,7 +25,7 @@ Add these lines to your main CSS file, the one that already has `@import "tailwi
 @import "@yaykit/tokens/tokens.css";
 @import "@yaykit/ui/styles.css";
 
-/* let Tailwind see the classes the components use */
+/* let Tailwind see the classes the primitives use */
 @source "../node_modules/@yaykit/ui/dist";
 ```
 
@@ -48,7 +48,7 @@ export function Hello() {
 }
 ```
 
-Components that need the browser are marked `"use client"`, so you can import them straight
+Primitives that need the browser are marked `"use client"`, so you can import them straight
 into Next.js server components.
 
 ## Make it yours
@@ -78,7 +78,7 @@ import { cn } from "@yaykit/ui/lib/cn";
 ## AI assistants
 
 [`@yaykit/mcp`](https://www.npmjs.com/package/@yaykit/mcp) lets Claude, Cursor, VS Code, Codex and
-other assistants find, add and check YaYKit components, blocks and templates for you. Setup for
+other assistants find, add and check YaYKit primitives and templates for you. Setup for
 each app is on the [For AI agents](https://yay-kit.vercel.app/mcp) page.
 
 ## License

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { ScrollPre } from "../lib/scroll-pre";
 import { Button } from "./button";
 
 /* ==========================================================================
@@ -122,7 +123,7 @@ export function LogViewer({ lines, title = "Logs", live = false, paused = false,
                   <span className="min-w-0 flex-1 whitespace-pre-wrap break-words">{l.message}</span>
                   {l.meta ? <span aria-hidden="true" className="shrink-0 text-white/40">{isOpen ? "▾" : "▸"}</span> : null}
                 </button>
-                {isOpen && l.meta ? <pre className="m-0 mx-3 mb-2 overflow-auto rounded-[8px] bg-white/5 p-2 text-[11px] text-white/80">{JSON.stringify(l.meta, null, 2)}</pre> : null}
+                {isOpen && l.meta ? <ScrollPre className="m-0 mx-3 mb-2 overflow-auto rounded-[8px] bg-white/5 p-2 text-[11px] text-white/80">{JSON.stringify(l.meta, null, 2)}</ScrollPre> : null}
               </li>
             );
           })}

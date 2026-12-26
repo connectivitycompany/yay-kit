@@ -1,7 +1,7 @@
 {
   "name": "@yaykit/mcp",
-  "version": "0.2.1",
-  "description": "An MCP server so AI assistants (Claude, Cursor, Codex…) can search YaYKit and add its components, blocks and templates.",
+  "version": "0.3.0",
+  "description": "An MCP server and command line for YaYKit: AI assistants (Claude, Cursor, Codex…) and people can search it and add its primitives and templates.",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -26,6 +26,7 @@
   "type": "module",
   "files": [
     "src",
+    "skill",
     "!src/**/*.test.mjs",
     "!src/fixture.registry.json"
   ],

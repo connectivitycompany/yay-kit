@@ -119,7 +119,7 @@ export function NumberInput({
   const stepper = cn(
     "grid size-8 shrink-0 place-items-center rounded-[9px] border-2 border-edge bg-surface text-fg shadow-sticker",
     "transition-[scale,background-color] duration-(--yay-duration-quick) ease-pop",
-    "hover:bg-accent hover:text-on-accent active:scale-90 motion-reduce:active:scale-100",
+    "hover:bg-sunken active:scale-90 motion-reduce:active:scale-100",
     "disabled:pointer-events-none disabled:opacity-40",
     "[&_svg]:size-3.5",
   );

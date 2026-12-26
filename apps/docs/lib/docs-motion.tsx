@@ -17,7 +17,6 @@ import {
   Reveal,
   RevealGroup,
   RollingNumber,
-  ScrollMarquee,
   ScrollProgress,
   ScrollStory,
   SegmentedControl,
@@ -26,6 +25,7 @@ import {
   StickerField,
   StickerLoader,
   WordSwap,
+  type PageTransitionProps,
   type RevealEffect,
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
@@ -37,13 +37,13 @@ const Tile = ({ children, tone = "bg-surface" }: { children: React.ReactNode; to
 );
 
 const RevealDemo = () => {
-  const effects: RevealEffect[] = ["slap", "peel", "stamp", "toss", "rise", "fade"];
+  const effects: RevealEffect[] = ["slap", "peel", "stamp", "toss", "rise", "fade", "blur", "zoom", "drop", "slide-left", "slide-right"];
   const tones = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink", "bg-berry text-ink", "bg-surface"];
   return (
-    <div className="grid w-full grid-cols-2 gap-5 sm:grid-cols-3">
+    <div className="grid w-full grid-cols-1 justify-items-center gap-5 overflow-x-clip py-2 min-[420px]:grid-cols-2 sm:grid-cols-3">
       {effects.map((e, i) => (
         <Reveal key={e} effect={e} delay={i * 120}>
-          <Tile tone={tones[i]}>{e}</Tile>
+          <Tile tone={tones[i % tones.length]}>{e}</Tile>
         </Reveal>
       ))}
     </div>
@@ -52,6 +52,8 @@ const RevealDemo = () => {
 
 const PageTransitionDemo = () => {
   const [page, setPage] = useState("home");
+  const [effect, setEffect] = useState<NonNullable<PageTransitionProps["effect"]>>("slap");
+  const [back, setBack] = useState(false);
   const pages: Record<string, { title: string; tone: string }> = {
     home: { title: "Home", tone: "bg-primary text-on-primary" },
     packs: { title: "Packs", tone: "bg-accent text-on-accent" },
@@ -59,10 +61,11 @@ const PageTransitionDemo = () => {
   };
   return (
     <div className="flex w-full max-w-md flex-col items-center gap-4">
-      <SegmentedControl aria-label="Page" value={page} onValueChange={setPage} options={Object.entries(pages).map(([value, p]) => ({ value, label: p.title }))} />
-      <PageTransition id={page} className="w-full">
+      <SegmentedControl aria-label="Page" value={page} onValueChange={(next) => { const order = Object.keys(pages); setBack(order.indexOf(next) < order.indexOf(page)); setPage(next); }} options={Object.entries(pages).map(([value, p]) => ({ value, label: p.title }))} />
+      <PageTransition id={page} effect={effect} back={back} className="w-full">
         <div className={`grid h-40 place-items-center rounded-card border-[5px] border-[#fff] font-display text-4xl font-extrabold shadow-sticker-lift ${pages[page]!.tone}`}>{pages[page]!.title}</div>
       </PageTransition>
+      <SegmentedControl aria-label="Effect" size="sm" value={effect} onValueChange={(v) => setEffect(v as typeof effect)} options={["slap", "slide", "fade", "blur", "zoom"].map((v) => ({ value: v, label: v }))} />
     </div>
   );
 };
@@ -115,7 +118,7 @@ export const motionDocs: Record<string, ComponentDoc> = {
     sections: [
       {
         id: "effects",
-        title: "Six ways in",
+        title: "Eleven ways in",
         description: "Each tile plays when it scrolls into view. Hit Replay to see them again.",
         code: `<Reveal effect="slap">…</Reveal>
 <Reveal effect="peel" delay={120}>…</Reveal>
@@ -141,7 +144,7 @@ export const motionDocs: Record<string, ComponentDoc> = {
     ],
     a11y: ["Content is visible without JavaScript; it only hides once the page is ready to animate it.", calmLine],
     props: [
-      { name: "effect", type: `"slap" | "peel" | "stamp" | "toss" | "rise" | "fade"`, default: `"slap"`, description: "How it arrives." },
+      { name: "effect", type: `"slap" | "peel" | "stamp" | "toss" | "rise" | "fade" | "blur" | "zoom" | "drop" | "slide-left" | "slide-right"`, default: `"slap"`, description: "How it arrives." },
       { name: "delay", type: "number", default: "0", description: "ms before it plays." },
       { name: "repeat", type: "boolean", default: "false", description: "Play every time it enters the view." },
       { name: "stagger", type: "number", default: "90", description: "On RevealGroup: ms between children." },
@@ -229,7 +232,7 @@ export const motionDocs: Record<string, ComponentDoc> = {
         description: "In Next.js, wrap your layout's children and pass the pathname as id.",
         code: `// app/template.tsx or a client layout
 const pathname = usePathname();
-<PageTransition id={pathname}>{children}</PageTransition>
+<PageTransition id={pathname} effect="slide" back={goingBack}>{children}</PageTransition>
 
 // same-page swaps, using the browser's View Transitions when available
 withViewTransition(() => setTab("packs"));`,
@@ -240,6 +243,8 @@ withViewTransition(() => setTab("packs"));`,
     a11y: ["Focus and scroll are left to your router; the animation never blocks input.", calmLine],
     props: [
       { name: "id", type: "string", description: "Changes per page — a new id plays the entrance." },
+      { name: "effect", type: `"slap" | "slide" | "fade" | "blur" | "zoom"`, default: `"slap"`, description: "How the page arrives." },
+      { name: "back", type: "boolean", default: "false", description: "Slides come from the other side." },
       { name: "withViewTransition(fn)", type: "function", description: "Runs a DOM update inside a View Transition when supported." },
     ],
   },
@@ -270,35 +275,6 @@ withViewTransition(() => setTab("packs"));`,
       { name: "stickers", type: "ReactNode[]", description: "6–12 stickers." },
       { name: "children", type: "ReactNode", description: "What's revealed." },
       { name: "length", type: "number", default: "2.6", description: "Scroll length in viewport heights." },
-    ],
-  },
-
-  "scroll-marquee": {
-    importLine: `import { ScrollMarquee } from "@yaykit/ui";`,
-    sections: [
-      {
-        id: "row",
-        title: "Scroll fast",
-        description: "It drifts on its own; scroll quickly and it speeds up and leans. Hover to hold it.",
-        code: `<ScrollMarquee label="Shops that print with us">
-  <Sticker>Paper Cat Café</Sticker>
-  …
-</ScrollMarquee>`,
-        render: () => (
-          <ScrollMarquee label="Shops that print with us" className="w-full">
-            {["Paper Cat Café", "Holo Records", "Fern & Co", "Tiny Tomato", "Night Owl Books", "Sunny Skates"].map((s, i) => (
-              <span key={s} className={`whitespace-nowrap rounded-pill border-[3px] border-[#fff] px-4 py-2 font-display font-extrabold shadow-sticker ${["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success"][i % 3]}`}>{s}</span>
-            ))}
-          </ScrollMarquee>
-        ),
-        motion: true,
-      },
-    ],
-    a11y: ["A named region with a pause button (WCAG 2.2.2); hover and focus also hold it.", "Calm mode: a still row you can scroll sideways."],
-    props: [
-      { name: "label", type: "string", description: "Names the row." },
-      { name: "speed", type: "number", default: "40", description: "px per second at rest." },
-      { name: "reverse", type: "boolean", default: "false", description: "Drift the other way." },
     ],
   },
 
@@ -433,7 +409,7 @@ withViewTransition(() => setTab("packs"));`,
   <Button>Pull me</Button>
 </Magnetic>`,
         render: () => (
-          <div className="flex gap-16 py-8">
+          <div className="flex flex-wrap justify-center gap-x-16 gap-y-10 py-8">
             <Magnetic><Button size="lg">Pull me</Button></Magnetic>
             <Magnetic strength={0.6} radius={120}><Button size="lg" variant="sunny">Stronger</Button></Magnetic>
           </div>
@@ -472,11 +448,11 @@ withViewTransition(() => setTab("packs"));`,
     sections: [
       {
         id: "swap",
-        title: "Components that make you…",
-        code: `<h2>Components that make you <WordSwap words={["say yay", "ship", "smile"]} /></h2>`,
+        title: "Primitives that make you…",
+        code: `<h2>Primitives that make you <WordSwap words={["say yay", "ship", "smile"]} /></h2>`,
         render: () => (
           <h3 className="m-0 text-center font-display text-5xl font-extrabold leading-tight tracking-[-0.04em]">
-            Components that make you <WordSwap className="text-primary" words={["say yay", "ship", "smile", "dance"]} />
+            Primitives that make you <WordSwap className="text-primary" words={["say yay", "ship", "smile", "dance"]} />
           </h3>
         ),
         motion: true,

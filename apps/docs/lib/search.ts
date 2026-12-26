@@ -1,13 +1,15 @@
 /**
- * Site-wide search: every component, block, template and top-level page,
+ * Site-wide search: every primitive, template and top-level page,
  * ranked so the thing you meant comes first. Pure data + functions, so it
  * runs instantly in the browser with no server round trip.
  */
-import { blockCatalog } from "./blocks";
+import { guides } from "./guides";
 import { catalog } from "./catalog";
+import { screenAliases, screenCatalog } from "./screens";
+import { sectionAliases, sectionCatalog } from "./sections";
 import { templateCatalog } from "./templates";
 
-export type SearchKind = "Component" | "Block" | "Template" | "Page";
+export type SearchKind = "Primitive" | "Section" | "Screen" | "Template" | "Page";
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -23,6 +25,53 @@ export interface SearchEntry {
 
 /** What people call things in other kits → our slug. Lowercase. */
 export const ALIASES: Record<string, string[]> = {
+  "count-up": ["counting number", "count animation", "animated number"],
+  "number-wheel": ["scrolling number", "slot machine", "picker wheel"],
+  "swap-text": ["swapping text", "text change", "animated label"],
+  "split-text": ["splitting text", "rolling text", "letter animation", "text reveal"],
+  "slide-tabs": ["animated tabs", "sliding panels"],
+  "tooltip-group": ["animated tooltip", "avatar group", "shared tooltip"],
+  "link-preview": ["preview card", "preview link", "url preview"],
+  "tilt-card": ["tilt", "3d card", "parallax card"],
+  "typing-text": ["typewriter", "type effect"],
+  "shimmer-text": ["thinking text", "loading text", "shiny text"],
+  "gradient-text": ["rainbow text", "colorful text"],
+  "highlighter-text": ["marker", "mark text", "underline"],
+  "morph-text": ["text morph", "rotating text"],
+  "ripple-button": ["material button", "wave button"],
+  "fill-button": ["liquid button", "fill hover"],
+  "flip-button": ["3d button", "rotate button"],
+  "repo-stars": ["github stars", "github button", "star count"],
+  "theme-wipe": ["dark mode", "theme toggler", "view transition", "light mode"],
+  "glide-highlight": ["hover highlight", "moving background", "active indicator", "sliding tabs"],
+  "auto-height": ["animate height", "smooth resize", "expand"],
+  "shine": ["glare", "sheen", "gloss"],
+  "scroll-fade": ["scroll shadow", "fade edges", "mask"],
+  "hover-zoom": ["image zoom", "magnifier", "magnify", "product zoom"],
+  "particle-burst": ["particles", "celebrate", "pop", "icon button", "sparks"],
+  "click-spark": ["click effect", "burst", "particles"],
+  "cursor-label": ["custom cursor", "cursor follower", "multiplayer cursor"],
+  "dot-matrix": ["dot loader", "motion grid", "led", "loader"],
+  "pinned-list": ["pin items", "favorites", "favourites"],
+  "spring-toy": ["spring", "elastic drag", "physics"],
+  "animated-icon": ["icons", "motion icons", "lucide", "icon set"],
+  "crumpled-foil": ["metal", "holographic", "webgl", "shader background"],
+  "marbling": ["liquid", "fluid", "swirl", "webgl", "shader background"],
+  "misprint": ["riso", "risograph", "halftone", "webgl", "shader background"],
+  "satin-stitch": ["embroidery", "patch", "fabric", "webgl", "shader background"],
+  "glitter": ["sparkle", "sequins", "webgl", "shader background"],
+  "lenticular": ["ridged", "flip picture", "3d card", "webgl", "shader background"],
+  "terrazzo": ["stone", "voronoi", "confetti", "webgl", "shader background"],
+  "ink-pull": ["paint strokes", "screen print", "webgl", "shader background"],
+  "shader": ["glsl", "webgl", "fragment shader", "custom background"],
+  "gradient-wash": ["gradient background", "animated gradient", "color shift"],
+  "paint-blobs": ["gradient background", "mesh gradient", "aurora", "bubble background"],
+  "starfield": ["stars background", "space", "gravity stars"],
+  "topography": ["contour lines", "topographic map", "waves background"],
+  "glyph-field": ["matrix", "letters background", "ascii background"],
+  "hex-grid": ["hexagon background", "honeycomb"],
+  "fireworks": ["celebration", "fireworks background"],
+  "tunnel": ["hole background", "vortex", "portal"],
   dialog: ["modal", "popup", "lightbox window", "overlay"],
   "alert-dialog": ["confirm", "confirmation", "are you sure", "prompt"],
   drawer: ["sheet", "side panel", "offcanvas", "slide over"],
@@ -208,28 +257,31 @@ export const ALIASES: Record<string, string[]> = {
 
 const buildIndex = (): SearchEntry[] => {
   const entries: SearchEntry[] = [
-    { kind: "Page", title: "Getting started", href: "/getting-started", description: "Install YaYKit in Next.js, Vite or any React 19 app.", group: "Site", aliases: ["install", "setup", "set up", "quick start", "vite", "next.js", "tailwind", "npm", "pnpm"] },
-    { kind: "Page", title: "Components", href: "/components", description: "The sticker album: every component.", group: "Site", aliases: ["all components", "album", "library"] },
-    { kind: "Page", title: "Blocks", href: "/blocks", description: "Ready-made page sections to copy.", group: "Site", aliases: ["sections", "snippets"] },
+    ...guides.map((g) => ({ kind: "Page" as const, title: g.label, href: g.href, description: g.body, group: "Site", aliases: [...g.aliases] })),
+    { kind: "Page", title: "Primitives", href: "/primitives", description: "The sticker album: every primitive.", group: "Site", aliases: ["components", "all components", "all primitives", "album", "library"] },
+    { kind: "Page", title: "Sections", href: "/sections", description: "Page parts to copy: openings, prices, contact, footers.", group: "Site", aliases: ["hero", "footer", "blocks", "landing page parts"] },
+    { kind: "Page", title: "UI screens", href: "/ui", description: "App screens to copy: money, health, home, travel, work.", group: "Site", aliases: ["ui", "app screens", "mobile app"] },
     { kind: "Page", title: "Templates", href: "/templates", description: "Whole sites to start a project from.", group: "Site", aliases: ["starter", "starter kit", "themes"] },
     { kind: "Page", title: "Themes", href: "/themes", description: "Pick a palette or build your own, with contrast checks.", group: "Site", aliases: ["palette", "colors", "colours", "theme builder", "dark mode"] },
-    { kind: "Page", title: "YaYKit for AI agents", href: "/mcp", description: "Connect Claude, Cursor or Codex to YaYKit.", group: "Site", aliases: ["mcp", "ai", "claude", "cursor", "codex", "agent"] },
-    { kind: "Page", title: "Home", href: "/", description: "YaYKit — components that make you say yay.", group: "Site", aliases: ["start", "intro"] },
+    { kind: "Page", title: "Home", href: "/", description: "YaYKit — primitives that make you say yay.", group: "Site", aliases: ["start", "intro"] },
   ];
   for (const cat of catalog)
     for (const e of cat.items)
       entries.push({
-        kind: "Component",
+        kind: "Primitive",
         title: e.name,
-        href: `/components/${e.slug}`,
+        href: `/primitives/${e.slug}`,
         description: e.description,
         group: cat.title,
         aliases: [e.slug.replace(/-/g, " "), ...(ALIASES[e.slug] ?? []), ...(e.note ? [e.note] : [])],
         planned: e.status === "planned",
       });
-  for (const cat of blockCatalog)
+  for (const cat of sectionCatalog)
     for (const e of cat.items)
-      entries.push({ kind: "Block", title: e.name, href: `/blocks/${e.slug}`, description: e.description, group: cat.title, aliases: [e.slug.replace(/-/g, " "), "block", "section"] });
+      entries.push({ kind: "Section", title: e.name, href: `/sections/${e.slug}`, description: e.description, group: cat.title, aliases: ["section", ...(sectionAliases[e.slug] ?? [])] });
+  for (const cat of screenCatalog)
+    for (const e of cat.items)
+      entries.push({ kind: "Screen", title: e.name, href: `/ui/${e.slug}`, description: e.description, group: cat.title, aliases: ["screen", "app screen", ...(screenAliases[e.slug] ?? [])] });
   for (const cat of templateCatalog)
     for (const e of cat.items)
       entries.push({ kind: "Template", title: e.name, href: `/templates/${e.slug}`, description: e.description, group: cat.title, aliases: [e.slug, "template", "starter"] });
@@ -305,7 +357,7 @@ export const search = (query: string, limit = 30): SearchResult[] => {
     if (!all && !score) continue;
     if (!all) score -= 60;
     if (score <= 0) continue;
-    if (e.kind === "Component") score += e.planned ? -30 : 6;
+    if (e.kind === "Primitive") score += e.planned ? -30 : 6;
     if (e.kind === "Page") score += 4;
     out.push({ ...e, score });
   }
@@ -313,6 +365,6 @@ export const search = (query: string, limit = 30): SearchResult[] => {
 };
 
 /** Shown before anything is typed. */
-export const suggestions = ["/components", "/blocks", "/templates", "/components/button", "/components/dialog", "/components/data-table", "/components/date-picker", "/templates/dashboard"]
+export const suggestions = ["/primitives", "/templates", "/primitives/button", "/primitives/dialog", "/primitives/data-table", "/primitives/date-picker", "/templates/dashboard"]
   .map((href) => searchIndex.find((e) => e.href === href))
   .filter(Boolean) as SearchEntry[];

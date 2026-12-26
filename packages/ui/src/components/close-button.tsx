@@ -5,17 +5,17 @@ import { cn } from "../lib/cn";
 import { CloseIcon } from "../lib/icons";
 
 /**
- * CloseButton — the round × sticker. Spins a quarter turn on hover.
+ * CloseButton — the round × sticker. Its shadow deepens on hover.
  * Has an accessible name by default ("Close"); change it with aria-label.
  */
 export const closeButtonVariants = cva(
   [
     "inline-grid shrink-0 place-items-center rounded-full border-edge shadow-sticker",
-    "transition-[rotate,scale,box-shadow,background-color] duration-(--yay-duration-base) ease-pop",
-    "hover:rotate-90 hover:shadow-sticker-lift active:scale-90 active:shadow-sticker-press",
+    "transition-[scale,box-shadow,background-color] duration-(--yay-duration-base) ease-pop",
+    "hover:shadow-sticker-lift active:scale-90 active:shadow-sticker-press",
     "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus",
     "disabled:pointer-events-none disabled:opacity-45",
-    "motion-reduce:transition-colors motion-reduce:hover:rotate-0",
+    "motion-reduce:transition-colors",
   ],
   {
     variants: {

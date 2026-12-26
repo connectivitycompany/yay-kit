@@ -111,7 +111,7 @@ export function FlipCard({ front, back, flipped: flippedProp, defaultFlipped = f
         aria-pressed={flipped}
         aria-label={flipLabel}
         onClick={() => set(!flipped)}
-        className="absolute -bottom-3 end-4 z-10 grid size-10 place-items-center rounded-full border-[3px] border-edge bg-accent text-on-accent shadow-sticker transition-[rotate] duration-300 hover:rotate-180 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:rotate-0"
+        className="absolute -bottom-3 end-4 z-10 grid size-10 place-items-center rounded-full border-[3px] border-edge bg-accent text-on-accent shadow-sticker transition-[background-color] duration-200 hover:bg-accent-hover outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" />
@@ -232,7 +232,7 @@ export function CardStack({ cards, label, labels: l, className, ...props }: Card
     </div>
   );
 }
-const stackBtn = "grid size-10 place-items-center rounded-full border-[3px] border-edge bg-surface shadow-sticker transition-[rotate,translate] duration-150 hover:-translate-y-0.5 hover:-rotate-6 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
+const stackBtn = "grid size-10 place-items-center rounded-full border-[3px] border-edge bg-surface shadow-sticker transition-[background-color] duration-150 hover:bg-sunken outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /* ---- PeelButton -------------------------------------------------------------- */
 

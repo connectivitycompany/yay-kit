@@ -6,7 +6,7 @@ import { useCalm } from "./motion/hooks";
 import { Slider } from "./slider";
 
 const roundBtn =
-  "grid size-10 shrink-0 place-items-center rounded-full border-[3px] border-edge bg-surface text-fg shadow-sticker outline-none transition-transform ease-pop hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "grid size-10 shrink-0 place-items-center rounded-full border-[3px] border-edge bg-surface text-fg shadow-sticker outline-none transition-[background-color] hover:bg-sunken disabled:opacity-40 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /* ---- CoverflowCarousel --------------------------------------------------------- */
 
@@ -287,7 +287,7 @@ export function VideoPlayer({ src, title, poster, tracks = [], speeds = [0.5, 1,
           tabIndex={-1}
           aria-hidden="true"
           onClick={toggle}
-          className="absolute left-1/2 top-[42%] grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[4px] border-edge bg-primary text-on-primary shadow-sticker-lift transition-transform ease-pop hover:scale-105"
+          className="absolute left-1/2 top-[42%] grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[4px] border-edge bg-primary text-on-primary shadow-sticker-lift transition-[background-color] hover:bg-primary-hover"
         >
           <svg viewBox="0 0 24 24" className="ms-1 size-7" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7z" /></svg>
         </button>
@@ -334,7 +334,7 @@ export function VideoPlayer({ src, title, poster, tracks = [], speeds = [0.5, 1,
         </button>
         {tracks.length ? (
           <button type="button" className={cn(ctrl, "w-auto px-2 text-xs font-extrabold")} aria-label="Captions" aria-pressed={captions} onClick={() => setCaptions((c) => !c)}>
-            CC
+            <span aria-hidden="true">CC</span>
           </button>
         ) : null}
         <button type="button" className={ctrl} aria-label={full ? "Exit full screen" : "Full screen"} onClick={toggleFull}>

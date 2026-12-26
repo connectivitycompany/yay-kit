@@ -31,7 +31,7 @@ export const ProductGrid = () => {
       <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {shown.map((p, i) => (
           <li key={p.id}>
-            <LinkBox className={`group flex h-full flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker transition-[translate,rotate,box-shadow] duration-(--yay-duration-base) ease-pop hover:-translate-y-1 hover:shadow-sticker-lift motion-reduce:hover:translate-y-0 ${i % 2 ? "hover:rotate-1" : "hover:-rotate-1"}`}>
+            <LinkBox className={`group flex h-full flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker transition-[box-shadow] duration-(--yay-duration-base) ease-pop hover:shadow-sticker-lift`}>
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={artFor(p)} alt="" width={600} height={600} className="block aspect-square w-full" />

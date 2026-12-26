@@ -129,7 +129,7 @@ export function AsciiWave({ cols = 36, rows = 8, label = "Loading", status = tru
     return () => cancelAnimationFrame(raf);
   }, [cols, rows, calm]);
   return (
-    <div ref={ref} data-slot="ascii-wave" role={status ? "status" : undefined} aria-hidden={status ? undefined : true} className={cn("inline-block", className)} {...props}>
+    <div ref={ref} data-slot="ascii-wave" role={status ? "status" : undefined} aria-hidden={status ? undefined : true} className={cn("inline-block max-w-full overflow-hidden", className)} {...props}>
       {status ? <span className="sr-only">{label}</span> : null}
       <pre ref={pre} aria-hidden="true" className="m-0 font-mono text-xs leading-[1.1] text-primary" />
     </div>

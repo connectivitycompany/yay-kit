@@ -7,7 +7,7 @@ import { ActionBar } from "./action-bar";
 import { Button } from "./button";
 import { Attachment, Marker, Message, MessageScroller, Questionnaire, Trace } from "./chat";
 import { Listbox } from "./listbox";
-import { ConfettiButton, PeelReveal, Stamp, Sticker, confetti } from "./originals";
+import { ConfettiButton, Stamp, Sticker, confetti } from "./originals";
 import { Prose } from "./prose";
 import { TreeView, type TreeNode } from "./tree-view";
 
@@ -46,21 +46,6 @@ describe("YaYKit originals", () => {
     render(<ConfettiButton onClick={onClick}>Celebrate</ConfettiButton>);
     await user.click(screen.getByRole("button", { name: "Celebrate" }));
     expect(onClick).toHaveBeenCalled();
-  });
-
-  it("PeelReveal hides content until peeled, then focuses it", async () => {
-    const user = userEvent.setup();
-    const onReveal = vi.fn();
-    // jsdom has no animations, so behave like reduced motion (reveal at once)
-    const mm = window.matchMedia;
-    window.matchMedia = ((q: string) => ({ ...mm(q), matches: true })) as typeof window.matchMedia;
-    render(<PeelReveal onReveal={onReveal} cover="Peel me">Code: YAY-42</PeelReveal>);
-    expect(screen.getByText("Code: YAY-42").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "true");
-    await user.click(screen.getByRole("button", { name: "Peel to reveal" }));
-    expect(onReveal).toHaveBeenCalled();
-    await waitFor(() => expect(screen.getByText("Code: YAY-42")).toHaveFocus());
-    expect(screen.queryByRole("button", { name: "Peel to reveal" })).not.toBeInTheDocument();
-    window.matchMedia = mm;
   });
 });
 

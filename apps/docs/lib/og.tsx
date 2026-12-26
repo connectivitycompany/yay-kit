@@ -1,3 +1,4 @@
+import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ReactNode } from "react";
@@ -65,7 +66,7 @@ const Brand = ({ size = 56 }: { size?: number }) => {
   );
 };
 
-/** The pile of component stickers on the right side of the home image. */
+/** The pile of primitive stickers on the right side of the home image. */
 const StickerPile = () => {
   const bar = (h: number, c: string) => <div style={{ width: 26, height: h, background: c, borderRadius: "6px 6px 0 0" }} />;
   return (
@@ -108,13 +109,13 @@ export const HomeOg = ({ count }: { count: number }) => (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 0 0 80px", width: 680, gap: 22 }}>
       <Brand size={64} />
       <div style={{ display: "flex", fontFamily: "Bricolage", fontSize: 92, lineHeight: 0.95, letterSpacing: -4 }}>
-        Components that make you say yay
+        Primitives that make you say yay
       </div>
       <div style={{ display: "flex", fontSize: 30, color: BRAND.muted, lineHeight: 1.3 }}>
         A free, open-source React UI kit for Next.js, Vite and more.
       </div>
       <div style={{ display: "flex", gap: 10, marginTop: 6, width: 640 }}>
-        {[`${count}+ components`, "Accessible", "Open source"].map((t, i) => (
+        {[`${count}+ primitives`, "Accessible", "Open source"].map((t, i) => (
           <span
             key={t}
             style={{
@@ -176,3 +177,5 @@ export const PageOg = ({ kicker, title, description, path }: { kicker: string; t
     </Frame>
   );
 };
+
+export const pageOgImage = async (props: Parameters<typeof PageOg>[0]) => new ImageResponse(<PageOg {...props} />, { ...OG_SIZE, fonts: await ogFonts() });

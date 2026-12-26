@@ -24,7 +24,7 @@ import { days, event, speakers, tickets } from "./_lib/content";
 
 export default function EventPage() {
   return (
-    <div className="min-h-dvh bg-canvas text-fg">
+    <div className="min-h-dvh overflow-x-clip bg-canvas text-fg">
       <FloatingNavbar>
         <span className="font-display font-extrabold">{event.name}</span>
         <nav aria-label="Main" className="ms-auto flex gap-1">

@@ -141,7 +141,7 @@ export function BentoCard({ eyebrow, title, value, caption, tone = "paper", colS
         colSpan === 2 && "sm:col-span-2",
         colSpan === 3 && "sm:col-span-2 lg:col-span-3",
         rowSpan === 2 && "sm:row-span-2",
-        href && "hover:-translate-y-0.5 hover:shadow-sticker-lift focus-within:outline-3 focus-within:outline-dashed focus-within:outline-offset-2 focus-within:outline-focus",
+        href && "transition-[box-shadow] hover:shadow-sticker-lift focus-within:outline-3 focus-within:outline-dashed focus-within:outline-offset-2 focus-within:outline-focus",
         className,
       )}
       {...props}

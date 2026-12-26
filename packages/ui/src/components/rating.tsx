@@ -107,10 +107,10 @@ export function Rating({
             aria-label={itemLabel(n, max)}
             onPointerEnter={() => setHover(n)}
             className={cn(
-              "rounded-full p-0.5 transition-[rotate,scale] duration-(--yay-duration-base) ease-pop",
-              "hover:scale-110 active:scale-90",
+              "rounded-full p-0.5 transition-[scale] duration-(--yay-duration-base) ease-pop",
+              "active:scale-90",
               n <= shown && tilts[i % tilts.length],
-              "motion-reduce:rotate-0 motion-reduce:hover:scale-100 motion-reduce:active:scale-100",
+              "motion-reduce:rotate-0 motion-reduce:active:scale-100",
               "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
               "disabled:pointer-events-none disabled:opacity-50",
             )}

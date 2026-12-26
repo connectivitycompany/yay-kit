@@ -60,7 +60,7 @@ const ConfirmDelete = () => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="paper" tilt="right">Delete pack…</Button>
+        <Button variant="paper">Delete pack…</Button>
       </DialogTrigger>
       <DialogContent hideClose>
         <DialogHeader>
@@ -286,13 +286,14 @@ export const displayOverlayDocs: Record<string, ComponentDoc> = {
     a11y: [
       "Opens on hover and on keyboard focus; Escape closes it.",
       "Only for short extra hints — never put the only copy of important info in a tooltip.",
-      "Touch screens can't hover; a Toggle Tip is planned for that.",
+      "Once one has opened, the next one nearby shows without waiting.",
+      "Touch screens can't hover: use a Toggle Tip there.",
     ],
     props: [
       { name: "content", type: "ReactNode", description: "Required. What the tooltip says." },
       { name: "side", type: `"top" | "right" | "bottom" | "left"`, default: `"top"`, description: "Preferred side." },
       { name: "align", type: `"start" | "center" | "end"`, default: `"center"`, description: "Alignment." },
-      { name: "delayDuration", type: "number", description: "Hover delay in ms (via TooltipProvider)." },
+      { name: "delayDuration", type: "number", description: "Wait before it opens, in ms. TooltipProvider sets it for many at once." },
     ],
   },
 
@@ -412,7 +413,7 @@ toast.danger("Upload failed");`,
           <>
             <Button variant="paper" onClick={() => toast("Draft saved")}>Plain</Button>
             <Button variant="mint" onClick={() => toast.success("Yay! Pack published", { description: "12 stickers are live." })}>Success</Button>
-            <Button variant="sunny" tilt="right" onClick={() => toast.sunny("New sticker unlocked")}>Sunny</Button>
+            <Button variant="sunny" onClick={() => toast.sunny("New sticker unlocked")}>Sunny</Button>
             <Button onClick={() => toast.danger("Upload failed")}>Danger</Button>
           </>
         ),
@@ -667,7 +668,7 @@ toast.danger("Upload failed");`,
       {
         id: "tilt-interactive",
         title: "Tilted and interactive",
-        description: "interactive makes the card lift on hover — use it when the whole card is a link.",
+        description: "interactive deepens the card's shadow on hover — use it when the whole card is a link.",
         code: `<Card tilt="left" interactive>…</Card>`,
         render: () => (
           <>
@@ -688,7 +689,7 @@ toast.danger("Upload failed");`,
     a11y: ["CardTitle is an h3 — keep heading levels in order on your page.", "For a clickable card, put one real link in the title and stretch it (after:absolute)."],
     props: [
       { name: "tilt", type: `"none" | "left" | "right"`, default: `"none"`, description: "Resting angle." },
-      { name: "interactive", type: "boolean", default: "false", description: "Lift on hover; focus ring follows the inner link." },
+      { name: "interactive", type: "boolean", default: "false", description: "Deeper shadow on hover; focus ring follows the inner link." },
     ],
   },
 };

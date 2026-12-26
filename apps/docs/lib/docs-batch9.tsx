@@ -75,7 +75,7 @@ const PresenceDemo = () => {
       <Button variant="paper" onClick={() => setOpen((o) => !o)}>{open ? "Hide" : "Show"} the sticker</Button>
       <div className="grid h-24 place-items-center">
         <Presence present={open}>
-          <div className="data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-pop-out motion-reduce:animate-none">
+          <div className="data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-pop-out motion-reduce:animate-none!">
             <Chip c="bg-primary text-on-primary">I leave gracefully</Chip>
           </div>
         </Presence>
@@ -302,7 +302,7 @@ export const batch9Docs: Record<string, ComponentDoc> = {
     () => (
       <Flex direction="column" gap={5} align="center">
         <Group><Button size="sm" variant="paper">Save draft</Button><Button size="sm">Publish</Button></Group>
-        <Group attached><Button size="sm" variant="paper" tilt="none">Day</Button><Button size="sm" variant="sunny" tilt="none">Week</Button><Button size="sm" variant="paper" tilt="none">Month</Button></Group>
+        <Group attached><Button size="sm" variant="paper">Day</Button><Button size="sm" variant="sunny">Week</Button><Button size="sm" variant="paper">Month</Button></Group>
       </Flex>
     ),
     ["For a labelled set of related buttons, use Button Group (it adds role=\"group\")."],
@@ -488,7 +488,7 @@ export const batch9Docs: Record<string, ComponentDoc> = {
         <Radiomark /> <Radiomark checked />
       </Flex>
     ),
-    ["Decorative only — pair them with a real input (or a component like Checkbox) for semantics."],
+    ["Decorative only — pair them with a real input (or a primitive like Checkbox) for semantics."],
     [{ name: "checked", type: "boolean", description: "Show the mark." }, { name: "indeterminate", type: "boolean", description: "Checkmark only: a dash." }, { name: "size", type: `"sm" | "md"`, default: `"md"`, description: "Size." }],
   ),
   "direction-provider": one(
@@ -580,7 +580,7 @@ export const batch9Docs: Record<string, ComponentDoc> = {
   <p>by <a href="/u/amy">Amy</a></p>
 </LinkBox>`,
     () => (
-      <LinkBox className="w-full max-w-xs rounded-card border-[3px] border-edge bg-surface p-5 shadow-sticker transition-[translate,box-shadow] hover:-translate-y-1 hover:shadow-sticker-lift">
+      <LinkBox className="w-full max-w-xs rounded-card border-[3px] border-edge bg-surface p-5 shadow-sticker transition-[box-shadow] duration-200 hover:shadow-sticker-lift">
         <p className="font-display text-xl font-extrabold"><LinkOverlay href="#example">Summer stickers</LinkOverlay></p>
         <p className="mt-1 text-sm text-fg-muted">12 stickers · by <a href="#example" className="font-semibold text-fg underline" onClick={(e) => { e.preventDefault(); toast("Opened Amy’s profile"); }}>Amy</a></p>
       </LinkBox>

@@ -21,7 +21,7 @@ export default function NotFound() {
             <Link href="/">Back home</Link>
           </Button>
           <Button variant="paper" asChild>
-            <Link href="/components">Browse components</Link>
+            <Link href="/primitives">Browse primitives</Link>
           </Button>
         </div>
       </main>

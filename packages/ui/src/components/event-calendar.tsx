@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { useScrolls } from "../lib/use-scrolls";
 import { addDays, addMonths, isSameDay, monthGrid, startOfDay, startOfMonth, weekStartFor } from "../lib/dates";
 import { useLocale } from "./i18n";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
@@ -381,6 +382,7 @@ export function EventCalendar({
 
   // scroll the time grid to the working day
   const scrollRef = React.useRef<HTMLDivElement>(null);
+  const scrolls = useScrolls(scrollRef, view);
   React.useEffect(() => {
     if ((view === "week" || view === "day") && scrollRef.current) scrollRef.current.scrollTop = scrollToHour * hourHeight - 8;
   }, [view, scrollToHour, hourHeight]);
@@ -508,7 +510,7 @@ export function EventCalendar({
         ) : null}
 
         {/* hours */}
-        <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ maxHeight: "min(70vh, 720px)" }}>
+        <div ref={scrollRef} tabIndex={scrolls ? 0 : undefined} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-dashed focus-visible:outline-focus" style={{ maxHeight: "min(70vh, 720px)" }}>
           <div className="grid" style={{ gridTemplateColumns: cols, height: 24 * hourHeight }}>
             <div className="relative" aria-hidden="true">
               {Array.from({ length: 23 }, (_, h) => (

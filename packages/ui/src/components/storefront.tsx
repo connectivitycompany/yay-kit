@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { useScrolls } from "../lib/use-scrolls";
 import { CheckIcon, MinusIcon } from "../lib/icons";
 import { Button } from "./button";
 
@@ -53,6 +54,8 @@ export interface PricingTableProps extends Omit<React.ComponentProps<"section">,
  * cards stack and the table scrolls with the feature names pinned.
  */
 export function PricingTable({ plans, billing, onBillingChange, onSelect, features, currency = "USD", locale, yearlyNote, current, title = "Pricing", className, ...props }: PricingTableProps) {
+  const box = React.useRef<HTMLDivElement>(null);
+  const scrolls = useScrolls(box);
   const id = React.useId();
   const groups = features ? [...new Set(features.map((f) => f.group ?? ""))] : [];
   return (
@@ -112,7 +115,7 @@ export function PricingTable({ plans, billing, onBillingChange, onSelect, featur
         })}
       </ul>
       {features?.length ? (
-        <div className="overflow-x-auto rounded-card border-2 border-line bg-surface">
+        <div ref={box} tabIndex={scrolls ? 0 : undefined} className="overflow-x-auto rounded-card border-2 border-line bg-surface outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
           <table className="w-full min-w-[36rem] border-collapse text-sm">
             <caption className="sr-only">Compare plans</caption>
             <thead>
@@ -251,7 +254,7 @@ export function ProductCard({ name, image, imageAlt = "", price, compareAt, curr
   return (
     <article data-slot="product-card" className={cn("group flex flex-col overflow-hidden rounded-card border-2 border-line bg-surface", className)} {...props}>
       <div className="relative aspect-square overflow-hidden bg-sunken">
-        {typeof image === "string" ? <img src={image} alt={imageAlt} className="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" /> : image}
+        {typeof image === "string" ? <img src={image} alt={imageAlt} className="size-full object-cover" /> : image}
         {badge || sale || soldOut ? (
           <span className={cn("absolute start-2 top-2 rounded-pill border-2 border-edge px-2 py-0.5 text-xs font-extrabold", soldOut ? "bg-fg text-surface" : sale ? "bg-primary text-on-primary" : "bg-accent text-on-accent")}>
             {soldOut ? "Sold out" : badge ?? `−${off}%`}
@@ -288,7 +291,7 @@ export function ProductCard({ name, image, imageAlt = "", price, compareAt, curr
           {sale ? <s className="text-sm text-fg-muted"><span className="sr-only">was </span>{money(compareAt, currency, locale)}</s> : null}
         </p>
         {onAdd ? (
-          <Button size="sm" variant={added ? "mint" : "solid"} disabled={soldOut} onClick={onAdd} aria-label={soldOut ? `${name} is sold out` : `Add ${name} to cart`}>
+          <Button size="sm" variant={added ? "mint" : "solid"} disabled={soldOut} onClick={onAdd} aria-label={soldOut ? `${name} is sold out` : added ? `Added ${name} to cart` : `Add to cart: ${name}`}>
             {soldOut ? "Sold out" : added ? "✓ Added" : "Add to cart"}
           </Button>
         ) : null}

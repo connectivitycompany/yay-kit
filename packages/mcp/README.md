@@ -1,6 +1,6 @@
 # @yaykit/mcp
 
-An MCP server so AI assistants — Claude, Claude Code, Cursor, VS Code, Codex and others — can find, add and check YaYKit components, blocks and templates in your project.
+An MCP server so AI assistants — Claude, Claude Code, Cursor, VS Code, Codex and others — can find, add and check YaYKit primitives, sections, screens and templates in your project.
 
 Setup for every app is also on the [For AI agents](https://yay-kit.vercel.app/mcp) page.
 
@@ -49,16 +49,36 @@ All tools are read-only.
 
 | Tool | What it does |
 | --- | --- |
-| `search` | Find components, blocks and templates in plain words. |
-| `suggest` | Describe a screen; get the templates, blocks and components to build it. |
+| `search` | Find primitives, sections, screens and templates in plain words. |
+| `suggest` | Describe a screen; get the templates, screens, sections and primitives to build it. |
 | `browse` | List everything in a category. |
-| `get_component` | Import line, examples and accessibility notes. |
-| `get_component_source` | A component's own code; helper files one at a time with `file`. |
-| `get_block` | Full source of a page section. |
+| `get_primitive` | Import line, examples and accessibility notes. |
+| `get_primitive_source` | A primitive's own code; helper files one at a time with `file`. |
+| `get_section` | One part of a page, like prices or a footer, as a single file. |
+| `get_screen` | One working app screen, like a budget or a timetable, as a single file. |
 | `get_template` | A whole site: the file list, then each file with `file`. |
 | `get_theme` | Colour tokens and the built-in palettes. |
 | `check_usage` | Spots unknown names and missing labels/titles in code that uses YaYKit. |
 | `get_setup` | Install steps and CSS imports. |
+
+## Command line
+
+The same package copies YaYKit into a project from your terminal:
+
+| Command | What it does |
+| --- | --- |
+| `npx -y @yaykit/mcp search date picker` | Find primitives and templates in plain words. |
+| `npx -y @yaykit/mcp list` | Every category; add a name to list one. |
+| `npx -y @yaykit/mcp show date-picker` | Import line, props, examples and accessibility notes. |
+| `npx -y @yaykit/mcp add gauge` | Copy a primitive's source into `components/yaykit`. |
+| `npx -y @yaykit/mcp section live-receipt` | Copy a page section into `components/sections`. |
+| `npx -y @yaykit/mcp screen fuse-box` | Copy an app screen into `components/screens`. |
+| `npx -y @yaykit/mcp template dashboard` | Copy a whole site into `app/dashboard`. |
+| `npx -y @yaykit/mcp skill` | Teach Claude Code YaYKit (`.claude/skills/yaykit`). |
+| `npx -y @yaykit/mcp check app/page.tsx` | Find unknown names and missing labels. |
+| `npx -y @yaykit/mcp setup` | How to install YaYKit. |
+
+Add `--dir` to choose the folder and `--dry-run` to only see what would be written. Files you have changed are kept unless you add `--force`.
 
 ## Host it yourself
 

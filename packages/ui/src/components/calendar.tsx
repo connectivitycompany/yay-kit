@@ -187,7 +187,7 @@ export function Calendar(props: CalendarProps) {
 
   const navBtn = cn(
     "grid size-9 place-items-center rounded-full border-2 border-edge bg-surface shadow-sticker",
-    "transition-[scale,background-color] duration-(--yay-duration-quick) ease-pop hover:bg-accent hover:text-on-accent active:scale-90",
+    "transition-[scale,background-color] duration-(--yay-duration-quick) ease-pop hover:bg-sunken active:scale-90",
     "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
     "disabled:pointer-events-none disabled:opacity-35 motion-reduce:active:scale-100",
   );

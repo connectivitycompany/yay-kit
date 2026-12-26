@@ -102,7 +102,7 @@ const toastVariants = cva(
     "data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=move]:transition-none",
     "data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-[translate] data-[swipe=cancel]:duration-200",
     "data-[swipe=end]:animate-yay-swipe-out",
-    "motion-reduce:animate-none",
+    "motion-reduce:animate-none!",
   ],
   {
     variants: {
@@ -170,7 +170,7 @@ export function Toaster({ label = "Notifications ({hotkey})", toastLabel = "Noti
                   type="button"
                   onClick={t.action.onClick}
                   className={cn(
-                    buttonVariants({ variant: "paper", size: "sm", tilt: "right" }),
+                    buttonVariants({ variant: "paper", size: "sm" }),
                     "mt-2 w-fit text-fg",
                   )}
                 >

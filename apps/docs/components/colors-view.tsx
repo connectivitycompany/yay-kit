@@ -17,21 +17,21 @@ const copy = (text: string, what: string) => {
 
 const Swatch = ({ hex, step, cls }: { hex: string; step: number; cls: string }) => {
   const t = bestText(hex);
+  const shown = `${t.grade ? `${t.grade === "AA large" ? "AA·L" : t.grade} ` : ""}${t.ratio.toFixed(2)}`;
   return (
     <li className="min-w-[4.75rem] flex-1">
       <button
         type="button"
         onClick={() => copy(hex, `${cls} (${hex})`)}
         title={`${cls} · ${hex}`}
-        aria-label={`${step}, ${hex}. ${t.grade ? `${t.grade}, ` : ""}${t.ratio.toFixed(1)} to 1 with ${t.on === "#ffffff" ? "white" : "dark"} text. Copy`}
-        className="flex w-full flex-col overflow-hidden rounded-[calc(12px*var(--yay-radius-scale,1))] border-2 border-line bg-surface text-start outline-none hover:-translate-y-0.5 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:translate-y-0"
+        className="relative flex w-full flex-col overflow-hidden rounded-[calc(12px*var(--yay-radius-scale,1))] border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
-        <span aria-hidden="true" className="flex h-14 items-start justify-start p-1.5 text-[11px] font-bold tabular-nums" style={{ background: hex, color: t.on }}>
-          {t.grade ? `${t.grade === "AA large" ? "AA·L" : t.grade} ` : ""}{t.ratio.toFixed(2)}
+        <span className="flex h-14 items-start justify-start p-1.5 text-[11px] font-bold tabular-nums" style={{ background: hex, color: t.on }}>
+          {shown}<span className="sr-only"> contrast with {t.on === "#ffffff" ? "white" : "dark"} text, </span>
         </span>
-        <span aria-hidden="true" className="flex flex-col px-1.5 py-1 text-[11px] leading-tight">
-          <span className="font-bold">{step}</span>
-          <span className="font-mono text-fg-muted">{hex}</span>
+        <span className="flex flex-col px-1.5 py-1 text-[11px] leading-tight">
+          <span className="font-bold">{step} </span>
+          <span className="font-mono text-fg-muted">{hex}<span className="sr-only">. Copy</span></span>
         </span>
       </button>
     </li>
@@ -107,7 +107,7 @@ export const ColorsView = () => {
         <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
           {coloursOfTheYear.map((c) => (
             <li key={c.name}>
-              <button type="button" onClick={() => copy(c.hex, `${c.name} (${c.hex})`)} className="flex w-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-start outline-none hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+              <button type="button" onClick={() => copy(c.hex, `${c.name} (${c.hex})`)} className="flex w-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
                 <span aria-hidden="true" className="h-36 border-b-2 border-line" style={{ background: c.hex }} />
                 <span className="flex flex-col gap-1 p-4">
                   <span className="text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">{c.by}</span>
@@ -156,7 +156,7 @@ export const ColorsView = () => {
             <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4 lg:grid-cols-8">
               {g.colors.map((c) => (
                 <li key={c.name}>
-                  <button type="button" onClick={() => copy(c.hex, `${c.name} (${c.hex})`)} className="flex w-full flex-col overflow-hidden rounded-[14px] border-2 border-line bg-surface text-start outline-none hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+                  <button type="button" onClick={() => copy(c.hex, `${c.name} (${c.hex})`)} className="flex w-full flex-col overflow-hidden rounded-[14px] border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
                     <span aria-hidden="true" className="aspect-[4/5]" style={{ background: c.hex }} />
                     <span className="flex flex-col p-2 text-xs leading-snug">
                       <span className="font-semibold">{c.name}</span>

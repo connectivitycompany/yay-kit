@@ -35,7 +35,7 @@ export function RadioGroupItem({
         "border-[2.5px] border-edge bg-surface",
         "[box-shadow:inset_0_0_0_2px_var(--yay-color-line),var(--yay-shadow-sticker)]",
         "transition-[box-shadow,scale] duration-(--yay-duration-quick) ease-pop",
-        "hover:scale-105 active:scale-95 motion-reduce:hover:scale-100 motion-reduce:active:scale-100",
+        "active:scale-95 motion-reduce:active:scale-100",
         "data-[state=checked]:shadow-sticker",
         "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus",
         "disabled:cursor-not-allowed disabled:opacity-45",

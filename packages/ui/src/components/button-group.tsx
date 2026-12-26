@@ -25,7 +25,7 @@ export function ButtonGroup({ className, orientation = "horizontal", ...props }:
       className={cn(
         "inline-flex w-fit",
         orientation === "vertical" ? "flex-col" : "flex-row",
-        "*:relative *:hover:rotate-0! *:hover:z-10 *:focus-visible:z-20",
+        "*:relative *:hover:z-10 *:focus-visible:z-20",
         orientation === "horizontal"
           ? [
               "*:not-first:rounded-s-none *:not-last:rounded-e-none",

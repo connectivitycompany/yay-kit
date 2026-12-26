@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { useScrolls } from "../lib/use-scrolls";
 
 /**
  * Table — rows and columns on a paper sticker. The header sits in a sunken
@@ -15,17 +16,7 @@ import { cn } from "../lib/cn";
 export function Table({ className, containerClassName, ...props }: React.ComponentProps<"table"> & { containerClassName?: string }) {
   // A table wider than its box scrolls sideways; then the box joins the tab order so keyboard users can scroll it too.
   const box = React.useRef<HTMLDivElement>(null);
-  const [scrolls, setScrolls] = React.useState(false);
-  React.useEffect(() => {
-    const el = box.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const check = () => setScrolls(el.scrollWidth > el.clientWidth + 1 && !el.closest(".sr-only"));
-    check();
-    const ro = new ResizeObserver(check);
-    ro.observe(el);
-    if (el.firstElementChild) ro.observe(el.firstElementChild);
-    return () => ro.disconnect();
-  }, []);
+  const scrolls = useScrolls(box);
   return (
     <div
       ref={box}

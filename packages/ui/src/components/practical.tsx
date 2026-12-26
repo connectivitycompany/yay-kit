@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
+import { ScrollPre } from "../lib/scroll-pre";
 import { usePortalContainer } from "./utilities";
 import { CloseButton } from "./close-button";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
@@ -97,14 +98,14 @@ export function BottomSheetContent({
     <DialogPrimitive.Portal container={usePortalContainer()}>
       <DialogPrimitive.Overlay
         data-slot="bottom-sheet-overlay"
-        className="fixed inset-0 z-50 bg-[rgb(var(--yay-shadow-ink)/0.45)] data-[state=open]:animate-yay-fade-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none"
+        className="fixed inset-0 z-50 bg-[rgb(var(--yay-shadow-ink)/0.45)] data-[state=open]:animate-yay-fade-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none!"
       />
       <DialogPrimitive.Content
         data-slot="bottom-sheet"
         data-dragging={drag !== null ? "" : undefined}
         className={cn(
           "fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-2xl flex-col rounded-t-card border-x-4 border-t-4 border-edge bg-surface text-fg shadow-sticker-lift outline-none",
-          "[--yay-drawer-from:0_100%] data-[state=open]:animate-yay-drawer-in data-[state=closed]:animate-yay-drawer-out motion-reduce:animate-none",
+          "[--yay-drawer-from:0_100%] data-[state=open]:animate-yay-drawer-in data-[state=closed]:animate-yay-drawer-out motion-reduce:animate-none!",
           "transition-[height] duration-300 ease-pop data-dragging:transition-none motion-reduce:transition-none",
           className,
         )}
@@ -427,9 +428,9 @@ function blocks(src: string, ctx: InlineCtx): React.ReactNode[] {
       while (i < lines.length && !/^```/.test(lines[i]!)) body.push(lines[i++]!);
       i++;
       out.push(
-        <pre key={k()} data-lang={m[1] || undefined}>
+        <ScrollPre key={k()} data-lang={m[1] || undefined}>
           <code>{body.join("\n")}</code>
-        </pre>,
+        </ScrollPre>,
       );
     } else if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
       const level = m[1]!.length;
@@ -484,7 +485,7 @@ function blocks(src: string, ctx: InlineCtx): React.ReactNode[] {
 export interface MarkdownProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** The Markdown text. */
   children: string;
-  /** Open http(s) links in a new tab. Default false. */
+  /** Open http(s) links in a new tab. Default true. */
   externalLinksInNewTab?: boolean;
 }
 
@@ -494,7 +495,7 @@ export interface MarkdownProps extends Omit<React.ComponentProps<"div">, "childr
  * elements in the Prose style. No raw HTML is ever injected, and unsafe link
  * schemes (javascript:, data:) are dropped. Headings get ids for <Outline>.
  */
-export function Markdown({ children, externalLinksInNewTab = false, className, ...props }: MarkdownProps) {
+export function Markdown({ children, externalLinksInNewTab = true, className, ...props }: MarkdownProps) {
   const nodes = React.useMemo(() => blocks(children, { externalNewTab: externalLinksInNewTab }), [children, externalLinksInNewTab]);
   return (
     <Prose data-slot="markdown" className={className} {...props}>
@@ -542,7 +543,7 @@ export function Citation({ index, source, className, ...props }: CitationProps) 
           aria-label={`Source ${index}: ${source.title}`}
           className={cn(
             "relative -top-[0.45em] mx-0.5 inline-grid h-[1.45em] min-w-[1.45em] place-items-center rounded-pill border-2 border-edge bg-accent px-1 align-baseline font-display text-[0.7em] font-extrabold leading-none text-on-accent shadow-sticker",
-            "outline-none transition-transform ease-pop hover:-translate-y-0.5 hover:-rotate-6 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none",
+            "outline-none transition-[background-color] hover:bg-accent-hover focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none",
             className,
           )}
           {...props}

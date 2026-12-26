@@ -8,7 +8,7 @@ import { CheckIcon, ChevronRightIcon, DotIcon } from "../lib/icons";
 import { menuItem, menuLabel, menuSeparator, menuSurface } from "../lib/surfaces";
 
 /**
- * DropdownMenu — a sticker list. The highlighted row gets a stroke of highlighter;
+ * DropdownMenu — a sticker list. The highlighted row gets a soft tint;
  * separators are the dashed cut line. Full keyboard support, typeahead and submenus.
  */
 
@@ -42,7 +42,7 @@ export function DropdownMenuContent({
 }
 
 export interface DropdownMenuItemProps extends React.ComponentProps<typeof MenuPrimitive.Item> {
-  /** `danger` turns the highlight tomato, for destructive actions. */
+  /** `danger` turns the row red, for destructive actions. */
   tone?: "default" | "danger";
   inset?: boolean;
 }
@@ -56,7 +56,7 @@ export function DropdownMenuItem({ className, tone = "default", inset, ...props 
         menuItem,
         inset && "ps-9",
         tone === "danger" &&
-          "text-danger data-highlighted:bg-danger data-highlighted:text-on-danger",
+          "text-danger data-highlighted:bg-danger/10",
         className,
       )}
       {...props}

@@ -4,11 +4,10 @@ import { Button, Spinner } from "@yaykit/ui";
 const meta = {
   title: "Actions/Button",
   component: Button,
-  args: { children: "Say yay", variant: "solid", size: "md", tilt: "left", disabled: false },
+  args: { children: "Say yay", variant: "solid", size: "md", disabled: false },
   argTypes: {
     variant: { control: "inline-radio", options: ["solid", "sunny", "mint", "paper", "ghost"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg", "icon"] },
-    tilt: { control: "inline-radio", options: ["left", "right", "none"] },
     asChild: { control: false },
   },
 } satisfies Meta<typeof Button>;

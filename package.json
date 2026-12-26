@@ -1,7 +1,7 @@
 {
   "name": "yaykit",
   "private": true,
-  "description": "YaYKit — components that make you say yay.",
+  "description": "YaYKit — primitives that make you say yay.",
   "license": "MIT",
   "packageManager": "pnpm@10.28.2",
   "engines": {

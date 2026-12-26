@@ -23,6 +23,6 @@ export interface ComponentDoc {
   sections: DemoSection[];
   a11y: string[];
   props: PropRow[];
-  /** Which part the props table describes, when a component has several parts. */
+  /** Which part the props table describes, when a primitive has several parts. */
   propsFor?: string;
 }

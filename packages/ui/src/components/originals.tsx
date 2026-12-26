@@ -6,7 +6,7 @@ import { cn } from "../lib/cn";
 import { buttonVariants, type ButtonProps } from "./button";
 
 /**
- * YaYKit originals — Sticker, Confetti, Stamp and PeelReveal.
+ * YaYKit originals — Sticker, Confetti and Stamp.
  * The pieces the rest of the kit is named after.
  */
 
@@ -27,18 +27,13 @@ export const stickerVariants = cva(
         pill: "rounded-pill",
       },
       edge: {
-        thin: "border-[3px] [--sticker-edge:3px]",
-        thick: "border-[6px] [--sticker-edge:6px]",
+        thin: "border-[3px]",
+        thick: "border-[6px]",
       },
       tilt: { none: "", left: "-rotate-3", right: "rotate-3" },
       peel: {
         true: [
-          "hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_2px_2px_rgb(var(--yay-shadow-ink)/0.08),0_16px_28px_-10px_rgb(var(--yay-shadow-ink)/0.45)] motion-reduce:hover:translate-y-0",
-          // the curled corner: the paper back of the sticker folds up over its own edge
-          "after:pointer-events-none after:absolute after:-end-(--sticker-edge) after:-bottom-(--sticker-edge) after:size-0 after:rounded-tl-[8px] after:content-['']",
-          "after:bg-[linear-gradient(135deg,#f4f1e8_0%,#fdfcf8_46%,rgb(0_0_0/0.12)_50%,transparent_54%)]",
-          "after:shadow-[-2px_-2px_4px_rgb(var(--yay-shadow-ink)/0.16)]",
-          "after:transition-[width,height] after:duration-(--yay-duration-base) after:ease-pop hover:after:size-6 motion-reduce:after:transition-none",
+          "hover:shadow-[0_2px_2px_rgb(var(--yay-shadow-ink)/0.08),0_16px_28px_-10px_rgb(var(--yay-shadow-ink)/0.45)]",
         ],
         false: "",
       },
@@ -186,96 +181,5 @@ export function Stamp({ tone, size, angle, animate = true, className, ...props }
       className={cn(stampVariants({ tone, size, angle }), animate && "animate-yay-thump motion-reduce:animate-none", className)}
       {...props}
     />
-  );
-}
-
-/* ---- PeelReveal --------------------------------------------------------------------------- */
-
-export interface PeelRevealProps extends Omit<React.ComponentProps<"div">, "children"> {
-  /** What's hidden underneath (a code, a prize…). */
-  children: React.ReactNode;
-  /** What's printed on the sticker on top. */
-  cover?: React.ReactNode;
-  /** Button text for screen readers and keyboard users. */
-  peelLabel?: string;
-  revealed?: boolean;
-  defaultRevealed?: boolean;
-  onReveal?: () => void;
-}
-
-/**
- * PeelReveal — a sticker covers some content; peel it off (click, tap or
- * Enter) to reveal what's underneath. Focus moves to the revealed content.
- */
-export function PeelReveal({
-  children,
-  cover = "Peel me",
-  peelLabel = "Peel to reveal",
-  revealed: revealedProp,
-  defaultRevealed = false,
-  onReveal,
-  className,
-  ...props
-}: PeelRevealProps) {
-  const [inner, setInner] = React.useState(defaultRevealed);
-  const revealed = revealedProp ?? inner;
-  const [peeling, setPeeling] = React.useState(false);
-  const contentRef = React.useRef<HTMLDivElement>(null);
-  const contentId = React.useId();
-
-  function reveal() {
-    if (revealed || peeling) return;
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) finish();
-    else setPeeling(true);
-  }
-  function finish() {
-    setPeeling(false);
-    if (revealedProp === undefined) setInner(true);
-    onReveal?.();
-    requestAnimationFrame(() => contentRef.current?.focus());
-  }
-
-  return (
-    <div data-slot="peel-reveal" data-revealed={revealed ? "" : undefined} className={cn("relative isolate inline-grid", className)} {...props}>
-      <div
-        ref={contentRef}
-        id={contentId}
-        tabIndex={-1}
-        aria-hidden={!revealed}
-        className={cn(
-          "col-start-1 row-start-1 grid place-items-center rounded-[20px] border-2 border-dashed border-line bg-sunken p-6 text-center outline-none",
-          "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus",
-          !revealed && "invisible",
-        )}
-      >
-        {children}
-      </div>
-      {!revealed ? (
-        <button
-          type="button"
-          onClick={reveal}
-          aria-label={peelLabel}
-          aria-controls={contentId}
-          aria-expanded={false}
-          onAnimationEnd={(e) => e.target === e.currentTarget && finish()}
-          className={cn(
-            "group/peel peel-cut relative z-10 col-start-1 row-start-1 grid place-items-center rounded-[20px] border-[5px] border-edge p-6",
-            "duration-(--yay-duration-base) ease-pop [--yay-peel:30px] hover:[--yay-peel:46px] motion-reduce:hover:[--yay-peel:30px]",
-            "bg-[repeating-linear-gradient(-45deg,var(--yay-color-accent)_0_14px,color-mix(in_oklab,var(--yay-color-accent)_80%,white)_14px_28px)]",
-            "font-display text-xl font-extrabold text-on-accent shadow-sticker-lift",
-            "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus",
-            peeling ? "animate-yay-peel-off" : "transition-[translate,rotate,--yay-peel] hover:-translate-y-0.5 hover:-rotate-1 motion-reduce:hover:translate-y-0 motion-reduce:hover:rotate-0",
-          )}
-        >
-          <span>{cover}</span>
-          {/* lifted corner hint */}
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-[5px] -end-[5px] size-(--yay-peel) rounded-tl-[10px] bg-[linear-gradient(135deg,#fdfcf8_0%,#ece8dc_70%,#d9d4c6_100%)] [clip-path:polygon(0_0,100%_0,0_100%)] [filter:drop-shadow(-2px_-2px_3px_rgb(0_0_0/0.25))] rtl:-scale-x-100"
-          />
-        </button>
-      ) : null}
-    </div>
   );
 }

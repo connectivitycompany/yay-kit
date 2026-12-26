@@ -315,7 +315,7 @@ export const batch3Docs: Record<string, ComponentDoc> = {
     a11y: [
       "Each knob is role=\"slider\" with its own name and value.",
       "Arrow keys step, Page Up/Down jump by ten steps, Home/End go to the ends.",
-      "Works with touch and pointer drag; the knob grows a little on hover so it's easy to grab.",
+      "Works with touch and pointer drag; the knob is big enough to grab easily.",
     ],
     props: [
       { name: "value / defaultValue", type: "number[]", description: "One number per knob." },

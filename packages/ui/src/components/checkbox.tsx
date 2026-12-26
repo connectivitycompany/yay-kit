@@ -20,7 +20,7 @@ export function Checkbox({
         "border-[2.5px] border-edge bg-surface text-on-primary",
         "[box-shadow:inset_0_0_0_2px_var(--yay-color-line),var(--yay-shadow-sticker)]",
         "transition-[background-color,box-shadow,scale] duration-(--yay-duration-quick) ease-pop",
-        "hover:scale-105 active:scale-95 motion-reduce:hover:scale-100 motion-reduce:active:scale-100",
+        "active:scale-95 motion-reduce:active:scale-100",
         "data-[state=checked]:bg-primary data-[state=checked]:shadow-sticker",
         "data-[state=indeterminate]:bg-accent data-[state=indeterminate]:text-on-accent data-[state=indeterminate]:shadow-sticker",
         "aria-invalid:[box-shadow:inset_0_0_0_2px_var(--yay-color-danger),var(--yay-shadow-sticker)]",

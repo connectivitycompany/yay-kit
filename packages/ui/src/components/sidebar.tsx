@@ -282,7 +282,7 @@ export function SidebarTrigger({ className, ...props }: React.ComponentProps<"bu
       aria-expanded={expanded}
       className={cn(
         "grid size-10 place-items-center rounded-[12px] border-2 border-edge bg-surface shadow-sticker",
-        "transition-[background-color,scale] duration-(--yay-duration-quick) ease-pop hover:bg-accent hover:text-on-accent active:scale-95",
+        "transition-[background-color,scale] duration-(--yay-duration-quick) ease-pop hover:bg-sunken active:scale-95",
         "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}

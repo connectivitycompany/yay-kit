@@ -102,7 +102,7 @@ export function AvatarGroup({ className, max, total, size, moreLabel = (n) => `$
         "flex items-center -space-x-3 rtl:space-x-reverse",
         "*:data-[slot=avatar]:transition-[translate,rotate] *:data-[slot=avatar]:duration-200 *:data-[slot=avatar]:ease-pop",
         "[&>[data-slot=avatar]:nth-child(odd)]:-rotate-6 [&>[data-slot=avatar]:nth-child(even)]:rotate-6",
-        "*:data-[slot=avatar]:hover:z-10 *:data-[slot=avatar]:hover:-translate-y-1.5 *:data-[slot=avatar]:hover:rotate-0",
+        "*:data-[slot=avatar]:hover:z-10",
         "motion-reduce:*:data-[slot=avatar]:transition-none",
         className,
       )}

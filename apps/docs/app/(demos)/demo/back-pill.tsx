@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const KEY = "yay-backpill-hidden";
 
 /**
- * "Back to templates" — only when the demo is its own tab, not inside a
+ * "Back to templates" (or to the section or screen) — only when the demo is its own tab, not inside a
  * preview frame. It sits in the bottom-left corner, slides away while you
  * scroll down (so it never sits on a template's own bottom bar), and can be
  * closed for the visit.
  */
 export const BackPill = () => {
+  const [, kind, slug] = usePathname().match(/^\/demo\/(section|screen)\/([\w-]+)/) ?? [];
   const [show, setShow] = useState(false);
   const [tucked, setTucked] = useState(false);
   const lastY = useRef(0);
@@ -39,7 +41,7 @@ export const BackPill = () => {
       data-tucked={tucked ? "" : undefined}
     >
       <Link
-        href="/templates"
+        href={kind ? `/${kind === "screen" ? "ui" : "sections"}/${slug}` : "/templates"}
         className="flex items-center gap-1.5 rounded-pill py-1.5 ps-3 pe-2 font-display text-xs font-bold outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         <span aria-hidden="true">←</span> YaYKit demo

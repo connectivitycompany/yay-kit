@@ -29,7 +29,7 @@ export default function TemplatesIndex() {
           <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
             {cat.items.map((item) => (
               <li key={item.slug}>
-                <LinkBox className="group flex h-full flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker transition-[translate,rotate,box-shadow] duration-(--yay-duration-base) ease-pop hover:-translate-y-1 hover:-rotate-[0.4deg] hover:shadow-sticker-lift motion-reduce:hover:translate-y-0 motion-reduce:hover:rotate-0">
+                <LinkBox className="group flex h-full flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker transition-[box-shadow] duration-(--yay-duration-base) ease-pop hover:shadow-sticker-lift">
                   <div className="border-b-2 border-dashed border-line bg-sunken">
                     <TemplateMiniature src={demoPath(item.slug)} title={`${item.name} preview`} />
                   </div>

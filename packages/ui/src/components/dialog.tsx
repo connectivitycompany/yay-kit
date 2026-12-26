@@ -27,7 +27,7 @@ export function DialogOverlay({
       data-slot="dialog-overlay"
       className={cn(
         "fixed inset-0 z-50 bg-[rgb(var(--yay-shadow-ink)/0.5)]",
-        "data-[state=open]:animate-yay-fade-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none",
+        "data-[state=open]:animate-yay-fade-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none!",
         className,
       )}
       {...props}
@@ -58,7 +58,7 @@ export function DialogContent({
           "fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2",
           "flex max-h-[calc(100dvh-3rem)] w-[calc(100%-2.5rem)] max-w-lg flex-col gap-5 overflow-y-auto",
           "rounded-card border-4 border-edge bg-surface p-7 text-fg shadow-sticker-lift",
-          "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-pop-out motion-reduce:animate-none",
+          "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-pop-out motion-reduce:animate-none!",
           "outline-none",
           className,
         )}

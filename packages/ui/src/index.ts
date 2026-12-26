@@ -132,12 +132,10 @@ export {
   ConfettiButton,
   Stamp,
   stampVariants,
-  PeelReveal,
   type StickerProps,
   type ConfettiOptions,
   type ConfettiButtonProps,
   type StampProps,
-  type PeelRevealProps,
 } from "./components/originals";
 
 // chat & AI

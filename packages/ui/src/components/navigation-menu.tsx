@@ -11,12 +11,49 @@ import { ChevronDownIcon } from "../lib/icons";
  * Arrow keys move between items; Tab goes into an open panel; Escape closes.
  */
 
+/** Space kept between an open panel and the edge of the page. */
+const EDGE = 16;
+
+/**
+ * Keeps the shared panel on the page: it sits centred under the bar, and slides
+ * sideways when that would push it past an edge.
+ */
+function useKeepOnPage() {
+  const anchorRef = React.useRef<HTMLDivElement>(null);
+  const cleanup = React.useRef<(() => void) | null>(null);
+  // The panel mounts and unmounts as the menu opens and closes, so follow it with a callback ref.
+  const panelRef = React.useCallback((panel: HTMLDivElement | null) => {
+    cleanup.current?.();
+    cleanup.current = null;
+    if (!panel) return;
+    const place = () => {
+      const anchor = anchorRef.current?.getBoundingClientRect();
+      if (!anchor) return;
+      const page = document.documentElement.clientWidth;
+      const width = panel.offsetWidth;
+      const left = anchor.left + anchor.width / 2 - width / 2;
+      const wanted = Math.max(EDGE, Math.min(left, page - EDGE - width));
+      panel.style.left = `${wanted - left}px`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
+    observer?.observe(panel);
+    cleanup.current = () => {
+      window.removeEventListener("resize", place);
+      observer?.disconnect();
+    };
+  }, []);
+  return { anchorRef, panelRef };
+}
+
 export function NavigationMenu({
   className,
   children,
   viewport = true,
   ...props
 }: React.ComponentProps<typeof NavPrimitive.Root> & { viewport?: boolean }) {
+  const { anchorRef, panelRef } = useKeepOnPage();
   return (
     <NavPrimitive.Root
       data-slot="navigation-menu"
@@ -25,14 +62,17 @@ export function NavigationMenu({
     >
       {children}
       {viewport ? (
-        <div className="absolute inset-x-0 top-full flex justify-center pt-2.5">
+        <div ref={anchorRef} className="absolute inset-x-0 top-full flex justify-center pt-2.5">
           <NavPrimitive.Viewport
+            ref={panelRef}
             data-slot="navigation-menu-viewport"
             className={cn(
-              "relative h-(--radix-navigation-menu-viewport-height) w-[calc(100vw-2rem)] origin-[top_center] overflow-hidden sm:w-(--radix-navigation-menu-viewport-width)",
+              // shrink-0: the panel is often wider than the bar it hangs from
+              "relative h-[calc(var(--radix-navigation-menu-viewport-height)+2*var(--yay-edge-width))] w-[calc(100vw-2rem)] shrink-0 origin-[top_center] overflow-hidden",
+              "sm:w-[calc(var(--radix-navigation-menu-viewport-width)+2*var(--yay-edge-width))]",
               "rounded-card border-(length:--yay-edge-width) border-edge bg-surface text-fg shadow-sticker-lift",
               "transition-[width,height] duration-(--yay-duration-base) ease-settle",
-              "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-pop-out motion-reduce:animate-none motion-reduce:transition-none",
+              "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-pop-out motion-reduce:animate-none! motion-reduce:transition-none",
             )}
           />
         </div>
@@ -86,7 +126,7 @@ export function NavigationMenuContent({ className, ...props }: React.ComponentPr
       data-slot="navigation-menu-content"
       className={cn(
         "start-0 top-0 w-full p-3 sm:absolute sm:w-auto",
-        "data-[motion=from-end]:animate-yay-fade-in data-[motion=from-start]:animate-yay-fade-in data-[motion=to-end]:animate-yay-fade-out data-[motion=to-start]:animate-yay-fade-out motion-reduce:animate-none",
+        "data-[motion=from-end]:animate-yay-fade-in data-[motion=from-start]:animate-yay-fade-in data-[motion=to-end]:animate-yay-fade-out data-[motion=to-start]:animate-yay-fade-out motion-reduce:animate-none!",
         className,
       )}
       {...props}
@@ -126,7 +166,7 @@ export function NavigationMenuCard({
   return (
     <NavigationMenuLink
       className={cn(
-        "flex flex-col gap-1 p-3 hover:bg-accent/40 focus-visible:bg-accent/40",
+        "flex flex-col gap-1 p-3 hover:bg-fg/6 focus-visible:bg-fg/6",
         className,
       )}
       {...props}

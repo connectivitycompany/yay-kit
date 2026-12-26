@@ -143,8 +143,8 @@ export const SheetOverlays = () => {
         <CardHeader>
           <CardTitle>Popover &amp; Dropdown Menu</CardTitle>
           <CardDescription>
-            Both pop off their trigger. The highlighted menu row looks marked with a yellow
-            highlighter, and dividers are the dashed cut line.
+            Both pop off their trigger. The current menu row gets a soft
+            tint, and dividers are the dashed cut line.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-4">
@@ -176,7 +176,7 @@ export const SheetOverlays = () => {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="sunny" tilt="right">
+              <Button variant="sunny">
                 Pack actions
               </Button>
             </DropdownMenuTrigger>
@@ -242,7 +242,7 @@ export const SheetOverlays = () => {
           >
             Success
           </Button>
-          <Button variant="paper" tilt="right" onClick={() => toast("Draft saved")}>
+          <Button variant="paper" onClick={() => toast("Draft saved")}>
             Plain
           </Button>
           <Button
@@ -252,7 +252,7 @@ export const SheetOverlays = () => {
             Sunny
           </Button>
           <Button
-            tilt="right"
+           
             onClick={() =>
               toast.danger("Upload failed", {
                 description: "The file is bigger than 10 MB.",

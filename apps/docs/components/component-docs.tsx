@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollBox } from "@/components/scroll-box";
 import { actionsFormsDocs } from "@/lib/docs-actions-forms";
 import { displayOverlayDocs } from "@/lib/docs-display-overlays";
 import { batch3Docs } from "@/lib/docs-batch3";
@@ -13,6 +14,9 @@ import { batch10Docs } from "@/lib/docs-batch10";
 import { batch11Docs } from "@/lib/docs-batch11";
 import { batch12Docs } from "@/lib/docs-batch12";
 import { motionDocs } from "@/lib/docs-motion";
+import { shaderDocs } from "@/lib/docs-shaders";
+import { motionMoreDocs } from "@/lib/docs-motion-more";
+import { motionThirdDocs } from "@/lib/docs-motion-third";
 import { interactionDocs } from "@/lib/docs-interactions";
 import { phase2Docs } from "@/lib/docs-phase2";
 import { soundsDocs } from "@/lib/docs-sounds";
@@ -53,6 +57,9 @@ const docs = {
   ...batch11Docs,
   ...batch12Docs,
   ...motionDocs,
+  ...motionMoreDocs,
+  ...shaderDocs,
+  ...motionThirdDocs,
   ...interactionDocs,
   ...phase2Docs,
   ...soundsDocs,
@@ -123,7 +130,7 @@ export const ComponentDocs = ({ slug }: { slug: string }) => {
       <section id="props" aria-labelledby="props-title" className="scroll-mt-6">
         <h2 id="props-title" className="mb-1 font-display text-2xl font-extrabold tracking-[-0.03em]">Props</h2>
         {doc.propsFor ? <p className="mb-4 text-fg-muted">For <code className="font-mono text-[0.9em] text-fg">{doc.propsFor}</code></p> : <div className="mb-4" />}
-        <div className="overflow-x-auto rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker">
+        <ScrollBox aria-labelledby="props-title" className="rounded-card border-(length:--yay-edge-width) border-edge bg-surface shadow-sticker">
           <table className="w-full min-w-[36rem] border-collapse text-start text-sm">
             <thead>
               <tr className="border-b-2 border-dashed border-line text-start font-display text-xs uppercase tracking-[0.1em] text-fg-muted">
@@ -144,7 +151,7 @@ export const ComponentDocs = ({ slug }: { slug: string }) => {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollBox>
       </section>
     </div>
 

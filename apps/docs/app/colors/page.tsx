@@ -4,7 +4,7 @@ import { ColorsView } from "@/components/colors-view";
 import { SiteHeader } from "@/components/site-header";
 import { PageHero } from "@/components/page-hero";
 
-const description = "YaYKit colours: make a full accessible system from one brand colour, 13 ramps from 25 to 950 with contrast grades, four 2026 palettes, the 2026 colours of the year and the S/S 26 trend colours.";
+const description = "Make an accessible colour system from one brand colour, or copy 13 ramps with contrast grades and four 2026 palettes.";
 
 export const metadata: Metadata = {
   title: "Colors",

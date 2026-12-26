@@ -1,5 +1,5 @@
 /**
- * The YaYKit catalog — every component we ship or plan to ship.
+ * The YaYKit catalog — every primitive we ship or plan to ship.
  *
  * Coverage target: the union of the Chakra UI v3, shadcn/ui and MUI component indexes
  * (checked 2026-11-27), plus YaYKit originals. Only the *list* is shared with them;
@@ -25,7 +25,7 @@ export interface CatalogEntry {
   status: Status;
   glyph: Glyph;
   sources: Source[];
-  /** Short pointer when the entry is covered by another component. */
+  /** Short pointer when the entry is covered by another primitive. */
   note?: string;
 }
 
@@ -57,7 +57,7 @@ export const catalog: CatalogCategory[] = [
     title: "Actions",
     blurb: "Things you press.",
     items: [
-      e("button", "Button", "The main thing to press. Peels up on hover, sticks down on press.", "pill", [C, S], "ready"),
+      e("button", "Button", "The main thing to press. Sticks down when you press it.", "pill", [C, S], "ready"),
       e("icon-button", "Icon Button", "A square button for a single icon, with an accessible label.", "star", [C], "ready", "Button with size=\"icon\""),
       e("close-button", "Close Button", "The round × sticker used to dismiss things.", "ring", [C], "ready"),
       e("button-group", "Button Group", "Buttons that sit together and share their edges.", "bars", [S], "ready"),
@@ -66,6 +66,11 @@ export const catalog: CatalogCategory[] = [
       e("clipboard", "Clipboard", "Copies text and says “Copied!” when it works.", "spark", [C], "ready"),
       e("download-trigger", "Download Trigger", "Starts a file download from data or a URL.", "pill", [C], "ready"),
       e("speed-dial", "Speed Dial", "One round button that fans out into quick actions.", "star", [M], "ready"),
+      e("ripple-button", "Ripple Button", "A wave spreads from where you press.", "pill", [Y], "ready"),
+      e("fill-button", "Fill Button", "Paint rises from the bottom on hover.", "pill", [Y], "ready"),
+      e("flip-button", "Flip Button", "Turns over to show a second message.", "pill", [Y], "ready"),
+      e("repo-stars", "Repo Stars", "A GitHub link with the star count rolling in.", "star", [Y], "ready"),
+      e("theme-wipe", "Theme Wipe", "The new theme spreads out from the button over the page.", "ring", [Y], "ready"),
     ],
   },
   {
@@ -150,11 +155,13 @@ export const catalog: CatalogCategory[] = [
       e("dialog", "Dialog", "A big sticker on a dimmed page that needs your attention.", "window", [C, S], "ready"),
       e("popover", "Popover", "A small panel attached to a trigger.", "window", [C, S], "ready"),
       e("tooltip", "Tooltip", "A short ink note on hover or focus.", "chat", [C, S], "ready"),
+      e("tooltip-group", "Tooltip Group", "Neighbours share one tooltip that glides between them.", "chat", [Y], "ready"),
       e("dropdown-menu", "Dropdown Menu", "A list of actions that opens from a button.", "menu", [C, S], "ready"),
       e("alert-dialog", "Alert Dialog", "A dialog that asks you to confirm something important.", "window", [S], "ready"),
       e("drawer", "Drawer / Sheet", "A panel that slides in from an edge of the screen.", "frame", [C, S], "ready"),
       e("bottom-sheet", "Bottom Sheet", "A sheet from the bottom you drag between heights.", "frame", [Y], "ready"),
       e("hover-card", "Hover Card", "A preview card that shows when you hover a link.", "window", [C, S], "ready"),
+      e("link-preview", "Link Preview", "Hover a link to peek at the page behind it.", "window", [Y], "ready"),
       e("toggle-tip", "Toggle Tip", "A tooltip you click to open, for touch screens.", "chat", [C], "ready"),
       e("context-menu", "Context Menu", "The menu you get from a right-click or long-press.", "menu", [S], "ready"),
       e("menubar", "Menubar", "A row of menus like a desktop app.", "bars", [S], "ready"),
@@ -170,6 +177,7 @@ export const catalog: CatalogCategory[] = [
     items: [
       e("tabs", "Tabs", "Switch between panels. The active tab peels up.", "tabs", [C, S], "ready"),
       e("expandable-tabs", "Expandable Tabs", "Icon tabs; the chosen one slides its label out.", "tabs", [Y], "ready"),
+      e("slide-tabs", "Slide Tabs", "Panels slide across, the highlight glides and the height follows.", "tabs", [Y], "ready"),
       e("accordion", "Accordion", "Stacked sections that open and close.", "stack", [C, S], "ready"),
       e("collapsible", "Collapsible", "One section that opens and closes.", "stack", [C, S], "ready"),
       e("breadcrumb", "Breadcrumb", "Shows where you are in the site.", "steps", [C, S], "ready"),
@@ -364,7 +372,7 @@ export const catalog: CatalogCategory[] = [
     title: "Internationalization",
     blurb: "Every language, every direction.",
     items: [
-      e("direction-provider", "Direction", "Switches components between left-to-right and right-to-left.", "globe", [S], "ready"),
+      e("direction-provider", "Direction", "Switches primitives between left-to-right and right-to-left.", "globe", [S], "ready"),
       e("locale-provider", "Locale Provider", "Sets the language and region for formatting.", "globe", [C], "ready"),
       e("format-number", "Format Number", "Numbers, currency and percentages per locale.", "text", [C], "ready"),
       e("format-byte", "Format Byte", "File sizes like 1.2 MB, per locale.", "text", [C], "ready"),
@@ -384,7 +392,7 @@ export const catalog: CatalogCategory[] = [
       e("skip-nav", "Skip Nav", "A “skip to content” link for keyboard users.", "pill", [C], "ready"),
       e("theme", "Theme", "Switches light/dark or a custom theme for part of the page.", "ring", [C], "ready"),
       e("breakpoint-indicator", "Breakpoint Indicator", "A dev badge with the current screen size.", "box", [Y], "ready"),
-      e("environment-provider", "Environment Provider", "Makes components work inside iframes and shadow DOM.", "frame", [C], "ready"),
+      e("environment-provider", "Environment Provider", "Makes primitives work inside iframes and shadow DOM.", "frame", [C], "ready"),
       e("checkmark", "Checkmark / Radiomark", "The check and dot marks, on their own.", "check", [C], "ready"),
     ],
   },
@@ -438,24 +446,83 @@ export const catalog: CatalogCategory[] = [
       e("device-scroll", "Device Scroll", "A laptop screen that tilts up flat as it scrolls in.", "frame", [Y], "ready"),
       e("media-expand", "Media Expand", "A picture that grows to fill the screen as you scroll.", "image", [Y], "ready"),
       e("scroll-morph", "Scroll Morph", "One big sticker that changes shape and colour through the stages.", "star", [Y], "ready"),
-      e("scroll-marquee", "Scroll Marquee", "A row that speeds up and leans when you scroll fast.", "bars", [Y], "ready"),
       e("holo-card", "Holo Card", "Tilts toward the pointer with a moving rainbow foil.", "frame", [Y], "ready"),
       e("flip-card", "Flip Card", "Front and back, like turning a sticker over.", "frame", [Y], "ready"),
       e("card-stack", "Card Stack", "A fanned deck you flick through.", "stack", [Y], "ready"),
       e("peel-button", "Peel Button", "The corner curls and the sticker peels to another colour.", "pill", [Y], "ready"),
       e("magnetic", "Magnetic", "Leans toward a nearby pointer and springs back.", "ring", [Y], "ready"),
-      e("slap-text", "Slap Text", "Letters stuck down one by one.", "text", [Y], "ready"),
-      e("word-swap", "Word Swap", "One word peels off, the next slaps on.", "text", [Y], "ready"),
       e("rolling-number", "Rolling Number", "Digits roll up like an odometer.", "chart", [Y], "ready"),
-      e("label-text", "Label Text", "Embossed label-maker tape that types itself.", "text", [Y], "ready"),
       e("sticker-loader", "Sticker Loader", "Peeling, unspooling and bouncing loaders.", "ring", [Y], "ready"),
       e("sticker-preloader", "Sticker Preloader", "A page intro that counts up, then peels away.", "ring", [Y], "ready"),
       e("dynamic-island", "Dynamic Island", "A pill that morphs to show what is happening.", "pill", [Y], "ready"),
       e("cursor-trail", "Cursor Trail", "Tiny stickers falling off the pointer.", "spark", [Y], "ready"),
+      e("animated-icon", "Animated Icon", "76 line icons that act out what they mean on hover.", "star", [Y], "ready"),
+      e("glide-highlight", "Glide Highlight", "One background that slides between menu items or cards.", "pill", [Y], "ready"),
+      e("auto-height", "Auto Height", "A box that grows and shrinks smoothly with its content.", "frame", [Y], "ready"),
+      e("tilt-card", "Tilt Card", "A card that leans toward the pointer in 3D.", "frame", [Y], "ready"),
+      e("scroll-fade", "Scroll Fade", "Edges fade only where there is more to scroll.", "frame", [Y], "ready"),
+      e("hover-zoom", "Hover Zoom", "A picture that zooms in under the pointer.", "image", [Y], "ready"),
+      e("pinned-list", "Pinned List", "Pin a row and it glides up to the pinned group.", "stack", [Y], "ready"),
+      e("shine", "Shine", "A band of light sweeps across anything.", "spark", [Y], "ready"),
+      e("particle-burst", "Particle Burst", "A pop of specks out of a button or badge.", "spark", [Y], "ready"),
+      e("click-spark", "Click Spark", "Every click leaves a little spark.", "spark", [Y], "ready"),
+      e("cursor-label", "Cursor Label", "A name tag that trails the pointer.", "pill", [Y], "ready"),
+      e("dot-matrix", "Dot Matrix", "A tiny light board that plays loading animations.", "dots", [Y], "ready"),
+      e("spring-toy", "Spring Toy", "Drag it away and a coil pulls it home with a wobble.", "ring", [Y], "ready"),
+    ],
+  },
+  {
+    id: "animated-text",
+    title: "Animated text",
+    blurb: "Words that type, morph, shimmer and get marked.",
+    items: [
+      e("slap-text", "Slap Text", "Letters stuck down one by one.", "text", [Y], "ready"),
+      e("word-swap", "Word Swap", "One word peels off, the next slaps on.", "text", [Y], "ready"),
+      e("label-text", "Label Text", "Embossed label-maker tape that types itself.", "text", [Y], "ready"),
+      e("typing-text", "Typing Text", "A line types itself, then the next takes its turn.", "text", [Y], "ready"),
+      e("morph-text", "Morph Text", "One word turns into the next; shared letters glide over.", "text", [Y], "ready"),
+      e("swap-text", "Swap Text", "Change a label and only the letters that differ swap.", "text", [Y], "ready"),
+      e("split-text", "Split Text", "A heading arrives by letter, word or line.", "text", [Y], "ready"),
+      e("count-up", "Count Up", "A number counts to its value, then on to the next one.", "text", [Y], "ready"),
+      e("number-wheel", "Number Wheel", "A drum of numbers spins past the rest and stops on yours.", "text", [Y], "ready"),
+      e("shimmer-text", "Shimmer Text", "A glint runs across the letters while something works.", "text", [Y], "ready"),
+      e("gradient-text", "Gradient Text", "Headings filled with your theme's colours, drifting slowly.", "text", [Y], "ready"),
+      e("highlighter-text", "Highlighter Text", "A marker pen sweeps over the words that matter.", "text", [Y], "ready"),
+    ],
+  },
+  {
+    id: "backgrounds",
+    title: "Backgrounds",
+    blurb: "Moving scenery that stays behind your content.",
+    items: [
       e("holo-foil", "Holo Foil", "A rainbow foil background that shifts with the pointer and scroll.", "spark", [Y], "ready"),
       e("halftone", "Halftone", "Printed-look dots drifting behind content.", "dots", [Y], "ready"),
       e("sticker-field", "Sticker Field", "Tiny stickers floating lazily in the background.", "star", [Y], "ready"),
       e("cutting-mat", "Cutting Mat", "A grid that bends softly around the pointer.", "grid", [Y], "ready"),
+      e("paint-blobs", "Paint Blobs", "Soft pools of colour mixing slowly behind your content.", "ring", [Y], "ready"),
+      e("gradient-wash", "Gradient Wash", "One wide gradient sliding slowly back and forth.", "ring", [Y], "ready"),
+      e("starfield", "Starfield", "Drifting stars that lean toward the pointer, or run from it.", "star", [Y], "ready"),
+      e("topography", "Topography", "Map contour lines that breathe and rise under the pointer.", "grid", [Y], "ready"),
+      e("glyph-field", "Glyph Field", "A sheet of characters lit by a wandering torch.", "text", [Y], "ready"),
+      e("hex-grid", "Hex Grid", "A honeycomb that lights up where you go.", "grid", [Y], "ready"),
+      e("fireworks", "Fireworks", "A quiet fireworks show; click to launch one.", "spark", [Y], "ready"),
+      e("tunnel", "Tunnel", "Rings sliding down a hole as specks float out.", "ring", [Y], "ready"),
+    ],
+  },
+  {
+    id: "shaders",
+    title: "Shaders",
+    blurb: "Materials from a sticker workshop, painted live by the graphics card.",
+    items: [
+      e("crumpled-foil", "Crumpled Foil", "Creased foil that flashes where the light falls.", "spark", [Y], "ready"),
+      e("marbling", "Marbling", "Inks on water, combed into veins like marbled paper.", "ring", [Y], "ready"),
+      e("misprint", "Misprint", "Three dotted inks that never quite line up.", "dots", [Y], "ready"),
+      e("satin-stitch", "Satin Stitch", "Embroidery that shines along each thread.", "grid", [Y], "ready"),
+      e("glitter", "Glitter", "Thousands of flakes, each tilted its own way.", "star", [Y], "ready"),
+      e("lenticular", "Lenticular", "The ribbed card that flips between two pictures.", "grid", [Y], "ready"),
+      e("terrazzo", "Terrazzo", "Chips of colour set in stone, slowly drifting.", "dots", [Y], "ready"),
+      e("ink-pull", "Ink Pull", "Screen-printing ink dragged across in bands.", "ring", [Y], "ready"),
+      e("shader", "Shader", "Write your own background in a few lines of GLSL.", "spark", [Y], "ready"),
     ],
   },
   {
@@ -466,7 +533,6 @@ export const catalog: CatalogCategory[] = [
       e("sticker", "Sticker", "Wraps anything in a die-cut white edge and soft drop.", "star", [Y], "ready"),
       e("confetti", "Confetti", "A small celebration burst for success moments.", "spark", [Y], "ready"),
       e("stamp", "Stamp", "A rubber-stamp label like APPROVED or SOLD OUT.", "ring", [Y], "ready"),
-      e("peel-reveal", "Peel Reveal", "Hidden content revealed by peeling back a corner.", "frame", [Y], "ready"),
       e("sounds", "Sticker Sounds", "Tiny UI sounds — pop, peel, slap, stamp — off until switched on.", "spark", [Y], "ready"),
     ],
   },

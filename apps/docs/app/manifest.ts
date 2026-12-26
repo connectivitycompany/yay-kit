@@ -3,7 +3,7 @@ import { BRAND, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — components that make you say yay`,
+    name: `${SITE_NAME} — primitives that make you say yay`,
     short_name: SITE_NAME,
     description: SITE_DESCRIPTION,
     start_url: "/",

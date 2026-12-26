@@ -51,7 +51,7 @@ const Cinema = () => {
           <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
             {films.map((f) => (
               <li key={f.id}>
-                <button type="button" onClick={() => setFilm(f)} className="group flex w-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-start outline-none hover:-translate-y-0.5 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:translate-y-0">
+                <button type="button" onClick={() => setFilm(f)} className="group flex w-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
                   <span aria-hidden="true" className="grid aspect-[3/4] place-items-center text-7xl" style={{ background: `linear-gradient(160deg, ${f.poster[0]}, ${f.poster[1]})` }}>{f.emoji}</span>
                   <span className="flex flex-col gap-1 p-4">
                     <span className="font-display text-lg font-extrabold">{f.title}</span>

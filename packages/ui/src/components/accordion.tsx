@@ -64,7 +64,7 @@ export function AccordionTrigger({
           className={cn(
             "grid size-8 shrink-0 place-items-center rounded-full border-2 border-edge bg-sunken text-fg shadow-sticker",
             "transition-[rotate,background-color,color] duration-(--yay-duration-base) ease-pop",
-            "group-hover:bg-accent group-hover:text-on-accent",
+            "group-hover:bg-fg/12",
             "group-data-[state=open]:rotate-180 group-data-[state=open]:bg-accent group-data-[state=open]:text-on-accent",
             "motion-reduce:transition-colors",
           )}
@@ -86,7 +86,7 @@ export function AccordionContent({
       data-slot="accordion-content"
       className={cn(
         "overflow-hidden",
-        "data-[state=open]:animate-yay-accordion-down data-[state=closed]:animate-yay-accordion-up motion-reduce:animate-none",
+        "data-[state=open]:animate-yay-accordion-down data-[state=closed]:animate-yay-accordion-up motion-reduce:animate-none!",
       )}
       {...props}
     >

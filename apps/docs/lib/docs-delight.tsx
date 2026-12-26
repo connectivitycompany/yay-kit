@@ -109,7 +109,7 @@ const MorphIconsDemo = () => {
           type="button"
           aria-label={on[n] ? b : a}
           onClick={() => setOn((s) => ({ ...s, [n]: !s[n] }))}
-          className="grid size-14 place-items-center rounded-[16px] border-[3px] border-edge bg-surface text-fg shadow-sticker outline-none transition-transform ease-pop hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="grid size-14 place-items-center rounded-[16px] border-[3px] border-edge bg-surface text-fg shadow-sticker outline-none transition-[background-color] hover:bg-sunken focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <MorphIcon icon={n} active={Boolean(on[n])} />
         </button>
@@ -259,9 +259,9 @@ export const delightDocs: Record<string, ComponentDoc> = {
   },
   "roll-link": {
     importLine: `import { RollLink } from "@yaykit/ui";`,
-    sections: [{ id: "nav", title: "Nav links", description: "Hover or Tab to them.", code: `<RollLink href="/shop">Shop</RollLink>`, render: () => <nav aria-label="Demo" className="flex flex-wrap gap-6 text-lg">{["Shop", "Custom packs", "About us", "Help"].map((t) => <RollLink key={t} href="#">{t}</RollLink>)}</nav> }],
+    sections: [{ id: "nav", title: "Nav links", description: "Hover or Tab to them.", code: `<RollLink href="/shop">Shop</RollLink>`, render: () => <nav aria-label="Demo" className="flex flex-wrap gap-6 text-lg">{["Shop", "Custom packs", "About us", "Help"].map((t) => <RollLink key={t} href="#">{t}</RollLink>)}</nav> }, { id: "line", title: "The whole line", description: "by=\"line\" rolls the words as one piece.", code: `<RollLink by="line" href="/shop">See the shop</RollLink>`, render: () => <RollLink by="line" href="#line" className="text-lg">See the shop</RollLink> }],
     a11y: ["The words are read once (the rolling letters are hidden from screen readers).", "Rolls on keyboard focus too. In calm mode it underlines instead."],
-    props: [{ name: "children", type: "string", description: "The link text." }, { name: "asChild", type: "boolean", description: "Merge onto your router's Link." }],
+    props: [{ name: "children", type: "string", description: "The link text." }, { name: "by", type: `"letter" | "line"`, default: `"letter"`, description: "What rolls at a time." }, { name: "asChild", type: "boolean", description: "Merge onto your router's Link." }],
   },
   "morph-icon": {
     importLine: `import { MorphIcon } from "@yaykit/ui";`,

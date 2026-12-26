@@ -22,7 +22,7 @@ export function CollapsibleContent({
       data-slot="collapsible-content"
       className={cn(
         "overflow-hidden",
-        "data-[state=open]:animate-yay-collapsible-down data-[state=closed]:animate-yay-collapsible-up motion-reduce:animate-none",
+        "data-[state=open]:animate-yay-collapsible-down data-[state=closed]:animate-yay-collapsible-up motion-reduce:animate-none!",
         className,
       )}
       {...props}

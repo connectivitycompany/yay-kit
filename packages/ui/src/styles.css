@@ -171,23 +171,6 @@
   }
 }
 
-/* sticker peeled off its backing */
-@keyframes yay-peel-off {
-  0% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-  35% {
-    translate: 4% -6%;
-    rotate: -4deg;
-  }
-  100% {
-    translate: 30% -120%;
-    rotate: -22deg;
-    opacity: 0;
-  }
-}
-
 /* worn rubber-stamp ink: a soft noise mask that leaves ~85% of the ink */
 @utility yay-stamp-texture {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 1.45'/%3E%3C/filter%3E%3Crect width='140' height='70' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -196,22 +179,6 @@
 
 @utility animate-yay-thump {
   animation: yay-thump 420ms var(--yay-ease-pop) both;
-}
-@utility animate-yay-peel-off {
-  animation: yay-peel-off 650ms var(--yay-ease-settle) both;
-}
-
-/* PeelReveal: the corner is cut off the cover and the folded flap fills the cut */
-@property --yay-peel {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 30px;
-}
-@utility peel-cut {
-  mask-image: linear-gradient(to top left, transparent calc(var(--yay-peel) * 0.7071), #000 calc(var(--yay-peel) * 0.7071 + 0.5px));
-  &:dir(rtl) {
-    mask-image: linear-gradient(to top right, transparent calc(var(--yay-peel) * 0.7071), #000 calc(var(--yay-peel) * 0.7071 + 0.5px));
-  }
 }
 
 /* marquee: content is rendered twice, so sliding by half loops seamlessly */
@@ -527,3 +494,378 @@
     scrollbar-width: thin;
   }
 }
+
+/* ==========================================================================
+   Motion, second set: text effects, buttons, highlights, icons.
+   Everything that moves carries data-fx, so calm mode can hold it still.
+   ========================================================================== */
+
+@property --yay-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --yay-fade-top { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --yay-fade-bottom { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --yay-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@layer components {
+  /* ---- text ---- */
+  .yay-shimmer-text {
+    background: linear-gradient(100deg, color-mix(in oklab, currentColor 62%, transparent) 42%, currentColor 50%, color-mix(in oklab, currentColor 62%, transparent) 58%) 100% 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: yay-shimmer calc(var(--dur, 2.4s) * var(--yay-motion-scale)) linear infinite;
+  }
+  .yay-gradient-text {
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: yay-gradient calc(var(--dur, 12s) * var(--yay-motion-scale)) linear infinite;
+  }
+  .yay-highlighter {
+    padding: 0.02em 0.22em;
+    border-radius: 0.3em 0.12em 0.28em 0.16em;
+    color: inherit;
+    background: linear-gradient(var(--pen), var(--pen)) 0 0 / 0% 100% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition-property: background-size, color;
+    transition-duration: calc(700ms * var(--yay-motion-scale)), calc(260ms * var(--yay-motion-scale));
+    transition-delay: calc(var(--delay, 0ms) * var(--yay-motion-scale)), calc((var(--delay, 0ms) + 160ms) * var(--yay-motion-scale));
+    transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .yay-highlighter[data-state="on"] {
+    background-size: 100% 100%;
+    color: var(--pen-ink);
+  }
+
+  /* ---- buttons ---- */
+  .yay-ripple {
+    animation: yay-ripple calc(620ms * var(--yay-motion-scale)) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .yay-fill {
+    translate: -50% 0;
+    transition: translate calc(620ms * var(--yay-motion-scale)) var(--yay-ease-settle), rotate calc(900ms * var(--yay-motion-scale)) var(--yay-ease-settle);
+  }
+  .group\/fill:focus-visible .yay-fill {
+    translate: -50% -75%;
+    rotate: 140deg;
+  }
+  .yay-flip-front,
+  .yay-flip-back {
+    backface-visibility: hidden;
+    transition: transform calc(460ms * var(--yay-motion-scale)) var(--yay-ease-pop), opacity calc(160ms * var(--yay-motion-scale)) linear;
+  }
+  .yay-flip-btn { --x: 0; --y: 1; }
+  .yay-flip-btn[data-from="top"] { --y: -1; }
+  .yay-flip-btn[data-from="left"] { --x: -1; --y: 0; }
+  .yay-flip-btn[data-from="right"] { --x: 1; --y: 0; }
+  .yay-flip-front {
+    transform: perspective(500px);
+  }
+  .yay-flip-back {
+    opacity: 0;
+    transform: perspective(500px) translate(calc(50% * var(--x)), calc(50% * var(--y))) rotateX(calc(-90deg * var(--y))) rotateY(calc(90deg * var(--x)));
+  }
+  .yay-flip-btn:focus-visible .yay-flip-front {
+    opacity: 0;
+    transform: perspective(500px) translate(calc(-50% * var(--x)), calc(-50% * var(--y))) rotateX(calc(90deg * var(--y))) rotateY(calc(-90deg * var(--x)));
+  }
+  .yay-flip-btn:focus-visible .yay-flip-back {
+    opacity: 1;
+    transform: perspective(500px);
+  }
+  @media (hover: hover) {
+    .group\/fill:hover .yay-fill {
+      translate: -50% -75%;
+      rotate: 140deg;
+    }
+    .yay-flip-btn:hover .yay-flip-front {
+      opacity: 0;
+      transform: perspective(500px) translate(calc(-50% * var(--x)), calc(-50% * var(--y))) rotateX(calc(90deg * var(--y))) rotateY(calc(-90deg * var(--x)));
+    }
+    .yay-flip-btn:hover .yay-flip-back {
+      opacity: 1;
+      transform: perspective(500px);
+    }
+  }
+
+  /* ---- gliding highlight ---- */
+  .yay-glide {
+    animation: yay-fade-in 140ms linear both;
+  }
+  .yay-glide-on {
+    transition: translate calc(300ms * var(--yay-motion-scale)) cubic-bezier(0.34, 1.25, 0.64, 1), width calc(300ms * var(--yay-motion-scale)) var(--yay-ease-settle), height calc(300ms * var(--yay-motion-scale)) var(--yay-ease-settle);
+  }
+
+  /* ---- shine ---- */
+  .yay-shine-band {
+    position: absolute;
+    inset: -20% auto -20% 0;
+    width: 45%;
+    translate: -160% 0;
+    rotate: 14deg;
+    background: linear-gradient(90deg, transparent, var(--shine), transparent);
+  }
+  .yay-shine[data-play="once"] .yay-shine-band {
+    animation: yay-shine calc(1.1s * var(--yay-motion-scale)) cubic-bezier(0.4, 0, 0.2, 1) 300ms;
+  }
+  .yay-shine[data-play="loop"] .yay-shine-band {
+    animation: yay-shine-loop calc(3.6s * var(--yay-motion-scale)) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .yay-shine[data-play="hover"]:is(:hover, :focus-within) .yay-shine-band {
+    animation: yay-shine calc(900ms * var(--yay-motion-scale)) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ---- scroll fade ---- */
+  .yay-scroll-fade {
+    --across: right;
+    --upright: linear-gradient(to bottom, transparent, #000 var(--yay-fade-top), #000 calc(100% - var(--yay-fade-bottom)), transparent);
+    --sideways: linear-gradient(to var(--across), transparent, #000 var(--yay-fade-start), #000 calc(100% - var(--yay-fade-end)), transparent);
+    mask-image: var(--upright), var(--sideways);
+    mask-composite: intersect;
+    transition-property: --yay-fade-top, --yay-fade-bottom, --yay-fade-start, --yay-fade-end;
+    transition-duration: 200ms;
+  }
+  .yay-scroll-fade:dir(rtl) {
+    --across: left;
+  }
+
+  /* ---- click sparks ---- */
+  .yay-spark {
+    transform: translate(-50%, -50%) rotate(var(--a));
+    animation: yay-spark calc(480ms * var(--yay-motion-scale)) var(--yay-ease-settle) both;
+  }
+  .yay-spark-ring {
+    animation: yay-spark-ring calc(480ms * var(--yay-motion-scale)) var(--yay-ease-settle) both;
+  }
+
+  .yay-particle {
+    animation: yay-particle calc(700ms * var(--yay-motion-scale)) var(--yay-ease-settle) both;
+  }
+
+  /* ---- menus: rows follow each other in ---- */
+  .yay-menu[data-state="open"] > * {
+    animation: yay-row-in calc(200ms * var(--yay-motion-scale)) var(--yay-ease-settle) backwards;
+    animation-delay: calc(var(--row, 10) * 22ms * var(--yay-motion-scale));
+  }
+  .yay-menu[data-state="open"] > :nth-child(1) { --row: 1; }
+  .yay-menu[data-state="open"] > :nth-child(2) { --row: 2; }
+  .yay-menu[data-state="open"] > :nth-child(3) { --row: 3; }
+  .yay-menu[data-state="open"] > :nth-child(4) { --row: 4; }
+  .yay-menu[data-state="open"] > :nth-child(5) { --row: 5; }
+  .yay-menu[data-state="open"] > :nth-child(6) { --row: 6; }
+  .yay-menu[data-state="open"] > :nth-child(7) { --row: 7; }
+  .yay-menu[data-state="open"] > :nth-child(8) { --row: 8; }
+  .yay-menu[data-state="open"] > :nth-child(9) { --row: 9; }
+  [data-motion="reduce"] .yay-menu[data-state="open"] > * {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .yay-menu[data-state="open"] > * {
+      animation: none;
+    }
+  }
+
+  /* ---- animated icons ---- */
+  :is(.yay-icon:hover, :is(a, button, [data-icon-host]):is(:hover, :focus-visible) .yay-icon) [data-move],
+  .yay-icon[data-playing] [data-move] {
+    animation: var(--act) calc(var(--len, 600ms) * var(--yay-motion-scale)) var(--feel, var(--yay-ease-settle));
+    animation-delay: calc(var(--wait, 0) * 130ms * var(--yay-motion-scale));
+    animation-fill-mode: backwards;
+  }
+  .yay-icon[data-playing] [data-move] {
+    --len: 1100ms;
+    animation-iteration-count: infinite;
+  }
+  .yay-icon [data-move="swing"] { --act: yay-bell-ring; --len: 800ms; }
+  .yay-icon [data-move="slide"] { --act: yay-i-slide; --len: 800ms; }
+  .yay-icon [data-move="beat"] { --act: yay-i-beat; }
+  .yay-icon [data-move="hop"] { --act: yay-i-hop; --len: 700ms; }
+  .yay-icon [data-move="roll"] { --act: yay-i-roll; }
+  .yay-icon [data-move="lid"] { --act: yay-i-lid; }
+  .yay-icon [data-move="drop"] { --act: yay-i-drop; }
+  .yay-icon [data-move="rise"] { --act: yay-i-rise; }
+  .yay-icon [data-move="fly"] { --act: yay-i-fly; --len: 700ms; }
+  .yay-icon [data-move="turn"] { --act: yay-i-turn; --len: 700ms; }
+  .yay-icon [data-move="spin"] { --act: yay-loader-tape; --len: 800ms; }
+  .yay-icon [data-move="quarter"] { --act: yay-i-quarter; }
+  .yay-icon [data-move="look"] { --act: yay-i-look; --len: 800ms; }
+  .yay-icon [data-move="unlock"] { --act: yay-i-unlock; --len: 700ms; }
+  .yay-icon [data-move="draw"] { --act: yay-i-draw; --len: 450ms; }
+  .yay-icon [data-move="nudge"] { --act: yay-i-nudge; }
+  .yay-icon [data-move="shift"] { --act: yay-i-shift; }
+  .yay-icon [data-move="blink"] { --act: yay-i-blink; --len: 380ms; }
+  .yay-icon [data-move="twinkle"] { --act: yay-i-twinkle; }
+
+  /* ---- calm mode ---- */
+  [data-motion="reduce"] [data-fx] {
+    animation: none !important;
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-fx] {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  /* a still shimmer or gradient reads as plain text */
+  [data-motion="reduce"] .yay-shimmer-text { -webkit-text-fill-color: currentColor; background: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .yay-shimmer-text { -webkit-text-fill-color: currentColor; background: none; }
+  }
+  @media (forced-colors: active) {
+    :is(.yay-shimmer-text, .yay-gradient-text) { -webkit-text-fill-color: currentColor; background: none !important; }
+  }
+
+  /* ---- theme wipe ---- */
+  .yay-wiping *,
+  .yay-wiping *::before,
+  .yay-wiping *::after {
+    transition: none !important;
+  }
+}
+
+.yay-wiping::view-transition-old(root),
+.yay-wiping::view-transition-new(root) {
+  animation: none !important;
+  mix-blend-mode: normal !important;
+}
+
+@keyframes yay-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes yay-gradient { from { background-position: 0% 0; } to { background-position: 150% 0; } }
+@keyframes yay-ripple { from { scale: 0; opacity: 0.38; } to { scale: 1; opacity: 0; } }
+@keyframes yay-shine { to { translate: 380% 0; } }
+@keyframes yay-shine-loop { 0% { translate: -160% 0; } 35%, 100% { translate: 380% 0; } }
+@keyframes yay-spark {
+  from { transform: translate(-50%, -50%) rotate(var(--a)) translateX(8px); opacity: 1; }
+  to { transform: translate(-50%, -50%) rotate(var(--a)) translateX(34px) scale(0.3); opacity: 0; }
+}
+@keyframes yay-particle {
+  from { transform: translate(-50%, -50%) rotate(var(--a)) translateX(4px) scale(0); opacity: 0; }
+  35% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateX(calc(var(--r) * 0.6)) scale(1); }
+  to { transform: translate(-50%, -50%) rotate(var(--a)) translateX(var(--r)) scale(0); opacity: 0; }
+}
+@keyframes yay-row-in {
+  from { opacity: 0; translate: 0 6px; }
+}
+@keyframes yay-spark-ring {
+  from { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+@keyframes yay-i-slide { 20%, 60% { translate: -2px 0; } 40%, 80% { translate: 2px 0; } }
+@keyframes yay-i-beat { 25% { scale: 1.18; } 45% { scale: 0.94; } 65% { scale: 1.1; } }
+@keyframes yay-i-hop { 35% { translate: 0 -3px; rotate: 40deg; scale: 1.08; } 100% { rotate: 72deg; } }
+@keyframes yay-i-roll { 40% { translate: 4px 0; } 60% { translate: 4px 0; } }
+@keyframes yay-i-lid { 35%, 60% { rotate: 14deg; translate: 0 -2px; } }
+@keyframes yay-i-drop { 35% { translate: 0 -2.5px; } 65% { translate: 0 2px; } }
+@keyframes yay-i-rise { 35% { translate: 0 2px; } 65% { translate: 0 -2.5px; } }
+@keyframes yay-i-fly {
+  45% { translate: 14px -14px; opacity: 0; }
+  46% { translate: -12px 12px; opacity: 0; }
+}
+@keyframes yay-i-turn { to { rotate: 90deg; } }
+@keyframes yay-i-quarter { 60% { rotate: 100deg; } 100% { rotate: 90deg; } }
+@keyframes yay-i-look { 25% { translate: -2px -1px; } 50% { translate: 1px -3px; } 75% { translate: 2px 1px; } }
+@keyframes yay-i-unlock { 35%, 65% { rotate: 24deg; translate: 0 -1.5px; } }
+@keyframes yay-i-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes yay-i-nudge { 45% { translate: 4px 0; } }
+@keyframes yay-i-shift { 45% { translate: -2px -2px; } }
+@keyframes yay-i-blink { 50% { scale: 1 0.1; } }
+@keyframes yay-i-twinkle { 40% { scale: 0; rotate: 45deg; } 75% { scale: 1.25; } }
+
+/* ---- motion, third set ---- */
+@layer components {
+  .yay-reveal[data-effect="blur"] { --yay-reveal-anim: yay-rv-blur; --yay-reveal-dur: 560ms; }
+  .yay-reveal[data-effect="zoom"] { --yay-reveal-anim: yay-rv-zoom; --yay-reveal-dur: 520ms; }
+  .yay-reveal[data-effect="slide-left"] { --yay-reveal-anim: yay-rv-from; --from: 48px 0; }
+  .yay-reveal[data-effect="slide-right"] { --yay-reveal-anim: yay-rv-from; --from: -48px 0; }
+  .yay-reveal[data-effect="drop"] { --yay-reveal-anim: yay-rv-from; --from: 0 -36px; }
+
+  .yay-page-in[data-effect="slide"] { --from: 40px 0; animation: yay-rv-from calc(380ms * var(--yay-motion-scale)) var(--yay-ease-settle) both; }
+  .yay-page-in[data-effect="slide"][data-back] { --from: -40px 0; }
+  .yay-page-in[data-effect="fade"] { animation: yay-fade-in calc(280ms * var(--yay-motion-scale)) ease-out both; }
+  .yay-page-in[data-effect="blur"] { animation: yay-rv-blur calc(380ms * var(--yay-motion-scale)) ease-out both; }
+  .yay-page-in[data-effect="zoom"] { animation: yay-page-zoom calc(340ms * var(--yay-motion-scale)) var(--yay-ease-settle) both; }
+
+  .yay-wheel { transition: translate calc(1500ms * var(--yay-motion-scale)) cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .yay-swap-in,
+  .yay-swap-out {
+    --from: 0 0.5em;
+    animation: yay-rv-from calc(240ms * var(--yay-motion-scale)) ease-out both;
+    animation-delay: calc(var(--i) * 28ms * var(--yay-motion-scale));
+  }
+  .yay-swap-out {
+    animation-name: yay-swap-out;
+    --to: 0 -0.5em;
+  }
+  [data-direction="down"] .yay-swap-in { --from: 0 -0.5em; }
+  [data-direction="down"] .yay-swap-out { --to: 0 0.5em; }
+  [data-motion="reduce"] .yay-swap-out { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .yay-swap-out { display: none; }
+  }
+
+  [data-armed][data-state="hidden"] > .yay-split-piece,
+  [data-armed][data-state="hidden"] > * > .yay-split-piece { opacity: 0; }
+  [data-state="shown"] > .yay-split-piece,
+  [data-state="shown"] > * > .yay-split-piece {
+    animation: var(--act, yay-split-rise) calc(560ms * var(--yay-motion-scale)) var(--yay-ease-settle) both;
+    animation-delay: calc(var(--i) * var(--gap) * var(--yay-motion-scale));
+  }
+  [data-slot="split-text"] > [data-effect="blur"] { --act: yay-rv-blur; }
+  [data-slot="split-text"] > [data-effect="fade"] { --act: yay-fade-in; }
+  [data-slot="split-text"] > [data-effect="slide"] { --act: yay-split-slide; }
+
+  [data-slot="split-text"] > [data-effect="roll"] { --act: yay-split-roll; }
+
+  .yay-wash {
+    background-size: 300% 300%;
+    animation: yay-wash calc(var(--dur, 18s) * var(--yay-motion-scale)) ease-in-out infinite;
+  }
+  .yay-tunnel-glow {
+    background: linear-gradient(90deg, var(--yay-color-primary), var(--yay-color-accent), var(--yay-color-success), var(--yay-color-primary)) 0 0 / 300% 100%;
+    mask-image: radial-gradient(50% 80% at 50% 80%, rgb(0 0 0 / 0.55), transparent), linear-gradient(#000 70%, transparent 96%);
+    mask-composite: intersect;
+    filter: blur(18px);
+    animation: yay-gradient calc(14s * var(--yay-motion-scale)) linear infinite;
+  }
+  .yay-wave-letter {
+    animation: yay-wave-letter calc(var(--dur, 2.4s) * var(--yay-motion-scale)) ease-in-out infinite;
+    animation-delay: calc(var(--at) * var(--dur, 2.4s) * 0.6 * var(--yay-motion-scale));
+  }
+  .yay-star-fill { animation: yay-star-fill calc(1100ms * var(--yay-motion-scale)) var(--yay-ease-settle) backwards; }
+
+  .yay-slide-view { transition: height calc(340ms * var(--yay-motion-scale)) var(--yay-ease-settle); }
+  .yay-slide-track {
+    translate: calc(var(--at) * -100%) 0;
+    transition: translate calc(420ms * var(--yay-motion-scale)) var(--yay-ease-settle);
+  }
+  .yay-slide-track:dir(rtl) { translate: calc(var(--at) * 100%) 0; }
+
+  .yay-tip-glide { transition: translate calc(280ms * var(--yay-motion-scale)) cubic-bezier(0.34, 1.25, 0.64, 1); }
+  .yay-tip-pop { animation: yay-pop-in 200ms var(--yay-ease-pop) both; }
+
+  .yay-tilt {
+    transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+    transform-style: preserve-3d;
+    transition: transform calc(260ms * var(--yay-motion-scale)) ease-out;
+  }
+
+  .yay-pin-char { animation: yay-pin-char 180ms var(--yay-ease-settle); }
+  @media (prefers-reduced-motion: reduce) {
+    .yay-pin-char { animation: none; }
+  }
+}
+@keyframes yay-rv-blur { from { opacity: 0; filter: blur(12px); } }
+@keyframes yay-rv-zoom { from { opacity: 0; scale: 0.5; } }
+@keyframes yay-page-zoom { from { opacity: 0; scale: 0.96; } }
+@keyframes yay-rv-from { from { opacity: 0; translate: var(--from); } }
+@keyframes yay-swap-out { from { opacity: 1; } to { opacity: 0; translate: var(--to); filter: blur(2px); } }
+@keyframes yay-split-rise { from { opacity: 0; translate: 0 0.7em; } }
+@keyframes yay-split-slide { from { opacity: 0; translate: 1.2em 0; } }
+@keyframes yay-pin-char { from { font-size: 0.55em; opacity: 0.2; } }
+@keyframes yay-split-roll { from { opacity: 0; transform: perspective(500px) translateY(0.5em) rotateX(-100deg); } }
+@keyframes yay-wash { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes yay-wave-letter { 0%, 45%, 100% { opacity: 0.6; } 20% { opacity: 1; transform: translateY(-0.18em) rotate(4deg) scale(1.08); } }
+@keyframes yay-star-fill { from { clip-path: inset(100% 0 0 0); } 85% { clip-path: inset(0); scale: 1; transform-origin: 12px 12px; } 93% { scale: 1.25; transform-origin: 12px 12px; } to { clip-path: inset(0); } }

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon } from "../lib/icons";
+import { isCalm, motionScale, useInView } from "./motion/hooks";
 
 /**
  * CodeBlock — code on a dark ink sticker, with an optional filename tab,
@@ -22,6 +23,8 @@ export interface CodeBlockProps extends Omit<React.ComponentProps<"figure">, "ch
   copiedLabel?: string;
   onCopied?: (code: string) => void;
   maxHeight?: string;
+  /** Type the code out when it scrolls into view. It takes up its full size from the start, and Copy always copies all of it. */
+  typing?: boolean;
 }
 
 export function CodeBlock({
@@ -34,12 +37,35 @@ export function CodeBlock({
   copiedLabel = "Copied!",
   onCopied,
   maxHeight = "28rem",
+  typing = false,
   className,
   ...props
 }: CodeBlockProps) {
   const [copied, setCopied] = React.useState(false);
   const lines = code.replace(/\n$/, "").split("\n");
   const titleId = React.useId();
+  const codeRef = React.useRef<HTMLElement>(null);
+  const inView = useInView(codeRef);
+  const [typed, setTyped] = React.useState(typing ? 0 : Infinity);
+  const total = code.length;
+
+  React.useEffect(() => {
+    if (!typing || isCalm(codeRef.current)) return setTyped(Infinity);
+    if (!inView) return;
+    setTyped(0);
+    // about 90 characters a second, but never longer than six seconds
+    const ms = Math.min(6000, total * 11) * motionScale(codeRef.current);
+    let raf = 0, t0 = 0;
+    const step = (now: number) => {
+      t0 ||= now;
+      const n = ((now - t0) / ms) * total;
+      setTyped(n >= total ? Infinity : Math.floor(n));
+      if (n < total) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [typing, inView, total]);
+  let passed = 0;
 
   async function handleCopy() {
     try {
@@ -77,9 +103,9 @@ export function CodeBlock({
           className={cn(
             "absolute end-3 top-3 z-10 inline-flex h-8 items-center gap-1.5 rounded-[10px] border-2 border-edge px-2.5 font-display text-xs font-bold shadow-sticker",
             "transition-[background-color,rotate,scale] duration-(--yay-duration-base) ease-pop active:scale-95",
-            copied ? "rotate-3 bg-success text-on-success" : "bg-accent text-on-accent hover:-rotate-2",
+            copied ? "rotate-3 bg-success text-on-success" : "bg-accent text-on-accent hover:bg-accent-hover",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-[#ffd866]",
-            "motion-reduce:rotate-0 motion-reduce:hover:rotate-0",
+            "motion-reduce:rotate-0",
           )}
         >
           {copied ? <CheckIcon className="size-3.5" /> : null}
@@ -91,10 +117,13 @@ export function CodeBlock({
           className="overflow-auto py-5 font-mono text-[0.85rem] leading-relaxed outline-none [scrollbar-color:rgb(255_246_233/0.28)_transparent] focus-visible:outline-3 focus-visible:outline-dashed focus-visible:-outline-offset-4 focus-visible:outline-[#ffd866]"
           style={{ maxHeight }}
         >
-          <code className="grid min-w-max pe-24" data-language={language}>
+          <code ref={codeRef} className="grid min-w-max pe-24" data-language={language}>
             {lines.map((line, i) => {
               const n = i + 1;
               const hl = highlight.includes(n);
+              const start = passed;
+              passed += line.length + 1;
+              const upTo = typed - start;
               return (
                 <span
                   key={i}
@@ -110,7 +139,16 @@ export function CodeBlock({
                       {n}
                     </span>
                   ) : null}
-                  <span>{line || " "}</span>
+                  {upTo > line.length ? (
+                    <span>{line || " "}</span>
+                  ) : (
+                    <span>
+                      {upTo > 0 ? line.slice(0, upTo) : null}
+                      {upTo >= 0 ? <span aria-hidden="true" className="-me-[2px] inline-block h-[1.1em] w-[2px] translate-y-[0.2em] bg-[#ffc531]" /> : null}
+                      {/* not typed yet: takes its space, and screen readers can already read it */}
+                      <span className="opacity-0">{line.slice(Math.max(0, upTo)) || " "}</span>
+                    </span>
+                  )}
                 </span>
               );
             })}

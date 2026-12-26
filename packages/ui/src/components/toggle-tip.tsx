@@ -28,7 +28,7 @@ export function ToggleTip({ content, label = "More info", side = "top", classNam
           aria-label={label}
           className={cn(
             "inline-grid size-6 shrink-0 place-items-center rounded-full border-2 border-edge bg-sky align-middle font-display text-xs font-extrabold text-ink shadow-sticker",
-            "transition-[rotate,scale] duration-(--yay-duration-base) ease-pop hover:-rotate-12 data-[state=open]:rotate-12 data-[state=open]:scale-110",
+            "transition-[rotate,scale] duration-(--yay-duration-base) ease-pop data-[state=open]:rotate-12 data-[state=open]:scale-110",
             "motion-reduce:transition-none",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
             className,
@@ -48,7 +48,7 @@ export function ToggleTip({ content, label = "More info", side = "top", classNam
           className={cn(
             "z-50 max-w-64 origin-(--radix-popover-content-transform-origin) rounded-[12px] border-2 border-edge bg-fg px-3 py-2 text-sm leading-snug text-canvas",
             "shadow-[0_0_0_1px_var(--yay-color-cutline),0_8px_16px_-6px_rgb(var(--yay-shadow-ink)/0.4)]",
-            "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none",
+            "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none!",
           )}
         >
           <span role="status">{open ? content : null}</span>

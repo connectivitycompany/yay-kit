@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { useScrolls } from "../lib/use-scrolls";
 import { useLocale } from "./i18n";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
 
@@ -120,6 +121,8 @@ export function InvoiceView({
   className,
   ...props
 }: InvoiceViewProps) {
+  const box = React.useRef<HTMLDivElement>(null);
+  const scrolls = useScrolls(box);
   const locale = useLocale(localeProp);
   const money = new Intl.NumberFormat(locale, { style: "currency", currency });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
@@ -164,7 +167,7 @@ export function InvoiceView({
         ))}
       </div>
 
-      <div className="-mx-2 overflow-x-auto">
+      <div ref={box} tabIndex={scrolls ? 0 : undefined} className="-mx-2 overflow-x-auto outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
         <table className="w-full min-w-[480px] border-collapse text-sm">
           <caption className="sr-only">Items on invoice {number}</caption>
           <thead>

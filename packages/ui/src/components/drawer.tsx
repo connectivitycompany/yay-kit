@@ -22,7 +22,7 @@ const drawerVariants = cva(
   [
     "fixed z-50 flex flex-col gap-5 overflow-y-auto bg-surface p-7 text-fg shadow-sticker-lift",
     "border-edge outline-none",
-    "data-[state=open]:animate-yay-drawer-in data-[state=closed]:animate-yay-drawer-out motion-reduce:animate-none",
+    "data-[state=open]:animate-yay-drawer-in data-[state=closed]:animate-yay-drawer-out motion-reduce:animate-none!",
   ],
   {
     variants: {
@@ -60,7 +60,7 @@ export function DrawerContent({
     <DialogPrimitive.Portal container={usePortalContainer()}>
       <DialogPrimitive.Overlay
         data-slot="drawer-overlay"
-        className="fixed inset-0 z-50 bg-[rgb(var(--yay-shadow-ink)/0.45)] data-[state=open]:animate-yay-fade-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none"
+        className="fixed inset-0 z-50 bg-[rgb(var(--yay-shadow-ink)/0.45)] data-[state=open]:animate-yay-fade-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none!"
       />
       <DialogPrimitive.Content
         data-slot="drawer-content"

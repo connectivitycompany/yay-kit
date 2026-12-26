@@ -160,7 +160,7 @@ describe("Shop", () => {
     expect(container.textContent).toContain("Now €24.00");
     expect(container.textContent).toContain("was €32.00");
     expect(screen.getByRole("radio", { name: "Sand" })).toHaveAttribute("aria-checked", "true");
-    await userEvent.click(screen.getByRole("button", { name: "Add Canvas tote to cart" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add to cart: Canvas tote" }));
     expect(onAdd).toHaveBeenCalled();
     await expectNoA11yViolations(container);
   });

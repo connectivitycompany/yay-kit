@@ -58,7 +58,7 @@ const FavouriteToggle = () => {
   const [on, setOn] = useState(false);
   return (
     <div className="flex items-center gap-4">
-      <Toggle pressed={on} onPressedChange={setOn} aria-label="Favourite">
+      <Toggle pressed={on} onPressedChange={setOn}>
         <Star /> {on ? "Saved" : "Save"}
       </Toggle>
       <span className="font-display text-sm font-bold text-fg-muted">aria-pressed = {String(on)}</span>
@@ -98,7 +98,7 @@ const CollapsibleDemo = () => {
       <div className="flex items-center justify-between gap-4">
         <p className="font-display font-bold">3 stickers in your basket</p>
         <CollapsibleTrigger asChild>
-          <Button size="sm" variant="paper" tilt="right">{open ? "Hide" : "Show"}</Button>
+          <Button size="sm" variant="paper">{open ? "Hide" : "Show"}</Button>
         </CollapsibleTrigger>
       </div>
       <CollapsibleContent>
@@ -115,7 +115,7 @@ const CollapsibleDemo = () => {
 const DrawerDemo = ({ side }: { side: "right" | "left" | "bottom" | "top" }) => (
   <Drawer>
     <DrawerTrigger asChild>
-      <Button variant={side === "right" ? "solid" : "paper"} tilt={side === "left" ? "right" : "left"} className="capitalize">
+      <Button variant={side === "right" ? "solid" : "paper"} className="capitalize">
         {side}
       </Button>
     </DrawerTrigger>
@@ -168,7 +168,7 @@ export const batch4Docs: Record<string, ComponentDoc> = {
         description: "Off it sits up like a Button. On, it's pressed flat into the page and filled with yellow.",
         code: `const [on, setOn] = useState(false);
 
-<Toggle pressed={on} onPressedChange={setOn} aria-label="Favourite">
+<Toggle pressed={on} onPressedChange={setOn}>
   <StarIcon /> {on ? "Saved" : "Save"}
 </Toggle>`,
         render: () => <FavouriteToggle />,
@@ -306,7 +306,7 @@ export const batch4Docs: Record<string, ComponentDoc> = {
       {
         id: "variants",
         title: "Variants and sizes",
-        description: "Spins a quarter turn on hover. The same × is used by Dialog and Drawer.",
+        description: "Its shadow deepens on hover. The same × is used by Dialog and Drawer.",
         code: `<CloseButton />
 <CloseButton variant="paper" size="sm" />
 <CloseButton variant="ghost" size="lg" />`,

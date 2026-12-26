@@ -73,11 +73,13 @@ export function Slider({
           aria-valuetext={getValueText && values[i] !== undefined ? getValueText(values[i]!, i) : undefined}
           className={cn(
             "block size-7 cursor-grab rounded-full border-[3px] border-edge bg-surface shadow-sticker",
+            // the calm style has no sticker rims, so the knob would vanish on a white card
+            "in-data-[style=calm]:border-primary",
             "after:absolute after:inset-[7px] after:rounded-full after:bg-primary/85",
-            "relative transition-[scale,rotate,box-shadow] duration-(--yay-duration-quick) ease-pop",
-            "hover:scale-110 active:cursor-grabbing active:scale-95 active:shadow-sticker-press",
+            "relative transition-[scale,box-shadow] duration-(--yay-duration-quick) ease-pop",
+            "active:cursor-grabbing active:scale-95 active:shadow-sticker-press",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus",
-            "motion-reduce:transition-none motion-reduce:hover:scale-100",
+            "motion-reduce:transition-none",
           )}
         />
       ))}

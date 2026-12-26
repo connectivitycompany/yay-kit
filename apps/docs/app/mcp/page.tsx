@@ -5,7 +5,7 @@ import { CodeView } from "@/components/demo-block";
 import { SITE_URL } from "@/lib/site";
 import { PageHero } from "@/components/page-hero";
 
-const description = "Connect YaYKit to Claude, Cursor, VS Code or Codex so your AI assistant can find, add and check YaYKit components, blocks and templates.";
+const description = "Connect YaYKit to Claude, Cursor, VS Code or Codex, so your AI assistant can find, add and check its parts.";
 
 export const metadata: Metadata = {
   title: "YaYKit for AI agents",
@@ -31,11 +31,12 @@ const local: { id: string; label: string; how: string; code: string }[] = [
 ];
 
 const tools = [
-  ["search", "Find components, blocks and templates in plain words: “date picker”, “pricing”, “dashboard”."],
-  ["suggest", "Describe a screen (“settings page with a save bar”) and get the templates, blocks and components to build it from."],
-  ["get_component", "The import line, examples and accessibility notes for one component."],
-  ["get_component_source", "A component's own code (and its helper files, one at a time), for projects that want to own the code."],
-  ["get_block", "The full source of a page section, ready to save."],
+  ["search", "Find primitives, sections, screens and templates in plain words: “date picker”, “pricing”, “dashboard”."],
+  ["suggest", "Describe a screen (“settings page with a save bar”) and get the templates, screens, sections and primitives to build it from."],
+  ["get_primitive", "The import line, examples and accessibility notes for one primitive."],
+  ["get_primitive_source", "A primitive's own code (and its helper files, one at a time), for projects that want to own the code."],
+  ["get_section", "One part of a page, like prices or a footer, as a single file."],
+  ["get_screen", "One working app screen, like a budget or a timetable, as a single file."],
   ["get_template", "A whole site: the file list, then each file's code."],
   ["get_theme", "The colour tokens and the built-in palettes, to match or customise the look."],
   ["check_usage", "Paste your code: it spots names that don't exist and missing labels or titles screen readers need."],
@@ -44,9 +45,9 @@ const tools = [
 
 const asks = [
   "Build me a settings page with YaYKit — profile, notifications and a save bar.",
-  "Add the YaYKit pricing block with a yearly switch to my home page.",
+  "Add a YaYKit date picker to my booking form, with past days turned off.",
   "Start a finance dashboard from the YaYKit template and use my API in _lib/data.ts.",
-  "Check this component for accessibility problems with YaYKit.",
+  "Check this primitive for accessibility problems with YaYKit.",
   "Switch my site to the YaYKit riso palette.",
 ];
 
@@ -72,13 +73,13 @@ export default function McpPage() {
       <SiteHeader />
       <main className="isolate mx-auto flex w-full max-w-3xl flex-col gap-12 px-5 pb-24 sm:px-8">
         <PageHero label="MCP" title="YaYKit for AI agents">
-          Ask your assistant for “a pricing section with a yearly switch” and it pulls the real YaYKit block — not a guess. It works through MCP, the standard way AI apps connect to tools.
+          Ask your assistant for “a date picker for bookings” and it pulls the real YaYKit primitive — not a guess. It works through MCP, the standard way AI apps connect to tools.
         </PageHero>
 
         <section className="flex flex-col gap-3" aria-labelledby="connect">
           <h2 id="connect" className="m-0 font-display text-2xl font-extrabold">Connect it — nothing to install</h2>
           <p className="m-0 text-fg-muted">
-            Point your assistant at <code className="rounded-[6px] bg-sunken px-1.5 font-mono text-[0.9em]">{url}</code>. It always matches this site, so new components show up for your assistant the day they're published.
+            Point your assistant at <code className="rounded-[6px] bg-sunken px-1.5 font-mono text-[0.9em]">{url}</code>. It always matches this site, so new primitives show up for your assistant the day they're published.
           </p>
           <Setup items={hosted} />
         </section>

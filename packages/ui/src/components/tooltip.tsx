@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { usePortalContainer } from "./utilities";
@@ -10,15 +11,28 @@ import { usePortalContainer } from "./utilities";
  *
  *   <Tooltip content="Copy link"><Button size="icon">…</Button></Tooltip>
  *
- * Opens on hover and keyboard focus, closes on Escape. Wrap many tooltips in one
- * <TooltipProvider> to share the open delay; a standalone Tooltip brings its own.
+ * Opens on hover and keyboard focus, closes on Escape. Tooltips warm up: once one
+ * has opened, the next one along a toolbar shows at once. <TooltipProvider> sets
+ * the first delay for everything inside it.
  */
 
+const DELAY = 250;
+/** Moving on to another tooltip this soon after the last one skips the wait. */
+const WARM_FOR = 300;
+const SharedDelay = React.createContext<number | null>(null);
+let openNow = 0;
+let lastClosed = -Infinity;
+const isWarm = () => openNow > 0 || performance.now() - lastClosed < WARM_FOR;
+
 export function TooltipProvider({
-  delayDuration = 250,
+  delayDuration = DELAY,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
-  return <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />;
+  return (
+    <SharedDelay.Provider value={delayDuration}>
+      <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />
+    </SharedDelay.Provider>
+  );
 }
 
 export interface TooltipProps
@@ -36,15 +50,39 @@ export function Tooltip({
   side = "top",
   align = "center",
   contentClassName,
+  delayDuration,
+  onOpenChange,
   ...rootProps
 }: TooltipProps) {
+  const shared = React.useContext(SharedDelay);
+  const [warm, setWarm] = React.useState(false);
+  const isOpen = React.useRef(false);
+  const track = React.useCallback((open: boolean) => {
+    if (open === isOpen.current) return;
+    isOpen.current = open;
+    openNow += open ? 1 : -1;
+    if (!open) lastClosed = performance.now();
+  }, []);
+  // a tooltip that disappears while open still counts as closed
+  React.useEffect(() => () => track(false), [track]);
   return (
-    <TooltipProvider>
-      <TooltipPrimitive.Root {...rootProps}>
-        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
+    <TooltipPrimitive.Provider delayDuration={shared ?? DELAY}>
+      <TooltipPrimitive.Root
+        delayDuration={warm ? 0 : delayDuration}
+        onOpenChange={(open) => {
+          track(open);
+          onOpenChange?.(open);
+        }}
+        {...rootProps}
+      >
+        {/* flushed at once, so the delay is already right when the pointer first moves */}
+        <TooltipPrimitive.Trigger asChild onPointerEnter={() => flushSync(() => setWarm(isWarm()))}>
+          {children}
+        </TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal container={usePortalContainer()}>
           <TooltipPrimitive.Content
             data-slot="tooltip"
+            data-warm={warm ? "" : undefined}
             side={side}
             align={align}
             sideOffset={10}
@@ -55,7 +93,7 @@ export function Tooltip({
               "font-display text-sm font-bold text-canvas text-balance",
               "shadow-[0_0_0_1px_var(--yay-color-cutline),0_8px_16px_-6px_rgb(var(--yay-shadow-ink)/0.4)]",
               "data-[state=delayed-open]:animate-yay-pop-in data-[state=instant-open]:animate-yay-fade-in data-[state=closed]:animate-yay-fade-out",
-              "motion-reduce:animate-none",
+              "data-warm:animate-none motion-reduce:animate-none!",
               contentClassName,
             )}
           >
@@ -64,6 +102,6 @@ export function Tooltip({
           </TooltipPrimitive.Content>
         </TooltipPrimitive.Portal>
       </TooltipPrimitive.Root>
-    </TooltipProvider>
+    </TooltipPrimitive.Provider>
   );
 }

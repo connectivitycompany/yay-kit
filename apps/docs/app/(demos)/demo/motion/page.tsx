@@ -8,11 +8,11 @@ import {
   HoloFoil,
   LabelText,
   Magnetic,
+  Marquee,
   PeelButton,
   Reveal,
   RevealGroup,
   RollingNumber,
-  ScrollMarquee,
   ScrollProgress,
   ScrollStory,
   SlapText,
@@ -70,11 +70,11 @@ export default function MotionLanding() {
         </StickerBomb>
 
         <section aria-label="Shops that print with us" className="border-y-2 border-dashed border-line bg-sunken py-4">
-          <ScrollMarquee label="Shops that print with us" className="mx-auto max-w-6xl px-5">
+          <Marquee label="Shops that print with us" className="mx-auto max-w-6xl px-5">
             {partners.map((p, i) => (
               <span key={p} className={`whitespace-nowrap rounded-pill border-[3px] border-[#fff] px-4 py-2 font-display font-extrabold shadow-sticker ${["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink"][i % 4]}`}>{p}</span>
             ))}
-          </ScrollMarquee>
+          </Marquee>
         </section>
 
         <section aria-labelledby="why" className="relative overflow-hidden py-24">

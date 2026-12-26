@@ -16,13 +16,12 @@ export const toggleVariants = cva(
     "font-display font-bold",
     "border-(length:--yay-edge-width) border-edge rounded-sticker bg-surface text-fg shadow-sticker",
     "transition-[translate,box-shadow,background-color,color] duration-(--yay-duration-quick) ease-pop",
-    "hover:-translate-y-0.5 hover:shadow-sticker-lift",
+    "hover:shadow-sticker-lift",
     "data-[state=on]:translate-y-px data-[state=on]:bg-accent data-[state=on]:text-on-accent",
     "data-[state=on]:shadow-[inset_0_2px_4px_rgb(var(--yay-shadow-ink)/0.25),0_0_0_1px_var(--yay-color-cutline)]",
-    "data-[state=on]:hover:translate-y-px",
     "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus",
     "disabled:pointer-events-none disabled:opacity-45",
-    "motion-reduce:transition-colors motion-reduce:hover:translate-y-0",
+    "motion-reduce:transition-colors",
     "[&_svg]:pointer-events-none [&_svg]:size-[1.15em] [&_svg]:shrink-0",
   ],
   {
@@ -85,7 +84,7 @@ export function ToggleGroupItem({ className, ...props }: React.ComponentProps<ty
       className={cn(
         toggleVariants({ size }),
         // joined strip: no individual lift or shadow, shared edges
-        "relative rounded-none shadow-none hover:translate-y-0 hover:shadow-none hover:bg-sunken",
+        "relative rounded-none shadow-none hover:shadow-none hover:bg-sunken",
         "data-[state=on]:hover:bg-accent focus-visible:z-10",
         "group-data-[orientation=horizontal]/tg:first:rounded-s-sticker group-data-[orientation=horizontal]/tg:last:rounded-e-sticker",
         "group-data-[orientation=horizontal]/tg:not-first:-ms-(--yay-edge-width)",

@@ -281,7 +281,7 @@ export function ResizableHandle({ withGrip = false, label, className, ...props }
           aria-hidden="true"
           className={cn(
             "relative z-10 grid place-items-center gap-0.5 rounded-pill border-2 border-edge bg-surface shadow-sticker",
-            "transition-[background-color,scale] group-hover/handle:bg-accent group-data-dragging/handle:scale-110 group-data-dragging/handle:bg-accent",
+            "transition-[background-color,scale] group-hover/handle:bg-sunken group-data-dragging/handle:scale-110 group-data-dragging/handle:bg-accent",
             horizontal ? "h-8 w-4" : "h-4 w-8 grid-flow-col",
           )}
         >

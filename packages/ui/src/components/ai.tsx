@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { ScrollPre } from "../lib/scroll-pre";
 import { useCalm } from "./motion/hooks";
 
 const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -76,7 +77,7 @@ export function PromptInput({ value, onValueChange, onSubmit, busy = false, onSt
             <span aria-hidden="true" className="size-3 rounded-[3px] bg-current" />
           </button>
         ) : (
-          <button type="submit" disabled={!value.trim()} aria-label="Send" className={cn("grid size-10 place-items-center rounded-full border-[3px] border-edge bg-primary text-on-primary shadow-sticker transition-[rotate,opacity] hover:-rotate-12 disabled:opacity-40", focusRing)}>
+          <button type="submit" disabled={!value.trim()} aria-label="Send" className={cn("grid size-10 place-items-center rounded-full border-[3px] border-edge bg-primary text-on-primary shadow-sticker transition-[opacity,background-color] hover:bg-primary-hover disabled:opacity-40", focusRing)}>
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
           </button>
         )}
@@ -165,7 +166,7 @@ export function SuggestionChips({ suggestions, onSelect, label = "Suggestions", 
           key={s}
           type="button"
           onClick={() => onSelect(s)}
-          className={cn("rounded-pill border-2 border-line bg-surface px-3.5 py-1.5 text-sm font-semibold transition-[rotate,border-color] hover:border-edge", i % 2 ? "hover:rotate-2" : "hover:-rotate-2", focusRing)}
+          className={cn("rounded-pill border-2 border-line bg-surface px-3.5 py-1.5 text-sm font-semibold transition-[border-color,background-color] hover:border-fg-muted/60 hover:bg-sunken", focusRing)}
         >
           {s}
         </button>
@@ -204,13 +205,13 @@ export function ToolCallCard({ name, status, input, output, icon, className, ...
         {input !== undefined ? (
           <div>
             <p className="m-0 mb-1 font-bold text-fg-muted">Input</p>
-            <pre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(input)}</pre>
+            <ScrollPre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(input)}</ScrollPre>
           </div>
         ) : null}
         {output !== undefined ? (
           <div>
             <p className="m-0 mb-1 font-bold text-fg-muted">Result</p>
-            <pre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(output)}</pre>
+            <ScrollPre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(output)}</ScrollPre>
           </div>
         ) : null}
       </div>

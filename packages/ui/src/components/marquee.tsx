@@ -91,7 +91,7 @@ export function Marquee({
           aria-pressed={paused}
           className={cn(
             "grid size-9 shrink-0 place-items-center rounded-full border-2 border-edge bg-surface shadow-sticker motion-reduce:hidden",
-            "transition-[background-color] hover:bg-accent hover:text-on-accent",
+            "transition-[background-color] hover:bg-sunken",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
           )}
         >

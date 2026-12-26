@@ -4,6 +4,7 @@ import * as React from "react";
 import { cn } from "../lib/cn";
 import { ChevronRightIcon } from "../lib/icons";
 import { buttonVariants } from "./button";
+import { isCalm, motionScale } from "./motion/hooks";
 
 /**
  * Pagination — page numbers as small stickers; the current page is slapped on
@@ -60,6 +61,21 @@ export function Pagination({
   ...props
 }: PaginationProps) {
   const items = getPageItems(page, count, siblingCount);
+  const list = React.useRef<HTMLUListElement>(null);
+  const seat = React.useRef<{ x: number; y: number } | null>(null);
+
+  // the current page's sticker travels from the old number to the new one
+  React.useLayoutEffect(() => {
+    const spot = list.current?.querySelector<HTMLElement>("[data-page-sticker]");
+    const li = spot?.closest("li");
+    if (!spot || !li) return;
+    const from = seat.current;
+    const to = { x: li.offsetLeft, y: li.offsetTop };
+    seat.current = to;
+    if (!from || (from.x === to.x && from.y === to.y) || isCalm(spot)) return;
+    spot.animate?.([{ translate: `${from.x - to.x}px ${from.y - to.y}px` }, { translate: "0 0" }], { duration: 340 * motionScale(spot), easing: "cubic-bezier(0.34, 1.25, 0.64, 1)" });
+  }, [page, count]);
+
   const pageLabel = labels?.page ?? ((p: number) => `Page ${p}`);
 
   // a render helper, not a component: keeps the same DOM nodes between renders so focus survives
@@ -78,16 +94,28 @@ export function Pagination({
     children: React.ReactNode;
     className?: string;
   }) {
+    const inside = current ? (
+      <>
+        <span
+          aria-hidden="true"
+          data-page-sticker=""
+          className="absolute -inset-[3px] -z-10 -rotate-3 rounded-[11px] border-(length:--yay-edge-width) border-edge bg-primary shadow-sticker"
+        />
+        {children}
+      </>
+    ) : (
+      children
+    );
     const styles = cn(
-      buttonVariants({ variant: current ? "solid" : "paper", size: "sm", tilt: target % 2 ? "left" : "right" }),
+      buttonVariants({ variant: current ? "solid" : "paper", size: "sm" }),
       "min-w-9 px-2.5 tabular-nums",
-      current && "-rotate-3 pointer-events-none",
+      current && "pointer-events-none z-10 border-transparent bg-transparent shadow-none",
       cls,
     );
     if (getHref && !disabled) {
       return (
         <a href={getHref(target)} aria-label={label} aria-current={current ? "page" : undefined} className={styles}>
-          {children}
+          {inside}
         </a>
       );
     }
@@ -100,14 +128,14 @@ export function Pagination({
         onClick={() => onPageChange?.(target)}
         className={styles}
       >
-        {children}
+        {inside}
       </button>
     );
   }
 
   return (
     <nav data-slot="pagination" aria-label={ariaLabel} className={cn("flex justify-center", className)} {...props}>
-      <ul className="flex flex-wrap items-center gap-2">
+      <ul ref={list} className="relative flex flex-wrap items-center gap-2">
         <li>
           {control({
             target: page - 1,
@@ -117,7 +145,7 @@ export function Pagination({
             children: (
               <>
                 <ChevronRightIcon className="rotate-180 rtl:rotate-0" />
-                <span className="hidden sm:inline">Prev</span>
+                <span className="hidden sm:inline">Previous</span>
               </>
             ),
           })}

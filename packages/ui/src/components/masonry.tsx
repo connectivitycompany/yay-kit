@@ -75,7 +75,7 @@ export function MasonryGallery({ images, labels: l, ...props }: MasonryGalleryPr
               className={cn(
                 "group block w-full overflow-hidden rounded-[16px] border-[5px] border-edge bg-sunken shadow-sticker",
                 i % 3 === 0 ? "-rotate-1" : i % 3 === 1 ? "rotate-1" : "",
-                "transition-[rotate,translate,box-shadow] duration-(--yay-duration-base) ease-pop hover:-translate-y-1 hover:rotate-0 hover:shadow-sticker-lift motion-reduce:rotate-0 motion-reduce:hover:translate-y-0",
+                "transition-[box-shadow] duration-(--yay-duration-base) ease-pop hover:shadow-sticker-lift motion-reduce:rotate-0",
                 "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus",
               )}
             >
@@ -147,7 +147,7 @@ function LightboxBtn({ label, onClick, d }: { label: string; onClick: () => void
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid size-11 place-items-center rounded-full border-[3px] border-[#fff] bg-accent text-on-accent shadow-sticker transition-[rotate] duration-(--yay-duration-quick) hover:-rotate-6 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="grid size-11 place-items-center rounded-full border-[3px] border-[#fff] bg-accent text-on-accent shadow-sticker transition-[background-color] duration-(--yay-duration-quick) hover:bg-accent-hover outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <svg viewBox="0 0 24 24" className="size-5 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={d} />

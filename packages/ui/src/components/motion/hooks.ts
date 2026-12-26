@@ -97,3 +97,11 @@ export const jitter = (i: number, seed = 1) => {
   h ^= h >>> 15;
   return (h >>> 0) / 4294967296;
 };
+
+/** The same check as useCalm, for event handlers. */
+export const isCalm = (el: Element | null) =>
+  Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) || Boolean(el?.closest('[data-motion="reduce"]'));
+
+/** Letters as people see them, so 👩‍🚀 and é stay whole. */
+export const graphemes = (word: string) =>
+  typeof Intl.Segmenter === "function" ? [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(word)].map((s) => s.segment) : [...word];
