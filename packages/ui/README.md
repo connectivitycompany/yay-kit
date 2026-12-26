@@ -1,12 +1,12 @@
 # @yaykit/ui
 
-> Primitives that make people say yay.
+[![YaYKit: primitives that make people say yay](https://raw.githubusercontent.com/connectivitycompany/yay-kit/main/.github/assets/banner-light.png)](https://yay-kit.vercel.app)
 
-300+ accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
+**[Live demos](https://yay-kit.vercel.app)** · **[Get started](https://yay-kit.vercel.app/getting-started)** · **[Changelog](https://yay-kit.vercel.app/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
+
+350+ accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
 Works in Next.js, Vite and any other React 19 app. Right-to-left languages, dark mode and
-keyboard use are built in. Pair them with 60+ templates from the docs site.
-
-**Docs and live demos:** https://yay-kit.vercel.app
+keyboard use are built in.
 
 ## Install
 
@@ -36,12 +36,14 @@ imported once in `src/main.tsx`). In a monorepo, point it at wherever `node_modu
 ## Use it
 
 ```tsx
-import { Button, Badge } from "@yaykit/ui";
+import { AnimatedIcon, Badge, Button } from "@yaykit/ui";
 
 export function Hello() {
   return (
     <div className="flex items-center gap-3">
-      <Button>Say yay</Button>
+      <Button>
+        <AnimatedIcon name="heart" filled /> Say yay
+      </Button>
       <Badge>New</Badge>
     </div>
   );
@@ -50,6 +52,23 @@ export function Hello() {
 
 Primitives that need the browser are marked `"use client"`, so you can import them straight
 into Next.js server components.
+
+## What's inside
+
+| Part | What you get |
+| --- | --- |
+| [Primitives](https://yay-kit.vercel.app/primitives) | Buttons, forms, menus, calendars, charts, AI chat and more, each with live demos |
+| [Animated icons](https://yay-kit.vercel.app/icons) | 76 icons that act out what they mean, in any colour, as lines or softly filled |
+| [Shaders](https://yay-kit.vercel.app/shaders) | Live foil, marbling, thread and glitter backgrounds in your theme's colours |
+| [Backgrounds](https://yay-kit.vercel.app/backgrounds) | Moving backdrops for heroes and sections |
+
+The docs site also has [16 page sections](https://yay-kit.vercel.app/sections),
+[12 app screens](https://yay-kit.vercel.app/ui) and [63 templates](https://yay-kit.vercel.app/templates)
+built with this package. Copy them from the site or your terminal:
+
+```bash
+npx -y @yaykit/mcp template dashboard
+```
 
 ## Make it yours
 
@@ -78,7 +97,7 @@ import { cn } from "@yaykit/ui/lib/cn";
 ## AI assistants
 
 [`@yaykit/mcp`](https://www.npmjs.com/package/@yaykit/mcp) lets Claude, Cursor, VS Code, Codex and
-other assistants find, add and check YaYKit primitives and templates for you. Setup for
+other assistants find, add and check YaYKit primitives, sections, screens and templates for you. Setup for
 each app is on the [For AI agents](https://yay-kit.vercel.app/mcp) page.
 
 ## License

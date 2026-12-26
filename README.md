@@ -1,28 +1,71 @@
-# YaYKit
+<p align="center">
+<a href="https://yay-kit.vercel.app">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+<img alt="YaYKit: primitives that make people say yay. A free, accessible React 19 UI kit for Tailwind CSS 4." src=".github/assets/banner-light.png">
+</picture>
+</a>
+</p>
 
-> Primitives that make people say yay.
+<div align="center">
 
-A free, open-source React UI kit for Next.js, Vite and any React 19 app: **300+ accessible
-primitives and 60+ templates** with a playful sticker look. Copy, paste and make
-your users say yay.
+[![npm version](https://img.shields.io/npm/v/%40yaykit%2Fui?label=%40yaykit%2Fui&color=4d6b00)](https://www.npmjs.com/package/@yaykit/ui) [![Tests](https://github.com/connectivitycompany/yay-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/connectivitycompany/yay-kit/actions/workflows/ci.yml) [![React 19](https://img.shields.io/badge/React-19-1f706b)](https://react.dev) [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-1f706b)](https://tailwindcss.com) [![MIT license](https://img.shields.io/badge/license-MIT-7d2b3a)](LICENSE)
 
-**Docs and live demos:** https://yay-kit.vercel.app
+**[Live demos](https://yay-kit.vercel.app)** &nbsp;·&nbsp; **[Get started](https://yay-kit.vercel.app/getting-started)** &nbsp;·&nbsp; **[Primitives](https://yay-kit.vercel.app/primitives)** &nbsp;·&nbsp; **[Templates](https://yay-kit.vercel.app/templates)** &nbsp;·&nbsp; **[Changelog](https://yay-kit.vercel.app/changelog)**
 
-| | |
-| --- | --- |
-| [Primitives](https://yay-kit.vercel.app/primitives) | Every primitive with live demos, props and accessibility notes. |
-| [Sections](https://yay-kit.vercel.app/sections) | Parts of a page in one file each: openings, prices, questions, contact, footers. |
-| [UI screens](https://yay-kit.vercel.app/ui) | Whole app screens in one file each: money, health, home, travel and work. |
-| [Templates](https://yay-kit.vercel.app/templates) | Whole Next.js sites: shops, dashboards, booking, courses, landing pages… |
-| [Themes](https://yay-kit.vercel.app/themes) | 10 palettes, or build your own with contrast and colour-blind checks. |
-| [Colors](https://yay-kit.vercel.app/colors) | 13 extra colour ramps for charts, tags and illustrations. |
-| [For AI agents](https://yay-kit.vercel.app/mcp) | Let Claude, Cursor, VS Code or Codex find and add YaYKit parts. |
+</div>
 
-## Getting started
+YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 app. Install the primitives from npm, or copy whole sections, screens and sites and make them yours.
 
-YaYKit works in any React 19 app that uses Tailwind CSS 4. One install, three lines of CSS, and
-you're importing primitives. The same steps, with Next.js, Vite and other tabs, are on the
-[Getting started](https://yay-kit.vercel.app/getting-started) page.
+## What's inside
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yay-kit.vercel.app/primitives"><img src=".github/assets/primitives.jpg" alt="Buttons, badges, fields, avatars and tabs from the kit"></a>
+      <h3><a href="https://yay-kit.vercel.app/primitives">350+ primitives</a></h3>
+      Buttons to calendars, charts and AI chat, each with live demos, props and accessibility notes.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yay-kit.vercel.app/sections"><img src=".github/assets/sections.jpg" alt="A pricing section that prints a live receipt"></a>
+      <h3><a href="https://yay-kit.vercel.app/sections">16 sections</a></h3>
+      Parts of a page: openings, prices, questions, contact and footers. One file each.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yay-kit.vercel.app/ui"><img src=".github/assets/screens.jpg" alt="A kitchen timer screen with a dial you wind up"></a>
+      <h3><a href="https://yay-kit.vercel.app/ui">12 app screens</a></h3>
+      Working screens for money, health, home, travel and work. One file each.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yay-kit.vercel.app/templates"><img src=".github/assets/templates.jpg" alt="A landing page template for a sticker shop"></a>
+      <h3><a href="https://yay-kit.vercel.app/templates">63 templates</a></h3>
+      Whole Next.js sites: shops, dashboards, booking, courses and landing pages.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yay-kit.vercel.app/shaders"><img src=".github/assets/shaders.jpg" alt="Four live backgrounds: foil, marbling, misprint and satin stitch"></a>
+      <h3><a href="https://yay-kit.vercel.app/shaders">Shaders</a></h3>
+      Foil, marbling, thread and glitter, painted live in your theme's colours.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yay-kit.vercel.app/icons"><img src=".github/assets/icons.jpg" alt="A grid of pink line icons with a soft fill"></a>
+      <h3><a href="https://yay-kit.vercel.app/icons">76 animated icons</a></h3>
+      Icons that act out what they mean, in any colour, as lines or softly filled.
+    </td>
+  </tr>
+</table>
+
+- **Accessible:** built for keyboards and screen readers, and still for people who ask for less motion.
+- **Every language:** right-to-left layouts are built in.
+- **Your look:** light and dark, 10 palettes, two shape styles, or [build your own theme](https://yay-kit.vercel.app/themes).
+- **Ready for AI assistants:** Claude, Cursor, VS Code and Codex can find, add and check YaYKit code.
+
+## Quick start
+
+You need React 19 and Tailwind CSS 4.
 
 **1. Install**
 
@@ -30,8 +73,7 @@ you're importing primitives. The same steps, with Next.js, Vite and other tabs, 
 npm install @yaykit/ui @yaykit/tokens
 ```
 
-**2. Add the styles, then use it.** In your main CSS file (`app/globals.css` in Next.js,
-`src/index.css` in Vite):
+**2. Add the styles** to your main CSS file (`app/globals.css` in Next.js, `src/index.css` in Vite):
 
 ```css
 @import "tailwindcss";
@@ -42,96 +84,151 @@ npm install @yaykit/ui @yaykit/tokens
 @source "../node_modules/@yaykit/ui/dist";
 ```
 
+**3. Say yay**
+
 ```tsx
-import { Button, Badge } from "@yaykit/ui";
+import { AnimatedIcon, Badge, Button } from "@yaykit/ui";
 
 export default function Page() {
   return (
     <main className="flex items-center gap-3 p-10">
-      <Button>Say yay</Button>
+      <Button>
+        <AnimatedIcon name="heart" filled /> Say yay
+      </Button>
       <Badge>New</Badge>
     </main>
   );
 }
 ```
 
-**3. Make it yours.** Dark mode, palettes and extra colour ramps are one line each:
+Steps for pnpm, yarn, bun, Next.js and Vite are on the
+[Get started](https://yay-kit.vercel.app/getting-started) page.
+
+## Make it yours
+
+The default look is **Sticker Pop**: white die-cut edges, soft shadows and a little tilt. The
+pictures above use the **Sage** palette with flat, straight **Calm** shapes. To match them, import
+the palettes and set both on `<html>`:
 
 ```css
-/* dark mode: put data-theme="dark" on <html>,
-   and let Tailwind's dark: prefix follow it */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-/* palettes: then set data-palette="riso" on <html>
-   (or sage, rosewood, spring, vivid, earth, pastel, night-market, mono) */
 @import "@yaykit/tokens/themes.css";
-
-/* 13 extra colour ramps: bg-rosewood-600… */
-@import "@yaykit/tokens/colors.css";
 ```
-
-The default look is **Sticker Pop**: die-cut white edges, soft drops, a little tilt and bounce.
-The docs site uses the **Sage** palette with **Calm** shapes (flat and straight). To match it,
-import `themes.css` and put both on `<html>`:
 
 ```html
 <html data-palette="sage" data-style="calm">
 ```
 
+<details>
+<summary><b>Dark mode, all palettes and extra colours</b></summary>
+
+<br>
+
+**Dark mode:** put `data-theme="dark"` on `<html>`. To make Tailwind's `dark:` prefix follow it, add:
+
+```css
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+```
+
+**Palettes:** set `data-palette` to `sage`, `rosewood`, `spring`, `vivid`, `earth`, `riso`,
+`pastel`, `night-market` or `mono`. Leave it out for the default.
+
+**Extra colours:** 13 more hues for charts, tags and illustrations, such as `bg-rosewood-600`:
+
+```css
+@import "@yaykit/tokens/colors.css";
+```
+
+See them all on the [Themes](https://yay-kit.vercel.app/themes) and
+[Colors](https://yay-kit.vercel.app/colors) pages.
+
+</details>
+
+## Copy from your terminal
+
+Nothing to install. The files land in your project, ready to edit:
+
+```bash
+npx -y @yaykit/mcp search date picker     # find something in plain words
+npx -y @yaykit/mcp section live-receipt   # copy a page section
+npx -y @yaykit/mcp screen fuse-box        # copy an app screen
+npx -y @yaykit/mcp template dashboard     # copy a whole site
+```
+
+Everything it can do is on the [Command line](https://yay-kit.vercel.app/cli) page.
+
+## Use it with your AI assistant
+
+Connect the YaYKit server, then ask for what you want: *"Build a booking page with YaYKit."*
+In Claude Code:
+
+```bash
+claude mcp add --transport http yaykit https://yay-kit.vercel.app/api/mcp
+```
+
+Setup for the Claude app, Cursor, VS Code and Codex is on the
+[For AI agents](https://yay-kit.vercel.app/mcp) page.
+
 ## Packages
 
-| Package | What |
-| --- | --- |
-| [`@yaykit/ui`](packages/ui) | The React primitives. |
-| [`@yaykit/tokens`](packages/tokens) | Design tokens as CSS variables, plus the Tailwind CSS 4 theme. |
-| [`@yaykit/mcp`](packages/mcp) | MCP server so AI assistants can find, add and check YaYKit parts. |
+| Package | Version | What it is |
+| --- | --- | --- |
+| [`@yaykit/ui`](packages/ui) | [![npm](https://img.shields.io/npm/v/%40yaykit%2Fui?label=&color=4d6b00)](https://www.npmjs.com/package/@yaykit/ui) | The React primitives |
+| [`@yaykit/tokens`](packages/tokens) | [![npm](https://img.shields.io/npm/v/%40yaykit%2Ftokens?label=&color=4d6b00)](https://www.npmjs.com/package/@yaykit/tokens) | Colours, type, shape and motion as CSS variables, with a Tailwind theme |
+| [`@yaykit/mcp`](packages/mcp) | [![npm](https://img.shields.io/npm/v/%40yaykit%2Fmcp?label=&color=4d6b00)](https://www.npmjs.com/package/@yaykit/mcp) | The command line and the server for AI assistants |
 
-## Monorepo
+## Work on YaYKit
 
-| Path | What |
-| --- | --- |
-| `apps/docs` | Next.js 16 docs site with live demos and templates (port 3100). |
-| `apps/storybook` | Storybook 10: every primitive state, theme switcher, axe panel (port 6006). |
-| `packages/ui` | React primitives (`@yaykit/ui`). |
-| `packages/tokens` | Design tokens (`@yaykit/tokens`). |
-| `packages/mcp` | MCP server (`@yaykit/mcp`). |
-| `packages/config` | Shared TypeScript config. |
-
-## Develop
+You need Node 20.9 or newer and pnpm.
 
 ```bash
 pnpm install
-pnpm dev        # docs → http://localhost:3100
-pnpm storybook  # → http://localhost:6006
-pnpm test       # Vitest + Testing Library + axe (packages/ui)
-pnpm build
+pnpm dev         # docs site at http://localhost:3100
+pnpm storybook   # every primitive's states at http://localhost:6006
+pnpm test
 pnpm typecheck
+pnpm build
 ```
 
-- **Behaviour tests** (`packages/ui/src/**/*.test.tsx`) use Testing Library with real keyboard and
-  mouse events: focus handling, Escape, arrow keys, ARIA wiring.
-- **Accessibility:** `expectNoA11yViolations()` runs axe on rendered primitives. Colour contrast
-  can't be measured in jsdom, so it's checked in Storybook's Accessibility panel instead.
+<details>
+<summary><b>What's in this repository</b></summary>
 
-## Releasing
+<br>
 
-Releases use [Changesets](https://github.com/changesets/changesets) and npm trusted publishing:
+| Folder | What it is |
+| --- | --- |
+| `apps/docs` | The docs site, with every demo, section, screen and template (Next.js 16) |
+| `apps/storybook` | Storybook 10, with a theme switcher and an accessibility panel |
+| `packages/ui` | The primitives |
+| `packages/tokens` | The design tokens |
+| `packages/mcp` | The command line and MCP server |
+| `packages/config` | Shared TypeScript settings |
+
+</details>
+
+<details>
+<summary><b>How primitives are tested</b></summary>
+
+<br>
+
+- **Behaviour:** Testing Library with real keyboard and mouse events, covering focus, Escape, arrow keys and labels.
+- **Accessibility:** `expectNoA11yViolations()` runs axe on rendered primitives. Colour contrast can't
+  be measured there, so check it in Storybook's Accessibility panel.
+
+</details>
+
+<details>
+<summary><b>How a release goes out</b></summary>
+
+<br>
 
 1. Run `pnpm changeset`, pick the packages and the kind of change, and describe it in one line.
 2. Push. GitHub opens a **Version packages** pull request.
-3. Merge it. GitHub Actions publishes to npm with provenance; no npm token is stored anywhere.
+3. Merge it. GitHub Actions publishes to npm with provenance, and no npm token is stored anywhere.
 
-## Tokens
+</details>
 
-Three layers:
-
-1. **Raw values:** colours and sizes such as `--yay-tomato-600`. Primitives never use them directly.
-2. **Semantic:** roles such as `--yay-color-primary` and `--yay-color-edge`, swapped per theme and palette.
-3. **Details:** fine-tuning such as `--yay-edge-width` and `--yay-shadow-sticker`.
-
-Tailwind utilities (`bg-primary`, `border-edge`, `shadow-sticker`, `rounded-sticker`, `ease-pop`,
-`font-display`) are generated from the semantic layer.
+Found a bug or missing something? [Open an issue](https://github.com/connectivitycompany/yay-kit/issues).
 
 ## License
 
-MIT
+[MIT](LICENSE). Free for personal and commercial work.

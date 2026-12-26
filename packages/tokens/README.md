@@ -1,5 +1,9 @@
 # @yaykit/tokens
 
+[![YaYKit: primitives that make people say yay](https://raw.githubusercontent.com/connectivitycompany/yay-kit/main/.github/assets/banner-light.png)](https://yay-kit.vercel.app)
+
+**[Live demos](https://yay-kit.vercel.app)** · **[Get started](https://yay-kit.vercel.app/getting-started)** · **[Changelog](https://yay-kit.vercel.app/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
+
 The design tokens behind [YaYKit](https://yay-kit.vercel.app): colours, type, radii, shadows and
 motion as CSS variables, plus the Tailwind CSS 4 theme built from them.
 

@@ -1,5 +1,11 @@
 # @yaykit/ui
 
+## 0.2.1
+
+### Patch Changes
+
+- New READMEs with pictures, and everything the kit now includes.
+
 ## 0.2.0
 
 ### Minor Changes

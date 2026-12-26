@@ -1,10 +1,19 @@
 # @yaykit/mcp
 
-An MCP server so AI assistants — Claude, Claude Code, Cursor, VS Code, Codex and others — can find, add and check YaYKit primitives, sections, screens and templates in your project.
+[![YaYKit: primitives that make people say yay](https://raw.githubusercontent.com/connectivitycompany/yay-kit/main/.github/assets/banner-light.png)](https://yay-kit.vercel.app)
+
+**[Live demos](https://yay-kit.vercel.app)** · **[Get started](https://yay-kit.vercel.app/getting-started)** · **[Changelog](https://yay-kit.vercel.app/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
+
+Two ways to bring [YaYKit](https://yay-kit.vercel.app) into a project:
+
+- **[AI assistants](#ai-assistants):** Claude, Cursor, VS Code, Codex and others find, add and check YaYKit code for you.
+- **[Command line](#command-line):** copy primitives, sections, screens and whole sites from your terminal.
+
+## AI assistants
 
 Setup for every app is also on the [For AI agents](https://yay-kit.vercel.app/mcp) page.
 
-## Use the hosted server (nothing to install)
+### Use the hosted server (nothing to install)
 
 The server runs at `https://yay-kit.vercel.app/api/mcp` (Streamable HTTP).
 
@@ -22,7 +31,7 @@ The server runs at `https://yay-kit.vercel.app/api/mcp` (Streamable HTTP).
   { "servers": { "yaykit": { "type": "http", "url": "https://yay-kit.vercel.app/api/mcp" } } }
   ```
 
-## Or run it locally
+### Or run it locally
 
 - **Most apps** (Claude Desktop, Cursor and others):
 
@@ -43,7 +52,7 @@ The server runs at `https://yay-kit.vercel.app/api/mcp` (Streamable HTTP).
 The local server reads https://yay-kit.vercel.app/registry.json. Set `YAYKIT_REGISTRY` to a URL or
 a local file to use your own copy.
 
-## Tools
+### Tools
 
 All tools are read-only.
 
@@ -82,4 +91,8 @@ Add `--dir` to choose the folder and `--dry-run` to only see what would be writt
 
 ## Host it yourself
 
-`@yaykit/mcp/http` exports `handleMcpRequest(request, loadRegistry, siteUrl)`, which answers one MCP request with web-standard `Request`/`Response` — drop it into a Next.js route handler, Cloudflare Worker, Deno or Bun. The YaYKit docs site does exactly this at `app/api/mcp/route.ts`.
+`@yaykit/mcp/http` exports `handleMcpRequest(request, loadRegistry, siteUrl)`, which answers one MCP request with web-standard `Request`/`Response`. Drop it into a Next.js route handler, Cloudflare Worker, Deno or Bun. The YaYKit docs site does exactly this at `app/api/mcp/route.ts`.
+
+## License
+
+MIT

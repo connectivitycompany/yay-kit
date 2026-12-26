@@ -1,5 +1,11 @@
 # @yaykit/mcp
 
+## 0.3.1
+
+### Patch Changes
+
+- New READMEs with pictures, and everything the kit now includes.
+
 ## 0.3.0
 
 ### Minor Changes
