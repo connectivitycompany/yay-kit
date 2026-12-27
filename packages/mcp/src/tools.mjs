@@ -146,7 +146,7 @@ export function registerTools(server, registry, base = "https://yay-kit.vercel.a
     {
       title: "Get YaYKit colours and palettes",
       description: "The design tokens (CSS variables) and the built-in palettes, so you can match or customise the look. Pass a palette name to see just its overrides.",
-      inputSchema: { palette: z.string().optional().describe("e.g. 'riso', 'pastel', 'night-market', 'mono'") },
+      inputSchema: { palette: z.string().optional().describe("e.g. 'riso', 'pastel', 'mono', 'black-white'") },
       annotations: { readOnlyHint: true },
     },
     async ({ palette }) => text(themeText(await registry(), palette)),
@@ -203,9 +203,9 @@ ${code}
   );
   server.registerPrompt(
     "restyle",
-    { title: "Restyle with a YaYKit palette", description: "Switch the project to one of YaYKit's palettes, or tune the colours.", argsSchema: { palette: z.string().describe("riso, pastel, night-market, mono — or describe the colours you want") } },
+    { title: "Restyle with a YaYKit palette", description: "Switch the project to one of YaYKit's palettes, or tune the colours.", argsSchema: { palette: z.string().describe("riso, pastel, mono, black-white — or describe the colours you want") } },
     ({ palette }) =>
-      say(`Restyle this project with YaYKit's theme. Call get_theme${/^(riso|pastel|night-market|mono|sticker)$/.test(palette.trim()) ? ` with palette "${palette.trim()}"` : ""} and apply it with data-palette on <html> or by overriding the --yay-* variables. Wanted: ${palette}. Keep text contrast at 4.5:1 or more in light and dark mode.`),
+      say(`Restyle this project with YaYKit's theme. Call get_theme${/^(riso|pastel|night-market|mono|black-white|sage|rosewood|spring|vivid|earth|sticker)$/.test(palette.trim()) ? ` with palette "${palette.trim()}"` : ""} and apply it with data-palette on <html> or by overriding the --yay-* variables. Wanted: ${palette}. Keep text contrast at 4.5:1 or more in light and dark mode.`),
   );
 }
 

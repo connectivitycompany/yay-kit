@@ -60,7 +60,7 @@ YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 ap
 
 - **Accessible:** built for keyboards and screen readers, and still for people who ask for less motion.
 - **Every language:** right-to-left layouts are built in.
-- **Your look:** light and dark, 10 palettes, five seasons, four shapes, or [build your own theme](https://yay-kit.vercel.app/themes).
+- **Your look:** light and dark, 11 palettes, five seasons, four shapes, or [build your own theme](https://yay-kit.vercel.app/themes).
 - **Emails too:** a [receipt, welcome, password reset and invite](https://yay-kit.vercel.app/emails) in your theme's colours.
 - **Try before you install:** change any demo's code right on its page, or open it in StackBlitz.
 - **Ready for AI assistants:** every primitive, section and screen has a **Copy for AI** button, and Claude, Cursor, VS Code and Codex can find, add and check YaYKit code.
@@ -132,7 +132,7 @@ the palettes and set both on `<html>`:
 ```
 
 **Palettes:** set `data-palette` to `sage`, `rosewood`, `spring`, `vivid`, `earth`, `riso`,
-`pastel`, `night-market` or `mono`. Leave it out for the default.
+`pastel`, `night-market`, `mono` or `black-white`. Leave it out for the default.
 
 **Shapes:** set `data-style` to `calm` (flat and straight), `block` (square corners, an ink outline and
 a hard shadow) or `pebble` (very round and soft). Leave it out for Sticker Pop.

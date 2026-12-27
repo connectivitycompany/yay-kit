@@ -1,5 +1,11 @@
 # @yaykit/ui
 
+## 0.2.3
+
+### Patch Changes
+
+- The README lists the new `black-white` palette.
+
 ## 0.2.2
 
 ### Patch Changes

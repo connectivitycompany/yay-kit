@@ -50,7 +50,7 @@ const capabilities = [
   { label: "Accessible", href: "/primitives/field" },
   { label: "Every language", href: "/primitives/locale-provider" },
   { label: "Dark mode", href: "/themes" },
-  { label: "10 palettes", href: "/colors" },
+  { label: "11 palettes", href: "/colors" },
   { label: "Charts", href: "/primitives/chart" },
   { label: "Forms", href: "/primitives/form-layout" },
   { label: "Motion", href: "/primitives/holo-card" },
@@ -78,7 +78,7 @@ const Count = ({ value, label }: { value: number | string; label: string }) => (
 );
 
 export default function Home() {
-  const palettes = 10;
+  const palettes = 11;
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />

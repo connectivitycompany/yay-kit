@@ -18,8 +18,8 @@ export default function ThemesPage() {
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
       <main className="isolate mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 pb-24 sm:px-8">
-        <PageHero label="10 palettes" title="Themes">
-          Ten palettes, five seasons and four shapes, including Sage and four from the 2026 trend colours — or mix your own. See every shade on <a href="/colors" className="font-semibold text-fg underline underline-offset-4">Colors</a>. Every change is checked for readability and colour-blind safety as you go.
+        <PageHero label="11 palettes" title="Themes">
+          Eleven palettes, five seasons and four shapes, including a strict Black &amp; White and four from the 2026 trend colours — or mix your own. See every shade on <a href="/colors" className="font-semibold text-fg underline underline-offset-4">Colors</a>. Every change is checked for readability and colour-blind safety as you go.
         </PageHero>
         <ThemeBuilder />
       </main>

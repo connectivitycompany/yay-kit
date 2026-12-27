@@ -76,8 +76,8 @@ npx -y @yaykit/mcp template dashboard
   the same switch, add
   `@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));` to your CSS.
 - **Palettes:** add `@import "@yaykit/tokens/themes.css";` and put `data-palette="sage"` (or
-  `rosewood`, `spring`, `vivid`, `earth`, `riso`, `pastel`, `night-market`, `mono`) on `<html>`
-  or any element. Ten palettes in all, counting the default.
+  `rosewood`, `spring`, `vivid`, `earth`, `riso`, `pastel`, `night-market`, `mono`, `black-white`) on `<html>`
+  or any element. Eleven palettes in all, counting the default.
 - **Shapes:** the default look is **Sticker Pop**: die-cut white edges, soft drops, a little tilt.
   Put `data-style="calm"` on `<html>` for flat, straight shapes, `"block"` for square corners with a
   hard shadow, or `"pebble"` for very round, soft ones. All work with any palette.

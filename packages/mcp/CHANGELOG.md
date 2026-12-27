@@ -1,5 +1,11 @@
 # @yaykit/mcp
 
+## 0.3.3
+
+### Patch Changes
+
+- Knows the new `black-white` palette.
+
 ## 0.3.2
 
 ### Patch Changes

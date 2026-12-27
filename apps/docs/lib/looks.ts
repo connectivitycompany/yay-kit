@@ -4,6 +4,7 @@ export type Palette = Record<Role, string>;
 
 export const presets: Record<string, { label: string; light: Palette }> = {
   sage: { label: "Sage", light: { canvas: "#f4f5f2", surface: "#fffffd", fg: "#121412", "fg-muted": "#5e655e", primary: "#4d6b00", "on-primary": "#ffffff", accent: "#7b2d3b", "on-accent": "#ffffff", success: "#1f6f6c", "on-success": "#ffffff" } },
+  "black-white": { label: "Black & White", light: { canvas: "#fafafa", surface: "#ffffff", fg: "#0a0a0a", "fg-muted": "#595959", primary: "#0a0a0a", "on-primary": "#ffffff", accent: "#d4d4d4", "on-accent": "#0a0a0a", success: "#595959", "on-success": "#ffffff" } },
   rosewood: { label: "Rosewood", light: { canvas: "#faf6f6", surface: "#ffffff", fg: "#1f1012", "fg-muted": "#6e4b50", primary: "#935058", "on-primary": "#ffffff", accent: "#e0a41f", "on-accent": "#1f1012", success: "#1f6f6c", "on-success": "#ffffff" } },
   spring: { label: "Spring 26", light: { canvas: "#f0eee9", surface: "#ffffff", fg: "#242b3e", "fg-muted": "#4f5a78", primary: "#423e71", "on-primary": "#ffffff", accent: "#fae48e", "on-accent": "#242b3e", success: "#1f6f6c", "on-success": "#ffffff" } },
   vivid: { label: "Vivid 26", light: { canvas: "#f2efea", surface: "#ffffff", fg: "#062738", "fg-muted": "#3f5866", primary: "#9c4089", "on-primary": "#ffffff", accent: "#e0a41f", "on-accent": "#062738", success: "#516402", "on-success": "#ffffff" } },

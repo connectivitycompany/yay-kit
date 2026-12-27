@@ -1,7 +1,7 @@
 /* ==========================================================================
    YaYKit palettes. Optional — import after tokens.css:
      @import "@yaykit/tokens/themes.css";
-   then put data-palette="riso" (or pastel, night-market, mono, rosewood, spring,
+   then put data-palette="riso" (or pastel, night-market, mono, black-white, rosewood, spring,
    vivid, earth) on <html> or any element. Works with data-theme="dark" too.
    Or data-season="winter" (spring, summer, autumn, launch), further down.
    Only colours change (the 2026 palettes also bring their own chart colours);
@@ -187,6 +187,114 @@
   --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
   --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
   --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+
+/* ---- Black & White — black, white and greys; one deep red, only for errors and deleting ---- */
+[data-palette="black-white"],
+[data-palette="black-white"] [data-theme="light"]:not([data-palette]) {
+  --yay-color-canvas: #fafafa;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #f0f0f0;
+  --yay-color-line: #d9d9d9;
+  --yay-color-fg: #0a0a0a;
+  --yay-color-primary: #0a0a0a;
+  --yay-color-accent: #d4d4d4;
+  --yay-color-success: #595959;
+  --yay-color-danger: #b3261e;
+  --yay-color-focus: #0a0a0a;
+  --yay-color-edge: #ffffff;
+  --yay-color-fg-muted: #595959;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-on-accent: #0a0a0a;
+  --yay-color-on-success: #ffffff;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 80%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-chart-1: #0a0a0a;
+  --yay-chart-2: #6f6f6f;
+  --yay-chart-3: #2a2a2a;
+  --yay-chart-4: #949494;
+  --yay-chart-5: #484848;
+  /* the fixed hues go grey as well: labels, timelines, avatars */
+  --yay-ink-900: #000000;
+  --yay-sky-400: #c2c2c2;
+  --yay-berry-400: #757575;
+  --yay-shadow-ink: 0 0 0;
+  --yay-color-cutline: rgb(0 0 0 / 0.14);
+}
+
+[data-theme="dark"][data-palette="black-white"],
+[data-theme="dark"] [data-palette="black-white"],
+[data-palette="black-white"] [data-theme="dark"]:not([data-palette]) {
+  --yay-color-canvas: #000000;
+  --yay-color-surface: #111111;
+  --yay-color-sunken: #1a1a1a;
+  --yay-color-line: #333333;
+  --yay-color-fg: #fafafa;
+  --yay-color-primary: #ffffff;
+  --yay-color-accent: #bdbdbd;
+  --yay-color-success: #7d7d7d;
+  --yay-color-danger: #ff8a80;
+  --yay-color-focus: #ffffff;
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-color-fg-muted: #a6a6a6;
+  --yay-color-on-primary: #000000;
+  --yay-color-on-accent: #000000;
+  --yay-color-on-success: #000000;
+  --yay-color-on-danger: #000000;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 88%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-chart-1: #f5f5f5;
+  --yay-chart-2: #868686;
+  --yay-chart-3: #cecece;
+  --yay-chart-4: #636363;
+  --yay-chart-5: #a9a9a9;
+}
+
+/* code boxes and players are navy in the other palettes */
+[data-palette="black-white"] [class~="bg-[#1d1a2b]"] {
+  background-color: #0a0a0a;
+}
+[data-palette="black-white"] [class~="text-[#1d1a2b]"] {
+  color: #0a0a0a;
+}
+[data-palette="black-white"] [class~="text-[#fff6e9]"]:not([aria-pressed="true"], [aria-checked="true"], [data-state="on"]) {
+  color: #fafafa;
+}
+
+[data-palette="black-white"] [class*="[&_pre]:bg-[#1d1a2b]"] pre {
+  background-color: #0a0a0a;
+  color: #fafafa;
+}
+[data-palette="black-white"] [class~="bg-[#ffc531]"] {
+  background-color: #dedede;
+}
+[data-palette="black-white"] [class~="bg-[#ffc531]/14"] {
+  background-color: rgb(255 255 255 / 0.14);
+  box-shadow: inset 3px 0 0 #ffffff;
+}
+/* log levels: the word says which one it is, and red stays for errors */
+[data-palette="black-white"] [class~="text-[#7cc4ff]"] {
+  color: #c2c2c2;
+}
+[data-palette="black-white"] [class~="text-[#ebb85a]"] {
+  color: #ffffff;
+}
+[data-palette="black-white"] [class~="bg-[#ebb85a]/5"] {
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+/* pale grey is fine behind words, too faint for stars and rings */
+[data-palette="black-white"] :is(.text-accent, .text-accent-hover) {
+  color: var(--yay-color-fg);
+}
+[data-palette="black-white"] .fill-accent {
+  fill: var(--yay-color-fg);
+}
+[data-palette="black-white"] .stroke-accent {
+  stroke: var(--yay-color-fg);
 }
 
 /* ---- 2026 palettes (generated from the 2026 colour ramps) ---- */

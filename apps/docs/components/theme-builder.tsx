@@ -14,7 +14,6 @@ import {
   LikeButton,
   Progress,
   Switch,
-  toast,
 } from "@yaykit/ui";
 import { CodeView } from "./demo-block";
 import { presets, shapes, type Palette, type Role, type Shape } from "@/lib/looks";
@@ -86,18 +85,28 @@ const ShapeSwitch = () => {
 export const ThemeBuilder = () => {
   const [preset, setPreset] = useState(SITE_DEFAULT);
   const [p, setP] = useState<Palette>(presets[SITE_DEFAULT]!.light);
-  const [site, setSite] = useState<string | null>(null);
 
+  // start on the palette the site is wearing
   useEffect(() => {
-    try {
-      setSite(localStorage.getItem(PALETTE_KEY));
-    } catch {
-    }
+    const worn = document.documentElement.dataset.palette ?? "sticker";
+    if (!(worn in presets)) return;
+    setPreset(worn);
+    setP(presets[worn]!.light);
   }, []);
 
   const pick = (k: string) => {
     setPreset(k);
     setP(presets[k]!.light);
+    try {
+      if (k === SITE_DEFAULT) localStorage.removeItem(PALETTE_KEY);
+      else localStorage.setItem(PALETTE_KEY, k);
+    } catch {
+    }
+    switchLook(() => {
+      setSeason(null);
+      if (k === "sticker") delete document.documentElement.dataset.palette;
+      else document.documentElement.dataset.palette = k;
+    });
   };
   const set = (role: Role, v: string) => {
     setPreset("custom");
@@ -129,22 +138,6 @@ export const ThemeBuilder = () => {
   const style = Object.fromEntries(Object.entries(p).map(([k, v]) => [`--yay-color-${k}`, v])) as React.CSSProperties;
   const css = `:root {\n${Object.entries(p).map(([k, v]) => `  --yay-color-${k}: ${v};`).join("\n")}\n  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);\n  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);\n  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);\n}`;
 
-  const applySite = (k: string | null) => {
-    const pick = k ?? SITE_DEFAULT;
-    try {
-      if (pick === SITE_DEFAULT) localStorage.removeItem(PALETTE_KEY);
-      else localStorage.setItem(PALETTE_KEY, pick);
-    } catch {
-    }
-    switchLook(() => {
-      setSeason(null);
-      if (pick === "sticker") delete document.documentElement.dataset.palette;
-      else document.documentElement.dataset.palette = pick;
-    });
-    setSite(pick === SITE_DEFAULT ? null : pick);
-    toast.success(pick === SITE_DEFAULT ? `Back to ${presets[SITE_DEFAULT]!.label}, the site default` : `${presets[pick]!.label} is now on the whole site`);
-  };
-
   return (
     <div className="flex flex-col gap-10">
       <section aria-labelledby="presets-title" className="flex flex-col gap-4">
@@ -161,14 +154,6 @@ export const ThemeBuilder = () => {
               </label>
             ))}
           </fieldset>
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          {preset in presets ? (
-            <Button size="sm" variant="paper" onClick={() => applySite(preset)} disabled={(site ?? SITE_DEFAULT) === preset}>
-              Use {presets[preset]!.label} on this whole site
-            </Button>
-          ) : null}
-          <span className="text-fg-muted">Site palette: <strong>{presets[site ?? SITE_DEFAULT]?.label}</strong>{site ? <> · <button type="button" className="underline" onClick={() => applySite(null)}>back to {presets[SITE_DEFAULT]!.label}</button></> : " (default)"}</span>
-        </div>
         <ShapeSwitch />
       </section>
 
