@@ -63,7 +63,7 @@ into Next.js server components.
 | [Backgrounds](https://yay-kit.vercel.app/backgrounds) | Moving backdrops for heroes and sections |
 
 The docs site also has [16 page sections](https://yay-kit.vercel.app/sections),
-[12 app screens](https://yay-kit.vercel.app/ui) and [63 templates](https://yay-kit.vercel.app/templates)
+[16 app screens](https://yay-kit.vercel.app/ui) and [63 templates](https://yay-kit.vercel.app/templates)
 built with this package. Copy them from the site or your terminal:
 
 ```bash
@@ -79,7 +79,8 @@ npx -y @yaykit/mcp template dashboard
   `rosewood`, `spring`, `vivid`, `earth`, `riso`, `pastel`, `night-market`, `mono`) on `<html>`
   or any element. Ten palettes in all, counting the default.
 - **Shapes:** the default look is **Sticker Pop**: die-cut white edges, soft drops, a little tilt.
-  Put `data-style="calm"` on `<html>` for flat, straight shapes with any palette.
+  Put `data-style="calm"` on `<html>` for flat, straight shapes, `"block"` for square corners with a
+  hard shadow, or `"pebble"` for very round, soft ones. All work with any palette.
 - **Colour ramps:** add `@import "@yaykit/tokens/colors.css";` for 13 extra hues
   (`bg-rosewood-600`…).
 

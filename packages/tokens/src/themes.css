@@ -3,6 +3,7 @@
      @import "@yaykit/tokens/themes.css";
    then put data-palette="riso" (or pastel, night-market, mono, rosewood, spring,
    vivid, earth) on <html> or any element. Works with data-theme="dark" too.
+   Or data-season="winter" (spring, summer, autumn, launch), further down.
    Only colours change (the 2026 palettes also bring their own chart colours);
    shapes and motion stay the same.
    ========================================================================== */
@@ -476,11 +477,296 @@
 }
 
 /* ==========================================================================
+   Seasons — put data-season="winter" (or spring, summer, autumn, launch) on
+   <html>. It brings its own colours in light and dark, over any palette, and
+   something soft that drifts behind the page. Calm shapes work with it too.
+   --yay-season-opacity: 0 keeps the colours and drops the drifting pieces.
+   They stay still for people who prefer reduced motion.
+   ========================================================================== */
+
+/* Frost blue, berry red and fir, with falling snow */
+[data-season="winter"] {
+  --yay-color-canvas: #f1f5f9;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e2e9f1;
+  --yay-color-line: #cfd9e4;
+  --yay-color-fg: #12202e;
+  --yay-color-fg-muted: #4d6072;
+  --yay-color-primary: #1d4f7c;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #b3202f;
+  --yay-color-on-accent: #ffffff;
+  --yay-color-success: #2f6b3f;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #9a3412;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #1d4f7c;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+[data-theme="dark"][data-season="winter"],
+[data-theme="dark"] [data-season="winter"] {
+  --yay-color-canvas: #0c141c;
+  --yay-color-surface: #14202b;
+  --yay-color-sunken: #080e14;
+  --yay-color-line: #2a3b4b;
+  --yay-color-fg: #eaf1f7;
+  --yay-color-fg-muted: #a3b5c5;
+  --yay-color-primary: #9fd0f5;
+  --yay-color-on-primary: #0c141c;
+  --yay-color-accent: #ff9a9f;
+  --yay-color-on-accent: #0c141c;
+  --yay-color-success: #93d3a2;
+  --yay-color-on-success: #0c141c;
+  --yay-color-danger: #ffa88a;
+  --yay-color-on-danger: #0c141c;
+  --yay-color-focus: #9fd0f5;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+html[data-season="winter"] {
+  --yay-season-pieces: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg transform='translate(189 101) rotate(298) scale(0.6)'%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(226 357) rotate(295) scale(1.25)'%3E%3Ccircle r='3'/%3E%3C/g%3E%3Cg transform='translate(48 61) rotate(25) scale(0.8)'%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3Cg transform='translate(298 72) rotate(23) scale(0.8)'%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(53 283) rotate(148) scale(1.25)'%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3Cg transform='translate(133 43) rotate(73) scale(0.6)'%3E%3Ccircle r='3'/%3E%3C/g%3E%3Cg transform='translate(306 241) rotate(292) scale(1)'%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(87 138) rotate(286) scale(0.8)'%3E%3Ccircle r='3'/%3E%3C/g%3E%3Cg transform='translate(346 345) rotate(52) scale(0.8)'%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Blossom pink, daffodil and new leaves, with drifting petals */
+[data-season="spring"] {
+  --yay-color-canvas: #f6f7ee;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e9edda;
+  --yay-color-line: #d8dec4;
+  --yay-color-fg: #1d2a17;
+  --yay-color-fg-muted: #56634b;
+  --yay-color-primary: #a8325e;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #f5d65b;
+  --yay-color-on-accent: #1d2a17;
+  --yay-color-success: #2f7a3d;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b3261e;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #a8325e;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+[data-theme="dark"][data-season="spring"],
+[data-theme="dark"] [data-season="spring"] {
+  --yay-color-canvas: #12180f;
+  --yay-color-surface: #1b2417;
+  --yay-color-sunken: #0c100a;
+  --yay-color-line: #34422c;
+  --yay-color-fg: #eff4e6;
+  --yay-color-fg-muted: #aebca0;
+  --yay-color-primary: #ffa9c6;
+  --yay-color-on-primary: #12180f;
+  --yay-color-accent: #f7dd70;
+  --yay-color-on-accent: #12180f;
+  --yay-color-success: #a4d98a;
+  --yay-color-on-success: #12180f;
+  --yay-color-danger: #ffa88a;
+  --yay-color-on-danger: #12180f;
+  --yay-color-focus: #ffa9c6;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+html[data-season="spring"] {
+  --yay-season-pieces: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg transform='translate(214 73) rotate(124) scale(0.6)'%3E%3Cpath d='M0-7C5-9 9-3 4 1C2 6-5 7-7 2C-9-3-4-8 0-7Z'/%3E%3C/g%3E%3Cg transform='translate(304 388) rotate(294) scale(1)'%3E%3Cpath d='M0-10C7-6 7 4 0 10C-7 4-7-6 0-10Z'/%3E%3C/g%3E%3Cg transform='translate(56 312) rotate(268) scale(1.25)'%3E%3Cpath d='M0-10C7-6 7 4 0 10C-7 4-7-6 0-10Z'/%3E%3C/g%3E%3Cg transform='translate(129 278) rotate(175) scale(1.25)'%3E%3Cpath d='M0-7C5-9 9-3 4 1C2 6-5 7-7 2C-9-3-4-8 0-7Z'/%3E%3C/g%3E%3Cg transform='translate(372 296) rotate(147) scale(0.6)'%3E%3Cpath d='M0-10C7-6 7 4 0 10C-7 4-7-6 0-10Z'/%3E%3C/g%3E%3Cg transform='translate(242 184) rotate(60) scale(1.25)'%3E%3Cpath d='M0-10C7-6 7 4 0 10C-7 4-7-6 0-10Z'/%3E%3C/g%3E%3Cg transform='translate(262 323) rotate(84) scale(1)'%3E%3Cpath d='M0-7C5-9 9-3 4 1C2 6-5 7-7 2C-9-3-4-8 0-7Z'/%3E%3C/g%3E%3Cg transform='translate(177 151) rotate(77) scale(1.25)'%3E%3Cpath d='M0-10C7-6 7 4 0 10C-7 4-7-6 0-10Z'/%3E%3C/g%3E%3Cg transform='translate(116 381) rotate(215) scale(0.6)'%3E%3Cpath d='M0-10C7-6 7 4 0 10C-7 4-7-6 0-10Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Sea teal, lemon and palm, with sparks of light rising */
+[data-season="summer"] {
+  --yay-color-canvas: #f2fafa;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #dff0f1;
+  --yay-color-line: #c4dfe1;
+  --yay-color-fg: #08292e;
+  --yay-color-fg-muted: #456268;
+  --yay-color-primary: #00707c;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #ffcf33;
+  --yay-color-on-accent: #08292e;
+  --yay-color-success: #3c7a1e;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b3261e;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #00707c;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+[data-theme="dark"][data-season="summer"],
+[data-theme="dark"] [data-season="summer"] {
+  --yay-color-canvas: #07191c;
+  --yay-color-surface: #0e262a;
+  --yay-color-sunken: #041012;
+  --yay-color-line: #234348;
+  --yay-color-fg: #e6f6f6;
+  --yay-color-fg-muted: #9dbcc0;
+  --yay-color-primary: #6fdbe3;
+  --yay-color-on-primary: #07191c;
+  --yay-color-accent: #ffd75a;
+  --yay-color-on-accent: #07191c;
+  --yay-color-success: #b4dc7c;
+  --yay-color-on-success: #07191c;
+  --yay-color-danger: #ffa88a;
+  --yay-color-on-danger: #07191c;
+  --yay-color-focus: #6fdbe3;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+html[data-season="summer"] {
+  --yay-season-pieces: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg transform='translate(366 63) rotate(236) scale(1)'%3E%3Ccircle r='3'/%3E%3C/g%3E%3Cg transform='translate(309 317) rotate(86) scale(0.6)'%3E%3Cpath d='M0-9 1.8-1.8 9 0 1.8 1.8 0 9-1.8 1.8-9 0-1.8-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(184 198) rotate(252) scale(0.6)'%3E%3Ccircle r='3'/%3E%3C/g%3E%3Cg transform='translate(379 203) rotate(111) scale(1)'%3E%3Cpath d='M0-9 1.8-1.8 9 0 1.8 1.8 0 9-1.8 1.8-9 0-1.8-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(59 71) rotate(66) scale(0.8)'%3E%3Ccircle r='3'/%3E%3C/g%3E%3Cg transform='translate(162 266) rotate(203) scale(1.25)'%3E%3Cpath d='M0-9 1.8-1.8 9 0 1.8 1.8 0 9-1.8 1.8-9 0-1.8-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(380 364) rotate(254) scale(0.6)'%3E%3Ccircle r='3'/%3E%3C/g%3E%3Cg transform='translate(169 390) rotate(85) scale(1.25)'%3E%3Cpath d='M0-9 1.8-1.8 9 0 1.8 1.8 0 9-1.8 1.8-9 0-1.8-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(201 35) rotate(205) scale(1)'%3E%3Ccircle r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Burnt orange, amber and moss, with falling leaves */
+[data-season="autumn"] {
+  --yay-color-canvas: #f7f0e6;
+  --yay-color-surface: #fffdf9;
+  --yay-color-sunken: #ecdfcd;
+  --yay-color-line: #dccab2;
+  --yay-color-fg: #2c1a10;
+  --yay-color-fg-muted: #6d5443;
+  --yay-color-primary: #a63f0a;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #e5ab2b;
+  --yay-color-on-accent: #2c1a10;
+  --yay-color-success: #55681a;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #a3201a;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #a63f0a;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+[data-theme="dark"][data-season="autumn"],
+[data-theme="dark"] [data-season="autumn"] {
+  --yay-color-canvas: #1a110b;
+  --yay-color-surface: #261a12;
+  --yay-color-sunken: #120b07;
+  --yay-color-line: #46331f;
+  --yay-color-fg: #f8ecdc;
+  --yay-color-fg-muted: #c8ae94;
+  --yay-color-primary: #ffa061;
+  --yay-color-on-primary: #1a110b;
+  --yay-color-accent: #f0c04f;
+  --yay-color-on-accent: #1a110b;
+  --yay-color-success: #c0cf7d;
+  --yay-color-on-success: #1a110b;
+  --yay-color-danger: #ff9a8a;
+  --yay-color-on-danger: #1a110b;
+  --yay-color-focus: #ffa061;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+html[data-season="autumn"] {
+  --yay-season-pieces: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg transform='translate(94 244) rotate(74) scale(1.25)'%3E%3Cpath d='M0 12V7L-9 8-6 2-12-2-5-4-6-10 0-6 6-10 5-4 12-2 6 2 9 8 0 7'  stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(305 166) rotate(273) scale(1)'%3E%3Cpath d='M0 13V9C-8 8-10-2 0-13C10-2 8 8 0 9' stroke='%23000' stroke-width='1.6'/%3E%3C/g%3E%3Cg transform='translate(385 236) rotate(312) scale(1)'%3E%3Cpath d='M0 12V7L-9 8-6 2-12-2-5-4-6-10 0-6 6-10 5-4 12-2 6 2 9 8 0 7'  stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(207 373) rotate(64) scale(0.6)'%3E%3Cpath d='M0 13V9C-8 8-10-2 0-13C10-2 8 8 0 9' stroke='%23000' stroke-width='1.6'/%3E%3C/g%3E%3Cg transform='translate(218 142) rotate(233) scale(1.25)'%3E%3Cpath d='M0 12V7L-9 8-6 2-12-2-5-4-6-10 0-6 6-10 5-4 12-2 6 2 9 8 0 7'  stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(101 66) rotate(203) scale(1.25)'%3E%3Cpath d='M0 13V9C-8 8-10-2 0-13C10-2 8 8 0 9' stroke='%23000' stroke-width='1.6'/%3E%3C/g%3E%3Cg transform='translate(272 325) rotate(201) scale(0.6)'%3E%3Cpath d='M0 12V7L-9 8-6 2-12-2-5-4-6-10 0-6 6-10 5-4 12-2 6 2 9 8 0 7'  stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(117 158) rotate(246) scale(1.25)'%3E%3Cpath d='M0 13V9C-8 8-10-2 0-13C10-2 8 8 0 9' stroke='%23000' stroke-width='1.6'/%3E%3C/g%3E%3Cg transform='translate(168 26) rotate(31) scale(0.8)'%3E%3Cpath d='M0 12V7L-9 8-6 2-12-2-5-4-6-10 0-6 6-10 5-4 12-2 6 2 9 8 0 7'  stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Electric blue and tangerine, with confetti */
+[data-season="launch"] {
+  --yay-color-canvas: #f3f4fb;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e4e7f7;
+  --yay-color-line: #cfd4ee;
+  --yay-color-fg: #10142e;
+  --yay-color-fg-muted: #525878;
+  --yay-color-primary: #1f35d6;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #ff8a3d;
+  --yay-color-on-accent: #10142e;
+  --yay-color-success: #0e7a5f;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b3261e;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #1f35d6;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-color-edge: #ffffff;
+}
+[data-theme="dark"][data-season="launch"],
+[data-theme="dark"] [data-season="launch"] {
+  --yay-color-canvas: #0b0e20;
+  --yay-color-surface: #151a35;
+  --yay-color-sunken: #070916;
+  --yay-color-line: #2d3560;
+  --yay-color-fg: #eff1ff;
+  --yay-color-fg-muted: #a9b0d6;
+  --yay-color-primary: #9aa8ff;
+  --yay-color-on-primary: #0b0e20;
+  --yay-color-accent: #ffa366;
+  --yay-color-on-accent: #0b0e20;
+  --yay-color-success: #6fdcb9;
+  --yay-color-on-success: #0b0e20;
+  --yay-color-danger: #ff9a8a;
+  --yay-color-on-danger: #0b0e20;
+  --yay-color-focus: #ffa366;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+}
+html[data-season="launch"] {
+  --yay-season-pieces: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg transform='translate(58 130) rotate(62) scale(0.6)'%3E%3Crect x='-3' y='-7' width='6' height='14' rx='1.5'/%3E%3C/g%3E%3Cg transform='translate(249 107) rotate(249) scale(1.25)'%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3Cg transform='translate(80 198) rotate(245) scale(1.25)'%3E%3Cpath d='M-9 0C-6-7-3 7 0 0S6-7 9 0' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(331 50) rotate(159) scale(0.6)'%3E%3Cpath d='M0-7 7 6-7 6Z'/%3E%3C/g%3E%3Cg transform='translate(76 24) rotate(73) scale(0.6)'%3E%3Crect x='-3' y='-7' width='6' height='14' rx='1.5'/%3E%3C/g%3E%3Cg transform='translate(210 338) rotate(175) scale(1)'%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3Cg transform='translate(130 338) rotate(245) scale(0.8)'%3E%3Cpath d='M-9 0C-6-7-3 7 0 0S6-7 9 0' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(348 153) rotate(264) scale(0.6)'%3E%3Cpath d='M0-7 7 6-7 6Z'/%3E%3C/g%3E%3Cg transform='translate(210 266) rotate(105) scale(1)'%3E%3Crect x='-3' y='-7' width='6' height='14' rx='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* the drifting pieces: cut from the theme's own colours, under everything on the page */
+html[data-season] body {
+  isolation: isolate;
+}
+html[data-season] body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -420px 0 0;
+  pointer-events: none;
+  opacity: var(--yay-season-opacity, 0.26);
+  background: repeating-linear-gradient(115deg, var(--yay-color-primary) 0 90px, var(--yay-color-accent) 90px 180px, var(--yay-color-success) 180px 270px);
+  -webkit-mask: var(--yay-season-pieces) 0 0 / 420px;
+  mask: var(--yay-season-pieces) 0 0 / 420px;
+  animation: yay-season-drift 32s linear infinite;
+}
+html[data-season="winter"] body::after {
+  background: var(--yay-color-primary);
+}
+html[data-season="summer"] body::after {
+  background: var(--yay-color-accent);
+  animation-direction: reverse;
+}
+@keyframes yay-season-drift {
+  to { transform: translate3d(0, 420px, 0); }
+}
+html[data-season][data-motion="reduce"] body::after {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-season] body::after { animation: none; }
+}
+@media print {
+  html[data-season] body::after { display: none; }
+}
+
+/* ==========================================================================
    Calm shapes — put data-style="calm" on <html> (works with any palette).
    No tilts or white sticker edges, soft shadows, smaller corners, gentler
    motion. Set --yay-font-calm-display / --yay-font-calm-body to your fonts.
    ========================================================================== */
-[data-style="calm"] {
+[data-style="calm"],
+[data-style="calm"] [data-theme="light"] {
   --yay-radius-sticker: 12px;
   --yay-radius-card: 18px;
   --yay-shadow-sticker: 0 1px 2px rgb(var(--yay-shadow-ink) / 0.06), 0 1px 1px rgb(var(--yay-shadow-ink) / 0.04);
@@ -494,6 +780,7 @@
 /* later in the file than every palette, so these win over their edge colours */
 [data-style="calm"],
 [data-style="calm"][data-palette],
+[data-style="calm"] [data-theme],
 [data-theme="dark"][data-style="calm"],
 [data-theme="dark"][data-style="calm"][data-palette] {
   /* no sticker rims: the rim takes the element's own colour, so pills look clean */
@@ -504,6 +791,143 @@
   font-weight: 600;
 }
 /* straighten the small decorative tilts; quarter and half turns (chevrons, ✕ icons) keep working */
-[data-style="calm"] [class*="rotate-"]:not([class*="rotate-45"]):not([class*="rotate-90"]):not([class*="rotate-180"]):not([class*="rotate-270"]):not([class*="rotate-[135"]) {
+:is([data-style="calm"], [data-style="block"], [data-style="pebble"]) [class*="rotate-"]:not([class*="rotate-45"]):not([class*="rotate-90"]):not([class*="rotate-180"]):not([class*="rotate-270"]):not([class*="rotate-[135"]) {
   rotate: none !important;
+}
+
+/* ==========================================================================
+   Print Block — put data-style="block" on <html> (works with any palette).
+   Square corners, an ink outline and a hard shadow, like a printed poster.
+   Fonts: --yay-font-block-display / --yay-font-block-body.
+   ========================================================================== */
+[data-style="block"],
+[data-style="block"] [data-theme="light"] {
+  --yay-edge-width: 2px;
+  --yay-radius-sticker: 0px;
+  --yay-radius-card: 0px;
+  --yay-radius-pill: 0px;
+  --yay-radius-scale: 0;
+  --yay-shadow-sticker: 3px 3px 0 0 var(--yay-block-shadow);
+  --yay-shadow-sticker-lift: 5px 5px 0 0 var(--yay-block-shadow);
+  --yay-shadow-sticker-press: 1px 1px 0 0 var(--yay-block-shadow);
+  --yay-ease-pop: cubic-bezier(0.2, 0, 0, 1);
+  --yay-font-display-stack: var(--yay-font-block-display, var(--font-bricolage, "Bricolage Grotesque")), ui-sans-serif, system-ui, sans-serif;
+  --yay-font-body-stack: var(--yay-font-block-body, var(--font-plex, "IBM Plex Sans")), ui-sans-serif, system-ui, sans-serif;
+}
+[data-style="block"],
+[data-style="block"][data-palette],
+[data-style="block"] [data-theme],
+[data-theme="dark"][data-style="block"],
+[data-theme="dark"][data-style="block"][data-palette] {
+  --yay-color-cutline: transparent;
+  --yay-color-edge: var(--yay-color-fg);
+  --yay-color-line: color-mix(in oklab, var(--yay-color-fg) 55%, var(--yay-color-surface));
+  --yay-block-shadow: var(--yay-color-fg);
+}
+/* a full-strength light shadow would shout on a dark page */
+[data-theme="dark"][data-style="block"],
+[data-theme="dark"] [data-style="block"],
+[data-theme="dark"][data-style="block"][data-palette] {
+  --yay-block-shadow: color-mix(in oklab, var(--yay-color-fg) 45%, var(--yay-color-canvas));
+}
+/* corners written in pixels; circles, percentages and drawn devices keep theirs */
+[data-style="block"] :is([class*="rounded-["], [class*="rounded-s-["], [class*="rounded-e-["], [class*="rounded-t-["], [class*="rounded-b-["], [class*="rounded-tl-["], [class*="rounded-ee-["], [class*="rounded-es-["]):not(.rounded-full, .border-ink, [class*="rounded-[50%]"], [class*="rounded-[22%]"], [class*="rounded-b-[50%]"], .border-ink > *),
+[data-style="block"] [data-slot="prose"] :is(pre, code, img, blockquote),
+[data-style="block"] :is([data-slot="switch"], [data-slot="switch-thumb"], [data-slot="slider-thumb"]) {
+  border-radius: 0;
+}
+[data-style="block"] :is([class~="border-[3px]"], [class~="border-[4px]"], [class~="border-[5px]"]):is(.border-edge, [class~="border-[#fff]"], [class~="border-[#ffffff]"]):not([class*="border-b-0"], [class*="border-t-0"]) {
+  border-width: 2px;
+}
+/* white sticker rims become ink too, so nothing floats off its shadow */
+[data-style="block"] :is([class~="border-[#fff]"], [class~="border-[#ffffff]"]) {
+  border-color: var(--yay-color-edge);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* the button goes down into its own shadow */
+  [data-style="block"] [data-slot="button"].shadow-sticker:active {
+    translate: 2px 2px;
+    scale: 1;
+  }
+}
+
+/* ==========================================================================
+   Pebble — put data-style="pebble" on <html> (works with any palette).
+   Very round and soft: pill buttons and fields, wide faint shadows, a gentle bounce.
+   Fonts: --yay-font-pebble-display / --yay-font-pebble-body.
+   ========================================================================== */
+[data-style="pebble"],
+[data-style="pebble"] [data-theme="light"] {
+  --yay-radius-sticker: 24px;
+  --yay-radius-card: 34px;
+  --yay-radius-scale: 1.6;
+  --yay-shadow-sticker: 0 1px 2px rgb(var(--yay-shadow-ink) / 0.05), 0 8px 20px -14px rgb(var(--yay-shadow-ink) / 0.28);
+  --yay-shadow-sticker-lift: 0 1px 2px rgb(var(--yay-shadow-ink) / 0.05), 0 20px 40px -18px rgb(var(--yay-shadow-ink) / 0.32);
+  --yay-shadow-sticker-press: 0 1px 1px rgb(var(--yay-shadow-ink) / 0.08);
+  --yay-ease-pop: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --yay-font-display-stack: var(--yay-font-pebble-display, var(--font-outfit, "Outfit")), ui-rounded, system-ui, sans-serif;
+  --yay-font-body-stack: var(--yay-font-pebble-body, var(--font-figtree, "Figtree")), ui-sans-serif, system-ui, sans-serif;
+}
+[data-style="pebble"],
+[data-style="pebble"][data-palette],
+[data-style="pebble"] [data-theme],
+[data-theme="dark"][data-style="pebble"],
+[data-theme="dark"][data-style="pebble"][data-palette] {
+  --yay-color-cutline: transparent;
+  --yay-color-edge: transparent;
+}
+[data-style="pebble"] .font-display.font-extrabold {
+  font-weight: 600;
+}
+/* corners written in pixels, grown so that small controls become pills; joined pieces keep theirs */
+[data-style="pebble"] :is([class~="rounded-[6px]"], [class~="rounded-[7px]"]):not([class*="rounded-s-"], [class*="rounded-e-"], [class*="rounded-t-"], [class*="rounded-b-"], [class*="rounded-none"] > *, [class*="rounded-s-none"] > *, [class*="rounded-t-none"] > *) {
+  border-radius: 10px;
+}
+[data-style="pebble"] :is([class~="rounded-[8px]"], [class~="rounded-[9px]"]):not([class*="rounded-s-"], [class*="rounded-e-"], [class*="rounded-t-"], [class*="rounded-b-"], [class*="rounded-none"] > *, [class*="rounded-s-none"] > *, [class*="rounded-t-none"] > *) {
+  border-radius: 14px;
+}
+[data-style="pebble"] :is([class~="rounded-[10px]"], [class~="rounded-[11px]"], [class~="rounded-[12px]"], [class~="rounded-[13px]"]):not([class*="rounded-s-"], [class*="rounded-e-"], [class*="rounded-t-"], [class*="rounded-b-"], [class*="rounded-none"] > *, [class*="rounded-s-none"] > *, [class*="rounded-t-none"] > *) {
+  border-radius: 18px;
+}
+[data-style="pebble"] :is([class~="rounded-[14px]"]):not([class*="rounded-s-"], [class*="rounded-e-"], [class*="rounded-t-"], [class*="rounded-b-"], [class*="rounded-none"] > *, [class*="rounded-s-none"] > *, [class*="rounded-t-none"] > *) {
+  border-radius: 22px;
+}
+[data-style="pebble"] :is([class~="rounded-[16px]"], [class~="rounded-[18px]"]):not([class*="rounded-s-"], [class*="rounded-e-"], [class*="rounded-t-"], [class*="rounded-b-"], [class*="rounded-none"] > *, [class*="rounded-s-none"] > *, [class*="rounded-t-none"] > *) {
+  border-radius: 28px;
+}
+[data-style="pebble"] :is([class~="rounded-[20px]"], [class~="rounded-[22px]"]):not([class*="rounded-s-"], [class*="rounded-e-"], [class*="rounded-t-"], [class*="rounded-b-"], [class*="rounded-none"] > *, [class*="rounded-s-none"] > *, [class*="rounded-t-none"] > *) {
+  border-radius: 34px;
+}
+/* the outer ends of joined buttons */
+[data-style="pebble"] :is([class*="rounded-s-none"], [class*="rounded-t-none"]) > [class*="rounded-["]:first-child {
+  border-start-start-radius: 18px;
+}
+[data-style="pebble"] :is([class*="rounded-s-none"], [class*="rounded-t-none"]) > [class*="rounded-["]:last-child {
+  border-end-end-radius: 18px;
+}
+[data-style="pebble"] [class*="rounded-s-none"] > [class*="rounded-["]:first-child,
+[data-style="pebble"] [class*="rounded-t-none"] > [class*="rounded-["]:last-child {
+  border-end-start-radius: 18px;
+}
+[data-style="pebble"] [class*="rounded-s-none"] > [class*="rounded-["]:last-child,
+[data-style="pebble"] [class*="rounded-t-none"] > [class*="rounded-["]:first-child {
+  border-start-end-radius: 18px;
+}
+/* a checkbox must not turn into a circle: that would be a radio button */
+[data-style="pebble"] :is([data-slot="checkbox"], [data-slot="checkmark"]):not(.rounded-full) {
+  border-radius: 8px;
+}
+[data-style="pebble"] :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="checkmark"], [data-slot="radiomark"]):not([data-state="checked"], [data-state="indeterminate"], [aria-invalid="true"]) {
+  border-color: color-mix(in oklab, var(--yay-color-fg) 50%, var(--yay-color-surface));
+  box-shadow: none;
+}
+[data-style="pebble"] :is([data-slot="radio-group-item"], [data-slot="radiomark"])[data-state="checked"] {
+  border-color: var(--yay-color-primary);
+}
+/* only a scroll area: round corners would cut into its headings */
+[data-style="pebble"] [data-slot="knockout-bracket"][class] {
+  border-radius: 0;
+}
+[data-style="pebble"] [data-slot="code-block-title"] {
+  inset-inline-start: 2.5rem;
 }

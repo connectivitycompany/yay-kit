@@ -19,7 +19,7 @@ YaYKit is a React 19 + Tailwind CSS 4 kit: primitives from `@yaykit/ui`, colours
 
 - Import from `@yaykit/ui`. Copy source into the project (`npx -y @yaykit/mcp add <slug>`) only when the person wants to own and change the code.
 - Colours come from tokens: `bg-surface`, `bg-canvas`, `text-fg`, `text-fg-muted`, `bg-primary`, `text-on-primary`, `border-edge`, `border-line`. Don't write hex colours into a screen.
-- Change the whole look with `data-palette` on `<html>`, dark mode with `data-theme="dark"`, and the quieter style with `data-style="calm"`.
+- Change the whole look with `data-palette` on `<html>`, dark mode with `data-theme="dark"`, and the shapes with `data-style`: `calm` (flat), `block` (square, hard shadow) or `pebble` (very round).
 - Use logical classes (`ps-4`, `me-2`, `start-0`), so right-to-left languages work.
 
 ## Motion

@@ -3,6 +3,7 @@
 import { switchLook } from "@/lib/switch-look";
 import { useEffect, useState } from "react";
 import { Button, toast } from "@yaykit/ui";
+import { setSeason } from "@/lib/season";
 import { bestText, coloursOfTheYear, palettes2026, ramps, trendGroups, type PaletteRoles } from "@/lib/colors";
 
 const PALETTE_KEY = "yay-palette";
@@ -94,6 +95,7 @@ export const ColorsView = () => {
     } catch {
     }
     switchLook(() => {
+      setSeason(null);
       document.documentElement.dataset.palette = id;
     });
     setSite(id);

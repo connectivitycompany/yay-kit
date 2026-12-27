@@ -87,7 +87,7 @@ export default function McpPage() {
         <section className="flex flex-col gap-3" aria-labelledby="local">
           <h2 id="local" className="m-0 font-display text-2xl font-extrabold">Or run it on your computer</h2>
           <p className="m-0 text-fg-muted">
-            Needs Node.js. Same tools; it reads <a href="/registry.json" className="underline decoration-primary decoration-2 underline-offset-2">/registry.json</a> from this site, or set{" "}
+            Needs Node.js. Same tools; it reads <a href="/registry.json" target="_blank" rel="noreferrer" className="underline decoration-primary decoration-2 underline-offset-2">/registry.json<span className="sr-only"> (opens in a new tab)</span></a> from this site, or set{" "}
             <code className="font-mono">YAYKIT_REGISTRY</code> to your own copy (a URL or a file path).
           </p>
           <Setup items={local} />

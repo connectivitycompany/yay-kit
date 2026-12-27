@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Button } from "@yaykit/ui";
+import { CopyForAI } from "@/components/copy-for-ai";
 import { ComponentDocs } from "@/components/component-docs";
 import { Glyph } from "@/components/glyph";
 import { allEntries, findEntry } from "@/lib/catalog";
@@ -79,6 +80,7 @@ export default async function ComponentPage({ params }: Params) {
             Covered by <code className="font-mono text-fg">{entry.note}</code>
           </p>
         ) : null}
+        {ready ? <CopyForAI name={entry.name} page={`/llms/${slug}.md`} /> : null}
         <p className="text-xs text-fg-muted">
           Also in: {entry.sources.map((s) => sourceLabel[s]).join(" · ")}
         </p>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { guides } from "@/lib/guides";
+import { NPM_URL } from "@/lib/site";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@yaykit/ui";
 import { SiteHeader } from "@/components/site-header";
 import { CodeView } from "@/components/demo-block";
@@ -82,6 +83,9 @@ const extras = `/* dark mode: put data-theme="dark" on <html>,
    (or pastel, night-market, mono, rosewood…) */
 @import "@yaykit/tokens/themes.css";
 
+/* seasons live in the same file: data-season="winter"
+   (or spring, summer, autumn, launch) */
+
 /* 13 extra colour ramps: bg-rosewood-600… */
 @import "@yaykit/tokens/colors.css";`;
 
@@ -116,6 +120,13 @@ export default function GettingStartedPage() {
             The primitives and the design tokens they're built on. You need <code className="font-mono">react</code> 19 and Tailwind CSS 4 already set up.
           </p>
           <InstallCommand pkg="@yaykit/ui @yaykit/tokens" className="w-full max-w-[30rem]" />
+          <p className="m-0 text-sm text-fg-muted">
+            Versions and package details are{" "}
+            <a href={NPM_URL} target="_blank" rel="noreferrer" className="rounded-[4px] font-semibold text-fg underline decoration-primary decoration-2 underline-offset-2">
+              on npm<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
         </Step>
 
         <Step n={2} id="styles" title="Add the styles, then use it">

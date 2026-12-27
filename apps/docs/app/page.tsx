@@ -291,7 +291,7 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col items-center gap-3 lg:items-stretch">
-                <p className="m-0 font-mono text-xs font-bold uppercase tracking-[0.2em] opacity-80">Install</p>
+                <p className="m-0 font-mono text-xs font-bold uppercase tracking-[0.2em] opacity-95">Install</p>
                 <InstallCommand tone="primary" className="w-full max-w-[24rem] lg:max-w-none" />
               </div>
             </div>

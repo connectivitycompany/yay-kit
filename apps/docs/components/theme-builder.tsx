@@ -17,22 +17,9 @@ import {
   toast,
 } from "@yaykit/ui";
 import { CodeView } from "./demo-block";
-
-type Role = "canvas" | "surface" | "fg" | "fg-muted" | "primary" | "on-primary" | "accent" | "on-accent" | "success" | "on-success";
-type Palette = Record<Role, string>;
-
-const presets: Record<string, { label: string; light: Palette }> = {
-  sage: { label: "Sage", light: { canvas: "#f4f5f2", surface: "#fffffd", fg: "#121412", "fg-muted": "#5e655e", primary: "#4d6b00", "on-primary": "#ffffff", accent: "#7b2d3b", "on-accent": "#ffffff", success: "#1f6f6c", "on-success": "#ffffff" } },
-  rosewood: { label: "Rosewood", light: { canvas: "#faf6f6", surface: "#ffffff", fg: "#1f1012", "fg-muted": "#6e4b50", primary: "#935058", "on-primary": "#ffffff", accent: "#e0a41f", "on-accent": "#1f1012", success: "#1f6f6c", "on-success": "#ffffff" } },
-  spring: { label: "Spring 26", light: { canvas: "#f0eee9", surface: "#ffffff", fg: "#242b3e", "fg-muted": "#4f5a78", primary: "#423e71", "on-primary": "#ffffff", accent: "#fae48e", "on-accent": "#242b3e", success: "#1f6f6c", "on-success": "#ffffff" } },
-  vivid: { label: "Vivid 26", light: { canvas: "#f2efea", surface: "#ffffff", fg: "#062738", "fg-muted": "#3f5866", primary: "#9c4089", "on-primary": "#ffffff", accent: "#e0a41f", "on-accent": "#062738", success: "#516402", "on-success": "#ffffff" } },
-  earth: { label: "Earth 26", light: { canvas: "#f3eee8", surface: "#fbfaf9", fg: "#2b211e", "fg-muted": "#6a5f58", primary: "#543b36", "on-primary": "#ffffff", accent: "#e0c37f", "on-accent": "#2b211e", success: "#00627b", "on-success": "#ffffff" } },
-  sticker: { label: "Sticker Pop", light: { canvas: "#fff6e9", surface: "#fffbf4", fg: "#1d1a2b", "fg-muted": "#5e5870", primary: "#d7381b", "on-primary": "#ffffff", accent: "#ffc531", "on-accent": "#1d1a2b", success: "#3fc1a0", "on-success": "#1d1a2b" } },
-  riso: { label: "Riso", light: { canvas: "#f6f1e7", surface: "#fffdf8", fg: "#1b1f3b", "fg-muted": "#5a5f7d", primary: "#c42d63", "on-primary": "#ffffff", accent: "#ffd23f", "on-accent": "#1b1f3b", success: "#2a9d8f", "on-success": "#1b1f3b" } },
-  pastel: { label: "Pastel", light: { canvas: "#fbf7ff", surface: "#ffffff", fg: "#2d2640", "fg-muted": "#6b6280", primary: "#6f43c9", "on-primary": "#ffffff", accent: "#ffc6d9", "on-accent": "#2d2640", success: "#9be3c8", "on-success": "#2d2640" } },
-  "night-market": { label: "Night Market", light: { canvas: "#fff4e6", surface: "#fffaf2", fg: "#24140e", "fg-muted": "#6e5a4e", primary: "#b83d0c", "on-primary": "#ffffff", accent: "#3bc9db", "on-accent": "#24140e", success: "#2f9e44", "on-success": "#24140e" } },
-  mono: { label: "Mono", light: { canvas: "#f4f4f2", surface: "#ffffff", fg: "#111111", "fg-muted": "#5b5b5b", primary: "#111111", "on-primary": "#ffffff", accent: "#ffd84d", "on-accent": "#111111", success: "#16743f", "on-success": "#ffffff" } },
-};
+import { presets, shapes, type Palette, type Role, type Shape } from "@/lib/looks";
+import { setSeason } from "@/lib/season";
+import { SeasonPicker } from "./season-picker";
 
 const toLin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number];
@@ -66,29 +53,30 @@ const PALETTE_KEY = "yay-palette";
 const SITE_DEFAULT = "sage";
 
 const ShapeSwitch = () => {
-  const [style, setStyle] = useState<"calm" | "sticker">("calm");
+  const [style, setStyle] = useState<Shape>("calm");
   useEffect(() => {
-    setStyle(document.documentElement.dataset.style === "calm" ? "calm" : "sticker");
+    setStyle((document.documentElement.dataset.style as Shape | undefined) ?? "sticker");
   }, []);
-  const choose = (v: "calm" | "sticker") => {
+  const choose = (v: Shape) => {
     setStyle(v);
     switchLook(() => {
-      if (v === "calm") document.documentElement.dataset.style = "calm";
-      else delete document.documentElement.dataset.style;
+      if (v === "sticker") delete document.documentElement.dataset.style;
+      else document.documentElement.dataset.style = v;
     });
     try {
       if (v === "calm") localStorage.removeItem("yay-style");
-      else localStorage.setItem("yay-style", "sticker");
+      else localStorage.setItem("yay-style", v);
     } catch {
     }
   };
   return (
     <fieldset className="m-0 flex flex-wrap items-center gap-2 border-0 p-0 text-sm">
       <legend className="float-left me-2 font-semibold">Shapes</legend>
-      {([["calm", "Calm — flat and straight"], ["sticker", "Sticker Pop — tilted stickers"]] as const).map(([v, label]) => (
-        <label key={v} className="cursor-pointer rounded-pill border-2 border-line bg-surface px-3.5 py-1.5 font-semibold text-fg-muted hover:border-fg has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-surface has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-dashed has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus">
-          <input type="radio" name="shape" value={v} checked={style === v} onChange={() => choose(v)} className="sr-only" />
-          {label}
+      {shapes.map(({ id, label, about, radius }) => (
+        // each choice wears its own corners, whichever shape is on
+        <label key={id} style={{ borderRadius: radius }} className="cursor-pointer border-2 border-line bg-surface px-3.5 py-1.5 font-semibold text-fg-muted hover:border-fg has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-surface has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-dashed has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus">
+          <input type="radio" name="shape" value={id} checked={style === id} onChange={() => choose(id)} className="sr-only" />
+          {label}, {about}
         </label>
       ))}
     </fieldset>
@@ -149,6 +137,7 @@ export const ThemeBuilder = () => {
     } catch {
     }
     switchLook(() => {
+      setSeason(null);
       if (pick === "sticker") delete document.documentElement.dataset.palette;
       else document.documentElement.dataset.palette = pick;
     });
@@ -182,6 +171,8 @@ export const ThemeBuilder = () => {
         </div>
         <ShapeSwitch />
       </section>
+
+      <SeasonPicker />
 
       <div className="grid gap-8 lg:grid-cols-[18rem_1fr]">
         <section aria-labelledby="colours-title" className="flex flex-col gap-3">

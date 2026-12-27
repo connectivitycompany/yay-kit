@@ -5,11 +5,12 @@
  */
 import { guides } from "./guides";
 import { catalog } from "./catalog";
+import { emailCatalog } from "./email-catalog";
 import { screenAliases, screenCatalog } from "./screens";
 import { sectionAliases, sectionCatalog } from "./sections";
 import { templateCatalog } from "./templates";
 
-export type SearchKind = "Primitive" | "Section" | "Screen" | "Template" | "Page";
+export type SearchKind = "Primitive" | "Section" | "Screen" | "Email" | "Template" | "Page";
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -261,6 +262,8 @@ const buildIndex = (): SearchEntry[] => {
     { kind: "Page", title: "Primitives", href: "/primitives", description: "The sticker album: every primitive.", group: "Site", aliases: ["components", "all components", "all primitives", "album", "library"] },
     { kind: "Page", title: "Sections", href: "/sections", description: "Page parts to copy: openings, prices, contact, footers.", group: "Site", aliases: ["hero", "footer", "blocks", "landing page parts"] },
     { kind: "Page", title: "UI screens", href: "/ui", description: "App screens to copy: money, health, home, travel, work.", group: "Site", aliases: ["ui", "app screens", "mobile app"] },
+    { kind: "Page", title: "Emails", href: "/emails", description: "Receipt, welcome, password reset and invite, in your colours.", group: "Site", aliases: ["email templates", "newsletter", "html email"] },
+    { kind: "Page", title: "Seasons", href: "/themes#seasons-title", description: "Winter, spring, summer, autumn and launch day themes.", group: "Site", aliases: ["seasonal theme", "christmas", "holiday", "snow", "winter", "confetti"] },
     { kind: "Page", title: "Templates", href: "/templates", description: "Whole sites to start a project from.", group: "Site", aliases: ["starter", "starter kit", "themes"] },
     { kind: "Page", title: "Themes", href: "/themes", description: "Pick a palette or build your own, with contrast checks.", group: "Site", aliases: ["palette", "colors", "colours", "theme builder", "dark mode"] },
     { kind: "Page", title: "Home", href: "/", description: "YaYKit — primitives that make you say yay.", group: "Site", aliases: ["start", "intro"] },
@@ -282,6 +285,7 @@ const buildIndex = (): SearchEntry[] => {
   for (const cat of screenCatalog)
     for (const e of cat.items)
       entries.push({ kind: "Screen", title: e.name, href: `/ui/${e.slug}`, description: e.description, group: cat.title, aliases: ["screen", "app screen", ...(screenAliases[e.slug] ?? [])] });
+  for (const e of emailCatalog) entries.push({ kind: "Email", title: `${e.name} email`, href: `/emails/${e.slug}`, description: e.description, group: "Emails", aliases: ["email", ...e.aliases] });
   for (const cat of templateCatalog)
     for (const e of cat.items)
       entries.push({ kind: "Template", title: e.name, href: `/templates/${e.slug}`, description: e.description, group: cat.title, aliases: [e.slug, "template", "starter"] });

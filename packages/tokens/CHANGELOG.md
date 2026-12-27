@@ -1,5 +1,12 @@
 # @yaykit/tokens
 
+## 0.2.0
+
+### Minor Changes
+
+- Seasons: put `data-season="winter"` (or `spring`, `summer`, `autumn`, `launch`) on `<html>` for its own light and dark colours, with something soft drifting behind the page.
+- Two more shapes: `data-style="block"` for square corners, an ink outline and a hard shadow, and `data-style="pebble"` for very round, soft pieces. Both work with every palette and season.
+
 ## 0.1.3
 
 ### Patch Changes

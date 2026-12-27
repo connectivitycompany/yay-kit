@@ -70,20 +70,19 @@ type ManagerTabsProps = {
   className?: string;
 };
 
-/** The names are monospaced, so the pill's place and width can be counted in `ch` instead of measured. */
+/** Four equal columns, so the pill's place follows from its number and nothing has to be measured. */
 const ManagerTabs = ({ current, animate, pillClassName, activeClassName, idleClassName, className }: ManagerTabsProps) => {
   const index = managers.findIndex(({ id }) => id === current);
-  const before = managers.slice(0, index).reduce((sum, { id }) => sum + id.length, 0);
   const pill: CSSProperties = {
-    insetInlineStart: `calc(${before}ch + ${index} * (2 * var(--tab-pad) + var(--tab-gap)))`,
-    width: `calc(${current.length}ch + 2 * var(--tab-pad))`,
+    insetInlineStart: `calc(${index} * (100% + var(--tab-gap)) / 4)`,
+    width: "calc((100% - 3 * var(--tab-gap)) / 4)",
   };
   return (
     <div
       role="group"
       aria-label="Package manager"
       className={cn(
-        "relative isolate flex gap-(--tab-gap) font-mono text-xs font-semibold [--tab-gap:2px] [--tab-pad:6px] sm:[--tab-pad:10px]",
+        "relative isolate grid grid-cols-4 gap-(--tab-gap) font-display text-xs font-semibold min-[380px]:text-sm [--tab-gap:2px] [--tab-pad:5px] min-[380px]:[--tab-pad:6px] sm:[--tab-pad:10px]",
         className,
       )}
     >
@@ -135,7 +134,7 @@ const CommandTrack = ({ current, pkg, animate, promptClassName, className }: Com
               key={id}
               aria-hidden={!active}
               className={cn(
-                "m-0 flex w-full shrink-0 items-baseline gap-2 font-mono",
+                "m-0 flex w-full shrink-0 items-baseline gap-2 font-display font-medium",
                 animate && `transition-[filter,opacity] ${glide}`,
                 !active && "select-none opacity-40 blur-[5px]",
                 className,
@@ -144,7 +143,7 @@ const CommandTrack = ({ current, pkg, animate, promptClassName, className }: Com
               <span aria-hidden="true" className={cn("select-none", promptClassName)}>
                 $
               </span>
-              <code>
+              <code className="font-display">
                 {[`${id} ${verb}`, ...pkg.split(" ")].map((part, i) => (
                   <span key={part}>
                     {i > 0 && " "}
@@ -175,7 +174,7 @@ export const InstallCommand = ({ pkg = "@yaykit/ui", tone = "surface", variant =
         <ManagerTabs
           current={current}
           animate={animate}
-          className="text-sm [--tab-gap:4px] [--tab-pad:12px] sm:[--tab-pad:14px] [&>button]:py-1.5"
+          className="text-base min-[380px]:text-base [--tab-gap:4px] [--tab-pad:12px] min-[380px]:[--tab-pad:12px] sm:[--tab-pad:14px] [&>button]:py-1.5"
           pillClassName="bg-fg/10"
           activeClassName="text-fg"
           idleClassName="text-fg-muted hover:text-fg"
@@ -186,7 +185,7 @@ export const InstallCommand = ({ pkg = "@yaykit/ui", tone = "surface", variant =
             pkg={pkg}
             animate={animate}
             promptClassName="text-fg-muted"
-            className="py-3 ps-4 pe-3 text-[12px] sm:ps-5 sm:pe-4 sm:text-base"
+            className="py-3 ps-4 pe-3 text-[13px] sm:ps-5 sm:pe-4 sm:text-lg"
           />
           <ClipboardButton value={command} size="sm" aria-label={`Copy the install command: ${command}`} className="shrink-0">
             <span className="max-sm:sr-only">Copy</span>
@@ -230,7 +229,7 @@ export const InstallCommand = ({ pkg = "@yaykit/ui", tone = "surface", variant =
         pkg={pkg}
         animate={animate}
         promptClassName={onPrimary ? "text-canvas/45" : "text-fg-muted"}
-        className="px-4 py-3.5 text-[13px] sm:text-sm"
+        className="px-4 py-3.5 text-sm sm:text-base"
       />
     </div>
   );

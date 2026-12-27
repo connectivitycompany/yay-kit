@@ -1,5 +1,11 @@
 # @yaykit/mcp
 
+## 0.3.2
+
+### Patch Changes
+
+- The skill knows the new `block` and `pebble` shapes.
+
 ## 0.3.1
 
 ### Patch Changes

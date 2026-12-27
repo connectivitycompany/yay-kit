@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     { source: "/demo/links", destination: "/templates", permanent: true },
     { source: "/components/:path*", destination: "/primitives/:path*", permanent: true },
   ],
+  // the live editor's frame is sealed off from the site, so its fonts count as another site's
+  headers: async () => [{ source: "/_next/static/media/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] }],
   experimental: {
     inlineCss: true,
   },

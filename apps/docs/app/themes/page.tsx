@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { ThemeBuilder } from "@/components/theme-builder";
 import { PageHero } from "@/components/page-hero";
 
-const description = "Pick a YaYKit palette or build your own: live preview, contrast and colour-blind checks, and CSS to copy.";
+const description = "Pick a YaYKit palette or season, or build your own: live preview, contrast and colour-blind checks, CSS to copy.";
 
 export const metadata: Metadata = {
   title: "Themes",
@@ -19,7 +19,7 @@ export default function ThemesPage() {
       <SiteHeader />
       <main className="isolate mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 pb-24 sm:px-8">
         <PageHero label="10 palettes" title="Themes">
-          Ten palettes, calm or sticker-shaped, including Sage and four from the 2026 trend colours — or mix your own. See every shade on <a href="/colors" className="font-semibold text-fg underline underline-offset-4">Colors</a>. Every change is checked for readability and colour-blind safety as you go.
+          Ten palettes, five seasons and four shapes, including Sage and four from the 2026 trend colours — or mix your own. See every shade on <a href="/colors" className="font-semibold text-fg underline underline-offset-4">Colors</a>. Every change is checked for readability and colour-blind safety as you go.
         </PageHero>
         <ThemeBuilder />
       </main>

@@ -65,7 +65,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("yay-theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;if(localStorage.getItem("yay-style")==="sticker")delete document.documentElement.dataset.style;var p=localStorage.getItem("yay-palette");if(p==="sticker")delete document.documentElement.dataset.palette;else if(p==="custom"){var c=localStorage.getItem("yay-custom-css");if(c){var st=document.createElement("style");st.id="yay-custom-palette";st.textContent=c;document.head.appendChild(st);document.documentElement.dataset.palette="custom"}}else if(p)document.documentElement.dataset.palette=p}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem("yay-theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;var s=localStorage.getItem("yay-style");if(s==="sticker")delete document.documentElement.dataset.style;else if(s==="block"||s==="pebble")document.documentElement.dataset.style=s;var n=localStorage.getItem("yay-season");if(n)document.documentElement.dataset.season=n;var p=localStorage.getItem("yay-palette");if(p==="sticker")delete document.documentElement.dataset.palette;else if(p==="custom"){var c=localStorage.getItem("yay-custom-css");if(c){var st=document.createElement("style");st.id="yay-custom-palette";st.textContent=c;document.head.appendChild(st);document.documentElement.dataset.palette="custom"}}else if(p)document.documentElement.dataset.palette=p}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

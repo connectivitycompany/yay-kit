@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { MAIN, loadSandbox, type Files } from "@/lib/sandbox";
+import { LiveEditor } from "./live-editor";
+import { FrameLoader } from "./live-frame";
+import { OpenInStackBlitz } from "./open-in-stackblitz";
 import { CodeBlock, Tabs, TabsContent, TabsList, TabsTrigger, toast } from "@yaykit/ui";
 
 export const DemoBlock = ({
@@ -11,6 +15,7 @@ export const DemoBlock = ({
   children,
   align = "center",
   motion = false,
+  slug,
 }: {
   id: string;
   title: string;
@@ -19,36 +24,58 @@ export const DemoBlock = ({
   children: React.ReactNode;
   align?: "center" | "start";
   motion?: boolean;
-}) => (
-  <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6">
-    <h2 id={`${id}-title`} className="font-display text-2xl font-extrabold tracking-[-0.03em]">
-      <a href={`#${id}`} className="group inline-flex items-center gap-2 rounded-[8px] outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
-        {title}
-        <span aria-hidden="true" className="text-fg-muted opacity-0 transition-opacity group-hover:opacity-100">#</span>
-      </a>
-    </h2>
-    {description ? <p className="mt-1.5 max-w-[65ch] leading-relaxed text-fg-muted">{description}</p> : null}
+  slug: string;
+}) => {
+  const [files, setFiles] = useState<Files>();
+  const [mine, setMine] = useState("");
+  const prepare = async () => {
+    if (files) return;
+    try {
+      const found = (await loadSandbox(slug))[id]!;
+      setMine(found[MAIN]!);
+      setFiles(found);
+    } catch {
+      toast.danger("Couldn't open the editor. Please try again.");
+    }
+  };
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6">
+      <h2 id={`${id}-title`} className="font-display text-2xl font-extrabold tracking-[-0.03em]">
+        <a href={`#${id}`} className="group inline-flex items-center gap-2 rounded-[8px] outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+          {title}
+          <span aria-hidden="true" className="text-fg-muted opacity-0 transition-opacity group-hover:opacity-100">#</span>
+        </a>
+      </h2>
+      {description ? <p className="mt-1.5 max-w-[65ch] leading-relaxed text-fg-muted">{description}</p> : null}
 
-    <Tabs defaultValue="preview" className="mt-5 gap-3">
-      <TabsList aria-label={`${title} example`}>
-        <TabsTrigger value="preview">Preview</TabsTrigger>
-        <TabsTrigger value="code">Code</TabsTrigger>
-      </TabsList>
-      <TabsContent value="preview">
-        {motion ? <MotionStage align={align}>{children}</MotionStage> : (
-        <div
-          className={`flex min-h-48 flex-wrap items-center gap-5 *:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10 ${align === "center" ? "justify-center" : "justify-start"}`}
-        >
-          {children}
+      <Tabs defaultValue="preview" className="mt-5 gap-3" onValueChange={(v) => v === "edit" && prepare()}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <TabsList aria-label={`${title} example`}>
+            <TabsTrigger value="preview">Preview</TabsTrigger>
+            <TabsTrigger value="code">Code</TabsTrigger>
+            <TabsTrigger value="edit" onPointerEnter={() => void loadSandbox(slug).catch(() => {})}>Edit</TabsTrigger>
+          </TabsList>
+          <OpenInStackBlitz title={title} slug={slug} demo={id} files={files && { ...files, [MAIN]: mine }} />
         </div>
-        )}
-      </TabsContent>
-      <TabsContent value="code">
-        <CodeView code={code} />
-      </TabsContent>
-    </Tabs>
-  </section>
-);
+        <TabsContent value="preview">
+          {motion ? <MotionStage align={align}>{children}</MotionStage> : (
+          <div
+            className={`flex min-h-48 flex-wrap items-center gap-5 *:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10 ${align === "center" ? "justify-center" : "justify-start"}`}
+          >
+            {children}
+          </div>
+          )}
+        </TabsContent>
+        <TabsContent value="code">
+          <CodeView code={code} />
+        </TabsContent>
+        <TabsContent value="edit">
+          {files ? <LiveEditor title={title} files={files} code={mine} onCode={setMine} /> : <div className="relative h-80 overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-canvas shadow-sticker"><FrameLoader /></div>}
+        </TabsContent>
+      </Tabs>
+    </section>
+  );
+};
 
 export const CodeView = ({ code }: { code: string }) => {
   return <CodeBlock code={code.trim()} onCopied={() => toast.success("Copied! Yay.")} />;

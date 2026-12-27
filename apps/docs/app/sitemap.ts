@@ -3,6 +3,7 @@ import { allEntries } from "@/lib/catalog";
 import { allTemplates } from "@/lib/templates";
 import { allScreens } from "@/lib/screens";
 import { allSections } from "@/lib/sections";
+import { emailCatalog } from "@/lib/email-catalog";
 import { guides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 
@@ -19,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allSections.map((s) => ({ url: `${SITE_URL}/sections/${s.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE_URL}/ui`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...allScreens.map((s) => ({ url: `${SITE_URL}/ui/${s.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${SITE_URL}/emails`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    ...emailCatalog.map((e) => ({ url: `${SITE_URL}/emails/${e.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...allTemplates.map((t) => ({
       url: `${SITE_URL}/templates/${t.slug}`,
       lastModified: now,

@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import Link from "next/link";
-import { CodeView } from "@/components/demo-block";
 import { JsonLd, breadcrumbList } from "@/components/json-ld";
+import { CopyForAI } from "@/components/copy-for-ai";
+import { PieceCode } from "@/components/piece-code";
 import { SectionPreview } from "@/components/section-preview";
 import type { CatalogCategory, CatalogEntry } from "@/lib/catalog";
 import { componentsUsed } from "@/lib/components-used";
@@ -38,11 +39,14 @@ export async function PiecePage({ entry, category, folder, base, label, demo, st
       <SectionPreview src={demo} name={entry.name} start={start} />
 
       <section aria-labelledby="code-title" className="flex flex-col gap-4">
-        <h2 id="code-title" className="m-0 font-display text-2xl font-extrabold tracking-[-0.03em]">Code</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="code-title" className="m-0 font-display text-2xl font-extrabold tracking-[-0.03em]">Code</h2>
+          <CopyForAI name={entry.name} page={`/llms${base}/${entry.slug}.md`} />
+        </div>
         <p className="m-0 max-w-[65ch] text-fg-muted">
           Save it as <code className="font-mono text-sm">components/{folder}/{entry.slug}.tsx</code>. The words are at the top of the file. It needs <Link href="/getting-started" className="rounded-[4px] underline decoration-primary decoration-2 underline-offset-2">YaYKit set up</Link> in your project.
         </p>
-        <CodeView code={code} />
+        <PieceCode name={entry.name} code={code} />
       </section>
 
       {uses.length ? (

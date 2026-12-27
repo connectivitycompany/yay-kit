@@ -1,5 +1,11 @@
 # @yaykit/ui
 
+## 0.2.2
+
+### Patch Changes
+
+- The README covers the two new shapes and the current number of app screens.
+
 ## 0.2.1
 
 ### Patch Changes

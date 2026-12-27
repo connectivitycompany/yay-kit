@@ -30,12 +30,12 @@
     background-size: 32px 32px;
   }
 
-  /* calm style: plain page */
-  [data-style="calm"] body,
-  [data-style="calm"][data-theme="dark"] body {
+  /* every shape but Sticker Pop: plain page */
+  [data-style] body,
+  [data-style][data-theme="dark"] body {
     background-image: none;
   }
-  [data-style="calm"] body::before {
+  [data-style] body::before {
     display: none;
   }
 

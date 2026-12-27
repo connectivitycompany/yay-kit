@@ -3,6 +3,7 @@ export const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
 
 export const SITE_NAME = "YaYKit";
 export const REPO_URL = "https://github.com/connectivitycompany/yay-kit";
+export const NPM_URL = "https://www.npmjs.com/package/@yaykit/ui";
 export const SITE_TAGLINE = "Primitives that make you say yay";
 
 export const SITE_DESCRIPTION =

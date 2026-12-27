@@ -27,7 +27,7 @@ utilities made from them (`bg-primary`, `border-edge`, `shadow-sticker`, `rounde
 | File | What it adds |
 | --- | --- |
 | `tokens.css` | Everything you need: light and dark colours, type, shape, motion. |
-| `themes.css` | Optional palettes and shapes: set `data-palette="sage"` (or `rosewood`, `spring`, `vivid`, `earth`, `riso`, `pastel`, `night-market`, `mono`), and `data-style="calm"` for flat, straight shapes. |
+| `themes.css` | Optional palettes and shapes: set `data-palette="sage"` (or `rosewood`, `spring`, `vivid`, `earth`, `riso`, `pastel`, `night-market`, `mono`), and `data-style="calm"` for flat, straight shapes (or `block` for square corners with a hard shadow, `pebble` for very round, soft ones). Also seasons: `data-season="winter"` (or `spring`, `summer`, `autumn`, `launch`) brings its own colours and something that drifts behind the page. |
 | `colors.css` | Optional colour ramps: 13 hues × 12 steps, as Tailwind classes (`bg-rosewood-600`) and variables (`--yay-rosewood-600`). |
 
 Dark mode switches on with `data-theme="dark"` on `<html>` or any element. The docs site uses

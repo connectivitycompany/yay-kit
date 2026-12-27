@@ -106,7 +106,7 @@ export const ComponentDocs = ({ slug }: { slug: string }) => {
       </section>
 
       {doc.sections.map((s) => (
-        <DemoBlock key={s.id} id={s.id} title={s.title} description={s.description} code={s.code} align={s.align} motion={s.motion}>
+        <DemoBlock key={s.id} slug={slug} id={s.id} title={s.title} description={s.description} code={s.code} align={s.align} motion={s.motion}>
           {s.render()}
         </DemoBlock>
       ))}

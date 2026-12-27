@@ -9,6 +9,7 @@ const kindTone: Record<SearchEntry["kind"], string> = {
   Primitive: "bg-accent text-on-accent",
   Section: "bg-success text-on-success",
   Screen: "bg-fg text-canvas",
+  Email: "bg-sunken text-fg border-2 border-line",
   Template: "bg-primary text-on-primary",
   Page: "bg-surface text-fg border-2 border-line",
 };
