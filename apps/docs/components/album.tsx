@@ -1,5 +1,6 @@
 "use client";
 
+import { NewLabel } from "@/components/new-label";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge, Input, cn } from "@yaykit/ui";
@@ -191,6 +192,7 @@ const Slot = ({ entry, index }: { entry: CatalogEntry; index: number }) => {
       <div className="flex flex-1 flex-col gap-1 px-4 pb-4 pt-3">
         <span className="flex items-center gap-2 font-display text-lg font-extrabold leading-tight tracking-[-0.02em]">
           {entry.name}
+          <NewLabel href={`/primitives/${entry.slug}`} />
         </span>
         <span className={cn("text-sm leading-snug", ready ? "text-fg-muted" : "text-fg-muted/90")}>
           {entry.description}

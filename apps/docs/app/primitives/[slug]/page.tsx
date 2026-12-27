@@ -1,3 +1,4 @@
+import { NewLabel } from "@/components/new-label";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -66,6 +67,7 @@ export default async function ComponentPage({ params }: Params) {
           <h1 className="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
             {entry.name}
           </h1>
+          <NewLabel href={`/primitives/${slug}`} large />
           {ready ? (
             <Badge variant="mint" tilt="right">Ready</Badge>
           ) : (

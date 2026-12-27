@@ -1,5 +1,6 @@
 "use client";
 
+import { NewLabel } from "@/components/new-label";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -159,7 +160,7 @@ export const DocsSidebar = ({
                 return (
                   <li key={item.slug}>
                     <SideLink href={href} active={pathname === href} planned={item.status === "planned"} onNavigate={onNavigate}>
-                      <Highlight text={item.name} query={query} />
+                      <span className="flex items-center justify-between gap-2"><span className="min-w-0"><Highlight text={item.name} query={query} /></span><NewLabel href={href} /></span>
                     </SideLink>
                   </li>
                 );

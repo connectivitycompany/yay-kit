@@ -1,5 +1,6 @@
 "use client";
 
+import { NewLabel } from "@/components/new-label";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, Kbd, cn } from "@yaykit/ui";
@@ -52,7 +53,7 @@ export const SiteSearch = ({ compact = false }: { compact?: boolean }) => {
   const row = (e: SearchEntry) => (
     <CommandItem key={e.href} value={e.href} forceMount onSelect={() => go(e.href)} className="items-start gap-3 py-2.5">
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate font-semibold">{e.title}</span>
+        <span className="flex items-center gap-2"><span className="truncate font-semibold">{e.title}</span><NewLabel href={e.href} /></span>
         <span className="truncate text-xs opacity-75">{e.description}</span>
       </span>
       <span className={cn("mt-0.5 shrink-0 rounded-pill px-2 py-0.5 font-display text-[0.65rem] font-bold uppercase tracking-[0.08em]", kindTone[e.kind])}>

@@ -659,5 +659,11 @@ export { MultiSelect, FilterBar, JsonViewer, EmojiPicker, EMOJI_CATEGORIES, Mode
 export type { MultiSelectOption, MultiSelectProps, Facet, FacetOption, FilterValue, FilterBarProps, JsonViewerProps, Emoji, EmojiCategory, EmojiPickerProps, ModelOption, ModelPickerProps, Workspace, MenuAction, WorkspaceSwitcherProps } from "./components/pickers";
 export { PricingTable, QuantityStepper, ProductCard, CartSummary, cartTotals } from "./components/storefront";
 export type { Billing, PricingPlan, PricingFeature, PricingTableProps, QuantityStepperProps, Swatch, ProductCardProps, CartLine, CartTotals, CartSummaryProps } from "./components/storefront";
+export {
+  UpgradePrompt, TrialBanner, ReferralCard, CancelFlow, SavingsCalculator,
+  type UpgradePromptProps, type TrialBannerProps, type TrialBannerLabels, type ReferralCardProps, type ReferralCardLabels, type ReferralFriend, type ReferralStatus,
+  type CancelFlowProps, type CancelFlowLabels, type CancelReason, type CancelOffer, type SavingsCalculatorProps, type SavingsCalculatorLabels, type SavingsInput,
+} from "./components/growth";
+export { Waitlist, type WaitlistProps, type WaitlistPlace, type WaitlistReward, type WaitlistLabels } from "./components/waitlist";
 export { PasswordStrength, passwordScore, LoginForm, TwoFactorSetup, otpauthUri, ImageCropper, cropImage } from "./components/account";
 export type { PasswordCheck, PasswordScore, PasswordStrengthProps, AuthProvider, AuthValues, LoginFormProps, TwoFactorSetupProps, CropArea, ImageCropperProps } from "./components/account";

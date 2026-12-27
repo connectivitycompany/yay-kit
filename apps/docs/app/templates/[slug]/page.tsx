@@ -1,3 +1,4 @@
+import { NewLabel } from "@/components/new-label";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import type { Metadata } from "next";
@@ -74,7 +75,7 @@ export default async function TemplatePage({ params }: Params) {
           <span aria-hidden="true">/</span>
           <Link href={`/templates#${category.id}`} className="rounded-[6px] hover:text-fg">{category.title}</Link>
         </nav>
-        <h1 className="m-0 font-display text-[clamp(2.4rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">{entry.name}</h1>
+        <div className="flex flex-wrap items-center gap-4"><h1 className="m-0 font-display text-[clamp(2.4rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">{entry.name}</h1><NewLabel href={`/templates/${slug}`} large /></div>
         <p className="m-0 max-w-[60ch] text-lg leading-relaxed text-fg-muted text-pretty">{entry.description}</p>
         <p className="m-0 text-sm text-fg-muted">
           {info.pages.length} {info.pages.length === 1 ? "page" : "pages"} · {files.length} files · {lines.toLocaleString("en-US")} lines

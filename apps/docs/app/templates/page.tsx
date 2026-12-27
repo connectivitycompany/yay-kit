@@ -1,3 +1,4 @@
+import { NewLabel } from "@/components/new-label";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LinkBox, LinkOverlay } from "@yaykit/ui";
@@ -36,9 +37,9 @@ export default function TemplatesIndex() {
                       <TemplateMiniature src={demoPath(item.slug)} title={`${item.name} preview`} />
                     </div>
                     <div className="flex flex-col gap-1 p-5">
-                      <LinkOverlay asChild>
+                      <span className="flex items-center gap-2"><LinkOverlay asChild>
                         <Link href={`/templates/${item.slug}`} className="font-display text-lg font-extrabold">{item.name}</Link>
-                      </LinkOverlay>
+                      </LinkOverlay><NewLabel href={`/templates/${item.slug}`} /></span>
                       <span className="text-sm text-fg-muted">{item.description}</span>
                     </div>
                   </LinkBox>

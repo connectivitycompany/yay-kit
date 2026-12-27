@@ -1,3 +1,4 @@
+import { NewLabel } from "@/components/new-label";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LinkBox, LinkOverlay } from "@yaykit/ui";
@@ -37,9 +38,9 @@ export default function ScreensIndex() {
                       <TemplateMiniature src={screenDemo(item.slug)} title={`${item.name} preview`} width={390} height={780} />
                     </div>
                     <div className="flex flex-col gap-1">
-                      <LinkOverlay asChild>
+                      <span className="flex items-center gap-2"><LinkOverlay asChild>
                         <Link href={`/ui/${item.slug}`} prefetch={false} className="font-display text-lg font-extrabold">{item.name}</Link>
-                      </LinkOverlay>
+                      </LinkOverlay><NewLabel href={`/ui/${item.slug}`} /></span>
                       <span className="text-sm text-fg-muted">{item.description}</span>
                     </div>
                   </LinkBox>

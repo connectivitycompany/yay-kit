@@ -1,3 +1,4 @@
+import { NewLabel } from "@/components/new-label";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import Link from "next/link";
@@ -32,7 +33,7 @@ export async function PiecePage({ entry, category, folder, base, label, demo, st
           <span aria-hidden="true">/</span>
           <Link href={`${base}#${category.id}`} className="rounded-[6px] hover:text-fg">{category.title}</Link>
         </nav>
-        <h1 className="m-0 font-display text-[clamp(2.4rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">{entry.name}</h1>
+        <div className="flex flex-wrap items-center gap-4"><h1 className="m-0 font-display text-[clamp(2.4rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">{entry.name}</h1><NewLabel href={`${base}/${entry.slug}`} large /></div>
         <p className="m-0 max-w-[60ch] text-lg leading-relaxed text-fg-muted text-pretty">{entry.description}</p>
       </header>
 

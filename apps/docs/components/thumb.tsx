@@ -1490,6 +1490,43 @@ const previews: Record<string, React.ReactNode> = {
       <span className="px-1">  color: #111;</span><span className="bg-danger/15 px-1">− accent: grey;</span><span className="bg-success/20 px-1">+ accent: lemon;</span>
     </div>
   ),
+  "upgrade-prompt": (
+    <div className="relative grid h-24 w-36 place-items-center">
+      <div className="absolute inset-0 grid grid-cols-3 gap-1 opacity-40">{Array.from({ length: 6 }, (_, i) => <span key={i} className="rounded-[4px] border border-line bg-sunken" />)}</div>
+      <div className="relative flex flex-col items-start gap-1 rounded-[8px] border border-line bg-surface p-2 text-[8px] shadow-sticker"><span className="font-display text-[10px] font-extrabold">Unlock reports</span><span className="text-fg-muted">✓ Bookings by day</span><span className="rounded-[4px] bg-primary px-1.5 py-0.5 font-bold text-on-primary">Upgrade</span></div>
+    </div>
+  ),
+  "trial-banner": (
+    <div className="flex w-36 flex-col gap-1.5 rounded-[8px] border-2 border-accent bg-surface p-2">
+      <span className="font-display text-[10px] font-extrabold">2 days left</span>
+      <span className="flex gap-[3px]">{Array.from({ length: 14 }, (_, i) => <span key={i} className={i < 12 ? "h-3 w-1 rounded-full bg-fg/15" : "h-3 w-1 rounded-full bg-accent"} />)}</span>
+    </div>
+  ),
+  "referral-card": (
+    <div className="grid w-36 grid-cols-2 rounded-[8px] bg-accent text-[8px] font-semibold text-on-accent shadow-sticker">
+      <span className="flex flex-col p-2">You get<span className="font-display text-lg font-extrabold leading-none">$10</span></span>
+      <span className="flex flex-col border-s border-dashed border-on-accent/50 p-2">They get<span className="font-display text-lg font-extrabold leading-none">$10</span></span>
+    </div>
+  ),
+  "cancel-flow": (
+    <div className="flex w-32 flex-col gap-1 text-[8px] font-semibold">
+      <span className="font-display text-[10px] font-extrabold">Why are you leaving?</span>
+      <span className="flex items-center gap-1 rounded-[5px] border border-fg bg-surface px-1.5 py-1"><span className="size-2 rounded-full border-2 border-primary bg-primary" />Costs too much</span>
+      <span className="flex items-center gap-1 rounded-[5px] border border-line bg-surface px-1.5 py-1"><span className="size-2 rounded-full border border-line" />Not using it</span>
+    </div>
+  ),
+  "savings-calculator": (
+    <div className="flex w-32 flex-col gap-2 rounded-[8px] border border-line bg-surface p-2 text-[8px] shadow-sticker">
+      <span className="flex flex-col text-fg-muted">You&apos;d save<span className="font-display text-lg font-extrabold leading-none text-fg">$5,388</span></span>
+      <span className="h-1.5 w-full rounded-full bg-fg/25" /><span className="h-1.5 w-1/2 rounded-full bg-primary" />
+    </div>
+  ),
+  waitlist: (
+    <div className="flex w-32 flex-col rounded-[8px] border border-line bg-surface text-[8px] shadow-sticker">
+      <span className="flex items-end justify-between p-2"><span className="font-semibold text-fg-muted">Your place</span><span className="font-display text-xl font-extrabold leading-none text-primary">312</span></span>
+      <span className="flex items-center gap-1 border-t border-dashed border-line p-2"><span className="grid size-3 place-items-center rounded-full bg-success text-[7px] text-on-success">✓</span>First month free</span>
+    </div>
+  ),
   "upvote-button": (
     <span className="flex h-12 w-11 flex-col items-center justify-center rounded-[10px] bg-primary text-[9px] font-bold text-on-primary">▲<span className="text-xs">142</span></span>
   ),

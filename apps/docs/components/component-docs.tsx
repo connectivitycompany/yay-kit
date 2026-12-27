@@ -32,6 +32,7 @@ import { wave4Docs } from "@/lib/docs-wave4";
 import { wave5Docs } from "@/lib/docs-wave5";
 import { wave6Docs } from "@/lib/docs-wave6";
 import { wave7Docs } from "@/lib/docs-wave7";
+import { launchDocs } from "@/lib/docs-launch";
 import { whiteboardDocs } from "@/lib/docs-whiteboard";
 import { adminDocs } from "@/lib/docs-batch-admin";
 import { workDocs } from "@/lib/docs-batch-work";
@@ -75,6 +76,7 @@ const docs = {
   ...wave5Docs,
   ...wave6Docs,
   ...wave7Docs,
+  ...launchDocs,
   ...whiteboardDocs,
   ...adminDocs,
   ...workDocs,

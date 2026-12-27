@@ -73,8 +73,8 @@ export function Slider({
           aria-valuetext={getValueText && values[i] !== undefined ? getValueText(values[i]!, i) : undefined}
           className={cn(
             "block size-7 cursor-grab rounded-full border-[3px] border-edge bg-surface shadow-sticker",
-            // the calm style has no sticker rims, so the knob would vanish on a white card
-            "in-data-[style=calm]:border-primary",
+            // the calm and pebble styles have no sticker rims, so the knob would vanish on a white card
+            "in-data-[style=calm]:border-primary in-data-[style=pebble]:border-primary",
             "after:absolute after:inset-[7px] after:rounded-full after:bg-primary/85",
             "relative transition-[scale,box-shadow] duration-(--yay-duration-quick) ease-pop",
             "active:cursor-grabbing active:scale-95 active:shadow-sticker-press",

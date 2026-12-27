@@ -1,5 +1,16 @@
 # @yaykit/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- Five primitives for products that charge: `UpgradePrompt`, `TrialBanner`, `ReferralCard`, `CancelFlow` and `SavingsCalculator`.
+- New `Waitlist`: an email form that turns into a ticket with your place in line, an invite link and rewards for bringing friends.
+
+### Patch Changes
+
+- Slider: the knob is easy to see in the Pebble shape on dark cards.
+
 ## 0.2.3
 
 ### Patch Changes

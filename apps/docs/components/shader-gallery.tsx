@@ -1,5 +1,6 @@
 "use client";
 
+import { NewLabel } from "@/components/new-label";
 import { useState, type ComponentType } from "react";
 import Link from "next/link";
 import { CrumpledFoil, Glitter, InkPull, Lenticular, Marbling, Misprint, SatinStitch, SegmentedControl, Terrazzo, type ShaderLook } from "@yaykit/ui";
@@ -39,7 +40,7 @@ export const ShaderGallery = () => {
                   <Look colors={inks[ink]} className="absolute inset-0" />
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <Link href={`/primitives/${e.slug}`} prefetch={false} className="w-fit rounded-[6px] font-display text-lg font-extrabold underline decoration-line decoration-2 underline-offset-4 outline-none hover:decoration-primary focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">{e.name}</Link>
+                  <span className="flex items-center gap-2"><Link href={`/primitives/${e.slug}`} prefetch={false} className="w-fit rounded-[6px] font-display text-lg font-extrabold underline decoration-line decoration-2 underline-offset-4 outline-none hover:decoration-primary focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">{e.name}</Link><NewLabel href={`/primitives/${e.slug}`} /></span>
                   <p className="m-0 text-fg-muted">{e.description}</p>
                 </div>
               </BlurIn>
