@@ -1,6 +1,7 @@
 "use client";
 
 import { NewLabel } from "@/components/new-label";
+import { isNew } from "@/lib/whats-new";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge, Input, cn } from "@yaykit/ui";
@@ -9,10 +10,11 @@ import { BlurIn } from "./blur-in";
 import { Thumb } from "./thumb";
 import { allGestures, gestureLabels, gesturesFor, type Gesture } from "@/lib/gestures";
 
-type Filter = "all" | "ready" | "planned";
+type Filter = "all" | "new" | "ready" | "planned";
 
 const filters: { value: Filter; label: string }[] = [
   { value: "all", label: "Everything" },
+  { value: "new", label: "New" },
   { value: "ready", label: "Collected" },
   { value: "planned", label: "Empty slots" },
 ];
@@ -30,7 +32,7 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
           ...cat,
           items: cat.items.filter(
             (i) =>
-              (filter === "all" || i.status === filter) &&
+              (filter === "all" || (filter === "new" ? isNew(`/primitives/${i.slug}`) : i.status === filter)) &&
               (!gesture || gesturesFor(i.slug).includes(gesture)) &&
               (!q || i.name.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)),
           ),
@@ -42,13 +44,15 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
   // cards that come back while you search or filter are just there
   const [sifted, setSifted] = useState(false);
   if (!sifted && (query || gesture || filter !== "all")) setSifted(true);
+  // with every slot filled, "Collected" is everything and "Empty slots" is nothing
+  const gaps = catalog.some((c) => c.items.some((i) => i.status === "planned"));
   const total = catalog.reduce((n, c) => n + c.items.length, 0);
 
   return (
     <div className="flex flex-col gap-12">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div role="group" aria-label="Show" className="inline-flex w-fit max-w-full gap-1 rounded-[16px] bg-sunken p-1.5">
-          {filters.map((f) => (
+          {filters.filter((f) => gaps || f.value === "all" || f.value === "new").map((f) => (
             <button
               key={f.value}
               type="button"
@@ -116,7 +120,7 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
 
       {visible.length === 0 ? (
         <div className="grid place-items-center gap-3 rounded-card border-2 border-dashed border-line px-6 py-16 text-center">
-          <p className="font-display text-2xl font-extrabold">No stickers match “{query}”.</p>
+          <p className="font-display text-2xl font-extrabold">{query ? <>No stickers match “{query}”.</> : "Nothing here."}</p>
           <p className="text-fg-muted">Try a shorter word, or switch the filter to Everything.</p>
         </div>
       ) : (

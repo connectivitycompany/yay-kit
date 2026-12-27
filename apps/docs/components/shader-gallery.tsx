@@ -3,7 +3,7 @@
 import { NewLabel } from "@/components/new-label";
 import { useState, type ComponentType } from "react";
 import Link from "next/link";
-import { CrumpledFoil, Glitter, InkPull, Lenticular, Marbling, Misprint, SatinStitch, SegmentedControl, Terrazzo, type ShaderLook } from "@yaykit/ui";
+import { CrumpledFoil, Glitter, InkPull, Lenticular, Linocut, Marbling, Misprint, SatinStitch, SegmentedControl, Sequins, StainedGlass, Terrazzo, Watercolor, Silk, BrushedMetal, Letterpress, CarbonWeave, CrackleGlaze, Airbrush, Guilloche, PoolLight, type ShaderLook } from "@yaykit/ui";
 import { BlurIn } from "./blur-in";
 import { catalog } from "@/lib/catalog";
 
@@ -16,6 +16,18 @@ const looks: Record<string, ComponentType<ShaderLook>> = {
   lenticular: Lenticular,
   terrazzo: Terrazzo,
   "ink-pull": InkPull,
+  "silk": Silk,
+  "brushed-metal": BrushedMetal,
+  "letterpress": Letterpress,
+  "carbon-weave": CarbonWeave,
+  "crackle-glaze": CrackleGlaze,
+  "airbrush": Airbrush,
+  "guilloche": Guilloche,
+  "pool-light": PoolLight,
+  "stained-glass": StainedGlass,
+  sequins: Sequins,
+  linocut: Linocut,
+  watercolor: Watercolor,
 };
 
 const inks: Record<string, string[] | undefined> = {

@@ -41,7 +41,7 @@ export default function ComponentsIndex() {
           </div>
         }
       >
-        Every primitive in YaYKit. The ones you can use today are stuck in. The dashed slots are what we&rsquo;re building next.
+        Every primitive in YaYKit. Search by name, or press New to see what just arrived.
       </PageHero>
 
       <Album catalog={catalog} />

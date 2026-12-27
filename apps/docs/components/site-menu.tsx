@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Fragment, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { REPO_URL } from "@/lib/site";
 import type { NavGroup, NavItem } from "@/lib/nav";
-import { Button, cn, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@yaykit/ui";
+import { animatedIconNames, Button, cn, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@yaykit/ui";
 import { NavPicture } from "./nav-picture";
 
 type PlainLink = { href: string; label: string };
@@ -57,7 +57,7 @@ export const NavMenu = ({ label, items, parts }: NavGroup) => {
     next?.[Math.min(columns[at]!.indexOf(document.activeElement as HTMLElement), next.length - 1)]?.focus();
   };
 
-  const row = ({ href, label: name, body, picture, count }: NavItem) => (
+  const row = ({ href, label: name, body, picture, count = href === "/icons" ? animatedIconNames.length : undefined }: NavItem) => (
     <DropdownMenuItem key={href} className="group/item relative items-center gap-3 p-2.5 data-highlighted:bg-transparent [&_svg]:size-5" asChild>
       <Link href={href} aria-current={isUnder(path, href) ? "page" : undefined}>
         <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-fg/6 text-primary transition-[background-color,color] duration-200 group-data-highlighted/item:bg-primary group-data-highlighted/item:text-on-primary">

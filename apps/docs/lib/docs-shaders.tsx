@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentType } from "react";
-import { CrumpledFoil, Glitter, InkPull, Lenticular, Marbling, Misprint, SatinStitch, Shader, Terrazzo, type ShaderLook } from "@yaykit/ui";
+import { CrumpledFoil, Glitter, InkPull, Lenticular, Linocut, Marbling, Misprint, SatinStitch, Sequins, Shader, StainedGlass, Terrazzo, Watercolor, Silk, BrushedMetal, Letterpress, CarbonWeave, CrackleGlaze, Airbrush, Guilloche, PoolLight, type ShaderLook } from "@yaykit/ui";
 import type { ComponentDoc, PropRow } from "./doc-types";
 
 const a11y = [
@@ -51,6 +51,18 @@ export const shaderDocs: Record<string, ComponentDoc> = {
   lenticular: doc("Lenticular", Lenticular, "Now look again", "Two pictures, one card.", ["#fff7e6", "#e23e57", "#ffb400", "#0e7c7b"]),
   terrazzo: doc("Terrazzo", Terrazzo, "Set in stone", "Mostly.", ["#efe9df", "#b5523b", "#2f4b45", "#d9a441", "#8a9aa8"]),
   "ink-pull": doc("InkPull", InkPull, "Wet ink", "Mind your sleeves.", ["#f7f0e3", "#22223b", "#f25f4c", "#ff8906", "#8fb8de"]),
+  "silk": doc("Silk", Silk, "Quiet luxury", "Do not iron.", ["#f5efe6", "#24476b", "#7a9cc0"]),
+  "brushed-metal": doc("BrushedMetal", BrushedMetal, "Made to last", "Wipe with a dry cloth.", ["#eceef0", "#5b7ea6", "#c98b5a"]),
+  "letterpress": doc("Letterpress", Letterpress, "Pressed twice", "You can feel it.", ["#f6f1e7", "#1f3b57", "#a8452f"]),
+  "carbon-weave": doc("CarbonWeave", CarbonWeave, "Weighs nothing", "Holds everything.", ["#121316", "#c2453a", "#3c6fb4"]),
+  "crackle-glaze": doc("CrackleGlaze", CrackleGlaze, "Kiln-fired", "Better with tea.", ["#f3f1e6", "#4d6b5c", "#8a6a3d", "#8fb8a4", "#6f9fb0"]),
+  "airbrush": doc("Airbrush", Airbrush, "Soft launch", "With one hard edge.", ["#f7f2ea", "#ff5a36", "#2b3fd6", "#0f1430", "#ffc2b0"]),
+  "guilloche": doc("Guilloche", Guilloche, "Certified", "Hard to forge.", ["#f7f5ec", "#1d5a4c", "#26427a", "#8a2f4a"]),
+  "pool-light": doc("PoolLight", PoolLight, "Length forty", "One more.", ["#ffffff", "#0e4d78", "#0e4d78", "#7fd6dc", "#1b86b8"]),
+  "stained-glass": doc("StainedGlass", StainedGlass, "South window", "Best before noon.", ["#f3ead7", "#b3263a", "#1f5fa8", "#e0a526", "#2c7a52"]),
+  sequins: doc("Sequins", Sequins, "Stroke me", "Then stroke me back.", ["#1b1a2e", "#e6457a", "#2fb7a8"]),
+  linocut: doc("Linocut", Linocut, "Carved by hand", "One plaster so far.", ["#f5edda", "#1d2b3a", "#c8452d", "#e3b04b"]),
+  watercolor: doc("Watercolor", Watercolor, "Still wet", "Don't tilt the paper.", ["#fbf7ee", "#3d6fb6", "#e0785a", "#e9b949", "#5f9d7f"]),
   shader: {
     importLine: `import { Shader } from "@yaykit/ui";`,
     sections: [{ id: "own", title: "A few lines of GLSL", description: "Return a colour for each pixel. Theme colours, pausing and calm mode are taken care of.", code: `const stripes = \`${stripes}\`;\n\n<Shader paint={stripes} className="absolute inset-0" />`, render: () => <Panel title="Yours" note="Three lines long."><Shader paint={stripes} className="absolute inset-0" /></Panel>, motion: true }],

@@ -2,11 +2,11 @@ import { CodeView } from "@/components/demo-block";
 import { GuidePage, GuideSection, guideMetadata } from "@/components/guide-page";
 import { ShaderGallery } from "@/components/shader-gallery";
 
-export const metadata = guideMetadata("Shaders", "Eight live WebGL backgrounds for React: foil, glitter, marbling, embroidery and more. No extra packages.", "/shaders");
+export const metadata = guideMetadata("Shaders", "Twenty live WebGL backgrounds for React: silk, brushed metal, glaze, foil and more. No extra packages.", "/shaders");
 
 export default function ShadersPage() {
   return (
-    <GuidePage wide href="/shaders" label="Shaders" title="The material drawer" lead="Foil, thread, glitter and wet ink, painted live by the graphics card. Move your pointer: it's the light.">
+    <GuidePage wide href="/shaders" label="Shaders" title="The material drawer" lead="Silk, metal, porcelain, paper and ink, painted live by the graphics card. Move your pointer: it's the light.">
       <ShaderGallery />
       <GuideSection id="use" title="Put one behind a section">
         <CodeView code={`import { CrumpledFoil } from "@yaykit/ui";\n\n<section className="relative isolate overflow-hidden">\n  <CrumpledFoil className="absolute inset-0 -z-10" />\n  <h1 className="w-fit rounded-card bg-surface p-6">Shiny</h1>\n</section>`} />

@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
-import { CrumpledFoil, Glitter, InkPull, Lenticular, Marbling, Misprint, SatinStitch, Shader, Terrazzo } from ".";
+import { CrumpledFoil, Glitter, InkPull, Lenticular, Marbling, Misprint, SatinStitch, Linocut, Sequins, Shader, StainedGlass, Terrazzo, Watercolor, Silk, BrushedMetal, Letterpress, CarbonWeave, CrackleGlaze, Airbrush, Guilloche, PoolLight } from ".";
 
 afterEach(cleanup);
 
 describe("shaders", () => {
   it("are hidden from screen readers and never catch clicks", () => {
-    for (const Look of [CrumpledFoil, Glitter, InkPull, Lenticular, Marbling, Misprint, SatinStitch, Terrazzo]) {
+    for (const Look of [CrumpledFoil, Glitter, InkPull, Lenticular, Marbling, Misprint, SatinStitch, Terrazzo, StainedGlass, Sequins, Linocut, Watercolor, Silk, BrushedMetal, Letterpress, CarbonWeave, CrackleGlaze, Airbrush, Guilloche, PoolLight]) {
       const { container } = render(<Look className="absolute" />);
       const box = container.querySelector('[data-slot="shader"]')!;
       expect(box.getAttribute("aria-hidden")).toBe("true");

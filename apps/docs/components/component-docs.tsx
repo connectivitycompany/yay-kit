@@ -15,6 +15,7 @@ import { batch11Docs } from "@/lib/docs-batch11";
 import { batch12Docs } from "@/lib/docs-batch12";
 import { motionDocs } from "@/lib/docs-motion";
 import { shaderDocs } from "@/lib/docs-shaders";
+import { sceneryDocs } from "@/lib/docs-scenery";
 import { motionMoreDocs } from "@/lib/docs-motion-more";
 import { motionThirdDocs } from "@/lib/docs-motion-third";
 import { interactionDocs } from "@/lib/docs-interactions";
@@ -33,6 +34,7 @@ import { wave5Docs } from "@/lib/docs-wave5";
 import { wave6Docs } from "@/lib/docs-wave6";
 import { wave7Docs } from "@/lib/docs-wave7";
 import { launchDocs } from "@/lib/docs-launch";
+import { engageDocs } from "@/lib/docs-engage";
 import { whiteboardDocs } from "@/lib/docs-whiteboard";
 import { adminDocs } from "@/lib/docs-batch-admin";
 import { workDocs } from "@/lib/docs-batch-work";
@@ -60,6 +62,7 @@ const docs = {
   ...motionDocs,
   ...motionMoreDocs,
   ...shaderDocs,
+  ...sceneryDocs,
   ...motionThirdDocs,
   ...interactionDocs,
   ...phase2Docs,
@@ -77,6 +80,7 @@ const docs = {
   ...wave6Docs,
   ...wave7Docs,
   ...launchDocs,
+  ...engageDocs,
   ...whiteboardDocs,
   ...adminDocs,
   ...workDocs,

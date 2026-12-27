@@ -1,6 +1,6 @@
 {
   "name": "@yaykit/ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "YaYKit: 300+ accessible React 19 primitives styled with Tailwind CSS 4. Works in Next.js, Vite and any React app.",
   "keywords": [
     "react",

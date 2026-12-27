@@ -36,7 +36,24 @@ export const space = (height: number) => `<div style="height:${height}px;line-he
 export const table = (rows: string, style = "") => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;${style}">${rows}</table>`;
 
 export const button = (words: string, url: string, background: string, color: string) =>
-  `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${background}" style="border-radius:12px"><a href="${link(url)}" target="_blank" style="display:inline-block;padding:15px 26px;font:700 17px/1 ${font};color:${color};text-decoration:none;border-radius:12px">${words}</a></td></tr></table>`;
+  `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${background}" style="border-radius:12px"><a href="${link(url)}" target="_blank" style="display:inline-block;padding:14px 26px;font:700 17px/1.2 ${font};color:${color};text-decoration:none;border-radius:12px">${words}</a></td></tr></table>`;
+
+/** One white card with the whole message in it. `top` adds a coloured rule along the top edge. */
+export const card = (body: string, t: Theme, top?: string) =>
+  table(`${top ? `<tr><td height="8" style="height:8px;line-height:8px;font-size:1px;background:${top};border-radius:18px 18px 0 0">&nbsp;</td></tr>` : ""}<tr><td style="padding:32px 28px;background:${t.surface};border-radius:${top ? "0 0 18px 18px" : "18px"}">${body}</td></tr>`);
+
+/** Names on the left, values on the right, a line under each. */
+export const facts = (rows: [string, string][], t: Theme) =>
+  table(rows.map(([name, value]) => `<tr><td valign="top" style="padding:11px 16px 11px 0;border-bottom:1px solid ${t.line};font:400 16px/1.4 ${font};color:${t.muted};white-space:nowrap">${safe(name)}</td><td valign="top" align="right" style="padding:11px 0;border-bottom:1px solid ${t.line};font:600 16px/1.4 ${font};color:${t.text}">${safe(value)}</td></tr>`).join(""));
+
+/** Prices come in cents, so nothing gets rounded wrong. */
+export const money = (cents: number, currency: string) => new Intl.NumberFormat("en", { style: "currency", currency }).format(cents / 100);
+
+/** A quiet text link, for the second choice under a button. */
+export const textLink = (words: string, url: string, color: string) => `<a href="${link(url)}" target="_blank" style="font:600 16px/1.5 ${font};color:${color};text-decoration:underline">${words}</a>`;
+
+/** The plain-text twin of every email, for inboxes that don't show pictures and colours. */
+export const plain = (...parts: (string | false | undefined)[]) => [...parts.filter(Boolean), `${brand.name}, ${brand.address}`].join("\n\n");
 
 /** `peek` is the grey line people see next to the subject in their inbox. */
 export const page = ({ subject, peek, body, theme: t, foot = "" }: { subject: string; peek: string; body: string; theme: Theme; foot?: string }) => `<!doctype html>

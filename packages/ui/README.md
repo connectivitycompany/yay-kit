@@ -4,7 +4,7 @@
 
 **[Live demos](https://yay-kit.vercel.app)** · **[Get started](https://yay-kit.vercel.app/getting-started)** · **[Changelog](https://yay-kit.vercel.app/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
 
-350+ accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
+380+ accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
 Works in Next.js, Vite and any other React 19 app. Right-to-left languages, dark mode and
 keyboard use are built in.
 
@@ -59,8 +59,8 @@ into Next.js server components.
 | --- | --- |
 | [Primitives](https://yay-kit.vercel.app/primitives) | Buttons, forms, menus, calendars, charts, AI chat and more, each with live demos |
 | [Animated icons](https://yay-kit.vercel.app/icons) | 76 icons that act out what they mean, in any colour, as lines or softly filled |
-| [Shaders](https://yay-kit.vercel.app/shaders) | Live foil, marbling, thread and glitter backgrounds in your theme's colours |
-| [Backgrounds](https://yay-kit.vercel.app/backgrounds) | Moving backdrops for heroes and sections |
+| [Shaders](https://yay-kit.vercel.app/shaders) | 20 live backgrounds, from silk and brushed metal to foil and glitter, in your theme's colours |
+| [Backgrounds](https://yay-kit.vercel.app/backgrounds) | 20 moving backdrops for heroes and sections |
 
 The docs site also has [16 page sections](https://yay-kit.vercel.app/sections),
 [16 app screens](https://yay-kit.vercel.app/ui) and [63 templates](https://yay-kit.vercel.app/templates)

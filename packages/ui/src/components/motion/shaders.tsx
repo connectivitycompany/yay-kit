@@ -399,3 +399,332 @@ vec3 paint(vec2 px) {
   float gloss = lamp(px, 260.0) * 0.1;
   return col * (0.9 + 0.1 * smoothstep(0.0, 0.05, min(lane, 1.0 - lane))) + gloss * noise(vec2(px.x / 60.0, px.y / 3.0));
 }`);
+
+/** StainedGlass — leaded panes with the sun behind them. The sun is your pointer. */
+export const StainedGlass = /* @__PURE__ */ make("StainedGlass", "stained-glass", `
+vec2 pane(vec2 id) { return 0.5 + 0.34 * sin(6.283 * rnd2(id)); }
+vec3 paint(vec2 px) {
+  vec2 p = px / 92.0, i = floor(p), f = fract(p), mg = vec2(0), mr = vec2(0);
+  float best = 9.0, edge = 9.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(x, y), r = g + pane(i + g) - f;
+    float d = dot(r, r);
+    if (d < best) { best = d; mr = r; mg = g; }
+  }
+  for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
+    vec2 g = mg + vec2(x, y), r = g + pane(i + g) - f;
+    if (dot(mr - r, mr - r) > 0.0001) edge = min(edge, dot(0.5 * (mr + r), normalize(r - mr)));
+  }
+  vec2 id = i + mg;
+  float way = rnd(id + 4.0) * 6.283;
+  // old glass is never flat: long ripples, and a bubble here and there
+  float wave = noise(turn(way) * px / vec2(70.0, 15.0) + id * 9.0);
+  vec3 glass = u_c[1 + int(rnd(id + 1.0) * 3.99)];
+  glass = mix(glass, vec3(1.0, 0.95, 0.84), step(0.86, rnd(id + 6.0)) * 0.75);
+  float sun = lamp(px, 250.0 + 40.0 * wave), sky = 0.62 + 0.14 * sin(u_time * 0.5 + way);
+  vec3 col = glass * (sky + 0.3 * wave + 0.5 * sun) + mix(glass, vec3(1.0, 0.97, 0.9), 0.6) * pow(sun, 3.0) * 0.42;
+  vec2 bq = turn(way) * px / 23.0, bi = floor(bq);
+  float bubble = length(fract(bq) - 0.5) - 0.1;
+  col += step(0.93, rnd(bi + id)) * smoothstep(0.05, 0.0, abs(bubble)) * 0.18;
+  col *= 0.72 + 0.28 * smoothstep(0.0, 0.16, edge);
+  // the lead between the panes, rounded so it catches a little light
+  float lead = 1.0 - smoothstep(0.036, 0.036 + 1.4 / 92.0, edge);
+  vec3 metal = vec3(0.1, 0.1, 0.115) + 0.2 * pow(1.0 - clamp(edge / 0.036, 0.0, 1.0), 2.0) * (0.4 + sun);
+  return mix(col, metal, lead);
+}`);
+
+/** Sequins — two-sided sequins. Stroke them with the pointer and they flip to the other colour. */
+export const Sequins = /* @__PURE__ */ make("Sequins", "sequins", `
+vec3 paint(vec2 px) {
+  const float size = 22.0;
+  float high = size * 0.52;
+  vec3 col = u_c[1] * 0.25;
+  float top = floor(px.y / high);
+  // rows overlap like roof tiles, so look from the back row to the front
+  for (int k = 2; k >= -2; k--) {
+    float row = top + float(k), shift = mod(row, 2.0) * 0.5;
+    float cx = floor(px.x / size - shift + 0.5) + shift;
+    vec2 id = vec2(cx, row), mid = vec2(cx * size, row * high);
+    vec2 d = px - mid;
+    float wave = clouds(mid / 330.0 + vec2(u_time * 0.05, -u_time * 0.03));
+    float turned = smoothstep(0.5, 0.56, wave + (rnd(id) - 0.5) * 0.05);
+    float brush = smoothstep(0.32, 0.6, lamp(mid, 120.0)) * u_on;
+    float spin = mix(turned, 1.0 - turned, brush) * 3.14159;
+    float lie = cos(spin), tall = max(abs(lie), 0.12);
+    d.y /= tall;
+    float r = length(d) / (size * 0.6), w = 1.3 / (size * 0.6 * tall);
+    float in_ = 1.0 - smoothstep(1.0 - w, 1.0, r);
+    vec3 ink = lie > 0.0 ? u_c[1] : u_c[2];
+    vec2 tilt = (rnd2(id + 3.0) - 0.5) * 0.7 + d / size * 0.5;
+    vec2 l = (u_at - mid) / 380.0;
+    float shine = max(0.0, 1.0 - length(tilt - l) * 0.95);
+    vec3 face = ink * (0.74 + 0.5 * shine) + (0.05 + 0.13 * rnd(id + 8.0)) + vec3(1.0, 0.98, 0.94) * pow(shine, 7.0) * 0.55;
+    face *= 0.8 + 0.2 * smoothstep(1.0, 0.72, r);
+    // the thread hole
+    face = mix(face, ink * 0.25, 1.0 - smoothstep(0.08, 0.14, length(d - vec2(0.0, size * 0.36)) / size));
+    col = mix(col * mix(1.0, 0.72, (1.0 - smoothstep(1.0, 1.25, r))), face, in_);
+  }
+  return col;
+}`);
+
+/** Linocut — hills carved in lino and printed in two inks. The gouge marks open up around the pointer. */
+export const Linocut = /* @__PURE__ */ make("Linocut", "linocut", `
+vec3 paint(vec2 px) {
+  vec2 p = px / 300.0;
+  float land = clouds(p * 0.9 + vec2(u_time * 0.025, 3.0)), bend = clouds(p * 1.5 + 11.0 - u_time * 0.02);
+  // carved lines run along the slope of the land
+  float lie = px.y / 11.0 + land * 21.0 + bend * 7.0;
+  float tone = 0.5 + 0.95 * (land - 0.47) + 0.3 * (noise(p * 4.0 + 2.0) - 0.5) + 0.42 * lamp(px, 150.0) * u_on;
+  // each cut starts and stops: a gouge only goes so far
+  float row = floor(lie), run = px.x / 88.0 + rnd(vec2(row, 1.0)) * 7.0 + 0.35 * noise(px / 40.0);
+  float taper = sin(fract(run) * 3.14159);
+  float cut = clamp(tone, 0.08, 0.92) * (0.55 + 0.5 * pow(taper, 0.45));
+  float f = abs(fract(lie) - 0.5) * 2.0, soft = fwidth(lie) * 2.0;
+  float ink = smoothstep(cut - soft, cut + soft, f + 0.09 * (noise(px / 3.5) - 0.5));
+  // the second ink, printed from another block
+  float zone = smoothstep(0.0, 0.012, clouds(p * 0.7 - vec2(4.0, u_time * 0.02)) - 0.5);
+  vec3 paper = u_c[0] + (noise(px * 0.8) - 0.5) * 0.03;
+  vec3 under = mix(paper, mix(paper, u_c[3], 0.42), smoothstep(0.0, 0.01, clouds(p * 0.8 + vec2(9.0, -u_time * 0.015)) - 0.52));
+  vec3 press = mix(u_c[1], u_c[2], zone);
+  // ink sits a little thin where the paper is rough
+  press = mix(press, under, 0.3 * smoothstep(0.66, 0.92, noise(px / 1.7)));
+  return mix(under, press, ink);
+}`);
+
+/** Watercolor — wet washes spreading on rough paper, darker where each one dried. The pointer is a drop of clean water. */
+export const Watercolor = /* @__PURE__ */ make("Watercolor", "watercolor", `
+vec3 paint(vec2 px) {
+  float tooth = noise(px / 2.2) * 0.6 + noise(px / 5.0) * 0.4;
+  vec3 paper = u_c[0] * (0.975 + 0.05 * tooth), col = paper;
+  bool bright = light(u_c[0]) > 0.5;
+  float drop = lamp(px, 95.0) * u_on;
+  for (int i = 1; i < 5; i++) {
+    float n = float(i);
+    vec2 p = px / 340.0 + vec2(n * 4.7, n * 2.3) + 0.12 * vec2(sin(u_time * 0.11 + n), cos(u_time * 0.09 + n * 2.0));
+    p += 0.22 * (vec2(clouds(p * 2.1), clouds(p * 2.1 + 5.0)) - 0.5);
+    float v = clouds(p * 1.25) + 0.035 * (noise(px / 9.0 + n * 8.0) - 0.5) - 0.2 * drop;
+    float in_ = smoothstep(0.525, 0.532, v);
+    // pigment gathers at the rim, then thins towards the middle
+    float rim = exp(-max(0.0, v - 0.528) * 85.0), pool = smoothstep(0.53, 0.74, v);
+    float much = in_ * (0.42 + 0.34 * pool + 0.4 * rim) * (0.86 + 0.28 * (0.5 - tooth) + 0.35 * (clouds(px / 55.0 + n * 3.0) - 0.45));
+    vec3 over = bright ? col * mix(vec3(1.0), u_c[i], 0.92) : 1.0 - (1.0 - col) * (1.0 - u_c[i] * 0.85);
+    col = mix(col, mix(over, u_c[i], 0.42), clamp(much, 0.0, 1.0));
+  }
+  return col;
+}`);
+
+/** Silk — a length of silk in slow folds. The light on the cloth follows the pointer. */
+export const Silk = /* @__PURE__ */ make("Silk", "silk", `
+float fold(vec2 p) {
+  float t = u_time * 0.12;
+  p = turn(0.42) * p;
+  p.x += 0.42 * sin(p.y * 1.1 + t) + 0.13 * sin(p.y * 2.7 - t * 1.3);
+  float big = 0.5 + 0.5 * sin(p.x * 3.4 + 1.1 * sin(p.y * 0.8 - t));
+  float small = 0.5 + 0.5 * sin(p.x * 8.3 - p.y * 1.4 + t * 1.6);
+  return big * big * 0.62 + small * 0.13 * big + 0.1 * sin(p.y * 1.7 + p.x);
+}
+vec3 paint(vec2 px) {
+  vec2 p = px / 290.0, e = vec2(0.008, 0.0);
+  float h = fold(p);
+  vec3 n = normalize(vec3(h - fold(p + e.xy), h - fold(p + e.yx), 0.0085));
+  vec3 l = normalize(vec3((u_at - px) / 520.0 + vec2(-0.25, 0.45), 0.85));
+  float lit = max(0.0, dot(n, l)), shine = max(0.0, dot(reflect(-l, n), vec3(0, 0, 1)));
+  vec3 cloth = mix(u_c[1], u_c[2], smoothstep(0.35, 0.7, clouds(p * 0.55 + 3.0)) * 0.55);
+  vec3 col = cloth * (0.4 + 0.6 * lit) * (0.78 + 0.3 * h);
+  col += mix(cloth, vec3(1.0), 0.55) * (0.03 + pow(shine, 4.0) * 0.32 + pow(shine, 26.0) * 0.3);
+  // the weave, only just visible
+  return col * (0.985 + 0.03 * noise(turn(0.42) * px * vec2(1.5, 0.35)));
+}`);
+
+/** BrushedMetal — a brushed plate with your colours reflected in it. The highlight stays under the pointer. */
+export const BrushedMetal = /* @__PURE__ */ make("BrushedMetal", "brushed-metal", `
+vec3 paint(vec2 px) {
+  float hair = noise(vec2(px.x / 210.0, px.y * 1.3)) * 0.5 + noise(vec2(px.x / 70.0 + 9.0, px.y * 0.6)) * 0.3 + noise(vec2(px.x / 420.0 + 3.0, px.y / 5.0)) * 0.2;
+  float x = px.x + (hair - 0.5) * 130.0 + 26.0 * sin(px.y / u_size.y * 3.0);
+  bool bright = light(u_c[0]) > 0.5;
+  vec3 plate = bright ? vec3(0.7, 0.71, 0.735) : vec3(0.23, 0.235, 0.25);
+  // the room, mirrored in long soft bars
+  float a = noise(vec2(x / 260.0 + u_time * 0.05, 1.0)), b = noise(vec2(x / 190.0 - u_time * 0.04, 7.0));
+  vec3 col = plate * (0.8 + 0.36 * a);
+  col = mix(col, u_c[1] * (bright ? 1.15 : 0.8), 0.34 * smoothstep(0.5, 0.9, b));
+  col = mix(col, u_c[2] * (bright ? 1.15 : 0.8), 0.28 * smoothstep(0.55, 0.95, noise(vec2(x / 230.0 + 20.0, 3.0 + u_time * 0.04))));
+  float bar = (x - u_at.x) / 190.0, fall = 0.55 + 0.45 * exp(-pow((px.y - u_at.y) / 330.0, 2.0));
+  col += (bright ? 0.2 : 0.36) * exp(-bar * bar) * fall;
+  return col + (hair - 0.5) * (bright ? 0.13 : 0.1);
+}`);
+
+/** Letterpress — a pattern pressed deep into cotton paper, with ink on part of the sheet. The lamp is your pointer. */
+export const Letterpress = /* @__PURE__ */ make("Letterpress", "letterpress", `
+// 0 on the sheet, 1 at the bottom of the groove
+float groove(vec2 px) {
+  vec2 q = px / 74.0, id = floor(q), f = fract(q);
+  if (rnd(id) > 0.5) f.x = 1.0 - f.x;
+  float a = length(f), b = length(f - 1.0), d = 9.0;
+  for (int k = 0; k < 3; k++) {
+    float r = 0.28 + 0.22 * float(k);
+    d = min(d, min(abs(a - r), abs(b - r)));
+  }
+  return 1.0 - smoothstep(0.036, 0.075, d);
+}
+vec3 paint(vec2 px) {
+  float cotton = clouds(px / 7.0) * 0.6 + noise(px / 1.6) * 0.4;
+  vec2 rough = px + (vec2(noise(px / 3.0), noise(px / 3.0 + 9.0)) - 0.5) * 0.9;
+  float h = groove(rough), e = 1.3;
+  vec2 slope = vec2(groove(rough + vec2(e, 0)) - groove(rough - vec2(e, 0)), groove(rough + vec2(0, e)) - groove(rough - vec2(0, e)));
+  vec2 l = normalize(vec3((u_at - px) / 300.0, 0.6)).xy;
+  float lit = dot(slope, l);
+  float zone = smoothstep(0.0, 0.01, clouds(px / 520.0 + vec2(2.0, u_time * 0.012)) - 0.5);
+  vec3 ink = mix(u_c[1], u_c[2], smoothstep(0.3, 0.7, px.x / u_size.x + 0.2 * sin(px.y / 200.0)));
+  bool bright = light(u_c[0]) > 0.5;
+  vec3 paper = u_c[0] * (bright ? 0.965 : 1.15) + (cotton - 0.5) * 0.05;
+  vec3 col = mix(paper * (1.0 - 0.055 * h), ink * (0.95 + 0.1 * cotton), h * zone * (0.88 + 0.12 * noise(px / 2.0)));
+  col += lit * (bright ? 0.24 : 0.16);
+  return col + (bright ? 0.025 : 0.05) * lamp(px, 300.0);
+}`);
+
+/** CarbonWeave — carbon fibre in a two-by-two twill under clear lacquer. The weave turns bright as the light passes. */
+export const CarbonWeave = /* @__PURE__ */ make("CarbonWeave", "carbon-weave", `
+vec3 paint(vec2 px) {
+  vec2 q = turn(0.785) * px / 17.0, id = floor(q), f = fract(q);
+  float step_ = mod(id.x + id.y, 4.0);
+  bool up = step_ < 2.0;
+  // each bundle runs over two neighbours, then dives under two
+  float across = up ? f.x : f.y, along = up ? (mod(id.y + id.x, 2.0) + f.y) / 2.0 : (mod(id.x + id.y, 2.0) + f.x) / 2.0;
+  float curve = sqrt(max(0.0, 1.0 - pow(across * 2.0 - 1.0, 2.0))), arch = sin(along * 3.14159);
+  float thread = noise(up ? vec2(q.x * 13.0, q.y * 0.7) : vec2(q.x * 0.7, q.y * 13.0));
+  vec2 l = turn(0.785) * normalize(vec3((u_at - px) / 420.0 + 0.12 * vec2(sin(u_time * 0.3), cos(u_time * 0.24)), 0.7)).xy;
+  float face = up ? l.y + (along - 0.5) * 0.5 : l.x + (along - 0.5) * 0.5;
+  float sheen = pow(max(0.0, 1.0 - abs(face)), 4.0);
+  vec3 tint = mix(u_c[1], u_c[2], smoothstep(0.2, 0.8, px.x / u_size.x + 0.15 * sin(px.y / 180.0 + u_time * 0.1)));
+  vec3 fibre = mix(vec3(0.09, 0.093, 0.1), tint, 0.24);
+  vec3 col = fibre * (0.32 + 0.5 * curve * (0.5 + 0.5 * arch)) * (0.8 + 0.4 * thread);
+  col += mix(vec3(0.72), tint, 0.42) * sheen * curve * (0.35 + 0.65 * arch) * (0.55 + 0.6 * thread) * 0.52;
+  // the lacquer on top
+  return col + 0.13 * lamp(px, 170.0) + 0.05 * lamp(px, 420.0);
+}`);
+
+/** CrackleGlaze — a pale ceramic glaze with fine cracks, the way old porcelain ages. It gleams where you point. */
+export const CrackleGlaze = /* @__PURE__ */ make("CrackleGlaze", "crackle-glaze", `
+// how far to the nearest crack, and which piece this is
+vec2 shard(vec2 p) {
+  vec2 i = floor(p), f = fract(p), mr = vec2(0), mg = vec2(0);
+  float best = 9.0, edge = 9.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(x, y), r = g + 0.1 + 0.8 * rnd2(i + g) - f;
+    float d = dot(r, r);
+    if (d < best) { best = d; mr = r; mg = g; }
+  }
+  for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
+    vec2 g = mg + vec2(x, y), r = g + 0.1 + 0.8 * rnd2(i + g) - f;
+    if (dot(mr - r, mr - r) > 0.0001) edge = min(edge, dot(0.5 * (mr + r), normalize(r - mr)));
+  }
+  return vec2(edge, rnd(i + mg + 2.0));
+}
+vec3 paint(vec2 px) {
+  vec2 bend = (vec2(noise(px / 60.0), noise(px / 60.0 + 8.0)) - 0.5) * 26.0;
+  vec2 big = shard((px + bend) / 128.0), small = shard(turn(0.8) * (px + bend * 0.7) / 47.0);
+  float pool = clouds(px / 300.0 + vec2(u_time * 0.015, 0.0));
+  bool bright = light(u_c[0]) > 0.5;
+  vec3 deep = mix(u_c[3], u_c[4], smoothstep(0.42, 0.62, clouds(px / 420.0 + 6.0)) * 0.55);
+  vec3 col = mix(u_c[0], deep, (bright ? 0.2 : 0.3) + 0.62 * smoothstep(0.3, 0.72, pool));
+  col *= 0.975 + 0.05 * big.y + 0.025 * small.y;
+  vec3 stain = bright ? deep * 0.32 : mix(deep, vec3(1.0), 0.5);
+  float w = 1.1;
+  float c1 = 1.0 - smoothstep(0.5, 0.5 + w, big.x * 128.0), c2 = 1.0 - smoothstep(0.1, 0.1 + w, small.x * 47.0);
+  // young cracks come and go; the old ones took up the tea
+  c2 *= smoothstep(0.38, 0.6, noise(px / 75.0 + 4.0)) * 0.55;
+  col = mix(col, stain, max(c1 * 0.72, c2));
+  col += 0.035 * (smoothstep(4.0, 1.5, big.x * 128.0) - c1);
+  vec2 d = (px - u_at) / vec2(150.0, 90.0) + (noise(px / 95.0) - 0.5) * 0.7 + (big.y - 0.5) * 0.3;
+  return col + vec3(1.0, 0.99, 0.97) * (0.34 * exp(-dot(d, d) * 1.5) + 0.08 * lamp(px, 380.0));
+}`);
+
+/** Airbrush — big round stencils sprayed from behind: a crisp edge, then a grainy fade. They drift after the pointer. */
+export const Airbrush = /* @__PURE__ */ make("Airbrush", "airbrush", `
+vec3 paint(vec2 px) {
+  float grain = rnd(floor(px * 1.6) + 0.5), size = max(u_size.x, u_size.y * 1.3);
+  vec2 lean = (u_at / u_size - 0.5) * size;
+  vec3 col = mix(u_c[0], u_c[4], 0.34 * smoothstep(1.1, 0.1, length(px - u_size * vec2(0.85, 1.05)) / size + (grain - 0.5) * 0.2));
+  for (int k = 0; k < 4; k++) {
+    float n = float(k), t = u_time * (0.06 + 0.012 * n) + n * 1.9;
+    vec2 mid = u_size * 0.5 + size * vec2(0.42 * sin(t + n), 0.27 * cos(t * 0.8 + n * 2.3)) + lean * (0.05 + 0.035 * n);
+    float r = size * (0.36 - 0.045 * n), d = r - length(px - mid);
+    // one side of the rim holds more paint, as if sprayed at an angle
+    vec2 way = normalize(px - mid + 0.001);
+    float side = 0.5 + 0.5 * dot(way, vec2(cos(n * 2.1 + 0.6), sin(n * 2.1 + 0.6)));
+    float spray = exp(-max(d, 0.0) / (r * (0.16 + 0.46 * side))) * (0.25 + 0.75 * side);
+    spray *= 0.74 + 0.52 * grain;
+    vec3 ink = k == 0 ? u_c[1] : k == 1 ? u_c[2] : k == 2 ? u_c[4] : u_c[3];
+    float soft = 0.75;
+    col = mix(col, ink, clamp(spray, 0.0, 1.0) * smoothstep(-soft, soft, d));
+  }
+  return col + (grain - 0.5) * 0.045;
+}`);
+
+/** Guilloche — the fine woven lines of banknotes and certificates. They bend around the pointer, like under a lens. */
+export const Guilloche = /* @__PURE__ */ make("Guilloche", "guilloche", `
+float line(float v, float thick) {
+  float w = max(fwidth(v), 0.0001), d = abs(fract(v) - 0.5) / w;
+  // where lines crowd together, fade to an even tint instead of shimmering
+  return mix(1.0 - smoothstep(thick - 0.5, thick + 0.5, d), thick * 0.8, smoothstep(0.35, 0.8, w));
+}
+vec3 paint(vec2 px) {
+  vec2 pull = px - u_at;
+  px -= pull * lamp(px, 120.0) * 0.32 * u_on;
+  float t = u_time * 0.12;
+  vec2 mid = u_size * 0.5, d = px - mid;
+  float r = length(d), a = atan(d.y, d.x), big = min(u_size.x * 0.46, max(u_size.y * 0.62, 210.0));
+  // the ground: two sets of waves, crossing
+  float swell = 14.0 * sin(px.x / 97.0 + t) + 8.0 * sin(px.x / 41.0 - t * 1.4);
+  float back = max(line((px.y + swell) / 10.0, 0.42), line((px.y - swell * 1.1) / 10.0 + 0.5, 0.42));
+  // the rosette: rings pushed in and out by petals, laid over each other out of step
+  float rose = 0.0;
+  for (int k = 0; k < 3; k++) {
+    float n = float(k), petals = 8.0 + 4.0 * n, turn_ = t * (k == 1 ? -0.5 : 0.4) + n * 0.7;
+    float wave = sin(a * petals + turn_) * (0.35 + 0.65 * sin(r / big * 3.14159));
+    rose = max(rose, line(r / 11.5 + wave * (2.7 - 0.5 * n) + n * 0.33, 0.5));
+  }
+  float rim = big * (1.0 + 0.045 * sin(a * 24.0 + t)), in_ = 1.0 - smoothstep(rim - 1.0, rim + 1.0, r);
+  float edge = 1.0 - smoothstep(0.7, 1.7, min(abs(r - rim), abs(r - rim + 6.0)));
+  float hollow = smoothstep(big * 0.13 - 1.0, big * 0.13 + 1.0, r);
+  float sweep = px.x / u_size.x + 0.12 * sin(px.y / 150.0 + t);
+  vec3 ink = mix(u_c[1], u_c[2], smoothstep(0.2, 0.55, sweep));
+  ink = mix(ink, u_c[3], smoothstep(0.6, 0.95, sweep));
+  vec3 paper = mix(u_c[0], ink, 0.07);
+  vec3 col = mix(paper, ink, back * (1.0 - in_) * 0.5);
+  col = mix(col, ink, max(rose * in_ * hollow * 0.92, edge));
+  return col;
+}`);
+
+/** PoolLight — sunlight wandering over the tiles of a swimming pool. The pointer stirs the water. */
+export const PoolLight = /* @__PURE__ */ make("PoolLight", "pool-light", `
+float net(vec2 p, float t) {
+  p += 0.24 * vec2(sin(p.y * 2.1 + t), cos(p.x * 1.8 - t * 0.9));
+  vec2 i = floor(p), f = fract(p);
+  float a = 9.0, b = 9.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(x, y);
+    float d = length(g + 0.5 + 0.4 * sin(t + 6.283 * rnd2(i + g)) - f);
+    if (d < a) { b = a; a = d; } else if (d < b) b = d;
+  }
+  float gap = b - a;
+  return exp(-gap * 15.0) + 0.3 * exp(-gap * 4.0);
+}
+vec3 paint(vec2 px) {
+  float t = u_time * 0.55;
+  vec2 d = px - u_at;
+  float r = length(d);
+  px += d / max(r, 1.0) * sin(r / 15.0 - u_time * 5.0) * 8.0 * exp(-r / 110.0) * u_on;
+  // tiles, seen through moving water
+  vec2 sway = 5.5 * vec2(sin(px.y / 46.0 + t * 1.3) + sin(px.y / 23.0 - t), cos(px.x / 52.0 - t * 1.1) + cos(px.x / 27.0 + t));
+  vec2 q = (px + sway) / 44.0, id = floor(q), f = abs(fract(q) - 0.5);
+  float grout = smoothstep(0.445, 0.475, max(f.x, f.y));
+  float deep = px.y / u_size.y;
+  vec3 water = mix(u_c[4], u_c[3], 0.25 + 0.5 * smoothstep(0.1, 1.0, deep + 0.3 * (clouds(px / 420.0) - 0.5)));
+  vec3 col = water * (0.8 + 0.1 * rnd(id));
+  col = mix(col, mix(water, vec3(1.0), 0.32), grout * 0.55);
+  vec2 p = (px + sway * 0.6) / 118.0;
+  float sun = net(p, t) * 0.62 + net(turn(0.9) * p * 1.55 + 4.0, t * 1.2) * 0.36;
+  col += mix(vec3(1.0, 0.99, 0.92), water, 0.18) * pow(sun, 1.25) * 0.72;
+  return col;
+}`);

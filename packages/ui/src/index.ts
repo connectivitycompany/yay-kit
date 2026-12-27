@@ -664,6 +664,11 @@ export {
   type UpgradePromptProps, type TrialBannerProps, type TrialBannerLabels, type ReferralCardProps, type ReferralCardLabels, type ReferralFriend, type ReferralStatus,
   type CancelFlowProps, type CancelFlowLabels, type CancelReason, type CancelOffer, type SavingsCalculatorProps, type SavingsCalculatorLabels, type SavingsInput,
 } from "./components/growth";
+export {
+  WhatsNew, FeedbackButton, ScoreSurvey, ScratchCard, GiftCard, GiftCardForm, giftCardDesigns,
+  type WhatsNewProps, type WhatsNewItem, type WhatsNewLabels, type FeedbackButtonProps, type Feedback, type FeedbackKind, type FeedbackLabels, type ScoreSurveyProps, type ScoreSurveyLabels,
+  type ScratchCardProps, type GiftCardProps, type GiftCardFormProps, type GiftCardDesign, type GiftCardValue, type GiftCardLabels,
+} from "./components/engage";
 export { Waitlist, type WaitlistProps, type WaitlistPlace, type WaitlistReward, type WaitlistLabels } from "./components/waitlist";
 export { PasswordStrength, passwordScore, LoginForm, TwoFactorSetup, otpauthUri, ImageCropper, cropImage } from "./components/account";
 export type { PasswordCheck, PasswordScore, PasswordStrengthProps, AuthProvider, AuthValues, LoginFormProps, TwoFactorSetupProps, CropArea, ImageCropperProps } from "./components/account";

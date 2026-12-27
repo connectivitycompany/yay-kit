@@ -23,7 +23,7 @@ YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 ap
   <tr>
     <td width="50%" valign="top">
       <a href="https://yay-kit.vercel.app/primitives"><img src=".github/assets/primitives.jpg" alt="Buttons, badges, fields, avatars and tabs from the kit"></a>
-      <h3><a href="https://yay-kit.vercel.app/primitives">350+ primitives</a></h3>
+      <h3><a href="https://yay-kit.vercel.app/primitives">380+ primitives</a></h3>
       Buttons to calendars, charts and AI chat, each with live demos, props and accessibility notes.
     </td>
     <td width="50%" valign="top">
@@ -61,7 +61,7 @@ YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 ap
 - **Accessible:** built for keyboards and screen readers, and still for people who ask for less motion.
 - **Every language:** right-to-left layouts are built in.
 - **Your look:** light and dark, 11 palettes, five seasons, four shapes, or [build your own theme](https://yay-kit.vercel.app/themes).
-- **Emails too:** a [receipt, welcome, password reset and invite](https://yay-kit.vercel.app/emails) in your theme's colours.
+- **Emails too:** [20 of them, from invoices to weekly reports](https://yay-kit.vercel.app/emails) in your theme's colours.
 - **Try before you install:** change any demo's code right on its page, or open it in StackBlitz.
 - **Ready for AI assistants:** every primitive, section and screen has a **Copy for AI** button, and Claude, Cursor, VS Code and Codex can find, add and check YaYKit code.
 

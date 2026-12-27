@@ -2,7 +2,7 @@ import { BackgroundGallery } from "@/components/background-gallery";
 import { CodeView } from "@/components/demo-block";
 import { GuidePage, GuideSection, guideMetadata } from "@/components/guide-page";
 
-export const metadata = guideMetadata("Backgrounds", "Living React backgrounds for heroes and sections: stars, contour maps, foil, fireworks and more. Try them side by side.", "/backgrounds");
+export const metadata = guideMetadata("Backgrounds", "Living React backgrounds for heroes and sections: circuits, blueprints, strings, stars, rain and more. Try them side by side.", "/backgrounds");
 
 export default function BackgroundsPage() {
   return (

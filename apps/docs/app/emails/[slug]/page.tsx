@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmailStudio } from "@/components/email-studio";
 import { JsonLd, breadcrumbList } from "@/components/json-ld";
+import { NewLabel } from "@/components/new-label";
 import { SiteHeader } from "@/components/site-header";
 import { emailCatalog } from "@/lib/email-catalog";
 import { emailLooks, emailTheme, findEmail, renderEmail } from "@/lib/emails";
@@ -44,7 +45,7 @@ export default async function EmailPage({ params }: Params) {
           <nav aria-label="Breadcrumb" className="text-sm text-fg-muted">
             <Link href="/emails" className="rounded-[6px] hover:text-fg">Emails</Link>
           </nav>
-          <h1 className="m-0 font-display text-[clamp(2.4rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">{e.name}</h1>
+          <div className="flex flex-wrap items-center gap-4"><h1 className="m-0 font-display text-[clamp(2.4rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">{e.name}</h1><NewLabel href={`/emails/${slug}`} large /></div>
           <p className="m-0 max-w-[60ch] text-lg leading-relaxed text-fg-muted text-pretty">{e.description}</p>
         </header>
         <EmailStudio slug={slug} name={e.name} subject={renderEmail(slug).subject} code={await file(slug)} base={await file("base")} looks={looks} />

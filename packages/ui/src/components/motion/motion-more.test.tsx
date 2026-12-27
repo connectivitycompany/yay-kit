@@ -32,6 +32,14 @@ import {
   Starfield,
   ThemeWipeButton,
   Topography,
+  Rainfall,
+  Meadow,
+  PaperPlanes,
+  KoiPond,
+  HarpStrings,
+  Skyline,
+  Circuit,
+  Blueprint,
   Tunnel,
   TypingText,
   animatedIconNames,
@@ -230,8 +238,8 @@ describe("effects", () => {
 
 describe("backdrops", () => {
   it("are hidden from screen readers, ignore the pointer, and mount without a canvas", () => {
-    const { container, unmount } = render(<><Topography /><Starfield /><GlyphField /><HexGrid /><Fireworks /><Tunnel /><PaintBlobs /><GradientWash /></>);
-    expect(container.children).toHaveLength(8);
+    const { container, unmount } = render(<><Topography /><Starfield /><GlyphField /><HexGrid /><Fireworks /><Tunnel /><PaintBlobs /><GradientWash /><Rainfall /><Meadow /><PaperPlanes /><KoiPond /><HarpStrings /><Skyline /><Circuit /><Blueprint /></>);
+    expect(container.children).toHaveLength(16);
     [...container.children].forEach((el) => {
       expect(el).toHaveAttribute("aria-hidden", "true");
       expect(el).toHaveClass("pointer-events-none");
