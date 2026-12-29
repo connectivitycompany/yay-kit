@@ -46,7 +46,7 @@ const Bank = () => {
         <section aria-labelledby="bal" className="flex flex-col gap-4 rounded-card bg-fg p-6 text-canvas">
           <div className="flex items-center gap-2">
             <h1 id="bal" className="m-0 text-sm font-semibold opacity-80">Main account · EUR</h1>
-            <button type="button" aria-pressed={hidden} onClick={() => setHidden((h) => !h)} className="ms-auto rounded-pill px-2 py-0.5 text-xs font-semibold opacity-80 outline-none hover:opacity-100 focus-visible:outline-2 focus-visible:outline-canvas">
+            <button type="button" aria-pressed={hidden} onClick={() => setHidden((h) => !h)} className="ms-auto rounded-pill px-2 py-0.5 text-xs font-semibold opacity-80 outline-none hover:opacity-100 focus-visible:outline-2 focus-visible:outline-canvas transition">
               {hidden ? "Show" : "Hide"} balance
             </button>
           </div>
@@ -141,7 +141,7 @@ const Bank = () => {
               <ul className="m-0 flex list-none flex-col gap-1 p-0">
                 {contacts.map((c) => (
                   <li key={c.id}>
-                    <button type="button" onClick={() => setSend({ ...send, to: c.id, step: 2 })} className="flex w-full items-center gap-3 rounded-[12px] p-2 text-start outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">
+                    <button type="button" onClick={() => setSend({ ...send, to: c.id, step: 2 })} className="flex w-full items-center gap-3 rounded-[12px] p-2 text-start outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">
                       <Avatar><AvatarFallback>{c.initials}</AvatarFallback></Avatar>
                       <span className="flex flex-col text-sm"><strong>{c.name}</strong><span className="text-fg-muted">{c.handle}</span></span>
                     </button>
@@ -173,6 +173,6 @@ const Bank = () => {
   );
 };
 
-export default function BankPage() {
-  return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Bank /></ClientOnly>;
-}
+const BankPage = () => <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Bank /></ClientOnly>;
+
+export default BankPage;

@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { Button } from "@yaykit/ui";
 
 /* A wind-up timer. Drag it round, or use the arrow keys, then let it tick. */
 const presets = [{ name: "Tea", min: 4 }, { name: "Egg", min: 7 }, { name: "Pasta", min: 11 }, { name: "Nap", min: 20 }];
 const show = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export default function KitchenTimer() {
+const KitchenTimer = () => {
   const [left, setLeft] = useState(7 * 60);
   const [running, setRunning] = useState(false);
   const [rang, setRang] = useState(false);
@@ -34,11 +40,11 @@ export default function KitchenTimer() {
     setRang(false);
     setLeft(Math.max(0, Math.min(3600, seconds)));
   };
-  const angle = (e: React.PointerEvent) => {
+  const angle = (e: ReactPointerEvent) => {
     const b = e.currentTarget.getBoundingClientRect();
     return (Math.atan2(e.clientY - b.y - b.height / 2, e.clientX - b.x - b.width / 2) * 180) / Math.PI;
   };
-  const move = (e: React.PointerEvent) => {
+  const move = (e: ReactPointerEvent) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
     const a = angle(e);
     const by = ((a - last.current + 540) % 360) - 180;
@@ -48,7 +54,7 @@ export default function KitchenTimer() {
     last.current = a;
     wind(Math.round(left / 60 + minutes) * 60);
   };
-  const keys = (e: React.KeyboardEvent) => {
+  const keys = (e: ReactKeyboardEvent) => {
     const step = { ArrowUp: 60, ArrowRight: 60, ArrowDown: -60, ArrowLeft: -60, PageUp: 600, PageDown: -600 }[e.key];
     if (step) wind(Math.round(left / 60) * 60 + step);
     else if (e.key === "Home") wind(0);
@@ -102,4 +108,6 @@ export default function KitchenTimer() {
       </div>
     </div>
   );
-}
+};
+
+export default KitchenTimer;

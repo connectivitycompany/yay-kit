@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useState, type ComponentProps, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { cn } from "../lib/cn";
 import { Checkbox } from "./checkbox";
 import { Input } from "./input";
@@ -12,13 +12,13 @@ import { Input } from "./input";
 
 export interface TransferOption {
   value: string;
-  label: React.ReactNode;
+  label: ReactNode;
   /** Plain text for search and announcements, when label isn't a string. */
   text?: string;
   disabled?: boolean;
 }
 
-export interface TransferListProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
+export interface TransferListProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   options: TransferOption[];
   value?: string[];
   defaultValue?: string[];
@@ -40,7 +40,7 @@ export interface TransferListProps extends Omit<React.ComponentProps<"div">, "de
 
 const textOf = (o: TransferOption) => o.text ?? (typeof o.label === "string" ? o.label : o.value);
 
-export function TransferList({
+export const TransferList = ({
   options,
   value: valueProp,
   defaultValue = [],
@@ -49,7 +49,7 @@ export function TransferList({
   labels: l,
   className,
   ...props
-}: TransferListProps) {
+}: TransferListProps) => {
   const labels = {
     available: "Available",
     chosen: "Chosen",
@@ -63,22 +63,22 @@ export function TransferList({
     moved: (n: number, to: string) => `${n} moved to ${to}`,
     ...l,
   };
-  const [inner, setInner] = React.useState(defaultValue);
+  const [inner, setInner] = useState(defaultValue);
   const value = valueProp ?? inner;
-  const [checked, setChecked] = React.useState<Set<string>>(new Set());
-  const [announce, setAnnounce] = React.useState("");
+  const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [announce, setAnnounce] = useState("");
 
   const chosenSet = new Set(value);
   const left = options.filter((o) => !chosenSet.has(o.value));
   // keep the chosen side in the order items were chosen
   const right = value.map((v) => options.find((o) => o.value === v)).filter(Boolean) as TransferOption[];
 
-  function commit(next: string[], moved: number, to: string) {
+  const commit = (next: string[], moved: number, to: string) => {
     if (valueProp === undefined) setInner(next);
     onValueChange?.(next);
     setChecked(new Set());
     setAnnounce(labels.moved(moved, to));
-  }
+  };
 
   const moveRight = (items: TransferOption[]) => {
     const add = items.filter((o) => !o.disabled).map((o) => o.value);
@@ -105,7 +105,7 @@ export function TransferList({
       <path d={d} />
     </svg>
   );
-  const moveBtn = "grid size-10 place-items-center rounded-[12px] border-[3px] border-edge bg-surface text-fg shadow-sticker transition-[background-color] duration-(--yay-duration-quick) hover:bg-sunken disabled:pointer-events-none disabled:opacity-40 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
+  const moveBtn = "grid size-10 place-items-center rounded-[12px] border-[3px] border-edge bg-surface text-fg shadow-sticker transition-[background-color] duration-(--yay-duration-base) hover:bg-sunken disabled:pointer-events-none disabled:opacity-40 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
 
   return (
     <div data-slot="transfer-list" className={cn("grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]", className)} {...props}>
@@ -128,9 +128,9 @@ export function TransferList({
       <p className="sr-only" aria-live="polite">{announce}</p>
     </div>
   );
-}
+};
 
-function Side({
+const Side = ({
   title,
   items,
   checked,
@@ -143,12 +143,12 @@ function Side({
   items: TransferOption[];
   checked: Set<string>;
   toggle: (v: string) => void;
-  setChecked: React.Dispatch<React.SetStateAction<Set<string>>>;
+  setChecked: Dispatch<SetStateAction<Set<string>>>;
   searchable: boolean;
   labels: { search: string; empty: string; selected: (n: number, t: number) => string };
-}) {
-  const [q, setQ] = React.useState("");
-  const id = React.useId();
+}) => {
+  const [q, setQ] = useState("");
+  const id = useId();
   const shown = q ? items.filter((o) => textOf(o).toLowerCase().includes(q.toLowerCase())) : items;
   const enabled = shown.filter((o) => !o.disabled);
   const nChecked = enabled.filter((o) => checked.has(o.value)).length;
@@ -199,4 +199,4 @@ function Side({
       </ul>
     </section>
   );
-}
+};

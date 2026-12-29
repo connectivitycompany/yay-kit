@@ -60,7 +60,7 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
               onClick={() => setFilter(f.value)}
               className={cn(
                 "h-9 whitespace-nowrap rounded-[10px] border-[3px] border-transparent px-2.5 font-display text-sm font-bold text-fg-muted sm:px-3.5",
-                "transition-[background-color,color,rotate] duration-200 ease-pop hover:text-fg",
+                "transition-[background-color,color,rotate] duration-300 ease-pop hover:text-fg",
                 "aria-pressed:-rotate-[1.5deg] aria-pressed:border-edge aria-pressed:bg-surface aria-pressed:text-fg aria-pressed:shadow-sticker",
                 "motion-reduce:aria-pressed:rotate-0",
                 "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
@@ -103,7 +103,7 @@ export const Album = ({ catalog }: { catalog: CatalogCategory[] }) => {
             aria-pressed={gesture === gst}
             onClick={() => setGesture((cur) => (cur === gst ? null : gst))}
             className={cn(
-              "h-8 rounded-pill border-2 border-line bg-surface px-3 text-sm font-semibold transition-[rotate,background-color] hover:border-fg-muted/60",
+              "h-8 rounded-pill border-2 border-line bg-surface px-3 text-sm font-semibold transition-[rotate,background-color,border-color,color] hover:border-fg-muted/60",
               "aria-pressed:-rotate-2 aria-pressed:border-edge aria-pressed:bg-accent aria-pressed:text-on-accent aria-pressed:shadow-sticker motion-reduce:aria-pressed:rotate-0",
               "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
             )}
@@ -178,7 +178,7 @@ const Slot = ({ entry, index }: { entry: CatalogEntry; index: number }) => {
             ]
           : [
               "border-2 border-dashed border-line bg-transparent",
-              "transition-[border-color,background-color] duration-200 hover:border-fg-muted/60 hover:bg-surface/40",
+              "transition-[border-color,background-color] duration-300 hover:border-fg-muted/60 hover:bg-surface/40",
             ],
       )}
     >

@@ -1,6 +1,14 @@
 "use client";
 
-import * as React from "react";
+import {
+  useCallback,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../../lib/cn";
 import { useSound } from "../sounds";
 
@@ -8,9 +16,9 @@ const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-da
 const clamp = (v: number, a = 0, b = 100) => Math.min(b, Math.max(a, v));
 
 /** Shared: drag along an element's width → 0–100, with pointer capture. */
-function useTrackDrag(onPercent: (p: number) => void, onEnd?: () => void) {
-  const track = React.useRef<HTMLDivElement>(null);
-  const dragging = React.useRef(false);
+const useTrackDrag = (onPercent: (p: number) => void, onEnd?: () => void) => {
+  const track = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
   const at = (clientX: number) => {
     const r = track.current!.getBoundingClientRect();
     const rtl = getComputedStyle(track.current!).direction === "rtl";
@@ -20,12 +28,12 @@ function useTrackDrag(onPercent: (p: number) => void, onEnd?: () => void) {
   return {
     track,
     handlers: {
-      onPointerDown: (e: React.PointerEvent) => {
+      onPointerDown: (e: ReactPointerEvent) => {
         dragging.current = true;
         (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
         onPercent(at(e.clientX));
       },
-      onPointerMove: (e: React.PointerEvent) => dragging.current && onPercent(at(e.clientX)),
+      onPointerMove: (e: ReactPointerEvent) => dragging.current && onPercent(at(e.clientX)),
       onPointerUp: () => {
         dragging.current = false;
         onEnd?.();
@@ -36,11 +44,11 @@ function useTrackDrag(onPercent: (p: number) => void, onEnd?: () => void) {
       },
     },
   };
-}
+};
 
 /* ---- SlideToConfirm ---------------------------------------------------------- */
 
-export interface SlideToConfirmProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface SlideToConfirmProps extends Omit<ComponentProps<"div">, "onChange"> {
   onConfirm: () => void;
   label?: string;
   doneLabel?: string;
@@ -52,9 +60,9 @@ export interface SlideToConfirmProps extends Omit<React.ComponentProps<"div">, "
  * SlideToConfirm — drag the sticker all the way to send or pay. It's a slider for
  * assistive tech: arrows move it, End jumps to the end and confirms.
  */
-export function SlideToConfirm({ onConfirm, label = "Slide to send", doneLabel = "Sent!", resetAfter = 1600, className, ...props }: SlideToConfirmProps) {
-  const [p, setP] = React.useState(0);
-  const [done, setDone] = React.useState(false);
+export const SlideToConfirm = ({ onConfirm, label = "Slide to send", doneLabel = "Sent!", resetAfter = 1600, className, ...props }: SlideToConfirmProps) => {
+  const [p, setP] = useState(0);
+  const [done, setDone] = useState(false);
   const play = useSound();
   const confirm = () => {
     play("success");
@@ -63,7 +71,7 @@ export function SlideToConfirm({ onConfirm, label = "Slide to send", doneLabel =
     onConfirm();
     if (resetAfter) setTimeout(() => (setDone(false), setP(0)), resetAfter);
   };
-  const pRef = React.useRef(0);
+  const pRef = useRef(0);
   pRef.current = p;
   const { track, handlers } = useTrackDrag(
     (v) => !done && setP(v),
@@ -119,20 +127,20 @@ export function SlideToConfirm({ onConfirm, label = "Slide to send", doneLabel =
       </span>
     </div>
   );
-}
+};
 
 /* ---- SwapPanel --------------------------------------------------------------- */
 
-export interface SwapPanelProps extends Omit<React.ComponentProps<"div">, "children"> {
-  top: React.ReactNode;
-  bottom: React.ReactNode;
+export interface SwapPanelProps extends Omit<ComponentProps<"div">, "children"> {
+  top: ReactNode;
+  bottom: ReactNode;
   onSwap: () => void;
   swapLabel?: string;
 }
 
 /** SwapPanel — two stacked panels ("You pay / You receive") with a round button that flips them. */
-export function SwapPanel({ top, bottom, onSwap, swapLabel = "Swap", className, ...props }: SwapPanelProps) {
-  const [turns, setTurns] = React.useState(0);
+export const SwapPanel = ({ top, bottom, onSwap, swapLabel = "Swap", className, ...props }: SwapPanelProps) => {
+  const [turns, setTurns] = useState(0);
   const panel = "rounded-card border-2 border-line bg-surface p-5";
   return (
     <div data-slot="swap-panel" className={cn("relative flex w-full max-w-md flex-col gap-1.5", className)} {...props}>
@@ -154,21 +162,21 @@ export function SwapPanel({ top, bottom, onSwap, swapLabel = "Swap", className, 
       <div className={panel}>{bottom}</div>
     </div>
   );
-}
+};
 
 /* ---- ImageCompare ------------------------------------------------------------ */
 
-export interface ImageCompareProps extends Omit<React.ComponentProps<"div">, "children"> {
-  before: React.ReactNode;
-  after: React.ReactNode;
+export interface ImageCompareProps extends Omit<ComponentProps<"div">, "children"> {
+  before: ReactNode;
+  after: ReactNode;
   beforeLabel?: string;
   afterLabel?: string;
   defaultPosition?: number;
 }
 
 /** ImageCompare — drag the divider (or use the arrow keys) to compare before and after. */
-export function ImageCompare({ before, after, beforeLabel = "Before", afterLabel = "After", defaultPosition = 50, className, ...props }: ImageCompareProps) {
-  const [p, setP] = React.useState(defaultPosition);
+export const ImageCompare = ({ before, after, beforeLabel = "Before", afterLabel = "After", defaultPosition = 50, className, ...props }: ImageCompareProps) => {
+  const [p, setP] = useState(defaultPosition);
   const { track, handlers } = useTrackDrag(setP);
   return (
     <div ref={track} data-slot="image-compare" className={cn("relative isolate touch-none select-none overflow-hidden rounded-card border-[5px] border-[#fff] shadow-sticker-lift", className)} {...handlers} {...props}>
@@ -200,11 +208,11 @@ export function ImageCompare({ before, after, beforeLabel = "Before", afterLabel
       </span>
     </div>
   );
-}
+};
 
 /* ---- TimeScrubber ------------------------------------------------------------ */
 
-export interface TimeScrubberProps extends Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> {
+export interface TimeScrubberProps extends Omit<ComponentProps<"div">, "onChange" | "defaultValue"> {
   /** Seconds. */
   duration: number;
   value?: number;
@@ -220,8 +228,8 @@ const clock = (s: number) => {
 };
 
 /** TimeScrubber — drag along a timeline; markers show chapters; the time rides above the playhead. */
-export function TimeScrubber({ duration, value: valueProp, defaultValue = 0, onValueChange, markers = [], label = "Seek", className, ...props }: TimeScrubberProps) {
-  const [inner, setInner] = React.useState(defaultValue);
+export const TimeScrubber = ({ duration, value: valueProp, defaultValue = 0, onValueChange, markers = [], label = "Seek", className, ...props }: TimeScrubberProps) => {
+  const [inner, setInner] = useState(defaultValue);
   const value = valueProp ?? inner;
   const set = (s: number) => {
     const v = Math.min(duration, Math.max(0, s));
@@ -267,11 +275,11 @@ export function TimeScrubber({ duration, value: valueProp, defaultValue = 0, onV
       </div>
     </div>
   );
-}
+};
 
 /* ---- MoodSlider -------------------------------------------------------------- */
 
-export interface MoodSliderProps extends Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type"> {
+export interface MoodSliderProps extends Omit<ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type"> {
   value?: number;
   defaultValue?: number;
   onValueChange?: (value: number) => void;
@@ -290,10 +298,10 @@ const faces = [
 const faceTone = ["bg-sky", "bg-accent/70", "bg-accent", "bg-success", "bg-primary"];
 
 /** MoodSlider — a native range whose sticker face changes as you slide. */
-export function MoodSlider({ value: valueProp, defaultValue = 2, onValueChange, moods = ["Awful", "Meh", "Okay", "Good", "Amazing"], label = "How was it?", className, id, ...props }: MoodSliderProps) {
-  const [inner, setInner] = React.useState(defaultValue);
+export const MoodSlider = ({ value: valueProp, defaultValue = 2, onValueChange, moods = ["Awful", "Meh", "Okay", "Good", "Amazing"], label = "How was it?", className, id, ...props }: MoodSliderProps) => {
+  const [inner, setInner] = useState(defaultValue);
   const value = valueProp ?? inner;
-  const autoId = React.useId();
+  const autoId = useId();
   const inputId = id ?? autoId;
   const max = moods.length - 1;
   const fi = Math.round((value / Math.max(1, max)) * (faces.length - 1));
@@ -326,11 +334,11 @@ export function MoodSlider({ value: valueProp, defaultValue = 2, onValueChange, 
       <span aria-hidden="true" className="font-display text-lg font-bold">{moods[value]}</span>
     </div>
   );
-}
+};
 
 /* ---- SignaturePad ------------------------------------------------------------ */
 
-export interface SignaturePadProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface SignaturePadProps extends Omit<ComponentProps<"div">, "onChange"> {
   onValueChange?: (value: { image: string | null; typed: string | null }) => void;
   label?: string;
   height?: number;
@@ -340,14 +348,14 @@ export interface SignaturePadProps extends Omit<React.ComponentProps<"div">, "on
  * SignaturePad — sign with a mouse, finger or pen. Can't draw? "Type it instead"
  * gives a text box, so signing never depends on fine motor control.
  */
-export function SignaturePad({ onValueChange, label = "Signature", height = 180, className, ...props }: SignaturePadProps) {
-  const canvasRef = React.useRef<HTMLCanvasElement>(null);
-  const strokes = React.useRef<{ x: number; y: number }[][]>([]);
-  const [count, setCount] = React.useState(0);
-  const [typed, setTyped] = React.useState<string | null>(null);
-  const drawing = React.useRef(false);
+export const SignaturePad = ({ onValueChange, label = "Signature", height = 180, className, ...props }: SignaturePadProps) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const strokes = useRef<{ x: number; y: number }[][]>([]);
+  const [count, setCount] = useState(0);
+  const [typed, setTyped] = useState<string | null>(null);
+  const drawing = useRef(false);
 
-  const redraw = React.useCallback(() => {
+  const redraw = useCallback(() => {
     const c = canvasRef.current;
     const ctx = c?.getContext?.("2d");
     if (!c || !ctx) return;
@@ -375,7 +383,7 @@ export function SignaturePad({ onValueChange, label = "Signature", height = 180,
   }, []);
 
   const emit = () => onValueChange?.({ image: strokes.current.length ? canvasRef.current?.toDataURL?.("image/png") ?? null : null, typed: null });
-  const pt = (e: React.PointerEvent) => {
+  const pt = (e: ReactPointerEvent) => {
     const r = canvasRef.current!.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
@@ -444,4 +452,4 @@ export function SignaturePad({ onValueChange, label = "Signature", height = 180,
       )}
     </div>
   );
-}
+};

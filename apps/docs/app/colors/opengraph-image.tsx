@@ -1,9 +1,9 @@
 import { OG_SIZE, pageOgImage } from "@/lib/og";
 
-export const alt = "Colors · YaYKit";
+export const alt = "YaYKit | Colors";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-export default function Image() {
-  return pageOgImage({ kicker: "Colour system", title: "Colors", description: "A full accessible system from one brand colour, and 13 ramps to copy.", path: "/colors" });
-}
+const Image = () => pageOgImage({ kicker: "Colour system", title: "Colors", description: "A full accessible system from one brand colour, and 13 ramps to copy.", path: "/colors" });
+
+export default Image;

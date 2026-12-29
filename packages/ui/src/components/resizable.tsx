@@ -1,6 +1,19 @@
 "use client";
 
-import * as React from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type RefObject,
+} from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -30,30 +43,30 @@ interface GroupCtx {
   sizes: Record<string, number>;
   register: (p: PanelInfo) => () => void;
   order: () => string[];
-  panels: React.RefObject<Map<string, PanelInfo>>;
+  panels: RefObject<Map<string, PanelInfo>>;
   resize: (handleIndex: number, deltaPct: number) => void;
   setPair: (handleIndex: number, before: number, opts?: { collapse?: boolean }) => void;
-  groupRef: React.RefObject<HTMLDivElement | null>;
+  groupRef: RefObject<HTMLDivElement | null>;
 }
 
-const Ctx = React.createContext<GroupCtx | null>(null);
+const Ctx = createContext<GroupCtx | null>(null);
 const useGroup = () => {
-  const c = React.useContext(Ctx);
+  const c = use(Ctx);
   if (!c) throw new Error("Resizable parts must be inside <ResizablePanelGroup>.");
   return c;
 };
 
-export interface ResizablePanelGroupProps extends React.ComponentProps<"div"> {
+export interface ResizablePanelGroupProps extends ComponentProps<"div"> {
   direction?: "horizontal" | "vertical";
   onLayout?: (sizes: number[]) => void;
 }
 
-export function ResizablePanelGroup({ direction = "horizontal", onLayout, className, children, ...props }: ResizablePanelGroupProps) {
-  const panels = React.useRef(new Map<string, PanelInfo>());
-  const [sizes, setSizes] = React.useState<Record<string, number>>({});
-  const groupRef = React.useRef<HTMLDivElement>(null);
+export const ResizablePanelGroup = ({ direction = "horizontal", onLayout, className, children, ...props }: ResizablePanelGroupProps) => {
+  const panels = useRef(new Map<string, PanelInfo>());
+  const [sizes, setSizes] = useState<Record<string, number>>({});
+  const groupRef = useRef<HTMLDivElement>(null);
 
-  const order = React.useCallback(
+  const order = useCallback(
     () =>
       Array.from(groupRef.current?.querySelectorAll<HTMLElement>(":scope > [data-slot=resizable-panel]") ?? []).map(
         (el) => el.dataset.panelId!,
@@ -61,7 +74,7 @@ export function ResizablePanelGroup({ direction = "horizontal", onLayout, classN
     [],
   );
 
-  const layout = React.useCallback(() => {
+  const layout = useCallback(() => {
     const ids = order();
     if (!ids.length) return;
     const given = ids.map((id) => panels.current.get(id)?.defaultSize);
@@ -73,7 +86,7 @@ export function ResizablePanelGroup({ direction = "horizontal", onLayout, classN
     setSizes(next);
   }, [order]);
 
-  const register = React.useCallback(
+  const register = useCallback(
     (p: PanelInfo) => {
       panels.current.set(p.id, p);
       queueMicrotask(layout);
@@ -85,7 +98,7 @@ export function ResizablePanelGroup({ direction = "horizontal", onLayout, classN
     [layout],
   );
 
-  const setPair = React.useCallback(
+  const setPair = useCallback(
     (handleIndex: number, before: number, opts?: { collapse?: boolean }) => {
       setSizes((prev) => {
         const ids = order();
@@ -113,7 +126,7 @@ export function ResizablePanelGroup({ direction = "horizontal", onLayout, classN
     [order, onLayout],
   );
 
-  const resize = React.useCallback(
+  const resize = useCallback(
     (handleIndex: number, delta: number) => {
       const a = order()[handleIndex];
       if (a) setPair(handleIndex, (sizes[a] ?? 0) + delta);
@@ -121,13 +134,13 @@ export function ResizablePanelGroup({ direction = "horizontal", onLayout, classN
     [order, setPair, sizes],
   );
 
-  const value = React.useMemo(
+  const value = useMemo(
     () => ({ direction, sizes, register, order, panels, resize, setPair, groupRef }),
     [direction, sizes, register, order, resize, setPair],
   );
 
   return (
-    <Ctx.Provider value={value}>
+    <Ctx value={value}>
       <div
         ref={groupRef}
         data-slot="resizable-group"
@@ -137,11 +150,11 @@ export function ResizablePanelGroup({ direction = "horizontal", onLayout, classN
       >
         {children}
       </div>
-    </Ctx.Provider>
+    </Ctx>
   );
-}
+};
 
-export interface ResizablePanelProps extends React.ComponentProps<"div"> {
+export interface ResizablePanelProps extends ComponentProps<"div"> {
   defaultSize?: number;
   minSize?: number;
   maxSize?: number;
@@ -150,7 +163,7 @@ export interface ResizablePanelProps extends React.ComponentProps<"div"> {
   label?: string;
 }
 
-export function ResizablePanel({
+export const ResizablePanel = ({
   defaultSize,
   minSize = 10,
   maxSize = 100,
@@ -159,10 +172,10 @@ export function ResizablePanel({
   className,
   style,
   ...props
-}: ResizablePanelProps) {
+}: ResizablePanelProps) => {
   const { register, sizes } = useGroup();
-  const id = React.useId();
-  React.useLayoutEffect(
+  const id = useId();
+  useLayoutEffect(
     () => register({ id, defaultSize, minSize, maxSize, collapsible, label }),
     [id, defaultSize, minSize, maxSize, collapsible, label, register],
   );
@@ -178,23 +191,23 @@ export function ResizablePanel({
       {...props}
     />
   );
-}
+};
 
-export interface ResizableHandleProps extends React.ComponentProps<"div"> {
+export interface ResizableHandleProps extends ComponentProps<"div"> {
   withGrip?: boolean;
   label?: string;
 }
 
-export function ResizableHandle({ withGrip = false, label, className, ...props }: ResizableHandleProps) {
+export const ResizableHandle = ({ withGrip = false, label, className, ...props }: ResizableHandleProps) => {
   const { direction, sizes, order, panels, resize, setPair, groupRef } = useGroup();
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [index, setIndex] = React.useState(0);
-  const [dragging, setDragging] = React.useState(false);
-  const restore = React.useRef<number | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const restore = useRef<number | null>(null);
   const horizontal = direction === "horizontal";
 
   // which gap am I? (count panels before me)
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     let i = -1;
     let el = ref.current?.previousElementSibling;
     while (el) {
@@ -209,12 +222,12 @@ export function ResizableHandle({ withGrip = false, label, className, ...props }
   const before = beforeId ? panels.current.get(beforeId) : undefined;
   const now = beforeId ? (sizes[beforeId] ?? 0) : 0;
 
-  function onPointerDown(e: React.PointerEvent) {
+  const onPointerDown = (e: ReactPointerEvent) => {
     e.preventDefault();
     ref.current?.setPointerCapture?.(e.pointerId);
     setDragging(true);
-  }
-  function onPointerMove(e: React.PointerEvent) {
+  };
+  const onPointerMove = (e: ReactPointerEvent) => {
     if (!dragging || !groupRef.current || !beforeId) return;
     const rect = groupRef.current.getBoundingClientRect();
     const rtl = getComputedStyle(groupRef.current).direction === "rtl";
@@ -224,8 +237,8 @@ export function ResizableHandle({ withGrip = false, label, className, ...props }
     // start of the panel before me, in %
     const start = ids.slice(0, index).reduce((s, id) => s + (sizes[id] ?? 0), 0);
     setPair(index, posPct - start);
-  }
-  function onKeyDown(e: React.KeyboardEvent) {
+  };
+  const onKeyDown = (e: ReactKeyboardEvent) => {
     const step = e.shiftKey ? 20 : 5;
     const rtl = ref.current ? getComputedStyle(ref.current).direction === "rtl" : false;
     const grow = horizontal ? (rtl ? "ArrowLeft" : "ArrowRight") : "ArrowDown";
@@ -241,7 +254,7 @@ export function ResizableHandle({ withGrip = false, label, className, ...props }
       } else setPair(index, restore.current ?? before.defaultSize ?? 30);
     } else return;
     e.preventDefault();
-  }
+  };
 
   return (
     <div
@@ -291,4 +304,4 @@ export function ResizableHandle({ withGrip = false, label, className, ...props }
       ) : null}
     </div>
   );
-}
+};

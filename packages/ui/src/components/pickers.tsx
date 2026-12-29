@@ -1,13 +1,21 @@
 "use client";
 
-import * as React from "react";
+import {
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { CheckIcon, ChevronDownIcon, CloseIcon } from "../lib/icons";
 import { menuItem, menuSurface } from "../lib/surfaces";
 import { usePortalContainer } from "./utilities";
 import { useFieldControl, useFieldLabelId } from "./field";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "./popover";
 import { Checkbox } from "./checkbox";
 import { ClipboardButton } from "./clipboard";
 import {
@@ -34,14 +42,14 @@ export interface MultiSelectOption {
 }
 
 export interface MultiSelectProps
-  extends Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange"> {
+  extends Omit<ComponentProps<"input">, "value" | "defaultValue" | "onChange"> {
   options: MultiSelectOption[];
   value?: string[];
   defaultValue?: string[];
   onValueChange?: (value: string[]) => void;
   /** Most that can be picked. */
   max?: number;
-  emptyText?: React.ReactNode;
+  emptyText?: ReactNode;
   /** Words for a chip's remove button. */
   removeLabel?: (label: string) => string;
   clearLabel?: string;
@@ -52,7 +60,7 @@ export interface MultiSelectProps
  * Picks show as chips; Backspace in an empty box removes the last one.
  * Enter toggles the highlighted option, Escape closes.
  */
-export function MultiSelect({
+export const MultiSelect = ({
   options,
   value: valueProp,
   defaultValue = [],
@@ -64,21 +72,21 @@ export function MultiSelect({
   placeholder = "Search…",
   className,
   ...props
-}: MultiSelectProps) {
-  const controlProps = useFieldControl(props) as React.ComponentProps<"input">;
+}: MultiSelectProps) => {
+  const controlProps = useFieldControl(props) as ComponentProps<"input">;
   const labelId = useFieldLabelId();
-  const [inner, setInner] = React.useState<string[]>(defaultValue);
+  const [inner, setInner] = useState<string[]>(defaultValue);
   const value = valueProp ?? inner;
-  const [open, setOpen] = React.useState(false);
-  const [query, setQuery] = React.useState("");
-  const [active, setActive] = React.useState(0);
-  const [said, setSaid] = React.useState("");
-  const listId = React.useId();
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  const anchorRef = React.useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const [said, setSaid] = useState("");
+  const listId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
   const full = max !== undefined && value.length >= max;
 
-  const filtered = React.useMemo(() => {
+  const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return options;
     return options.filter((o) => [o.label, ...(o.keywords ?? [])].some((s) => s.toLowerCase().includes(q)));
@@ -107,7 +115,7 @@ export function MultiSelect({
     inputRef.current?.ownerDocument.getElementById(`${listId}-${next}`)?.scrollIntoView?.({ block: "nearest" });
   };
 
-  const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const onKey = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     props.onKeyDown?.(e);
     if (e.defaultPrevented) return;
     if (e.key === "ArrowDown") { e.preventDefault(); if (!open) setOpen(true); else step(1); }
@@ -119,8 +127,8 @@ export function MultiSelect({
   };
 
   return (
-    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-      <PopoverPrimitive.Anchor asChild>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverAnchor asChild>
         <div
           ref={anchorRef}
           data-slot="multi-select"
@@ -176,7 +184,7 @@ export function MultiSelect({
             <ChevronDownIcon className="size-4" />
           </button>
         </div>
-      </PopoverPrimitive.Anchor>
+      </PopoverAnchor>
       <PopoverPrimitive.Portal container={usePortalContainer()}>
         <PopoverPrimitive.Content
           sideOffset={8}
@@ -225,9 +233,9 @@ export function MultiSelect({
         </PopoverPrimitive.Content>
       </PopoverPrimitive.Portal>
       <span role="status" className="sr-only">{said}</span>
-    </PopoverPrimitive.Root>
+    </Popover>
   );
-}
+};
 
 /* ==========================================================================
    FilterBar — search plus faceted filters, with the active ones as chips
@@ -237,7 +245,7 @@ export interface FacetOption { value: string; label: string; count?: number }
 export interface Facet { id: string; label: string; options: FacetOption[] }
 export type FilterValue = Record<string, string[]>;
 
-export interface FilterBarProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface FilterBarProps extends Omit<ComponentProps<"div">, "onChange"> {
   facets: Facet[];
   value: FilterValue;
   onValueChange: (value: FilterValue) => void;
@@ -250,9 +258,9 @@ export interface FilterBarProps extends Omit<React.ComponentProps<"div">, "onCha
   locale?: string;
 }
 
-function FacetMenu({ facet, picked, onToggle, onClear, locale }: { facet: Facet; picked: string[]; onToggle: (v: string) => void; onClear: () => void; locale?: string }) {
-  const [q, setQ] = React.useState("");
-  const id = React.useId();
+const FacetMenu = ({ facet, picked, onToggle, onClear, locale }: { facet: Facet; picked: string[]; onToggle: (v: string) => void; onClear: () => void; locale?: string }) => {
+  const [q, setQ] = useState("");
+  const id = useId();
   const shown = q ? facet.options.filter((o) => o.label.toLowerCase().includes(q.toLowerCase())) : facet.options;
   const fmt = new Intl.NumberFormat(locale);
   return (
@@ -297,14 +305,14 @@ function FacetMenu({ facet, picked, onToggle, onClear, locale }: { facet: Facet;
       </PopoverContent>
     </Popover>
   );
-}
+};
 
 /**
  * FilterBar — a search box and one menu per facet (Status, Owner, Tag…),
  * each a list of checkboxes with counts. What's on shows as chips you can
  * remove, and the result count is announced as it changes.
  */
-export function FilterBar({ facets, value, onValueChange, search, onSearchChange, searchLabel = "Search", resultCount, resultLabel = (n) => `${n} result${n === 1 ? "" : "s"}`, locale, className, ...props }: FilterBarProps) {
+export const FilterBar = ({ facets, value, onValueChange, search, onSearchChange, searchLabel = "Search", resultCount, resultLabel = (n) => `${n} result${n === 1 ? "" : "s"}`, locale, className, ...props }: FilterBarProps) => {
   const active = facets.flatMap((f) => (value[f.id] ?? []).map((v) => ({ facet: f, value: v, label: f.options.find((o) => o.value === v)?.label ?? v })));
   const toggle = (fid: string, v: string) => {
     const cur = value[fid] ?? [];
@@ -340,13 +348,13 @@ export function FilterBar({ facets, value, onValueChange, search, onSearchChange
       ) : null}
     </div>
   );
-}
+};
 
 /* ==========================================================================
    JsonViewer — a collapsible JSON tree
    ========================================================================== */
 
-export interface JsonViewerProps extends React.ComponentProps<"section"> {
+export interface JsonViewerProps extends ComponentProps<"section"> {
   data: unknown;
   label?: string;
   /** Open this many levels at first. */
@@ -356,21 +364,21 @@ export interface JsonViewerProps extends React.ComponentProps<"section"> {
 }
 
 type JPath = string;
-function walk(data: unknown, path: JPath, out: JPath[]) {
+const walk = (data: unknown, path: JPath, out: JPath[]) => {
   if (data && typeof data === "object") {
     out.push(path);
     for (const [k, v] of Object.entries(data)) walk(v, `${path}.${k}`, out);
   }
   return out;
-}
+};
 
-function JsonValue({ v }: { v: unknown }) {
+const JsonValue = ({ v }: { v: unknown }) => {
   if (v === null) return <span className="text-fg-muted">null</span>;
   if (typeof v === "string") return <span className="break-all text-success">&quot;{v}&quot;</span>;
   if (typeof v === "number") return <span className="text-[color-mix(in_oklab,var(--color-sky)_60%,var(--color-fg))]">{String(v)}</span>;
   if (typeof v === "boolean") return <span className="text-berry">{String(v)}</span>;
   return <span>{String(v)}</span>;
-}
+};
 
 /**
  * JsonViewer — JSON as a tree: open and close objects and arrays, see their
@@ -378,13 +386,13 @@ function JsonValue({ v }: { v: unknown }) {
  * is a real button with aria-expanded, so it works with a keyboard and a
  * screen reader without a custom tree widget.
  */
-export function JsonViewer({ data, label = "JSON", defaultExpandDepth = 1, copyable = true, className, ...props }: JsonViewerProps) {
-  const all = React.useMemo(() => walk(data, "$", []), [data]);
-  const [open, setOpen] = React.useState<Set<JPath>>(() => new Set(all.filter((p) => p.split(".").length <= defaultExpandDepth)));
-  const id = React.useId();
+export const JsonViewer = ({ data, label = "JSON", defaultExpandDepth = 1, copyable = true, className, ...props }: JsonViewerProps) => {
+  const all = useMemo(() => walk(data, "$", []), [data]);
+  const [open, setOpen] = useState<Set<JPath>>(() => new Set(all.filter((p) => p.split(".").length <= defaultExpandDepth)));
+  const id = useId();
   const toggle = (p: JPath) => setOpen((s) => { const n = new Set(s); if (n.has(p)) n.delete(p); else n.add(p); return n; });
 
-  const node = (key: string | null, v: unknown, path: JPath, last: boolean): React.ReactNode => {
+  const node = (key: string | null, v: unknown, path: JPath, last: boolean): ReactNode => {
     const comma = last ? "" : ",";
     const keyEl = key !== null ? <><span className="text-primary">{/^\d+$/.test(key) ? key : `"${key}"`}</span>: </> : null;
     if (v && typeof v === "object") {
@@ -422,7 +430,7 @@ export function JsonViewer({ data, label = "JSON", defaultExpandDepth = 1, copya
       <ul className="m-0 max-h-[28rem] list-none overflow-auto py-3 pe-3 ps-7 font-mono text-[13px] leading-6">{node(null, data, "$", true)}</ul>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    EmojiPicker — search, categories and recents
@@ -452,7 +460,7 @@ export const EMOJI_CATEGORIES: EmojiCategory[] = raw.map(([id, label, icon, list
   }),
 }));
 
-export interface EmojiPickerProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
+export interface EmojiPickerProps extends Omit<ComponentProps<"div">, "onSelect"> {
   onSelect: (emoji: Emoji) => void;
   /** Recently used, newest first (as characters). */
   recent?: string[];
@@ -465,15 +473,15 @@ export interface EmojiPickerProps extends Omit<React.ComponentProps<"div">, "onS
  * the arrow keys (one Tab stop for the whole grid). Every emoji has a name,
  * so screen readers say “thumbs up”, not a code point.
  */
-export function EmojiPicker({ onSelect, recent = [], categories = EMOJI_CATEGORIES, columns = 8, className, ...props }: EmojiPickerProps) {
-  const [q, setQ] = React.useState("");
-  const [focus, setFocus] = React.useState(0);
-  const [hover, setHover] = React.useState<Emoji | null>(null);
-  const id = React.useId();
-  const grid = React.useRef<HTMLDivElement>(null);
-  const byChar = React.useMemo(() => new Map(categories.flatMap((c) => c.emojis.map((e) => [e.char, e] as const))), [categories]);
+export const EmojiPicker = ({ onSelect, recent = [], categories = EMOJI_CATEGORIES, columns = 8, className, ...props }: EmojiPickerProps) => {
+  const [q, setQ] = useState("");
+  const [focus, setFocus] = useState(0);
+  const [hover, setHover] = useState<Emoji | null>(null);
+  const id = useId();
+  const grid = useRef<HTMLDivElement>(null);
+  const byChar = useMemo(() => new Map(categories.flatMap((c) => c.emojis.map((e) => [e.char, e] as const))), [categories]);
 
-  const sections = React.useMemo(() => {
+  const sections = useMemo(() => {
     const needle = q.trim().toLowerCase();
     if (needle) {
       const hits = categories.flatMap((c) => c.emojis).filter((e) => e.name.includes(needle));
@@ -490,7 +498,7 @@ export function EmojiPicker({ onSelect, recent = [], categories = EMOJI_CATEGORI
     setFocus(n);
     grid.current?.querySelector<HTMLButtonElement>(`[data-i="${n}"]`)?.focus();
   };
-  const onKey = (e: React.KeyboardEvent) => {
+  const onKey = (e: ReactKeyboardEvent) => {
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
     const map: Record<string, number> = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, ArrowDown: columns, ArrowUp: -columns };
     if (e.key in map) { e.preventDefault(); move(idx + map[e.key]!); }
@@ -549,7 +557,7 @@ export function EmojiPicker({ onSelect, recent = [], categories = EMOJI_CATEGORI
       </div>
     </div>
   );
-}
+};
 
 /* ==========================================================================
    ModelPicker — pick an AI model, with speed, cost and context said in words
@@ -583,20 +591,18 @@ const speedWords = ["", "Slower", "Balanced", "Fast"];
 const costWords = ["", "Low cost", "Medium cost", "High cost"];
 const fmtTokens = (n: number, locale?: string) => new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(n);
 
-function Dots({ n, of = 3, label }: { n: number; of?: number; label: string }) {
-  return (
-    <span role="img" aria-label={label} className="flex gap-0.5">
-      {Array.from({ length: of }, (_, i) => <span key={i} className={cn("size-1.5 rounded-full", i < n ? "bg-current" : "bg-current opacity-20")} />)}
-    </span>
-  );
-}
+const Dots = ({ n, of = 3, label }: { n: number; of?: number; label: string }) => (
+  <span role="img" aria-label={label} className="flex gap-0.5">
+    {Array.from({ length: of }, (_, i) => <span key={i} className={cn("size-1.5 rounded-full", i < n ? "bg-current" : "bg-current opacity-20")} />)}
+  </span>
+);
 
 /**
  * ModelPicker — a menu of models. Each shows what it's for, how fast and
  * how costly it is (as dots and in words) and its context size. Arrow keys
  * move, Enter picks; it's a radio group, so the current one is announced.
  */
-export function ModelPicker({ models, value, onValueChange, label = "Model", className, locale }: ModelPickerProps) {
+export const ModelPicker = ({ models, value, onValueChange, label = "Model", className, locale }: ModelPickerProps) => {
   const cur = models.find((m) => m.id === value);
   return (
     <DropdownMenu>
@@ -631,14 +637,14 @@ export function ModelPicker({ models, value, onValueChange, label = "Model", cla
       </DropdownMenuContent>
     </DropdownMenu>
   );
-}
+};
 
 /* ==========================================================================
    WorkspaceSwitcher — switch workspace, plus the signed-in user's menu
    ========================================================================== */
 
 export interface Workspace { id: string; name: string; plan?: string; color?: string; unread?: number }
-export interface MenuAction { id: string; label: string; icon?: React.ReactNode; onSelect: () => void; tone?: "default" | "danger" }
+export interface MenuAction { id: string; label: string; icon?: ReactNode; onSelect: () => void; tone?: "default" | "danger" }
 
 export interface WorkspaceSwitcherProps {
   workspaces: Workspace[];
@@ -658,16 +664,14 @@ const initials = (s: string) => s.split(/\s+/).map((w) => w[0]).join("").slice(0
 const wsColors = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink", "bg-berry text-ink"];
 const wsColor = (id: string) => wsColors[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % wsColors.length]!;
 
-function WsMark({ w, size = "size-7" }: { w: Workspace; size?: string }) {
-  return <span aria-hidden="true" className={cn("grid shrink-0 place-items-center rounded-[8px] border-2 border-edge font-display text-[11px] font-extrabold", size, w.color ? "" : wsColor(w.id))} style={w.color ? { background: w.color } : undefined}>{initials(w.name)}</span>;
-}
+const WsMark = ({ w, size = "size-7" }: { w: Workspace; size?: string }) => <span aria-hidden="true" className={cn("grid shrink-0 place-items-center rounded-[8px] border-2 border-edge font-display text-[11px] font-extrabold", size, w.color ? "" : wsColor(w.id))} style={w.color ? { background: w.color } : undefined}>{initials(w.name)}</span>;
 
 /**
  * WorkspaceSwitcher — the top-of-sidebar menu: the current workspace and
  * plan, a radio list of the others (with unread counts), “New workspace”,
  * and the signed-in person's own items like Settings and Sign out.
  */
-export function WorkspaceSwitcher({ workspaces, value, onValueChange, onCreate, user, actions = [], className, compact }: WorkspaceSwitcherProps) {
+export const WorkspaceSwitcher = ({ workspaces, value, onValueChange, onCreate, user, actions = [], className, compact }: WorkspaceSwitcherProps) => {
   const cur = workspaces.find((w) => w.id === value) ?? workspaces[0];
   return (
     <DropdownMenu>
@@ -713,4 +717,4 @@ export function WorkspaceSwitcher({ workspaces, value, onValueChange, onCreate, 
       </DropdownMenuContent>
     </DropdownMenu>
   );
-}
+};

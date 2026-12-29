@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, Card, Kanban, RollingNumber, Stat, StatLabel, t
 import { money } from "../_lib/config";
 import { board, type Contact } from "../_lib/data";
 
-export default function PipelinePage() {
+const PipelinePage = () => {
   const [cols, setCols] = useState<KanbanColumn[]>(board);
   const sum = (id: string) => cols.find((c) => c.id === id)?.cards.reduce((n, c) => n + (c.value as number), 0) ?? 0;
   const open = cols.filter((c) => c.id !== "won").reduce((n, c) => n + c.cards.reduce((m, x) => m + (x.value as number), 0), 0);
@@ -37,4 +37,6 @@ export default function PipelinePage() {
       />
     </>
   );
-}
+};
+
+export default PipelinePage;

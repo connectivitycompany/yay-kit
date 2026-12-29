@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon } from "../lib/icons";
 import { useFieldControl } from "./field";
@@ -34,11 +34,9 @@ export interface PhoneCountry {
 const flagOf = (code: string) => String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 
 /** Codes only, no names — identical on server and client. */
-function rawCountries(): PhoneCountry[] {
-  return RAW.split(" ").map((t) => ({ code: t.slice(0, 2), dial: t.slice(2), name: t.slice(0, 2), flag: flagOf(t.slice(0, 2)) }));
-}
+const rawCountries = (): PhoneCountry[] => RAW.split(" ").map((t) => ({ code: t.slice(0, 2), dial: t.slice(2), name: t.slice(0, 2), flag: flagOf(t.slice(0, 2)) }));
 
-export function phoneCountries(locale: string): PhoneCountry[] {
+export const phoneCountries = (locale: string): PhoneCountry[] => {
   let names: Intl.DisplayNames | null = null;
   try {
     names = new Intl.DisplayNames([locale], { type: "region" });
@@ -53,10 +51,10 @@ export function phoneCountries(locale: string): PhoneCountry[] {
       return { code, dial: t.slice(2), name: name && name !== code ? name : (fallback[code] ?? code), flag: flagOf(code) };
     })
     .sort((a, b) => a.name.localeCompare(b.name, locale));
-}
+};
 
 /** Light grouping so long numbers are easy to read back. */
-export function formatNational(digits: string, dial: string) {
+export const formatNational = (digits: string, dial: string) => {
   if (dial === "1") {
     const a = digits.slice(0, 3), b = digits.slice(3, 6), c = digits.slice(6, 10);
     if (digits.length <= 3) return a;
@@ -71,7 +69,7 @@ export function formatNational(digits: string, dial: string) {
   }
   if (rest) groups.push(rest);
   return groups.join(" ");
-}
+};
 
 const pickerClass =
   "flex shrink-0 items-center gap-1.5 border-e-2 border-dashed border-line bg-sunken/60 ps-3 pe-2 font-display text-sm font-bold transition-colors";
@@ -86,7 +84,7 @@ const PickerFace = ({ country }: { country: PhoneCountry }) => (
   </>
 );
 
-export interface PhoneInputProps extends Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type"> {
+export interface PhoneInputProps extends Omit<ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type"> {
   /** E.164, e.g. "+37491234567". */
   value?: string;
   defaultValue?: string;
@@ -97,10 +95,10 @@ export interface PhoneInputProps extends Omit<React.ComponentProps<"input">, "va
   /** Use the browser's own select for the country instead of the searchable list. */
   native?: boolean;
   searchPlaceholder?: string;
-  emptyText?: React.ReactNode;
+  emptyText?: ReactNode;
 }
 
-export function PhoneInput({
+export const PhoneInput = ({
   value: valueProp,
   defaultValue,
   onValueChange,
@@ -113,16 +111,16 @@ export function PhoneInput({
   className,
   name,
   ...props
-}: PhoneInputProps) {
-  const control = useFieldControl(props) as React.ComponentProps<"input">;
+}: PhoneInputProps) => {
+  const control = useFieldControl(props) as ComponentProps<"input">;
   const locale = useLocale(localeProp);
   // Country names come from the browser's own language data, which can differ
   // from the server's — so the translated, sorted list is built after mounting.
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
-  const countries = React.useMemo(() => (mounted ? phoneCountries(locale) : rawCountries()), [locale, mounted]);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const countries = useMemo(() => (mounted ? phoneCountries(locale) : rawCountries()), [locale, mounted]);
 
-  const regionGuess = React.useMemo(() => {
+  const regionGuess = useMemo(() => {
     try {
       return new Intl.Locale(locale).maximize().region ?? "US";
     } catch {
@@ -131,7 +129,7 @@ export function PhoneInput({
   }, [locale]);
 
   // split an incoming E.164 into country + national digits (longest dial code wins)
-  const split = React.useCallback(
+  const split = useCallback(
     (e164: string | undefined, prefer?: string) => {
       const d = (e164 ?? "").replace(/\D/g, "");
       if (!d) return null;
@@ -143,12 +141,12 @@ export function PhoneInput({
   );
 
   const initial = split(valueProp ?? defaultValue, defaultCountry);
-  const [country, setCountry] = React.useState(initial?.country ?? defaultCountry ?? "");
-  const [national, setNational] = React.useState(initial?.national ?? "");
+  const [country, setCountry] = useState(initial?.country ?? defaultCountry ?? "");
+  const [national, setNational] = useState(initial?.national ?? "");
   const current = countries.find((c) => c.code === (country || regionGuess)) ?? countries.find((c) => c.code === "US")!;
 
   // follow controlled value
-  React.useEffect(() => {
+  useEffect(() => {
     if (valueProp === undefined) return;
     const s = split(valueProp, current.code);
     if (s) {
@@ -158,9 +156,9 @@ export function PhoneInput({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [valueProp]);
 
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  const caretDigits = React.useRef<number | null>(null);
-  React.useLayoutEffect(() => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const caretDigits = useRef<number | null>(null);
+  useLayoutEffect(() => {
     const el = inputRef.current;
     if (!el || caretDigits.current === null || document.activeElement !== el) return;
     let seen = 0, pos = 0;
@@ -172,15 +170,15 @@ export function PhoneInput({
     caretDigits.current = null;
   });
 
-  function emit(code: string, digits: string) {
+  const emit = (code: string, digits: string) => {
     const c = countries.find((x) => x.code === code)!;
     onValueChange?.(digits ? `+${c.dial}${digits}` : "", { country: code, national: digits });
-  }
+  };
 
-  const [open, setOpen] = React.useState(false);
-  const listRef = React.useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
   // show the chosen country in the middle of the list when it opens
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) return;
     const id = requestAnimationFrame(() =>
       listRef.current?.querySelector("[data-current]")?.scrollIntoView?.({ block: "center" }),
@@ -188,11 +186,11 @@ export function PhoneInput({
     return () => cancelAnimationFrame(id);
   }, [open]);
 
-  function pick(code: string) {
+  const pick = (code: string) => {
     setCountry(code);
     setOpen(false);
     emit(code, national);
-  }
+  };
 
   return (
     <div
@@ -289,4 +287,4 @@ export function PhoneInput({
       {name ? <input type="hidden" name={name} value={national ? `+${current.dial}${national}` : ""} /> : null}
     </div>
   );
-}
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useRef, useState, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon } from "../lib/icons";
 import { menuItem } from "../lib/surfaces";
@@ -13,14 +13,14 @@ import { menuItem } from "../lib/surfaces";
 
 export interface ListboxOption {
   value: string;
-  label: React.ReactNode;
+  label: ReactNode;
   /** Text used for type-to-jump when label isn't a string. */
   textValue?: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   disabled?: boolean;
 }
 
-interface Base extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
+interface Base extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   options: ListboxOption[];
   label?: string;
 }
@@ -38,48 +38,48 @@ export interface ListboxMultipleProps extends Base {
 }
 export type ListboxProps = ListboxSingleProps | ListboxMultipleProps;
 
-export function Listbox(props: ListboxProps) {
+export const Listbox = (props: ListboxProps) => {
   const { options, label, multiple = false, value: valueProp, defaultValue, onValueChange, className, ...rest } = props as Base & {
     multiple?: boolean;
     value?: string | string[] | null;
     defaultValue?: string | string[] | null;
     onValueChange?: (v: never) => void;
   };
-  const [inner, setInner] = React.useState<string[]>(() => {
+  const [inner, setInner] = useState<string[]>(() => {
     const d = defaultValue;
     return Array.isArray(d) ? d : d ? [d] : [];
   });
   const selected: string[] = valueProp === undefined ? inner : Array.isArray(valueProp) ? valueProp : valueProp ? [valueProp] : [];
   const enabled = options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
-  const [active, setActive] = React.useState(() => {
+  const [active, setActive] = useState(() => {
     const i = options.findIndex((o) => selected.includes(o.value));
     return i >= 0 ? i : (enabled[0] ?? 0);
   });
-  const id = React.useId();
-  const listRef = React.useRef<HTMLDivElement>(null);
-  const typed = React.useRef({ text: "", at: 0 });
-  const [focused, setFocused] = React.useState(false);
-  const [hovering, setHovering] = React.useState(false);
+  const id = useId();
+  const listRef = useRef<HTMLDivElement>(null);
+  const typed = useRef({ text: "", at: 0 });
+  const [focused, setFocused] = useState(false);
+  const [hovering, setHovering] = useState(false);
 
-  function commit(next: string[]) {
+  const commit = (next: string[]) => {
     if (valueProp === undefined) setInner(next);
     (onValueChange as ((v: string[] | string | null) => void) | undefined)?.(multiple ? next : (next[0] ?? null));
-  }
+  };
 
-  function toggle(i: number) {
+  const toggle = (i: number) => {
     const o = options[i];
     if (!o || o.disabled) return;
     setActive(i);
     if (multiple) commit(selected.includes(o.value) ? selected.filter((v) => v !== o.value) : [...selected, o.value]);
     else commit([o.value]);
-  }
+  };
 
-  function move(to: number) {
+  const move = (to: number) => {
     setActive(to);
     listRef.current?.ownerDocument.getElementById(`${id}-${to}`)?.scrollIntoView?.({ block: "nearest" });
-  }
+  };
 
-  function handleKeyDown(e: React.KeyboardEvent) {
+  const handleKeyDown = (e: ReactKeyboardEvent) => {
     const pos = enabled.indexOf(active);
     // any navigation key ends the current type-to-jump word
     if (e.key.length !== 1) typed.current.text = "";
@@ -97,7 +97,7 @@ export function Listbox(props: ListboxProps) {
       else return;
     } else return;
     e.preventDefault();
-  }
+  };
 
   return (
     <div
@@ -155,4 +155,4 @@ export function Listbox(props: ListboxProps) {
       })}
     </div>
   );
-}
+};

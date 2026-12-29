@@ -2,6 +2,8 @@
 export const guides = [
   { href: "/getting-started", label: "Get started", body: "Install YaYKit in Next.js, Vite or any React 19 app.", aliases: ["install", "installation", "introduction", "setup", "set up", "quick start", "vite", "next.js", "tailwind", "npm", "pnpm"] },
   { href: "/icons", label: "Icons", body: "Every animated icon, with search. Click one to copy it.", aliases: ["icon", "animated icons", "svg", "lucide"] },
+  { href: "/ai", label: "AI", body: "Voices, plans, answers and agents, by the moment you need them.", aliases: ["ai components", "chatbot", "llm", "assistant", "agent", "copilot", "voice"] },
+  { href: "/charts", label: "Charts", body: "Every chart, under the question it answers.", aliases: ["chart", "graph", "data", "visualization", "map", "analytics"] },
   { href: "/backgrounds", label: "Backgrounds", body: "Living backgrounds for heroes and sections, side by side.", aliases: ["background", "hero", "canvas", "stars", "gradient"] },
   { href: "/shaders", label: "Shaders", body: "Foil, glitter and wet ink, painted live behind your content.", aliases: ["shader", "webgl", "glsl", "background", "foil", "glitter"] },
   { href: "/cli", label: "Command line", body: "Find primitives and copy their code from your terminal.", aliases: ["cli", "terminal", "npx", "add", "copy source"] },

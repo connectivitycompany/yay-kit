@@ -23,20 +23,18 @@ import { Slider } from "./slider";
 import { Tag } from "./tag";
 
 describe("Accordion", () => {
-  function renderAccordion() {
-    return render(
-      <Accordion type="single" collapsible defaultValue="a">
-        <AccordionItem value="a">
-          <AccordionTrigger>Do they stick?</AccordionTrigger>
-          <AccordionContent>Yes, to almost anything.</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="b">
-          <AccordionTrigger>Are they waterproof?</AccordionTrigger>
-          <AccordionContent>The vinyl ones are.</AccordionContent>
-        </AccordionItem>
-      </Accordion>,
-    );
-  }
+  const renderAccordion = () => render(
+    <Accordion type="single" collapsible defaultValue="a">
+      <AccordionItem value="a">
+        <AccordionTrigger>Do they stick?</AccordionTrigger>
+        <AccordionContent>Yes, to almost anything.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>Are they waterproof?</AccordionTrigger>
+        <AccordionContent>The vinyl ones are.</AccordionContent>
+      </AccordionItem>
+    </Accordion>,
+  );
 
   it("opens one section at a time and reports aria-expanded", async () => {
     const user = userEvent.setup();
@@ -156,10 +154,10 @@ describe("Pagination", () => {
 
   it("marks the current page, disables Previous on page 1, and keeps focus on Next", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [page, setPage] = useState(1);
       return <Pagination count={10} page={page} onPageChange={setPage} />;
-    }
+    };
     render(<Demo />);
     expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled();

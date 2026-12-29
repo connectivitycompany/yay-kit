@@ -1,8 +1,9 @@
 "use client";
 
-import * as React from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
+import { Popover, PopoverTrigger } from "./popover";
 import { usePortalContainer } from "./utilities";
 
 /**
@@ -11,18 +12,18 @@ import { usePortalContainer } from "./utilities";
  * a live region when it opens, so screen-reader users hear it too.
  */
 
-export interface ToggleTipProps extends Omit<React.ComponentProps<"button">, "content"> {
-  content: React.ReactNode;
+export interface ToggleTipProps extends Omit<ComponentProps<"button">, "content"> {
+  content: ReactNode;
   /** Accessible name of the ⓘ button. */
   label?: string;
   side?: "top" | "right" | "bottom" | "left";
 }
 
-export function ToggleTip({ content, label = "More info", side = "top", className, ...props }: ToggleTipProps) {
-  const [open, setOpen] = React.useState(false);
+export const ToggleTip = ({ content, label = "More info", side = "top", className, ...props }: ToggleTipProps) => {
+  const [open, setOpen] = useState(false);
   return (
-    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-      <PopoverPrimitive.Trigger asChild>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
         <button
           type="button"
           aria-label={label}
@@ -37,7 +38,7 @@ export function ToggleTip({ content, label = "More info", side = "top", classNam
         >
           i
         </button>
-      </PopoverPrimitive.Trigger>
+      </PopoverTrigger>
       <PopoverPrimitive.Portal container={usePortalContainer()}>
         <PopoverPrimitive.Content
           side={side}
@@ -55,6 +56,6 @@ export function ToggleTip({ content, label = "More info", side = "top", classNam
           <PopoverPrimitive.Arrow className="-mt-px fill-fg" width={14} height={7} />
         </PopoverPrimitive.Content>
       </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+    </Popover>
   );
-}
+};

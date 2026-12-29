@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -12,44 +12,36 @@ import { cn } from "../lib/cn";
  *   </Stat>
  */
 
-export function Stat({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="stat" className={cn("flex flex-col gap-1.5", className)} {...props} />;
-}
+export const Stat = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="stat" className={cn("flex flex-col gap-1.5", className)} {...props} />;
 
-export function StatLabel({ className, ...props }: React.ComponentProps<"p">) {
-  return (
-    <p
-      data-slot="stat-label"
-      className={cn("font-display text-xs font-bold uppercase tracking-[0.1em] text-fg-muted", className)}
-      {...props}
-    />
-  );
-}
+export const StatLabel = ({ className, ...props }: ComponentProps<"p">) => (
+  <p
+    data-slot="stat-label"
+    className={cn("font-display text-xs font-bold uppercase tracking-[0.1em] text-fg-muted", className)}
+    {...props}
+  />
+);
 
-export function StatValue({ className, ...props }: React.ComponentProps<"p">) {
-  return (
-    <p
-      data-slot="stat-value"
-      className={cn(
-        "font-display text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export const StatValue = ({ className, ...props }: ComponentProps<"p">) => (
+  <p
+    data-slot="stat-value"
+    className={cn(
+      "font-display text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums",
+      className,
+    )}
+    {...props}
+  />
+);
 
-export function StatHelp({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="stat-help" className={cn("text-sm text-fg-muted", className)} {...props} />;
-}
+export const StatHelp = ({ className, ...props }: ComponentProps<"p">) => <p data-slot="stat-help" className={cn("text-sm text-fg-muted", className)} {...props} />;
 
-export interface StatTrendProps extends React.ComponentProps<"span"> {
+export interface StatTrendProps extends ComponentProps<"span"> {
   direction: "up" | "down" | "flat";
   /** Is "up" good? Set false for things like costs or errors. */
   upIsGood?: boolean;
 }
 
-export function StatTrend({ direction, upIsGood = true, className, children, ...props }: StatTrendProps) {
+export const StatTrend = ({ direction, upIsGood = true, className, children, ...props }: StatTrendProps) => {
   const good = direction === "flat" ? null : (direction === "up") === upIsGood;
   const word = direction === "up" ? "Up" : direction === "down" ? "Down" : "No change";
   return (
@@ -72,4 +64,4 @@ export function StatTrend({ direction, upIsGood = true, className, children, ...
       {children}
     </span>
   );
-}
+};

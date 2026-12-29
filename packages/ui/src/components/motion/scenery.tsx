@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback } from "react";
 import { cn } from "../../lib/cn";
 import { Backdrop, type BackdropProps, type Scene, type Stage } from "./backdrops";
 import { jitter } from "./hooks";
@@ -26,8 +26,8 @@ export interface RainfallProps extends BackdropProps {
 }
 
 /** Rainfall — rain that lands in little rings. An umbrella opens at the pointer; a click makes a puddle ring. */
-export function Rainfall({ density = 7, wind = 0.18, speed = 1, className, ...props }: RainfallProps) {
-  const scene = React.useCallback((): Scene => {
+export const Rainfall = ({ density = 7, wind = 0.18, speed = 1, className, ...props }: RainfallProps) => {
+  const scene = useCallback((): Scene => {
     type Drop = { x: number; y: number; far: number; end: number };
     let drops: Drop[] = [], n = 0, open = 0, ux = 0, uy = 0;
     const rings: { x: number; y: number; age: number; size: number }[] = [];
@@ -118,7 +118,7 @@ export function Rainfall({ density = 7, wind = 0.18, speed = 1, className, ...pr
     };
   }, [density, wind, speed]);
   return <Backdrop slot="rainfall" scene={scene} className={cn("text-fg/45", className)} {...props} />;
-}
+};
 
 /* ---- Meadow -------------------------------------------------------------------- */
 
@@ -132,8 +132,8 @@ export interface MeadowProps extends BackdropProps {
 }
 
 /** Meadow — long grass and flowers in a breeze. They part around the pointer, and a click sends seeds up. */
-export function Meadow({ height = 0.5, flowers = 9, wind = 1, className, ...props }: MeadowProps) {
-  const scene = React.useCallback((): Scene => {
+export const Meadow = ({ height = 0.5, flowers = 9, wind = 1, className, ...props }: MeadowProps) => {
+  const scene = useCallback((): Scene => {
     let blades: { x: number; tall: number; lean: number; bend: number; push: number; bloom: number }[] = [];
     let seeds: { x: number; y: number; vx: number; vy: number; age: number; i: number }[] = [];
     let puff = 0;
@@ -225,7 +225,7 @@ export function Meadow({ height = 0.5, flowers = 9, wind = 1, className, ...prop
     };
   }, [height, flowers, wind]);
   return <Backdrop slot="meadow" scene={scene} className={cn("text-fg/35", className)} {...props} />;
-}
+};
 
 /* ---- PaperPlanes ---------------------------------------------------------------- */
 
@@ -237,8 +237,8 @@ export interface PaperPlanesProps extends BackdropProps {
 }
 
 /** PaperPlanes — folded planes gliding on dashed trails. They swerve around the pointer; click to throw one. */
-export function PaperPlanes({ count = 6, speed = 1, className, ...props }: PaperPlanesProps) {
-  const scene = React.useCallback((): Scene => {
+export const PaperPlanes = ({ count = 6, speed = 1, className, ...props }: PaperPlanesProps) => {
+  const scene = useCallback((): Scene => {
     type Plane = { x: number; y: number; a: number; i: number; trail: { x: number; y: number }[]; gap: number };
     const long = 46;
     let planes: Plane[] = [], thrown = 0;
@@ -315,7 +315,7 @@ export function PaperPlanes({ count = 6, speed = 1, className, ...props }: Paper
     };
   }, [count, speed]);
   return <Backdrop slot="paper-planes" scene={scene} className={cn("text-fg/35", className)} {...props} />;
-}
+};
 
 /* ---- KoiPond -------------------------------------------------------------------- */
 
@@ -329,8 +329,8 @@ const BONES = 9;
 const girth = [6, 8.5, 9.5, 9.2, 8, 6.4, 4.7, 3.2, 2];
 
 /** KoiPond — fish that come over to see the pointer. Click the water and they dart away from the ring. */
-export function KoiPond({ count = 7, speed = 1, className, ...props }: KoiPondProps) {
-  const scene = React.useCallback((): Scene => {
+export const KoiPond = ({ count = 7, speed = 1, className, ...props }: KoiPondProps) => {
+  const scene = useCallback((): Scene => {
     type Fish = { a: number; i: number; big: number; fear: number; away: number; spine: { x: number; y: number }[] };
     let fish: Fish[] = [];
     let rings: { x: number; y: number; age: number }[] = [];
@@ -455,7 +455,7 @@ export function KoiPond({ count = 7, speed = 1, className, ...props }: KoiPondPr
     };
   }, [count, speed]);
   return <Backdrop slot="koi-pond" scene={scene} className={cn("text-fg/30", className)} {...props} />;
-}
+};
 
 /* ---- HarpStrings ----------------------------------------------------------------- */
 
@@ -467,8 +467,8 @@ export interface HarpStringsProps extends BackdropProps {
 }
 
 /** HarpStrings — a sheet of fine lines in a slow swell. Drag the pointer across and you pluck them. */
-export function HarpStrings({ count = 42, speed = 1, className, ...props }: HarpStringsProps) {
-  const scene = React.useCallback((): Scene => {
+export const HarpStrings = ({ count = 42, speed = 1, className, ...props }: HarpStringsProps) => {
+  const scene = useCallback((): Scene => {
     const plucks = new Map<number, { x: number; age: number; hard: number }>();
     let was: { x: number; y: number } | null = null;
     const sheet = (s: Stage, i: number, x: number, t: number) => {
@@ -513,7 +513,7 @@ export function HarpStrings({ count = 42, speed = 1, className, ...props }: Harp
     };
   }, [count, speed]);
   return <Backdrop slot="harp-strings" scene={scene} className={cn("text-fg/30", className)} {...props} />;
-}
+};
 
 /* ---- Skyline --------------------------------------------------------------------- */
 
@@ -527,8 +527,8 @@ export interface SkylineProps extends BackdropProps {
 }
 
 /** Skyline — a row of slim bars that rises and falls like a quiet chart. Bars grow at the pointer; a click sends a wave. */
-export function Skyline({ bar = 11, height = 0.62, speed = 1, className, ...props }: SkylineProps) {
-  const scene = React.useCallback((): Scene => {
+export const Skyline = ({ bar = 11, height = 0.62, speed = 1, className, ...props }: SkylineProps) => {
+  const scene = useCallback((): Scene => {
     let tall = new Float32Array(0), warm = new Float32Array(0);
     const waves: { x: number; age: number }[] = [];
     return {
@@ -570,7 +570,7 @@ export function Skyline({ bar = 11, height = 0.62, speed = 1, className, ...prop
     };
   }, [bar, height, speed]);
   return <Backdrop slot="skyline" scene={scene} className={cn("text-fg/15", className)} {...props} />;
-}
+};
 
 /* ---- Circuit ----------------------------------------------------------------------- */
 
@@ -582,8 +582,8 @@ export interface CircuitProps extends BackdropProps {
 }
 
 /** Circuit — board tracks with signals running along them. Tracks light up near the pointer; click to send a burst. */
-export function Circuit({ cell = 22, speed = 1, className, ...props }: CircuitProps) {
-  const scene = React.useCallback((): Scene => {
+export const Circuit = ({ cell = 22, speed = 1, className, ...props }: CircuitProps) => {
+  const scene = useCallback((): Scene => {
     type Track = { pts: [number, number][]; long: number };
     let tracks: Track[] = [];
     let signals: { on: number; at: number; pace: number; tint: number }[] = [];
@@ -700,7 +700,7 @@ export function Circuit({ cell = 22, speed = 1, className, ...props }: CircuitPr
     };
   }, [cell, speed]);
   return <Backdrop slot="circuit" scene={scene} className={cn("text-fg/20", className)} {...props} />;
-}
+};
 
 /* ---- Blueprint ---------------------------------------------------------------------- */
 
@@ -714,8 +714,8 @@ export interface BlueprintProps extends BackdropProps {
 }
 
 /** Blueprint — a floor plan that draws itself. Point at a room to measure it; click for a new plan. */
-export function Blueprint({ room = 190, metre = 38, unit = "m", className, ...props }: BlueprintProps) {
-  const scene = React.useCallback((): Scene => {
+export const Blueprint = ({ room = 190, metre = 38, unit = "m", className, ...props }: BlueprintProps) => {
+  const scene = useCallback((): Scene => {
     type Room = { x: number; y: number; w: number; h: number; lit: number };
     type Wall = { x: number; y: number; long: number; down: boolean; door: number; flip: boolean; from: number };
     let rooms: Room[] = [], walls: Wall[] = [], plan = 1, born = 0, now = 0, font = "";
@@ -852,4 +852,4 @@ export function Blueprint({ room = 190, metre = 38, unit = "m", className, ...pr
     };
   }, [room, metre, unit]);
   return <Backdrop slot="blueprint" scene={scene} className={cn("text-fg/35", className)} {...props} />;
-}
+};

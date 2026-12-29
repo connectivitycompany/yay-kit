@@ -16,7 +16,7 @@ const Entry = ({ id, title, tag, notes }: { id: string; title: string; tag?: str
   </section>
 );
 
-export default async function ChangelogPage() {
+const ChangelogPage = async () => {
   const [next, done] = await Promise.all([upcoming(), releases()]);
   return (
     <GuidePage href="/changelog" label="Changelog" title="What's new" lead="Every change that reaches npm, newest first.">
@@ -29,4 +29,6 @@ export default async function ChangelogPage() {
       </div>
     </GuidePage>
   );
-}
+};
+
+export default ChangelogPage;

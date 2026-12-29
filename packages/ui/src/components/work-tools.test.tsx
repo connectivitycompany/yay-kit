@@ -13,10 +13,10 @@ describe("DataGrid", () => {
     { id: "status", label: "Status", type: "select" as const, options: ["Todo", "Done"] },
     { id: "paid", label: "Paid", type: "checkbox" as const },
   ];
-  function H({ spy }: { spy: (r: GridRow[]) => void }) {
+  const H = ({ spy }: { spy: (r: GridRow[]) => void }) => {
     const [rows, setRows] = useState<GridRow[]>([{ id: "a", name: "Holo fox", qty: 12, status: "Todo", paid: false }, { id: "b", name: "Moon cat", qty: 3, status: "Done", paid: true }]);
     return <DataGrid label="Orders" columns={columns} rows={rows} onRowsChange={(r) => { setRows(r); spy(r); }} locale="en-US" onAddRow={() => setRows((x) => [...x, { id: "c", name: "" }])} />;
-  }
+  };
   it("moves with arrows, edits by typing, saves with Enter and toggles checkboxes", async () => {
     const user = userEvent.setup();
     let last: GridRow[] = [];
@@ -68,10 +68,10 @@ describe("UploadQueue", () => {
 describe("UpvoteButton", () => {
   it("is a toggle with the count in its name", async () => {
     const user = userEvent.setup();
-    function H() {
+    const H = () => {
       const [v, setV] = useState(false);
       return <UpvoteButton label="Dark mode" count={41 + (v ? 1 : 0)} voted={v} onVotedChange={setV} />;
-    }
+    };
     render(<H />);
     await user.click(screen.getByRole("button", { name: "Vote for Dark mode, 41 votes" }));
     expect(screen.getByRole("button", { name: "Vote for Dark mode, 42 votes" })).toHaveAttribute("aria-pressed", "true");

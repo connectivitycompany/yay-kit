@@ -6,7 +6,7 @@ import { expect } from "vitest";
  * `color-contrast` is skipped: jsdom has no layout or computed colours, so
  * contrast is checked in Storybook (real browser) instead.
  */
-export async function expectNoA11yViolations(container: Element = document.body) {
+export const expectNoA11yViolations = async (container: Element = document.body) => {
   const results = await axe.run(container, {
     rules: {
       "color-contrast": { enabled: false },
@@ -18,4 +18,4 @@ export async function expectNoA11yViolations(container: Element = document.body)
     (v) => `${v.id} (${v.impact}): ${v.help}\n  ${v.nodes.map((n) => n.html).join("\n  ")}`,
   );
   expect(report, report.join("\n\n")).toEqual([]);
-}
+};

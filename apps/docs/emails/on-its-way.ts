@@ -32,7 +32,7 @@ export const sample: OnItsWay = {
   url: "https://example.com/orders/2048/track",
 };
 
-export default function onItsWay(data: OnItsWay, t: Theme = theme): Email {
+const onItsWay = (data: OnItsWay, t: Theme = theme): Email => {
   const subject = `Order ${data.order} is on its way`;
   const width = `${Math.floor(100 / data.stops.length)}%`;
   const track = data.stops
@@ -72,4 +72,6 @@ ${button("Follow the parcel", data.url, t.primary, t.onPrimary)}
   ].join("\n\n");
 
   return { subject, html: page({ subject, peek: `Arrives ${data.arrives}.`, body, theme: t }), text };
-}
+};
+
+export default onItsWay;

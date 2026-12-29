@@ -148,6 +148,6 @@ const FairShare = () => {
   );
 };
 
-export default function Page() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><FairShare /></ClientOnly>;
-}
+const Page = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><FairShare /></ClientOnly>;
+
+export default Page;

@@ -113,6 +113,6 @@ const Tracking = () => {
   );
 };
 
-export default function DeliveryPage() {
-  return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Tracking /></ClientOnly>;
-}
+const DeliveryPage = () => <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Tracking /></ClientOnly>;
+
+export default DeliveryPage;

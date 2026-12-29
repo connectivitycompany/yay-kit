@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Button, cn, toast } from "@yaykit/ui";
 import { MAIN, SEALED, type Files, type FromFrame, type ToFrame } from "@/lib/sandbox";
 import { FrameLoader } from "./live-frame";
@@ -57,7 +57,7 @@ export const LiveEditor = ({ title, files, code, onCode, full = false }: { title
     const tell = () => post({ yay: "look", look: looks() });
     tell();
     const seen = new MutationObserver(tell);
-    seen.observe(document.documentElement, { attributeFilter: ["data-theme", "data-palette", "data-style", "data-season"] });
+    seen.observe(document.documentElement, { attributeFilter: ["data-theme", "data-palette", "data-style", "data-season", "data-look"] });
     return () => seen.disconnect();
   }, [ready, round]);
 
@@ -86,7 +86,7 @@ export const LiveEditor = ({ title, files, code, onCode, full = false }: { title
   const copy = () => navigator.clipboard.writeText(code).then(() => toast.success("Copied! Yay."), () => toast.danger("Couldn't copy it. Please try again."));
 
   /** Enter keeps the line's indent. Tab is left alone, so the keyboard can always get out. */
-  const enter = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const enter = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key !== "Enter" || e.shiftKey || e.metaKey || e.ctrlKey || e.nativeEvent.isComposing) return;
     const el = e.currentTarget;
     const before = el.value.slice(0, el.selectionStart);
@@ -101,7 +101,7 @@ export const LiveEditor = ({ title, files, code, onCode, full = false }: { title
     <div className="overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-[#1d1a2b] text-[#fff6e9] shadow-sticker">
       <div className="relative bg-canvas" style={{ height: Math.min(720, Math.max(full ? 560 : opens.test(original) ? 460 : 260, height)) }}>
         {ran ? null : <FrameLoader />}
-        <iframe key={round} ref={frame} src="/demo/live" title={`${title}, live result`} sandbox={`allow-scripts allow-forms allow-modals allow-popups${SEALED ? "" : " allow-same-origin"}`} className={cn("absolute inset-0 size-full border-0 transition-opacity duration-200", ran ? "" : "opacity-0")} />
+        <iframe key={round} ref={frame} src="/demo/live" title={`${title}, live result`} sandbox={`allow-scripts allow-forms allow-modals allow-popups${SEALED ? "" : " allow-same-origin"}`} className={cn("absolute inset-0 size-full border-0 transition-opacity duration-300", ran ? "" : "opacity-0")} />
       </div>
       <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-2">
         <p role="status" className={cn("m-0 min-w-0 flex-1 basis-60 text-sm [overflow-wrap:anywhere]", error || slow ? "font-semibold text-[#ffb3a3]" : "text-[#fff6e9]/75")}>

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useMemo, useState, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 import { MinusIcon } from "../lib/icons";
@@ -15,7 +15,7 @@ import { useFieldControl } from "./field";
  */
 
 export interface NumberInputProps
-  extends Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step"> {
+  extends Omit<ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step"> {
   value?: number | null;
   defaultValue?: number | null;
   onValueChange?: (value: number | null) => void;
@@ -31,7 +31,7 @@ export interface NumberInputProps
 
 const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
 
-export function NumberInput({
+export const NumberInput = ({
   value: valueProp,
   defaultValue = null,
   onValueChange,
@@ -49,17 +49,17 @@ export function NumberInput({
   onBlur,
   onFocus,
   ...props
-}: NumberInputProps) {
+}: NumberInputProps) => {
   const controlProps = useFieldControl({ disabled, ...props });
   // a disabled <Field> disables us too
   const isDisabled = Boolean((controlProps as { disabled?: boolean }).disabled);
   const isControlled = valueProp !== undefined;
-  const [inner, setInner] = React.useState<number | null>(defaultValue);
+  const [inner, setInner] = useState<number | null>(defaultValue);
   const value = isControlled ? valueProp : inner;
-  const [draft, setDraft] = React.useState<string | null>(null);
+  const [draft, setDraft] = useState<string | null>(null);
   const precision = Math.max(decimals(step), decimals(min === Number.MIN_SAFE_INTEGER ? 0 : min));
 
-  const clamp = React.useCallback(
+  const clamp = useCallback(
     (n: number) => {
       const snapped = Math.round((n - (min === Number.MIN_SAFE_INTEGER ? 0 : min)) / step) * step + (min === Number.MIN_SAFE_INTEGER ? 0 : min);
       return Number(Math.min(max, Math.max(min, snapped)).toFixed(precision));
@@ -67,29 +67,29 @@ export function NumberInput({
     [min, max, step, precision],
   );
 
-  function commit(next: number | null) {
+  const commit = (next: number | null) => {
     if (!isControlled) setInner(next);
     onValueChange?.(next);
-  }
+  };
 
-  function nudge(by: number) {
+  const nudge = (by: number) => {
     const base = value ?? (min > Number.MIN_SAFE_INTEGER ? min : 0);
     commit(clamp(base + by));
     setDraft(null);
-  }
+  };
 
   const activeLocale = useLocale(locale);
-  const formatter = React.useMemo(
+  const formatter = useMemo(
     () => (formatOptions ? new Intl.NumberFormat(activeLocale, formatOptions) : null),
     [formatOptions, activeLocale],
   );
-  const [focused, setFocused] = React.useState(false);
+  const [focused, setFocused] = useState(false);
   const shown =
     draft ?? (value === null ? "" : !focused && formatter ? formatter.format(value) : String(value));
 
   const locked = isDisabled || readOnly;
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+  const handleKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented || locked) return;
     const map: Record<string, () => void> = {
@@ -106,19 +106,19 @@ export function NumberInput({
       e.preventDefault();
       action();
     }
-  }
+  };
 
-  function handleCommitDraft() {
+  const handleCommitDraft = () => {
     if (draft === null) return;
     const cleaned = draft.replace(/[^\d.,-]/g, "").replace(",", ".");
     const parsed = cleaned === "" || cleaned === "-" ? null : Number(cleaned);
     commit(parsed === null || Number.isNaN(parsed) ? null : clamp(parsed));
     setDraft(null);
-  }
+  };
 
   const stepper = cn(
     "grid size-8 shrink-0 place-items-center rounded-[9px] border-2 border-edge bg-surface text-fg shadow-sticker",
-    "transition-[scale,background-color] duration-(--yay-duration-quick) ease-pop",
+    "transition-[scale,background-color] duration-(--yay-duration-base) ease-pop",
     "hover:bg-sunken active:scale-90 motion-reduce:active:scale-100",
     "disabled:pointer-events-none disabled:opacity-40",
     "[&_svg]:size-3.5",
@@ -188,4 +188,4 @@ export function NumberInput({
       </button>
     </div>
   );
-}
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { isTouchDevice } from "../lib/input-modality";
 import { Button } from "./button";
@@ -28,7 +28,7 @@ const LABELS = ["Very weak", "Weak", "Okay", "Strong", "Very strong"] as const;
  * variety; common passwords, repeats, runs and the person's own name or
  * email cap the score. Good enough for a hint — always check on the server.
  */
-export function passwordScore(pw: string, personal: string[] = []): PasswordScore {
+export const passwordScore = (pw: string, personal: string[] = []): PasswordScore => {
   const lower = pw.toLowerCase();
   const checks: PasswordCheck[] = [
     { id: "length", label: "At least 12 characters", met: pw.length >= 12 },
@@ -47,9 +47,9 @@ export function passwordScore(pw: string, personal: string[] = []): PasswordScor
   if (!pw) s = 0;
   const score = Math.max(0, Math.min(4, Math.floor(s))) as PasswordScore["score"];
   return { score, label: LABELS[score], checks, warning };
-}
+};
 
-export interface PasswordStrengthProps extends React.ComponentProps<"div"> {
+export interface PasswordStrengthProps extends ComponentProps<"div"> {
   value: string;
   /** Name, email… — using them lowers the score. */
   personal?: string[];
@@ -62,7 +62,7 @@ export interface PasswordStrengthProps extends React.ComponentProps<"div"> {
  * a short checklist, and a warning when the password is common or uses
  * your name. The level is a role=meter and changes are said politely.
  */
-export function PasswordStrength({ value, personal, showChecks = true, className, ...props }: PasswordStrengthProps) {
+export const PasswordStrength = ({ value, personal, showChecks = true, className, ...props }: PasswordStrengthProps) => {
   const r = passwordScore(value, personal);
   const tone = ["bg-danger", "bg-danger", "bg-[var(--yay-color-warning,var(--yay-color-accent))]", "bg-success", "bg-success"][r.score];
   return (
@@ -86,16 +86,16 @@ export function PasswordStrength({ value, personal, showChecks = true, className
       ) : null}
     </div>
   );
-}
+};
 
 /* ==========================================================================
    LoginForm — sign in / sign up
    ========================================================================== */
 
-export interface AuthProvider { id: string; label: string; icon?: React.ReactNode }
+export interface AuthProvider { id: string; label: string; icon?: ReactNode }
 export interface AuthValues { email: string; password: string; name?: string; remember: boolean }
 
-export interface LoginFormProps extends Omit<React.ComponentProps<"form">, "onSubmit"> {
+export interface LoginFormProps extends Omit<ComponentProps<"form">, "onSubmit"> {
   mode?: "sign-in" | "sign-up";
   onModeChange?: (mode: "sign-in" | "sign-up") => void;
   /** Resolve with an error message to show, or nothing on success. */
@@ -105,7 +105,7 @@ export interface LoginFormProps extends Omit<React.ComponentProps<"form">, "onSu
   onForgot?: () => void;
   title?: string;
   /** Shown under the button, e.g. links to terms. */
-  footer?: React.ReactNode;
+  footer?: ReactNode;
 }
 
 /**
@@ -114,16 +114,16 @@ export interface LoginFormProps extends Omit<React.ComponentProps<"form">, "onSu
  * signing up, other sign-in buttons, and errors that are announced and move
  * focus to the first field to fix. The button says it's busy while waiting.
  */
-export function LoginForm({ mode = "sign-in", onModeChange, onSubmit, providers = [], onProvider, onForgot, title, footer, className, ...props }: LoginFormProps) {
+export const LoginForm = ({ mode = "sign-in", onModeChange, onSubmit, providers = [], onProvider, onForgot, title, footer, className, ...props }: LoginFormProps) => {
   const up = mode === "sign-up";
-  const [v, setV] = React.useState<AuthValues>({ email: "", password: "", name: "", remember: true });
-  const [errs, setErrs] = React.useState<Partial<Record<"name" | "email" | "password", string>>>({});
-  const [formErr, setFormErr] = React.useState("");
-  const [busy, setBusy] = React.useState(false);
-  const formRef = React.useRef<HTMLFormElement>(null);
-  const id = React.useId();
+  const [v, setV] = useState<AuthValues>({ email: "", password: "", name: "", remember: true });
+  const [errs, setErrs] = useState<Partial<Record<"name" | "email" | "password", string>>>({});
+  const [formErr, setFormErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const id = useId();
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const next: typeof errs = {};
     if (up && !v.name?.trim()) next.name = "Enter your name.";
@@ -196,13 +196,13 @@ export function LoginForm({ mode = "sign-in", onModeChange, onSubmit, providers 
       {footer}
     </form>
   );
-}
+};
 
 /* ==========================================================================
    TwoFactorSetup — scan, confirm, save backup codes
    ========================================================================== */
 
-export interface TwoFactorSetupProps extends React.ComponentProps<"section"> {
+export interface TwoFactorSetupProps extends ComponentProps<"section"> {
   /** Base32 secret from your server. */
   secret: string;
   issuer: string;
@@ -223,17 +223,17 @@ export const otpauthUri = (secret: string, issuer: string, account: string) =>
  * the 6-digit code to prove it works, then save the backup codes. Each step
  * moves focus to its heading so screen-reader users know where they are.
  */
-export function TwoFactorSetup({ secret, issuer, account, onVerify, backupCodes, onDone, onCancel, className, ...props }: TwoFactorSetupProps) {
-  const [step, setStep] = React.useState(0);
-  const [code, setCode] = React.useState("");
-  const [err, setErr] = React.useState("");
-  const [busy, setBusy] = React.useState(false);
-  const [saved, setSaved] = React.useState(false);
-  const head = React.useRef<HTMLHeadingElement>(null);
-  const pins = React.useRef<HTMLDivElement>(null);
-  const uid = React.useId();
-  const first = React.useRef(true);
-  React.useEffect(() => { if (first.current) { first.current = false; return; } if (step !== 1) head.current?.focus(); }, [step]);
+export const TwoFactorSetup = ({ secret, issuer, account, onVerify, backupCodes, onDone, onCancel, className, ...props }: TwoFactorSetupProps) => {
+  const [step, setStep] = useState(0);
+  const [code, setCode] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const head = useRef<HTMLHeadingElement>(null);
+  const pins = useRef<HTMLDivElement>(null);
+  const uid = useId();
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } if (step !== 1) head.current?.focus(); }, [step]);
 
   const verify = async (c = code) => {
     if (c.length < 6) { setErr("Enter all 6 digits."); return; }
@@ -242,7 +242,7 @@ export function TwoFactorSetup({ secret, issuer, account, onVerify, backupCodes,
     setBusy(false);
     if (ok) { setErr(""); setStep(2); } else { setErr("That code didn't work. Codes change every 30 seconds — try the newest one."); setCode(""); }
   };
-  React.useEffect(() => { if (err && !code) pins.current?.querySelector("input")?.focus(); }, [err, code]);
+  useEffect(() => { if (err && !code) pins.current?.querySelector("input")?.focus(); }, [err, code]);
   const titles = ["Scan the code", "Enter the 6-digit code", "Save your backup codes"];
   const grouped = secret.replace(/(.{4})/g, "$1 ").trim();
 
@@ -301,7 +301,7 @@ export function TwoFactorSetup({ secret, issuer, account, onVerify, backupCodes,
       )}
     </section>
   );
-}
+};
 
 /* ==========================================================================
    ImageCropper — drag, zoom, keyboard; gives the crop in image pixels
@@ -309,7 +309,7 @@ export function TwoFactorSetup({ secret, issuer, account, onVerify, backupCodes,
 
 export interface CropArea { x: number; y: number; width: number; height: number }
 
-export interface ImageCropperProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface ImageCropperProps extends Omit<ComponentProps<"div">, "onChange"> {
   src: string;
   /** width / height of the crop. 1 for avatars. */
   aspect?: number;
@@ -324,7 +324,7 @@ export interface ImageCropperProps extends Omit<React.ComponentProps<"div">, "on
  * Draws the crop to a canvas and returns a data URL (PNG by default).
  * Use it on “Save”: `await cropImage(src, area, 256)`.
  */
-export async function cropImage(src: string, area: CropArea, outWidth = 512, type = "image/png"): Promise<string> {
+export const cropImage = async (src: string, area: CropArea, outWidth = 512, type = "image/png"): Promise<string> => {
   const img = new Image();
   img.crossOrigin = "anonymous";
   img.src = src;
@@ -334,29 +334,29 @@ export async function cropImage(src: string, area: CropArea, outWidth = 512, typ
   c.height = Math.round(outWidth * (area.height / area.width));
   c.getContext("2d")!.drawImage(img, area.x, area.y, area.width, area.height, 0, 0, c.width, c.height);
   return c.toDataURL(type);
-}
+};
 
 /**
  * ImageCropper — drag the photo to place it and zoom with the slider, the
  * wheel or + / −. The frame itself takes arrow keys (Shift for bigger
  * steps), so it works without a mouse. Reports the crop in image pixels.
  */
-export function ImageCropper({ src, aspect = 1, shape = "circle", onCropChange, maxZoom = 4, label = "Crop photo", className, ...props }: ImageCropperProps) {
-  const frame = React.useRef<HTMLDivElement>(null);
-  const [box, setBox] = React.useState({ w: 280, h: 280 / aspect });
-  const [nat, setNat] = React.useState<{ w: number; h: number } | null>(null);
-  const [zoom, setZoom] = React.useState(1);
-  const [c, setC] = React.useState<{ x: number; y: number } | null>(null); // centre, in image px
-  const drag = React.useRef<{ px: number; py: number; cx: number; cy: number } | null>(null);
-  const id = React.useId();
-  const lastSrc = React.useRef(src);
-  React.useEffect(() => {
+export const ImageCropper = ({ src, aspect = 1, shape = "circle", onCropChange, maxZoom = 4, label = "Crop photo", className, ...props }: ImageCropperProps) => {
+  const frame = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: 280, h: 280 / aspect });
+  const [nat, setNat] = useState<{ w: number; h: number } | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [c, setC] = useState<{ x: number; y: number } | null>(null); // centre, in image px
+  const drag = useRef<{ px: number; py: number; cx: number; cy: number } | null>(null);
+  const id = useId();
+  const lastSrc = useRef(src);
+  useEffect(() => {
     if (lastSrc.current === src) return;
     lastSrc.current = src;
     setNat(null); setC(null); setZoom(1);
   }, [src]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const el = frame.current;
     if (!el) return;
     const read = () => setBox({ w: el.clientWidth || 280, h: el.clientHeight || 280 / aspect });
@@ -368,7 +368,7 @@ export function ImageCropper({ src, aspect = 1, shape = "circle", onCropChange, 
   }, [aspect]);
 
   const scale = nat ? Math.max(box.w / nat.w, box.h / nat.h) * zoom : 1;
-  const clampC = React.useCallback((p: { x: number; y: number }, s: number) => {
+  const clampC = useCallback((p: { x: number; y: number }, s: number) => {
     if (!nat) return p;
     const hw = box.w / 2 / s;
     const hh = box.h / 2 / s;
@@ -376,7 +376,7 @@ export function ImageCropper({ src, aspect = 1, shape = "circle", onCropChange, 
   }, [nat, box]);
   const centre = nat ? clampC(c ?? { x: nat.w / 2, y: nat.h / 2 }, scale) : null;
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!nat || !centre || !onCropChange) return;
     const w = box.w / scale;
     const h = box.h / scale;
@@ -434,4 +434,4 @@ export function ImageCropper({ src, aspect = 1, shape = "circle", onCropChange, 
       <button type="button" onClick={() => { setZoom(1); setC(null); }} className="self-start text-sm font-semibold underline-offset-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus">Reset</button>
     </div>
   );
-}
+};

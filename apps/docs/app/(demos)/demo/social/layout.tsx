@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: { absolute: "Pop · stickers & friends", template: "%s · Pop" } };
 
-export default function SocialLayout({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-dvh bg-canvas text-fg">{children}</div>;
-}
+const SocialLayout = ({ children }: { children: ReactNode }) => <div className="min-h-dvh bg-canvas text-fg">{children}</div>;
+
+export default SocialLayout;

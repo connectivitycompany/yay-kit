@@ -7,18 +7,16 @@ import { findPost, posts } from "../_lib/posts";
 import { Subscribe } from "../_lib/subscribe";
 
 export const dynamicParams = false;
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
-}
+export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
   const p = findPost((await params).slug);
   return p ? { title: p.title, description: p.excerpt, openGraph: { type: "article", publishedTime: p.date } } : {};
-}
+};
 
-export default async function PostPage({ params }: Props) {
+const PostPage = async ({ params }: Props) => {
   const post = findPost((await params).slug);
   if (!post) notFound();
   const related = posts.filter((p) => p.slug !== post.slug && p.tags.some((t) => post.tags.includes(t))).slice(0, 2);
@@ -26,7 +24,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-10">
       <header className="flex flex-col gap-5">
-        <Link href={BASE} className="text-sm font-semibold text-fg-muted hover:text-fg">← All posts</Link>
+        <Link href={BASE} className="text-sm font-semibold text-fg-muted hover:text-fg transition-colors">← All posts</Link>
         <div className="flex flex-wrap gap-1.5">{post.tags.map((t) => <Tag key={t} size="sm">{t}</Tag>)}</div>
         <h1 className="m-0 font-display text-[clamp(2.25rem,5.5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em] text-balance">{post.title}</h1>
         <p className="m-0 text-xl leading-relaxed text-fg-muted text-pretty">{post.excerpt}</p>
@@ -52,7 +50,7 @@ export default async function PostPage({ params }: Props) {
           <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
             {related.map((r) => (
               <li key={r.slug}>
-                <Link href={`${BASE}/${r.slug}`} className="flex h-full flex-col gap-1 rounded-[16px] border-2 border-line p-4 hover:border-fg-muted/60">
+                <Link href={`${BASE}/${r.slug}`} className="flex h-full flex-col gap-1 rounded-[16px] border-2 border-line p-4 hover:border-fg-muted/60 transition-colors">
                   <span className="font-display font-extrabold">{r.title}</span>
                   <span className="text-sm text-fg-muted">{r.minutes} min read</span>
                 </Link>
@@ -64,4 +62,6 @@ export default async function PostPage({ params }: Props) {
       <Subscribe />
     </article>
   );
-}
+};
+
+export default PostPage;

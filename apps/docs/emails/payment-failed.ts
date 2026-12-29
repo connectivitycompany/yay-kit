@@ -16,7 +16,7 @@ export const sample: PaymentFailed = {
   helpUrl: "https://example.com/help",
 };
 
-export default function paymentFailed(data: PaymentFailed, t: Theme = theme): Email {
+const paymentFailed = (data: PaymentFailed, t: Theme = theme): Email => {
   const price = money(data.amount, data.currency), subject = `Your ${price} payment didn't go through`;
   const rows: [string, string][] = [["Plan", data.plan], ["Card", data.card], ["Reason", data.reason], ["Next try", data.retry]];
   const body = card(
@@ -36,4 +36,6 @@ ${textLink("Ask us a question", data.helpUrl, t.text)}`,
   );
   const text = plain(`Hello ${data.name}, we couldn't collect ${price}.`, rows.map((r) => r.join(": ")).join("\n"), `Your account works as usual until ${data.until}, and nothing gets deleted.`, `Use another card: ${data.url}`, `Ask us a question: ${data.helpUrl}`);
   return { subject, html: page({ subject, peek: `${data.reason}. Your account works until ${data.until}.`, body, theme: t }), text };
-}
+};
+
+export default paymentFailed;

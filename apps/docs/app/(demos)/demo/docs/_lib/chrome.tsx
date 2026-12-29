@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import {
   Badge,
   Button,
@@ -76,7 +76,7 @@ const Search = () => {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-10 w-full max-w-64 items-center gap-2 rounded-sticker border-2 border-line bg-surface ps-3 pe-1.5 text-sm text-fg-muted outline-none hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="flex h-10 w-full max-w-64 items-center gap-2 rounded-sticker border-2 border-line bg-surface ps-3 pe-1.5 text-sm text-fg-muted outline-none hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus transition-colors"
       >
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg>
         <span className="flex-1 text-start">Search docs…</span>
@@ -104,7 +104,7 @@ const Search = () => {
   );
 };
 
-export const DocsChrome = ({ children }: { children: React.ReactNode }) => {
+export const DocsChrome = ({ children }: { children: ReactNode }) => {
   const [menu, setMenu] = useState(false);
   return (
     <div className="min-h-dvh bg-canvas text-fg">

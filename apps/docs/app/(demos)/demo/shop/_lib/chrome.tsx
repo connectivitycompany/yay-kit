@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import {
   Badge,
@@ -93,7 +94,7 @@ const Header = () => {
   );
 };
 
-export const ShopChrome = ({ children }: { children: React.ReactNode }) => (
+export const ShopChrome = ({ children }: { children: ReactNode }) => (
   <CartProvider>
     <div className="min-h-dvh bg-canvas text-fg">
       <Header />

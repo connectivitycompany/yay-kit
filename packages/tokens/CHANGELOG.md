@@ -1,5 +1,16 @@
 # @yaykit/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- Eight complete styles in the new `@yaykit/tokens/looks.css`: Minimal, Swiss, Editorial, Retro, Pop Art, Y2K, Clay and Cyberpunk, each in light and dark. Set `data-look="swiss"` on `<html>` and the colours, fonts, corners, shadows and background change together. The MCP server's `get_theme` can return any of them.
+
+  `--yay-duration-base` is now 300ms (it was 220ms), so hovers feel softer.
+
+  Menus, dialogs and toasts look the same in every style, and in the Calm and Pebble shapes: a thin grey line and a soft neutral shadow.
+- Four palettes: Cobalt, Midnight, Clinic and High Contrast, each in light and dark.
+
 ## 0.3.0
 
 ### Minor Changes

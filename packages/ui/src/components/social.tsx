@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { Avatar, AvatarFallback, type AvatarTone } from "./avatar";
@@ -23,7 +23,7 @@ export interface SocialAuthor {
 export interface StoryItem {
   id: string;
   /** What shows full screen (an image, a gradient, text…). */
-  content: React.ReactNode;
+  content: ReactNode;
   /** Spoken description of this story frame. */
   label: string;
   /** How long it shows, in ms. */
@@ -37,36 +37,34 @@ export interface Story {
   seen?: boolean;
 }
 
-export interface StoryRingProps extends React.ComponentProps<"ul"> {
+export interface StoryRingProps extends ComponentProps<"ul"> {
   stories: Story[];
   onOpenStory: (index: number) => void;
   label?: string;
 }
 
 /** StoryRing — round avatars with a coloured ring until they're seen. */
-export function StoryRing({ stories, onOpenStory, label = "Stories", className, ...props }: StoryRingProps) {
-  return (
-    <ul aria-label={label} data-slot="story-ring" className={cn("m-0 flex list-none gap-3 overflow-x-auto p-1 pb-2", className)} {...props}>
-      {stories.map((s, i) => (
-        <li key={s.id} className="shrink-0">
-          <button
-            type="button"
-            onClick={() => onOpenStory(i)}
-            aria-label={`${s.author.name}'s story, ${s.items.length} ${s.items.length === 1 ? "part" : "parts"}${s.seen ? ", seen" : ""}`}
-            className="flex w-[4.5rem] flex-col items-center gap-1.5 rounded-[14px] outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
-          >
-            <span className={cn("rounded-full p-[3px]", s.seen ? "bg-line" : "bg-[conic-gradient(from_200deg,var(--yay-chart-1),var(--yay-color-accent),var(--yay-chart-4),var(--yay-chart-1))]")}>
-              <span className="block rounded-full bg-canvas p-[2px]">
-                <Avatar size="lg" aria-hidden="true" className="shadow-none"><AvatarFallback tone={s.author.tone}>{s.author.initials}</AvatarFallback></Avatar>
-              </span>
+export const StoryRing = ({ stories, onOpenStory, label = "Stories", className, ...props }: StoryRingProps) => (
+  <ul aria-label={label} data-slot="story-ring" className={cn("m-0 flex list-none gap-3 overflow-x-auto p-1 pb-2", className)} {...props}>
+    {stories.map((s, i) => (
+      <li key={s.id} className="shrink-0">
+        <button
+          type="button"
+          onClick={() => onOpenStory(i)}
+          aria-label={`${s.author.name}'s story, ${s.items.length} ${s.items.length === 1 ? "part" : "parts"}${s.seen ? ", seen" : ""}`}
+          className="flex w-[4.5rem] flex-col items-center gap-1.5 rounded-[14px] outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          <span className={cn("rounded-full p-[3px]", s.seen ? "bg-line" : "bg-[conic-gradient(from_200deg,var(--yay-chart-1),var(--yay-color-accent),var(--yay-chart-4),var(--yay-chart-1))]")}>
+            <span className="block rounded-full bg-canvas p-[2px]">
+              <Avatar size="lg" aria-hidden="true" className="shadow-none"><AvatarFallback tone={s.author.tone}>{s.author.initials}</AvatarFallback></Avatar>
             </span>
-            <span className={cn("max-w-full truncate text-xs", s.seen ? "text-fg-muted" : "font-semibold")}>{s.author.name}</span>
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
-}
+          </span>
+          <span className={cn("max-w-full truncate text-xs", s.seen ? "text-fg-muted" : "font-semibold")}>{s.author.name}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+);
 
 export interface StoryViewerProps {
   stories: Story[];
@@ -85,24 +83,24 @@ export interface StoryViewerProps {
  * Escape to close. Each frame's description is read out. In calm mode
  * nothing advances on its own.
  */
-export function StoryViewer({ stories, openIndex, onOpenIndexChange, onSeen, onReply }: StoryViewerProps) {
-  const [item, setItem] = React.useState(0);
-  const [paused, setPaused] = React.useState(false);
-  const [progress, setProgress] = React.useState(0);
-  const [reply, setReply] = React.useState("");
-  const rootRef = React.useRef<HTMLDivElement>(null);
+export const StoryViewer = ({ stories, openIndex, onOpenIndexChange, onSeen, onReply }: StoryViewerProps) => {
+  const [item, setItem] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [reply, setReply] = useState("");
+  const rootRef = useRef<HTMLDivElement>(null);
   const calm = useCalm(rootRef);
   const story = openIndex !== null ? stories[openIndex] : undefined;
   const frame = story?.items[item];
   const duration = frame?.duration ?? 5000;
 
-  React.useEffect(() => {
+  useEffect(() => {
     setItem(0);
     setProgress(0);
     if (story) onSeen?.(story.id);
   }, [openIndex]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const next = React.useCallback(() => {
+  const next = useCallback(() => {
     if (!story) return;
     setProgress(0);
     if (item < story.items.length - 1) setItem((i) => i + 1);
@@ -116,7 +114,7 @@ export function StoryViewer({ stories, openIndex, onOpenIndexChange, onSeen, onR
   };
 
   // auto-advance
-  React.useEffect(() => {
+  useEffect(() => {
     if (!story || paused || calm || reply) return;
     const started = performance.now() - progress * duration;
     let raf = 0;
@@ -133,7 +131,7 @@ export function StoryViewer({ stories, openIndex, onOpenIndexChange, onSeen, onR
     return () => cancelAnimationFrame(raf);
   }, [story, item, paused, calm, reply, duration, next]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const press = React.useRef<number | null>(null);
+  const press = useRef<number | null>(null);
 
   return (
     <DialogPrimitive.Root open={openIndex !== null} onOpenChange={(o) => !o && onOpenIndexChange(null)}>
@@ -228,7 +226,7 @@ export function StoryViewer({ stories, openIndex, onOpenIndexChange, onSeen, onR
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
   );
-}
+};
 
 /* ==========================================================================
    PostCard — a social post
@@ -240,7 +238,7 @@ export interface Post {
   at: Date | string;
   text?: string;
   /** Photos or other media, each with a description. */
-  media?: { content: React.ReactNode; label: string }[];
+  media?: { content: ReactNode; label: string }[];
   likes: number;
   comments: number;
   liked?: boolean;
@@ -248,7 +246,7 @@ export interface Post {
   place?: string;
 }
 
-export interface PostCardProps extends Omit<React.ComponentProps<"article">, "onToggle"> {
+export interface PostCardProps extends Omit<ComponentProps<"article">, "onToggle"> {
   post: Post;
   onLikeChange?: (liked: boolean) => void;
   onSaveChange?: (saved: boolean) => void;
@@ -261,17 +259,17 @@ export interface PostCardProps extends Omit<React.ComponentProps<"article">, "on
  * PostCard — author, photos you can swipe through, the caption with “more”,
  * and like / comment / share / save. Counts are read with their action.
  */
-export function PostCard({ post, onLikeChange, onSaveChange, onComment, onShare, locale, className, ...props }: PostCardProps) {
-  const [liked, setLiked] = React.useState(Boolean(post.liked));
-  const [saved, setSaved] = React.useState(Boolean(post.saved));
-  const [slide, setSlide] = React.useState(0);
-  const [expanded, setExpanded] = React.useState(false);
+export const PostCard = ({ post, onLikeChange, onSaveChange, onComment, onShare, locale, className, ...props }: PostCardProps) => {
+  const [liked, setLiked] = useState(Boolean(post.liked));
+  const [saved, setSaved] = useState(Boolean(post.saved));
+  const [slide, setSlide] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const likes = post.likes + (liked && !post.liked ? 1 : !liked && post.liked ? -1 : 0);
   const n = new Intl.NumberFormat(locale, { notation: "compact" });
   const media = post.media ?? [];
   const long = (post.text?.length ?? 0) > 140;
-  const swipe = React.useRef<number | null>(null);
-  const titleId = React.useId();
+  const swipe = useRef<number | null>(null);
+  const titleId = useId();
 
   return (
     <article aria-labelledby={titleId} data-slot="post-card" className={cn("flex flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-fg", className)} {...props}>
@@ -359,7 +357,7 @@ export function PostCard({ post, onLikeChange, onSaveChange, onComment, onShare,
       ) : <div className="pb-2" />}
     </article>
   );
-}
+};
 
 const actionBtn =
   "inline-flex h-10 items-center gap-1.5 rounded-pill px-2.5 outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus aria-pressed:text-primary";

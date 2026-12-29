@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { usePortalContainer } from "./utilities";
@@ -11,36 +11,34 @@ import { usePortalContainer } from "./utilities";
  * large in a lightbox, with ← → to step through them.
  */
 
-export interface MasonryProps extends React.ComponentProps<"div"> {
+export interface MasonryProps extends ComponentProps<"div"> {
   /** Column count, or the minimum column width in px (`{ minWidth: 220 }`). */
   columns?: number | { minWidth: number };
   gap?: number;
 }
 
-export function Masonry({ columns = { minWidth: 220 }, gap = 16, className, style, children, ...props }: MasonryProps) {
-  return (
-    <div
-      data-slot="masonry"
-      className={cn("[&>*]:mb-(--masonry-gap) [&>*]:break-inside-avoid", className)}
-      style={{
-        columns: typeof columns === "number" ? columns : `${columns.minWidth}px`,
-        columnGap: gap,
-        ["--masonry-gap" as string]: `${gap}px`,
-        ...style,
-      }}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-}
+export const Masonry = ({ columns = { minWidth: 220 }, gap = 16, className, style, children, ...props }: MasonryProps) => (
+  <div
+    data-slot="masonry"
+    className={cn("[&>*]:mb-(--masonry-gap) [&>*]:break-inside-avoid", className)}
+    style={{
+      columns: typeof columns === "number" ? columns : `${columns.minWidth}px`,
+      columnGap: gap,
+      ["--masonry-gap" as string]: `${gap}px`,
+      ...style,
+    }}
+    {...props}
+  >
+    {children}
+  </div>
+);
 
 export interface GalleryImage {
   src: string;
   alt: string;
   width: number;
   height: number;
-  caption?: React.ReactNode;
+  caption?: ReactNode;
 }
 
 export interface MasonryGalleryProps extends Omit<MasonryProps, "children"> {
@@ -48,7 +46,7 @@ export interface MasonryGalleryProps extends Omit<MasonryProps, "children"> {
   labels?: { open?: (alt: string) => string; previous?: string; next?: string; close?: string; position?: (i: number, n: number) => string };
 }
 
-export function MasonryGallery({ images, labels: l, ...props }: MasonryGalleryProps) {
+export const MasonryGallery = ({ images, labels: l, ...props }: MasonryGalleryProps) => {
   const labels = {
     open: (alt: string) => `Open ${alt}`,
     previous: "Previous picture",
@@ -57,7 +55,7 @@ export function MasonryGallery({ images, labels: l, ...props }: MasonryGalleryPr
     position: (i: number, n: number) => `${i} of ${n}`,
     ...l,
   };
-  const [index, setIndex] = React.useState<number | null>(null);
+  const [index, setIndex] = useState<number | null>(null);
   const portal = usePortalContainer();
   const n = images.length;
   const step = (d: number) => setIndex((i) => (i === null ? i : (i + d + n) % n));
@@ -139,19 +137,17 @@ export function MasonryGallery({ images, labels: l, ...props }: MasonryGalleryPr
       </DialogPrimitive.Root>
     </>
   );
-}
+};
 
-function LightboxBtn({ label, onClick, d }: { label: string; onClick: () => void; d: string }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className="grid size-11 place-items-center rounded-full border-[3px] border-[#fff] bg-accent text-on-accent shadow-sticker transition-[background-color] duration-(--yay-duration-quick) hover:bg-accent-hover outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
-    >
-      <svg viewBox="0 0 24 24" className="size-5 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={d} />
-      </svg>
-    </button>
-  );
-}
+const LightboxBtn = ({ label, onClick, d }: { label: string; onClick: () => void; d: string }) => (
+  <button
+    type="button"
+    aria-label={label}
+    onClick={onClick}
+    className="grid size-11 place-items-center rounded-full border-[3px] border-[#fff] bg-accent text-on-accent shadow-sticker transition-[background-color] duration-(--yay-duration-base) hover:bg-accent-hover outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+  >
+    <svg viewBox="0 0 24 24" className="size-5 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  </button>
+);

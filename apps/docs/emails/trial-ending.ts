@@ -15,7 +15,7 @@ export const sample: TrialEnding = {
   exportUrl: "https://example.com/export",
 };
 
-export default function trialEnding(data: TrialEnding, t: Theme = theme): Email {
+const trialEnding = (data: TrialEnding, t: Theme = theme): Email => {
   const price = money(data.amount, data.currency), left = `${data.days} ${data.days === 1 ? "day" : "days"}`, subject = `Your trial ends in ${left}`;
   const made = data.made.map((m) => `<td valign="top" style="padding:16px 8px 16px 0"><p style="margin:0;font:800 32px/1 ${font};letter-spacing:-1px;color:${t.text}">${safe(m.count)}</p>${line(safe(m.what), t.muted, 15)}</td>`).join("");
   const body = card(
@@ -32,4 +32,6 @@ ${textLink("Download everything instead", data.exportUrl, t.text)}`,
   );
   const text = plain(`${left} left of your trial.`, `Hello ${data.name}. So far you've made ${data.made.map((m) => `${m.count} ${m.what}`).join(", ")}.`, `Keep it all on the ${data.plan} plan for ${price} a month: ${data.url}`, `If you do nothing, the trial stops on ${data.ends}. We don't charge you, and your work stays safe for 60 days.`, `Download everything instead: ${data.exportUrl}`);
   return { subject, html: page({ subject, peek: "Nothing is charged unless you choose a plan.", body, theme: t }), text };
-}
+};
+
+export default trialEnding;

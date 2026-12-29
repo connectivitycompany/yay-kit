@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -53,13 +53,13 @@ export const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ComponentProps<"button">,
+  extends ComponentProps<"button">,
     VariantProps<typeof buttonVariants> {
   /** Render the child element (e.g. a Next.js `<Link>`) with button styles. */
   asChild?: boolean;
 }
 
-export function Button({
+export const Button = ({
   className,
   variant,
   size,
@@ -67,7 +67,7 @@ export function Button({
   asChild = false,
   type,
   ...props
-}: ButtonProps) {
+}: ButtonProps) => {
   const Comp = asChild ? Slot.Root : "button";
   return (
     <Comp
@@ -78,4 +78,4 @@ export function Button({
       {...props}
     />
   );
-}
+};

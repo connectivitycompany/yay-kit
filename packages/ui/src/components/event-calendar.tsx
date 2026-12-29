@@ -1,6 +1,17 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { cn } from "../lib/cn";
 import { useScrolls } from "../lib/use-scrolls";
 import { addDays, addMonths, isSameDay, monthGrid, startOfDay, startOfMonth, weekStartFor } from "../lib/dates";
@@ -81,7 +92,7 @@ export interface CalendarOccurrence extends CalendarEvent {
 }
 
 /** Every occurrence that overlaps [from, to), with repeating events expanded. */
-export function expandEvents(events: CalendarEvent[], from: Date, to: Date): CalendarOccurrence[] {
+export const expandEvents = (events: CalendarEvent[], from: Date, to: Date): CalendarOccurrence[] => {
   const out: CalendarOccurrence[] = [];
   for (const ev of events) {
     if (!ev.repeat) {
@@ -100,10 +111,10 @@ export function expandEvents(events: CalendarEvent[], from: Date, to: Date): Cal
     }
   }
   return out.sort((a, b) => a.start.getTime() - b.start.getTime() || b.end.getTime() - a.end.getTime());
-}
+};
 
 /** Side-by-side columns for overlapping timed events: { key → { col, cols } }. */
-export function layoutOverlaps(items: { key: string; start: number; end: number }[]) {
+export const layoutOverlaps = (items: { key: string; start: number; end: number }[]) => {
   const sorted = [...items].sort((a, b) => a.start - b.start || b.end - a.end);
   const out: Record<string, { col: number; cols: number }> = {};
   let cluster: string[] = [];
@@ -127,7 +138,7 @@ export function layoutOverlaps(items: { key: string; start: number; end: number 
   }
   if (cluster.length) finish();
   return out;
-}
+};
 
 const isAllDayish = (e: CalendarEvent) => e.allDay || e.end.getTime() - e.start.getTime() >= 24 * 60 * MIN;
 
@@ -135,7 +146,7 @@ const isAllDayish = (e: CalendarEvent) => e.allDay || e.end.getTime() - e.start.
    Component
    ========================================================================== */
 
-export interface EventCalendarProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface EventCalendarProps extends Omit<ComponentProps<"div">, "onChange"> {
   events: CalendarEvent[];
   /** Called with the whole list after a drag, resize or keyboard move. */
   onEventsChange?: (events: CalendarEvent[]) => void;
@@ -179,7 +190,7 @@ type Drag =
  * or a day), Alt + Shift + ↑/↓ resizes, Delete removes; N creates an event.
  * Phones get a 3-day week; swipe the day header to move on.
  */
-export function EventCalendar({
+export const EventCalendar = ({
   events,
   onEventsChange,
   calendars = [],
@@ -202,13 +213,13 @@ export function EventCalendar({
   labels: labelsProp,
   className,
   ...props
-}: EventCalendarProps) {
+}: EventCalendarProps) => {
   const L = { ...defaultLabels, ...labelsProp, views: { ...defaultLabels.views, ...labelsProp?.views } };
   const locale = useLocale(localeProp);
   const weekStartsOn = weekStartProp ?? weekStartFor(locale);
-  const [innerView, setInnerView] = React.useState<CalendarView>(defaultView);
+  const [innerView, setInnerView] = useState<CalendarView>(defaultView);
   const view = viewProp ?? innerView;
-  const [innerDate, setInnerDate] = React.useState<Date>(() => startOfDay(defaultDate ?? new Date()));
+  const [innerDate, setInnerDate] = useState<Date>(() => startOfDay(defaultDate ?? new Date()));
   const date = startOfDay(dateProp ?? innerDate);
   const setView = (v: CalendarView) => {
     if (viewProp === undefined) setInnerView(v);
@@ -220,17 +231,17 @@ export function EventCalendar({
   };
 
   // "now" only after mount, so server and browser render the same thing
-  const [now, setNow] = React.useState<Date | null>(null);
-  React.useEffect(() => {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
     setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, []);
 
   // phones: a 3-day week
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const [compact, setCompact] = React.useState(false);
-  React.useEffect(() => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     // width 0 = not laid out yet (hidden, or a test) — not a phone
@@ -242,10 +253,10 @@ export function EventCalendar({
     return () => ro.disconnect();
   }, []);
 
-  const [announce, setAnnounce] = React.useState("");
-  const [openKey, setOpenKey] = React.useState<string | null>(null);
+  const [announce, setAnnounce] = useState("");
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
-  const fmt = React.useMemo(
+  const fmt = useMemo(
     () => ({
       time: new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }),
       hour: new Intl.DateTimeFormat(locale, { hour: "numeric" }),
@@ -262,7 +273,7 @@ export function EventCalendar({
     allDay ? `${fmt.dayShort.format(s)}, ${L.allDay.toLowerCase()}` : `${fmt.dayShort.format(s)}, ${fmt.time.formatRange?.(s, e) ?? `${fmt.time.format(s)} – ${fmt.time.format(e)}`}`;
 
   // which days are on screen
-  const days = React.useMemo(() => {
+  const days = useMemo(() => {
     if (view === "day") return [date];
     if (view === "week") {
       if (compact) return [0, 1, 2].map((i) => addDays(date, i));
@@ -275,17 +286,17 @@ export function EventCalendar({
 
   const rangeFrom = days[0]!;
   const rangeTo = addDays(days[days.length - 1]!, 1);
-  const occ = React.useMemo(() => expandEvents(events, rangeFrom, rangeTo), [events, rangeFrom.getTime(), rangeTo.getTime()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const occ = useMemo(() => expandEvents(events, rangeFrom, rangeTo), [events, rangeFrom.getTime(), rangeTo.getTime()]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const colorOf = (e: CalendarEvent) => calendars.find((c) => c.id === e.calendarId)?.color ?? (Math.max(0, calendars.findIndex((c) => c.id === e.calendarId)) % 5) + 1;
   const calName = (e: CalendarEvent) => calendars.find((c) => c.id === e.calendarId)?.name;
 
-  function step(dir: -1 | 1) {
+  const step = (dir: -1 | 1) => {
     if (view === "month") setDate(addMonths(startOfMonth(date), dir));
     else if (view === "week") setDate(addDays(date, dir * (compact ? 3 : 7)));
     else if (view === "agenda") setDate(addDays(date, dir * 14));
     else setDate(addDays(date, dir));
-  }
+  };
 
   const title =
     view === "month"
@@ -296,25 +307,25 @@ export function EventCalendar({
 
   /* ---- changes ---------------------------------------------------------- */
 
-  function shift(id: string, startDelta: number, endDelta: number) {
+  const shift = (id: string, startDelta: number, endDelta: number) => {
     const base = events.find((e) => e.id === id);
     if (!base) return null;
     const next = { ...base, start: addMinutes(base.start, startDelta), end: addMinutes(base.end, endDelta) };
     if (next.end <= next.start) return null;
     onEventsChange?.(events.map((e) => (e.id === id ? next : e)));
     return next;
-  }
-  function create(start: Date, end: Date, allDay = false) {
+  };
+  const create = (start: Date, end: Date, allDay = false) => {
     if (onEventCreate) onEventCreate({ start, end, allDay });
     else onEventsChange?.([...events, { id: `evt-${start.getTime()}-${Math.round(end.getTime() / MIN) % 100000}`, title: L.untitled, start, end, allDay }]);
     setAnnounce(L.created(whenText(start, end, allDay)));
-  }
+  };
 
   /* ---- pointer drags (week/day) ----------------------------------------- */
 
-  const colsRef = React.useRef<HTMLDivElement>(null);
-  const [drag, setDrag] = React.useState<Drag | null>(null);
-  const dragRef = React.useRef<Drag | null>(null);
+  const colsRef = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const dragRef = useRef<Drag | null>(null);
   dragRef.current = drag;
 
   const pointToSlot = (clientX: number, clientY: number) => {
@@ -325,7 +336,7 @@ export function EventCalendar({
     return { day, min, colWidth: w / days.length };
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!drag) return;
     const move = (ev: PointerEvent) => {
       const d = dragRef.current;
@@ -381,15 +392,15 @@ export function EventCalendar({
   }, [drag !== null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // scroll the time grid to the working day
-  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(scrollRef, view);
-  React.useEffect(() => {
+  useEffect(() => {
     if ((view === "week" || view === "day") && scrollRef.current) scrollRef.current.scrollTop = scrollToHour * hourHeight - 8;
   }, [view, scrollToHour, hourHeight]);
 
   /* ---- keyboard --------------------------------------------------------- */
 
-  function eventKeys(e: React.KeyboardEvent, ev: CalendarOccurrence) {
+  const eventKeys = (e: ReactKeyboardEvent, ev: CalendarOccurrence) => {
     if ((e.key === "Delete" || e.key === "Backspace") && onEventDelete) {
       e.preventDefault();
       onEventDelete(events.find((x) => x.id === ev.id) ?? ev);
@@ -408,8 +419,8 @@ export function EventCalendar({
       // keep focus on the moved event after it re-renders
       requestAnimationFrame(() => rootRef.current?.querySelector<HTMLElement>(`[data-event-id="${CSS.escape(ev.id)}"]`)?.focus());
     }
-  }
-  function rootKeys(e: React.KeyboardEvent) {
+  };
+  const rootKeys = (e: ReactKeyboardEvent) => {
     const t = e.target as HTMLElement;
     if (t.closest("input, textarea, [contenteditable=true], [role=radiogroup]")) return;
     if ((e.key === "n" || e.key === "N") && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -418,7 +429,7 @@ export function EventCalendar({
       const start = addMinutes(startOfDay(base), snap(minutesInto(base, base), 60));
       create(start, addMinutes(start, 60));
     }
-  }
+  };
 
   /* ---- pieces ----------------------------------------------------------- */
 
@@ -426,20 +437,20 @@ export function EventCalendar({
   const evSurface =
     "bg-[color-mix(in_oklab,var(--ev)_16%,var(--yay-color-surface))] text-fg border-s-[3px] border-[var(--ev)] hover:bg-[color-mix(in_oklab,var(--ev)_24%,var(--yay-color-surface))]";
 
-  const justDragged = React.useRef(false);
+  const justDragged = useRef(false);
   const ctx: EventCtx = { openKey, setOpenKey, justDragged, eventKeys, whenText, L, calName, tone, onEventOpen, onEventDelete, events, isAllDayish };
-  React.useEffect(() => {
+  useEffect(() => {
     if (drag?.moved) justDragged.current = true;
   }, [drag?.moved]);
 
   /* ---- views ------------------------------------------------------------ */
 
   const isToday = (d: Date) => Boolean(now && isSameDay(d, now));
-  const swipe = React.useRef<number | null>(null);
-  const [focusDay, setFocusDay] = React.useState<Date>(date);
-  const cellRefs = React.useRef(new Map<number, HTMLButtonElement>());
-  const pendingFocus = React.useRef<number | null>(null);
-  React.useEffect(() => {
+  const swipe = useRef<number | null>(null);
+  const [focusDay, setFocusDay] = useState<Date>(date);
+  const cellRefs = useRef(new Map<number, HTMLButtonElement>());
+  const pendingFocus = useRef<number | null>(null);
+  useEffect(() => {
     // after the grid re-renders (maybe a new month), focus the chosen day
     if (pendingFocus.current === null) return;
     cellRefs.current.get(pendingFocus.current)?.focus();
@@ -810,7 +821,7 @@ export function EventCalendar({
       </span>
     </div>
   );
-}
+};
 
 
 /* ---- event button + details card (top level so React keeps them stable) ---- */
@@ -818,19 +829,19 @@ export function EventCalendar({
 interface EventCtx {
   openKey: string | null;
   setOpenKey: (k: string | null) => void;
-  justDragged: React.RefObject<boolean>;
-  eventKeys: (e: React.KeyboardEvent, ev: CalendarOccurrence) => void;
+  justDragged: RefObject<boolean>;
+  eventKeys: (e: ReactKeyboardEvent, ev: CalendarOccurrence) => void;
   whenText: (s: Date, e: Date, allDay?: boolean) => string;
   L: EventCalendarLabels;
   calName: (e: CalendarEvent) => string | undefined;
-  tone: (e: CalendarEvent) => React.CSSProperties;
+  tone: (e: CalendarEvent) => CSSProperties;
   onEventOpen?: (e: CalendarEvent) => void;
   onEventDelete?: (e: CalendarEvent) => void;
   events: CalendarEvent[];
   isAllDayish: (e: CalendarEvent) => boolean | undefined;
 }
 
-function Details({ ev, ctx }: { ev: CalendarOccurrence; ctx: EventCtx }) {
+const Details = ({ ev, ctx }: { ev: CalendarOccurrence; ctx: EventCtx }) => {
 const { L, whenText, calName, tone, onEventOpen, onEventDelete, setOpenKey, events, isAllDayish } = ctx;
   return (
     <div className="flex flex-col gap-3">
@@ -865,11 +876,11 @@ const { L, whenText, calName, tone, onEventOpen, onEventDelete, setOpenKey, even
       ) : null}
     </div>
   );
-}
+};
 
 
 /** An event that opens its card on click (but not after a drag). */
-function EventButton({ ctx, ev, className, children, onPointerDown, style }: { ctx: EventCtx; ev: CalendarOccurrence; className?: string; children: React.ReactNode; onPointerDown?: (e: React.PointerEvent) => void; style?: React.CSSProperties }) {
+const EventButton = ({ ctx, ev, className, children, onPointerDown, style }: { ctx: EventCtx; ev: CalendarOccurrence; className?: string; children: ReactNode; onPointerDown?: (e: ReactPointerEvent) => void; style?: CSSProperties }) => {
 const { openKey, setOpenKey, justDragged, eventKeys, whenText, L, calName, tone, isAllDayish } = ctx;
   return (
     <Popover open={openKey === ev.key} onOpenChange={(o) => setOpenKey(o ? ev.key : null)}>
@@ -900,17 +911,15 @@ const { openKey, setOpenKey, justDragged, eventKeys, whenText, L, calName, tone,
       </PopoverContent>
     </Popover>
   );
-}
+};
 
 const smallBtn =
   "inline-flex h-8 items-center rounded-[calc(8px*var(--yay-radius-scale,1))] border border-line bg-surface px-3 text-sm font-semibold text-fg outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus";
 const iconBtn =
   "grid size-8 place-items-center rounded-full text-fg outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus";
 
-function Chevron({ dir }: { dir: "left" | "right" }) {
-  return (
-    <svg viewBox="0 0 24 24" className="size-[18px] rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={dir === "left" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
-    </svg>
-  );
-}
+const Chevron = ({ dir }: { dir: "left" | "right" }) => (
+  <svg viewBox="0 0 24 24" className="size-[18px] rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={dir === "left" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+  </svg>
+);

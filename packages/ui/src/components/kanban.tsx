@@ -1,6 +1,15 @@
 "use client";
 
-import * as React from "react";
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 
 const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus";
@@ -16,16 +25,16 @@ export interface KanbanColumn {
   cards: KanbanCard[];
 }
 
-export interface KanbanProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface KanbanProps extends Omit<ComponentProps<"div">, "onChange"> {
   columns: KanbanColumn[];
   onColumnsChange: (columns: KanbanColumn[]) => void;
-  renderCard?: (card: KanbanCard) => React.ReactNode;
+  renderCard?: (card: KanbanCard) => ReactNode;
   label: string;
 }
 
 const tones = ["bg-sky", "bg-accent", "bg-primary", "bg-success", "bg-berry"];
 
-function moveCard(cols: KanbanColumn[], cardId: string, toCol: number, toIndex: number) {
+const moveCard = (cols: KanbanColumn[], cardId: string, toCol: number, toIndex: number) => {
   const next = cols.map((c) => ({ ...c, cards: [...c.cards] }));
   let card: KanbanCard | undefined;
   for (const c of next) {
@@ -35,7 +44,7 @@ function moveCard(cols: KanbanColumn[], cardId: string, toCol: number, toIndex: 
   if (!card) return cols;
   next[toCol]!.cards.splice(Math.min(toIndex, next[toCol]!.cards.length), 0, card);
   return next;
-}
+};
 const locate = (cols: KanbanColumn[], id: string) => {
   for (let c = 0; c < cols.length; c++) {
     const i = cols[c]!.cards.findIndex((x) => x.id === id);
@@ -49,15 +58,15 @@ const locate = (cols: KanbanColumn[], id: string) => {
  * Space to pick up, arrows to move (↑↓ in a column, ←→ across), Space to drop,
  * Escape to put it back. Every move is announced.
  */
-export function Kanban({ columns, onColumnsChange, renderCard, label, className, ...props }: KanbanProps) {
-  const [held, setHeld] = React.useState<string | null>(null);
-  const [announce, setAnnounce] = React.useState("");
-  const before = React.useRef<KanbanColumn[] | null>(null);
-  const grips = React.useRef(new Map<string, HTMLButtonElement>());
-  const drag = React.useRef<string | null>(null);
-  const root = React.useRef<HTMLDivElement>(null);
+export const Kanban = ({ columns, onColumnsChange, renderCard, label, className, ...props }: KanbanProps) => {
+  const [held, setHeld] = useState<string | null>(null);
+  const [announce, setAnnounce] = useState("");
+  const before = useRef<KanbanColumn[] | null>(null);
+  const grips = useRef(new Map<string, HTMLButtonElement>());
+  const drag = useRef<string | null>(null);
+  const root = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (held) grips.current.get(held)?.focus();
   }, [columns, held]);
 
@@ -66,7 +75,7 @@ export function Kanban({ columns, onColumnsChange, renderCard, label, className,
     return `${cols[l.c]!.title}, position ${l.i + 1} of ${cols[l.c]!.cards.length}`;
   };
 
-  function key(e: React.KeyboardEvent, card: KanbanCard) {
+  const key = (e: ReactKeyboardEvent, card: KanbanCard) => {
     if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (held === card.id) {
@@ -105,9 +114,9 @@ export function Kanban({ columns, onColumnsChange, renderCard, label, className,
       onColumnsChange(next);
       setAnnounce(`${card.title}: ${where(next, card.id)}.`);
     }
-  }
+  };
 
-  function pointerMove(e: React.PointerEvent) {
+  const pointerMove = (e: ReactPointerEvent) => {
     const id = drag.current;
     if (!id) return;
     const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-kanban-col]");
@@ -121,7 +130,7 @@ export function Kanban({ columns, onColumnsChange, renderCard, label, className,
     if (i < 0) i = cards.length;
     const l = locate(columns, id);
     if (l && (l.c !== c || l.i !== i)) onColumnsChange(moveCard(columns, id, c, i));
-  }
+  };
 
   return (
     <div
@@ -157,7 +166,7 @@ export function Kanban({ columns, onColumnsChange, renderCard, label, className,
                   key={card.id}
                   data-kanban-card={card.id}
                   className={cn(
-                    "flex items-start gap-2 rounded-[14px] border-2 border-line bg-surface p-3 transition-[rotate,box-shadow,border-color] duration-150",
+                    "flex items-start gap-2 rounded-[14px] border-2 border-line bg-surface p-3 transition-[rotate,box-shadow,border-color] duration-300",
                     isHeld && "z-10 -rotate-2 border-[3px] border-edge shadow-sticker-lift motion-reduce:rotate-0",
                   )}
                 >
@@ -180,10 +189,10 @@ export function Kanban({ columns, onColumnsChange, renderCard, label, className,
                   >
                     <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
                       {[6, 12, 18].map((y) => (
-                        <React.Fragment key={y}>
+                        <Fragment key={y}>
                           <circle cx="9" cy={y} r="1.8" />
                           <circle cx="15" cy={y} r="1.8" />
-                        </React.Fragment>
+                        </Fragment>
                       ))}
                     </svg>
                   </button>
@@ -197,4 +206,4 @@ export function Kanban({ columns, onColumnsChange, renderCard, label, className,
       <p className="sr-only" aria-live="assertive">{announce}</p>
     </div>
   );
-}
+};

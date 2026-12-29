@@ -171,9 +171,9 @@ const Formly = () => {
                     {i + 1}. {x.label || "Untitled question"}{x.required ? <span className="text-danger" aria-label="required"> *</span> : null}
                   </button>
                   <span className="hidden text-xs text-fg-muted sm:inline">{TYPES.find((t) => t.type === x.type)!.name}</span>
-                  <button type="button" aria-label={`Move “${x.label}” up`} disabled={i === 0} onClick={() => move(x.id, -1)} className="grid size-7 place-items-center rounded-full outline-none hover:bg-sunken disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-focus">↑</button>
-                  <button type="button" aria-label={`Move “${x.label}” down`} disabled={i === qs.length - 1} onClick={() => move(x.id, 1)} className="grid size-7 place-items-center rounded-full outline-none hover:bg-sunken disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-focus">↓</button>
-                  <button type="button" aria-label={`Delete “${x.label}”`} onClick={() => { setQs((xs) => xs.filter((y) => y.id !== x.id)); toast("Question deleted"); }} className="grid size-7 place-items-center rounded-full outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">🗑</button>
+                  <button type="button" aria-label={`Move “${x.label}” up`} disabled={i === 0} onClick={() => move(x.id, -1)} className="grid size-7 place-items-center rounded-full outline-none hover:bg-sunken disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-focus transition">↑</button>
+                  <button type="button" aria-label={`Move “${x.label}” down`} disabled={i === qs.length - 1} onClick={() => move(x.id, 1)} className="grid size-7 place-items-center rounded-full outline-none hover:bg-sunken disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-focus transition">↓</button>
+                  <button type="button" aria-label={`Delete “${x.label}”`} onClick={() => { setQs((xs) => xs.filter((y) => y.id !== x.id)); toast("Question deleted"); }} className="grid size-7 place-items-center rounded-full outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">🗑</button>
                 </li>
               ))}
             </ol>
@@ -208,7 +208,7 @@ const Formly = () => {
                   {q.options.map((o, k) => (
                     <span key={k} className="flex gap-2">
                       <Input aria-label={`Option ${k + 1}`} value={o} onChange={(e) => patch({ options: q.options!.map((x, j) => (j === k ? e.target.value : x)) })} className="flex-1" />
-                      <button type="button" aria-label={`Remove option ${k + 1}`} disabled={q.options!.length <= 2} onClick={() => patch({ options: q.options!.filter((_, j) => j !== k) })} className="grid size-10 place-items-center rounded-full outline-none hover:bg-sunken disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-focus">✕</button>
+                      <button type="button" aria-label={`Remove option ${k + 1}`} disabled={q.options!.length <= 2} onClick={() => patch({ options: q.options!.filter((_, j) => j !== k) })} className="grid size-10 place-items-center rounded-full outline-none hover:bg-sunken disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-focus transition">✕</button>
                     </span>
                   ))}
                   <Button size="sm" variant="ghost" className="self-start" onClick={() => patch({ options: [...q.options!, `Option ${q.options!.length + 1}`] })}>+ Add option</Button>
@@ -262,6 +262,6 @@ const Formly = () => {
   );
 };
 
-export default function FormsPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Formly /></ClientOnly>;
-}
+const FormsPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Formly /></ClientOnly>;
+
+export default FormsPage;

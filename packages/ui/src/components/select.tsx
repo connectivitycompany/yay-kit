@@ -1,7 +1,8 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Select as SelectPrimitive } from "radix-ui";
+import { anchored } from "../lib/anchored";
 import { cn } from "../lib/cn";
 import { usePortalContainer } from "./utilities";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "../lib/icons";
@@ -22,18 +23,24 @@ import { useFieldControl } from "./field";
  *   </Field>
  */
 
-export const Select = SelectPrimitive.Root;
+const { Root, useAnchor } = anchored<ComponentProps<typeof SelectPrimitive.Root>>(SelectPrimitive.Root);
+
+/** Its list closes by itself when the select leaves the page. */
+export const Select = Root;
 export const SelectGroup = SelectPrimitive.Group;
 export const SelectValue = SelectPrimitive.Value;
 
-export function SelectTrigger({
+export const SelectTrigger = ({
   className,
   children,
+  ref,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
+}: ComponentProps<typeof SelectPrimitive.Trigger>) => {
   const controlProps = useFieldControl(props);
+  const anchorRef = useAnchor(ref);
   return (
     <SelectPrimitive.Trigger
+      ref={anchorRef}
       data-slot="select-trigger"
       className={cn(
         "group flex h-11 w-full min-w-0 items-center justify-between gap-2 rounded-sticker border-2 border-line bg-surface ps-3.5 pe-1.5 text-start text-base text-fg",
@@ -64,75 +71,67 @@ export function SelectTrigger({
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
-}
+};
 
-export function SelectContent({
+export const SelectContent = ({
   className,
   children,
   position = "popper",
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Content>) {
-  return (
-    <SelectPrimitive.Portal container={usePortalContainer()}>
-      <SelectPrimitive.Content
-        data-slot="select-content"
-        position={position}
-        sideOffset={position === "popper" ? 8 : undefined}
-        collisionPadding={12}
-        className={cn(
-          menuSurface,
-          "relative max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-hidden p-0",
-          position === "popper" && "min-w-(--radix-select-trigger-width)",
-          className,
-        )}
-        {...props}
-      >
-        <SelectPrimitive.ScrollUpButton className="flex h-7 items-center justify-center text-fg-muted">
-          <ChevronUpIcon className="size-4" />
-        </SelectPrimitive.ScrollUpButton>
-        <SelectPrimitive.Viewport className="p-1.5">{children}</SelectPrimitive.Viewport>
-        <SelectPrimitive.ScrollDownButton className="flex h-7 items-center justify-center text-fg-muted">
-          <ChevronDownIcon className="size-4" />
-        </SelectPrimitive.ScrollDownButton>
-      </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
-  );
-}
+}: ComponentProps<typeof SelectPrimitive.Content>) => (
+  <SelectPrimitive.Portal container={usePortalContainer()}>
+    <SelectPrimitive.Content
+      data-slot="select-content"
+      position={position}
+      sideOffset={position === "popper" ? 8 : undefined}
+      collisionPadding={12}
+      className={cn(
+        menuSurface,
+        "relative max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-hidden p-0",
+        position === "popper" && "min-w-(--radix-select-trigger-width)",
+        className,
+      )}
+      {...props}
+    >
+      <SelectPrimitive.ScrollUpButton className="flex h-7 items-center justify-center text-fg-muted">
+        <ChevronUpIcon className="size-4" />
+      </SelectPrimitive.ScrollUpButton>
+      <SelectPrimitive.Viewport className="p-1.5">{children}</SelectPrimitive.Viewport>
+      <SelectPrimitive.ScrollDownButton className="flex h-7 items-center justify-center text-fg-muted">
+        <ChevronDownIcon className="size-4" />
+      </SelectPrimitive.ScrollDownButton>
+    </SelectPrimitive.Content>
+  </SelectPrimitive.Portal>
+);
 
-export function SelectItem({
+export const SelectItem = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Item>) {
-  return (
-    <SelectPrimitive.Item
-      data-slot="select-item"
-      className={cn(menuItem, "pe-9", className)}
-      {...props}
-    >
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-      <span className="absolute end-3 grid size-4 place-items-center">
-        <SelectPrimitive.ItemIndicator className="animate-yay-stamp motion-reduce:animate-none">
-          <CheckIcon />
-        </SelectPrimitive.ItemIndicator>
-      </span>
-    </SelectPrimitive.Item>
-  );
-}
+}: ComponentProps<typeof SelectPrimitive.Item>) => (
+  <SelectPrimitive.Item
+    data-slot="select-item"
+    className={cn(menuItem, "pe-9", className)}
+    {...props}
+  >
+    <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+    <span className="absolute end-3 grid size-4 place-items-center">
+      <SelectPrimitive.ItemIndicator className="animate-yay-stamp motion-reduce:animate-none">
+        <CheckIcon />
+      </SelectPrimitive.ItemIndicator>
+    </span>
+  </SelectPrimitive.Item>
+);
 
-export function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
-  return <SelectPrimitive.Label data-slot="select-label" className={cn(menuLabel, className)} {...props} />;
-}
+export const SelectLabel = ({ className, ...props }: ComponentProps<typeof SelectPrimitive.Label>) => <SelectPrimitive.Label data-slot="select-label" className={cn(menuLabel, className)} {...props} />;
 
-export function SelectSeparator({
+export const SelectSeparator = ({
   className,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Separator>) {
-  return (
-    <SelectPrimitive.Separator
-      data-slot="select-separator"
-      className={cn(menuSeparator, className)}
-      {...props}
-    />
-  );
-}
+}: ComponentProps<typeof SelectPrimitive.Separator>) => (
+  <SelectPrimitive.Separator
+    data-slot="select-separator"
+    className={cn(menuSeparator, className)}
+    {...props}
+  />
+);

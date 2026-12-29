@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -33,61 +33,49 @@ export const itemVariants = cva(
   },
 );
 
-export interface ItemProps extends React.ComponentProps<"div">, VariantProps<typeof itemVariants> {
+export interface ItemProps extends ComponentProps<"div">, VariantProps<typeof itemVariants> {
   asChild?: boolean;
 }
 
-export function Item({ className, variant, size, asChild = false, ...props }: ItemProps) {
+export const Item = ({ className, variant, size, asChild = false, ...props }: ItemProps) => {
   const Comp = asChild ? Slot.Root : "div";
   return <Comp data-slot="item" className={cn(itemVariants({ variant, size }), className)} {...props} />;
-}
+};
 
-export function ItemMedia({
+export const ItemMedia = ({
   className,
   variant = "icon",
   ...props
-}: React.ComponentProps<"div"> & { variant?: "icon" | "image" | "plain" }) {
-  return (
-    <div
-      data-slot="item-media"
-      className={cn(
-        "flex shrink-0 items-center justify-center",
-        variant === "icon" &&
-          "size-11 rounded-[13px] border-2 border-edge bg-sunken shadow-sticker [&_svg]:size-5",
-        variant === "image" && "size-12 overflow-hidden rounded-[12px] border-2 border-edge shadow-sticker [&_img]:size-full [&_img]:object-cover",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: ComponentProps<"div"> & { variant?: "icon" | "image" | "plain" }) => (
+  <div
+    data-slot="item-media"
+    className={cn(
+      "flex shrink-0 items-center justify-center",
+      variant === "icon" &&
+        "size-11 rounded-[13px] border-2 border-edge bg-sunken shadow-sticker [&_svg]:size-5",
+      variant === "image" && "size-12 overflow-hidden rounded-[12px] border-2 border-edge shadow-sticker [&_img]:size-full [&_img]:object-cover",
+      className,
+    )}
+    {...props}
+  />
+);
 
-export function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="item-content" className={cn("flex min-w-0 flex-1 flex-col gap-0.5", className)} {...props} />;
-}
+export const ItemContent = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="item-content" className={cn("flex min-w-0 flex-1 flex-col gap-0.5", className)} {...props} />;
 
-export function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="item-title" className={cn("truncate font-display font-extrabold leading-tight", className)} {...props} />;
-}
+export const ItemTitle = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="item-title" className={cn("truncate font-display font-extrabold leading-tight", className)} {...props} />;
 
-export function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="item-description" className={cn("line-clamp-2 text-sm leading-snug text-fg-muted", className)} {...props} />;
-}
+export const ItemDescription = ({ className, ...props }: ComponentProps<"p">) => <p data-slot="item-description" className={cn("line-clamp-2 text-sm leading-snug text-fg-muted", className)} {...props} />;
 
-export function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="item-actions" className={cn("flex shrink-0 items-center gap-2", className)} {...props} />;
-}
+export const ItemActions = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="item-actions" className={cn("flex shrink-0 items-center gap-2", className)} {...props} />;
 
 /** A list of Items separated by cut lines. */
-export function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="item-group"
-      className={cn(
-        "flex flex-col [&>[data-slot=item]]:rounded-none [&>[data-slot=item]:not(:last-child)]:border-b-2 [&>[data-slot=item]:not(:last-child)]:border-dashed [&>[data-slot=item]:not(:last-child)]:border-line",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export const ItemGroup = ({ className, ...props }: ComponentProps<"div">) => (
+  <div
+    data-slot="item-group"
+    className={cn(
+      "flex flex-col [&>[data-slot=item]]:rounded-none [&>[data-slot=item]:not(:last-child)]:border-b-2 [&>[data-slot=item]:not(:last-child)]:border-dashed [&>[data-slot=item]:not(:last-child)]:border-line",
+      className,
+    )}
+    {...props}
+  />
+);

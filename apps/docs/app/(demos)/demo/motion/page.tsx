@@ -45,120 +45,120 @@ const Laptop = ({ stickers }: { stickers: number }) => (
   </div>
 );
 
-export default function MotionLanding() {
-  return (
-    <div className="min-h-dvh bg-canvas text-fg">
-      <ScrollProgress />
-      <header className="fixed inset-x-0 top-3 z-40 flex justify-center px-4">
-        <nav aria-label="Main" className="flex items-center gap-1 rounded-pill border-[3px] border-edge bg-surface/90 p-1.5 shadow-sticker backdrop-blur">
-          <span className="px-3 font-display font-extrabold">{brand}</span>
-          <Button variant="ghost" size="sm" asChild><a href="#how">How</a></Button>
-          <Button variant="ghost" size="sm" asChild><a href="#packs">Packs</a></Button>
-          <Button size="sm" asChild><a href="#start">Start</a></Button>
-        </nav>
-      </header>
+const MotionLanding = () => (
+  <div className="min-h-dvh bg-canvas text-fg">
+    <ScrollProgress />
+    <header className="fixed inset-x-0 top-3 z-40 flex justify-center px-4">
+      <nav aria-label="Main" className="flex items-center gap-1 rounded-pill border-[3px] border-edge bg-surface/90 p-1.5 shadow-sticker backdrop-blur">
+        <span className="px-3 font-display font-extrabold">{brand}</span>
+        <Button variant="ghost" size="sm" asChild><a href="#how">How</a></Button>
+        <Button variant="ghost" size="sm" asChild><a href="#packs">Packs</a></Button>
+        <Button size="sm" asChild><a href="#start">Start</a></Button>
+      </nav>
+    </header>
 
-      <main>
-        <StickerBomb stickers={bomb} length={2.6}>
-          <h1 className="m-0 font-display text-[clamp(2.75rem,8vw,6rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-balance">
-            Stickers that make you <WordSwap className="text-primary" words={words} />
-          </h1>
-          <p className="mt-4 max-w-md text-lg text-fg-muted">Upload a doodle. Get back something people keep.</p>
-          <Magnetic className="mt-6">
-            <Button size="lg" asChild><a href="#start">Start a pack</a></Button>
-          </Magnetic>
-        </StickerBomb>
+    <main>
+      <StickerBomb stickers={bomb} length={2.6}>
+        <h1 className="m-0 font-display text-[clamp(2.75rem,8vw,6rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-balance">
+          Stickers that make you <WordSwap className="text-primary" words={words} />
+        </h1>
+        <p className="mt-4 max-w-md text-lg text-fg-muted">Upload a doodle. Get back something people keep.</p>
+        <Magnetic className="mt-6">
+          <Button size="lg" asChild><a href="#start">Start a pack</a></Button>
+        </Magnetic>
+      </StickerBomb>
 
-        <section aria-label="Shops that print with us" className="border-y-2 border-dashed border-line bg-sunken py-4">
-          <Marquee label="Shops that print with us" className="mx-auto max-w-6xl px-5">
-            {partners.map((p, i) => (
-              <span key={p} className={`whitespace-nowrap rounded-pill border-[3px] border-[#fff] px-4 py-2 font-display font-extrabold shadow-sticker ${["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink"][i % 4]}`}>{p}</span>
-            ))}
-          </Marquee>
-        </section>
+      <section aria-label="Shops that print with us" className="border-y-2 border-dashed border-line bg-sunken py-4">
+        <Marquee label="Shops that print with us" className="mx-auto max-w-6xl px-5">
+          {partners.map((p, i) => (
+            <span key={p} className={`whitespace-nowrap rounded-pill border-[3px] border-[#fff] px-4 py-2 font-display font-extrabold shadow-sticker ${["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink"][i % 4]}`}>{p}</span>
+          ))}
+        </Marquee>
+      </section>
 
-        <section aria-labelledby="why" className="relative overflow-hidden py-24">
-          <Halftone className="absolute inset-0 text-primary/30" dot={2} gap={18} />
-          <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-5 sm:px-8">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <LabelText tone="tomato">WHY US</LabelText>
-              <SlapText as="h2" id="why" className="m-0 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold tracking-[-0.04em]">Made to stick.</SlapText>
-            </div>
-            <RevealGroup effect="toss" stagger={110} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {features.map((f) => (
-                <div key={f.title} className="flex h-full flex-col gap-3 rounded-card border-(length:--yay-edge-width) border-edge bg-surface p-6 shadow-sticker">
-                  <span aria-hidden="true" className={`grid size-11 -rotate-6 place-items-center rounded-[12px] border-[3px] border-edge text-lg shadow-sticker ${f.tone}`}>{f.icon}</span>
-                  <h3 className="m-0 font-display text-lg font-extrabold">{f.title}</h3>
-                  <p className="m-0 text-sm text-fg-muted">{f.body}</p>
-                </div>
-              ))}
-            </RevealGroup>
+      <section aria-labelledby="why" className="relative overflow-hidden py-24">
+        <Halftone className="absolute inset-0 text-primary/30" dot={2} gap={18} />
+        <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-5 sm:px-8">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <LabelText tone="tomato">WHY US</LabelText>
+            <SlapText as="h2" id="why" className="m-0 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold tracking-[-0.04em]">Made to stick.</SlapText>
           </div>
-        </section>
-
-        <section id="how" className="scroll-mt-20 bg-sunken py-16">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <Reveal effect="rise">
-              <h2 className="m-0 mb-4 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold tracking-[-0.04em]">How it works</h2>
-            </Reveal>
-            <ScrollStory label="How it works" steps={story} renderVisual={(i) => <Laptop stickers={i + 1} />} />
-          </div>
-        </section>
-
-        <section id="packs" aria-labelledby="packs-title" className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <Reveal effect="peel">
-              <h2 id="packs-title" className="m-0 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">This week&apos;s packs</h2>
-            </Reveal>
-            <p className="m-0 text-lg text-fg-muted">Flick through the deck, or tilt a card to see the holo.</p>
-            <div className="grid grid-cols-2 gap-5">
-              {packs.slice(0, 2).map((p) => (
-                <HoloCard key={p.name}>
-                  <div className={`grid h-32 place-items-center text-5xl ${p.tone}`}>{p.emoji}</div>
-                  <p className="m-0 p-3 font-display font-extrabold">{p.name}</p>
-                </HoloCard>
-              ))}
-            </div>
-          </div>
-          <CardStack
-            label="This week's packs"
-            className="mx-auto w-72"
-            cards={packs.map((p) => (
-              <div key={p.name} className={`flex h-80 flex-col justify-between rounded-card border-[5px] border-[#fff] p-6 shadow-sticker-lift ${p.tone}`}>
-                <span className="text-7xl">{p.emoji}</span>
-                <span className="font-display text-3xl font-extrabold">{p.name}</span>
+          <RevealGroup effect="toss" stagger={110} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((f) => (
+              <div key={f.title} className="flex h-full flex-col gap-3 rounded-card border-(length:--yay-edge-width) border-edge bg-surface p-6 shadow-sticker">
+                <span aria-hidden="true" className={`grid size-11 -rotate-6 place-items-center rounded-[12px] border-[3px] border-edge text-lg shadow-sticker ${f.tone}`}>{f.icon}</span>
+                <h3 className="m-0 font-display text-lg font-extrabold">{f.title}</h3>
+                <p className="m-0 text-sm text-fg-muted">{f.body}</p>
               </div>
             ))}
-          />
-        </section>
+          </RevealGroup>
+        </div>
+      </section>
 
-        <section aria-label="In numbers" className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid gap-8 rounded-card border-[5px] border-edge bg-primary p-10 text-center text-on-primary shadow-sticker-lift sm:grid-cols-3">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <RollingNumber value={s.value} format={s.format} className="font-display text-5xl font-extrabold" />
-                <p className="m-0 mt-1 text-sm font-semibold opacity-90">{s.label}</p>
-              </div>
+      <section id="how" className="scroll-mt-20 bg-sunken py-16">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal effect="rise">
+            <h2 className="m-0 mb-4 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold tracking-[-0.04em]">How it works</h2>
+          </Reveal>
+          <ScrollStory label="How it works" steps={story} renderVisual={(i) => <Laptop stickers={i + 1} />} />
+        </div>
+      </section>
+
+      <section id="packs" aria-labelledby="packs-title" className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-2">
+        <div className="flex flex-col gap-5">
+          <Reveal effect="peel">
+            <h2 id="packs-title" className="m-0 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">This week&apos;s packs</h2>
+          </Reveal>
+          <p className="m-0 text-lg text-fg-muted">Flick through the deck, or tilt a card to see the holo.</p>
+          <div className="grid grid-cols-2 gap-5">
+            {packs.slice(0, 2).map((p) => (
+              <HoloCard key={p.name}>
+                <div className={`grid h-32 place-items-center text-5xl ${p.tone}`}>{p.emoji}</div>
+                <p className="m-0 p-3 font-display font-extrabold">{p.name}</p>
+              </HoloCard>
             ))}
           </div>
-        </section>
-
-        <section id="start" aria-labelledby="start-title" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 sm:px-8">
-          <div className="relative overflow-hidden rounded-card border-[5px] border-[#fff] shadow-sticker-lift">
-            <HoloFoil className="absolute inset-0" />
-            <div className="relative flex flex-col items-center gap-5 px-6 py-20 text-center text-ink">
-              <h2 id="start-title" className="m-0 font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold tracking-[-0.04em]">Your first 10 are free.</h2>
-              <p className="m-0 max-w-md font-semibold">No card needed. Upload a design and we&apos;ll print a test pack.</p>
-              <PeelButton tone="ink" under="tomato">Claim my pack</PeelButton>
+        </div>
+        <CardStack
+          label="This week's packs"
+          className="mx-auto w-72"
+          cards={packs.map((p) => (
+            <div key={p.name} className={`flex h-80 flex-col justify-between rounded-card border-[5px] border-[#fff] p-6 shadow-sticker-lift ${p.tone}`}>
+              <span className="text-7xl">{p.emoji}</span>
+              <span className="font-display text-3xl font-extrabold">{p.name}</span>
             </div>
-          </div>
-        </section>
-      </main>
+          ))}
+        />
+      </section>
 
-      <footer className="relative overflow-hidden border-t-2 border-dashed border-line">
-        <StickerField className="absolute inset-0" count={14} />
-        <p className="relative mx-auto m-0 max-w-6xl px-5 py-16 pb-24 text-center font-display font-extrabold sm:px-8">© 2026 {brand}. Made to stick.</p>
-      </footer>
-    </div>
-  );
-}
+      <section aria-label="In numbers" className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-8 rounded-card border-[5px] border-edge bg-primary p-10 text-center text-on-primary shadow-sticker-lift sm:grid-cols-3">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <RollingNumber value={s.value} format={s.format} className="font-display text-5xl font-extrabold" />
+              <p className="m-0 mt-1 text-sm font-semibold opacity-90">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="start" aria-labelledby="start-title" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 sm:px-8">
+        <div className="relative overflow-hidden rounded-card border-[5px] border-[#fff] shadow-sticker-lift">
+          <HoloFoil className="absolute inset-0" />
+          <div className="relative flex flex-col items-center gap-5 px-6 py-20 text-center text-ink">
+            <h2 id="start-title" className="m-0 font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold tracking-[-0.04em]">Your first 10 are free.</h2>
+            <p className="m-0 max-w-md font-semibold">No card needed. Upload a design and we&apos;ll print a test pack.</p>
+            <PeelButton tone="ink" under="tomato">Claim my pack</PeelButton>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer className="relative overflow-hidden border-t-2 border-dashed border-line">
+      <StickerField className="absolute inset-0" count={14} />
+      <p className="relative mx-auto m-0 max-w-6xl px-5 py-16 pb-24 text-center font-display font-extrabold sm:px-8">© 2026 {brand}. Made to stick.</p>
+    </footer>
+  </div>
+);
+
+export default MotionLanding;

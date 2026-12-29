@@ -14,7 +14,7 @@ const steps = [
 ];
 const STEP_SECONDS = 8; // demo pace; a real app listens to the kitchen
 
-export default function OrderPage() {
+const OrderPage = () => {
   const { order } = useCart();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -69,4 +69,6 @@ export default function OrderPage() {
       </div>
     </main>
   );
-}
+};
+
+export default OrderPage;

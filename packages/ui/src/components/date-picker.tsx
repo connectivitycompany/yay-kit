@@ -1,9 +1,10 @@
 "use client";
 
-import * as React from "react";
+import { useMemo, useState, type ComponentProps } from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
+import { Popover, PopoverTrigger } from "./popover";
 import { usePortalContainer } from "./utilities";
 import { floatingSurface } from "../lib/surfaces";
 import { Calendar, type DateRange } from "./calendar";
@@ -21,7 +22,7 @@ import { addDays, isSameDay, startOfDay } from "../lib/dates";
  *   <DatePicker mode="range" value={range} onValueChange={setRange} />
  */
 
-interface BaseProps extends Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "onChange"> {
+interface BaseProps extends Omit<ComponentProps<"button">, "value" | "defaultValue" | "onChange"> {
   locale?: string;
   min?: Date;
   max?: Date;
@@ -54,7 +55,7 @@ export interface DatePickerRangeProps extends BaseProps {
 
 export type DatePickerProps = DatePickerSingleProps | DatePickerRangeProps;
 
-export function DatePicker(props: DatePickerProps) {
+export const DatePicker = (props: DatePickerProps) => {
   const {
     mode = "single",
     value: valueProp,
@@ -77,11 +78,11 @@ export function DatePicker(props: DatePickerProps) {
     onValueChange?: (v: never) => void;
   };
 
-  const controlProps = useFieldControl(rest) as React.ComponentProps<"button">;
-  const [open, setOpen] = React.useState(false);
+  const controlProps = useFieldControl(rest) as ComponentProps<"button">;
+  const [open, setOpen] = useState(false);
   const locale = useLocale(localeProp);
 
-  const [inner, setInner] = React.useState(defaultValue ?? (mode === "range" ? { from: null, to: null } : null));
+  const [inner, setInner] = useState(defaultValue ?? (mode === "range" ? { from: null, to: null } : null));
   const value = valueProp !== undefined ? valueProp : inner;
   const fmt = new Intl.DateTimeFormat(locale, formatOptions);
 
@@ -93,17 +94,17 @@ export function DatePicker(props: DatePickerProps) {
     else if (r?.from) shown = `${fmt.format(r.from)} – …`;
   }
 
-  function handleChange(v: Date | null | DateRange) {
+  const handleChange = (v: Date | null | DateRange) => {
     if (valueProp === undefined) setInner(v);
     (onValueChange as ((x: typeof v) => void) | undefined)?.(v);
     if (mode === "single" || (v as DateRange)?.to) setOpen(false);
-  }
+  };
 
   const calendarProps = { locale, min, max, isDateDisabled, autoFocus: true };
 
   return (
-    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-      <PopoverPrimitive.Trigger asChild>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
         <button
           type="button"
           data-slot="date-picker"
@@ -127,7 +128,7 @@ export function DatePicker(props: DatePickerProps) {
             </svg>
           </span>
         </button>
-      </PopoverPrimitive.Trigger>
+      </PopoverTrigger>
       <PopoverPrimitive.Portal container={usePortalContainer()}>
         <PopoverPrimitive.Content
           sideOffset={8}
@@ -139,7 +140,7 @@ export function DatePicker(props: DatePickerProps) {
           {mode === "range" ? (
             <div className="flex flex-col-reverse gap-2 sm:flex-row">
               {presets?.length ? (
-                <ul aria-label="Quick ranges" className="m-0 flex list-none flex-wrap gap-1.5 rounded-card border-4 border-edge bg-surface p-2 shadow-sticker-lift sm:w-40 sm:flex-col sm:flex-nowrap">
+                <ul aria-label="Quick ranges" className="yay-popup m-0 flex list-none flex-wrap gap-1.5 rounded-card border-4 border-edge bg-surface p-2 shadow-sticker-lift sm:w-40 sm:flex-col sm:flex-nowrap">
                   {presets.map((p) => {
                     const r = p.range();
                     const cur = value as DateRange;
@@ -151,7 +152,7 @@ export function DatePicker(props: DatePickerProps) {
                           aria-pressed={on}
                           onClick={() => handleChange(p.range())}
                           className={cn(
-                            "w-full rounded-[10px] px-2.5 py-1.5 text-start text-sm font-semibold transition-[background-color,rotate] duration-(--yay-duration-quick) ease-pop",
+                            "w-full rounded-[10px] px-2.5 py-1.5 text-start text-sm font-semibold transition-[background-color,rotate] duration-(--yay-duration-base) ease-pop",
                             "hover:bg-fg/6 aria-pressed:-rotate-1 aria-pressed:bg-accent aria-pressed:text-on-accent",
                             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
                           )}
@@ -168,7 +169,7 @@ export function DatePicker(props: DatePickerProps) {
                 {...calendarProps}
                 value={value as DateRange}
                 onValueChange={handleChange}
-                className="shadow-sticker-lift"
+                className="yay-popup shadow-sticker-lift"
               />
             </div>
           ) : (
@@ -177,17 +178,17 @@ export function DatePicker(props: DatePickerProps) {
               {...calendarProps}
               value={value as Date | null}
               onValueChange={handleChange}
-              className="shadow-sticker-lift"
+              className="yay-popup shadow-sticker-lift"
             />
           )}
         </PopoverPrimitive.Content>
       </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+    </Popover>
   );
-}
+};
 
 /** Ready-made quick ranges. Pass `labels` to translate them. */
-export function defaultRangePresets(labels: Partial<Record<"today" | "last7" | "last30" | "thisMonth" | "lastMonth", string>> = {}): DateRangePreset[] {
+export const defaultRangePresets = (labels: Partial<Record<"today" | "last7" | "last30" | "thisMonth" | "lastMonth", string>> = {}): DateRangePreset[] => {
   const t = {
     today: "Today",
     last7: "Last 7 days",
@@ -216,12 +217,12 @@ export function defaultRangePresets(labels: Partial<Record<"today" | "last7" | "
       },
     },
   ];
-}
+};
 
 export type DateRangePickerProps = Omit<DatePickerRangeProps, "mode">;
 
 /** DatePicker in range mode with quick presets ("Last 7 days", …) beside the calendar. */
-export function DateRangePicker({ presets, ...props }: DateRangePickerProps) {
-  const fallback = React.useMemo(() => defaultRangePresets(), []);
+export const DateRangePicker = ({ presets, ...props }: DateRangePickerProps) => {
+  const fallback = useMemo(() => defaultRangePresets(), []);
   return <DatePicker mode="range" presets={presets ?? fallback} {...props} />;
-}
+};

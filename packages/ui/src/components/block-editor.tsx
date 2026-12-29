@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { cn } from "../lib/cn";
 
 export type BlockType = "p" | "h1" | "h2" | "h3" | "todo" | "bullet" | "number" | "quote" | "callout" | "code" | "divider";
@@ -12,7 +12,7 @@ export interface Block {
   checked?: boolean;
 }
 
-export interface BlockEditorProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface BlockEditorProps extends Omit<ComponentProps<"div">, "onChange"> {
   value: Block[];
   onValueChange: (blocks: Block[]) => void;
   /** Names the editor for screen readers, e.g. the page title. */
@@ -66,15 +66,15 @@ const style: Record<BlockType, string> = {
  * blocks. Every block is a plain labelled text box, so it works with any
  * screen reader, and type changes are announced.
  */
-export function BlockEditor({ value, onValueChange, label = "Page", placeholder = "Type '/' for commands", readOnly, className, ...props }: BlockEditorProps) {
-  const refs = React.useRef(new Map<string, HTMLTextAreaElement | HTMLDivElement>());
-  const focusNext = React.useRef<{ id: string; pos: number | "end" } | null>(null);
-  const [menu, setMenu] = React.useState<{ id: string; query: string; active: number } | null>(null);
-  const [said, setSaid] = React.useState("");
-  const [focused, setFocused] = React.useState<string | null>(null);
-  const menuId = React.useId();
+export const BlockEditor = ({ value, onValueChange, label = "Page", placeholder = "Type '/' for commands", readOnly, className, ...props }: BlockEditorProps) => {
+  const refs = useRef(new Map<string, HTMLTextAreaElement | HTMLDivElement>());
+  const focusNext = useRef<{ id: string; pos: number | "end" } | null>(null);
+  const [menu, setMenu] = useState<{ id: string; query: string; active: number } | null>(null);
+  const [said, setSaid] = useState("");
+  const [focused, setFocused] = useState<string | null>(null);
+  const menuId = useId();
 
-  React.useEffect(() => {
+  useEffect(() => {
     const f = focusNext.current;
     if (!f) return;
     focusNext.current = null;
@@ -111,7 +111,7 @@ export function BlockEditor({ value, onValueChange, label = "Page", placeholder 
     set(value.map((x) => (x.id === id ? { ...x, type, text: text ?? x.text, checked: type === "todo" ? false : undefined } : x)), { id, pos: "end" });
   };
 
-  const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>, b: Block) => {
+  const onKey = (e: ReactKeyboardEvent<HTMLTextAreaElement>, b: Block) => {
     const el = e.currentTarget;
     const i = at(b.id);
     const caret = el.selectionStart;
@@ -254,7 +254,7 @@ export function BlockEditor({ value, onValueChange, label = "Page", placeholder 
               )}
             />
             {showMenu ? (
-              <ul id={menuId} role="listbox" aria-label="Turn into" className="absolute start-4 top-full z-20 mt-1 flex max-h-72 w-64 flex-col overflow-y-auto rounded-[14px] border-2 border-line bg-surface p-1 shadow-sticker-lift">
+              <ul id={menuId} role="listbox" aria-label="Turn into" className="yay-popup absolute start-4 top-full z-20 mt-1 flex max-h-72 w-64 flex-col overflow-y-auto rounded-[14px] border-2 border-line bg-surface p-1 shadow-sticker-lift">
                 {options.map((o, k) => (
                   <li
                     key={o.type}
@@ -280,9 +280,7 @@ export function BlockEditor({ value, onValueChange, label = "Page", placeholder 
       <span role="status" className="sr-only">{menu ? `${options.length} block types. Use up and down arrows, Enter to choose.` : said}</span>
     </div>
   );
-}
+};
 
 /** Plain text of a page, e.g. for search or a preview. */
-export function blocksToText(blocks: Block[]): string {
-  return blocks.map((b) => (b.type === "divider" ? "—" : b.type === "todo" ? `${b.checked ? "[x]" : "[ ]"} ${b.text}` : b.text)).join("\n");
-}
+export const blocksToText = (blocks: Block[]): string => blocks.map((b) => (b.type === "divider" ? "—" : b.type === "todo" ? `${b.checked ? "[x]" : "[ ]"} ${b.text}` : b.text)).join("\n");

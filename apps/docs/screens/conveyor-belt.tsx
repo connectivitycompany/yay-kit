@@ -13,7 +13,7 @@ const delivery = 300;
 const money = { style: "currency", currency: "EUR" } as const;
 const euros = (cents: number) => (cents / 100).toLocaleString("en", money);
 
-export default function ConveyorBelt() {
+const ConveyorBelt = () => {
   const [count, setCount] = useState<Record<string, number>>({ oranges: 1, bread: 1, soap: 2 });
   const [scanned, setScanned] = useState<number | null>(null);
   const basket = goods.filter((g) => count[g.id]);
@@ -67,4 +67,6 @@ export default function ConveyorBelt() {
       <style>{"@keyframes belt{to{transform:translateX(-64px)}}"}</style>
     </div>
   );
-}
+};
+
+export default ConveyorBelt;

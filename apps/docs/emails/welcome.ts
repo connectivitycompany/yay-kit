@@ -13,7 +13,7 @@ export const sample: Welcome = {
   ],
 };
 
-export default function welcome(data: Welcome, t: Theme = theme): Email {
+const welcome = (data: Welcome, t: Theme = theme): Email => {
   const subject = `Welcome to ${brand.name}`;
   const steps = data.steps
     .map(
@@ -42,4 +42,6 @@ ${button("Start with step 1", data.url, t.primary, t.onPrimary)}
   ].join("\n\n");
 
   return { subject, html: page({ subject, peek: "Your account is ready. Three small things to do first.", body, theme: t }), text };
-}
+};
+
+export default welcome;

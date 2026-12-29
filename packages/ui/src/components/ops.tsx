@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { ScrollPre } from "../lib/scroll-pre";
 import { Button } from "./button";
@@ -21,7 +21,7 @@ export interface LogLine {
   meta?: Record<string, unknown>;
 }
 
-export interface LogViewerProps extends React.ComponentProps<"section"> {
+export interface LogViewerProps extends ComponentProps<"section"> {
   lines: LogLine[];
   title?: string;
   /** Shows "Live" and keeps the newest line in view while you're at the bottom. */
@@ -47,19 +47,19 @@ const levelLook: Record<LogLevel, { label: string; mark: string; cls: string }> 
  * at the bottom, and never reads every line aloud — the count of new lines
  * and errors is announced instead.
  */
-export function LogViewer({ lines, title = "Logs", live = false, paused = false, onPausedChange, locale, max = 500, className, ...props }: LogViewerProps) {
-  const [levels, setLevels] = React.useState<LogLevel[]>(["info", "warn", "error"]);
-  const [q, setQ] = React.useState("");
-  const [open, setOpen] = React.useState<string | null>(null);
-  const box = React.useRef<HTMLDivElement>(null);
-  const atBottom = React.useRef(true);
-  const id = React.useId();
-  const time = React.useMemo(() => new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }), [locale]);
+export const LogViewer = ({ lines, title = "Logs", live = false, paused = false, onPausedChange, locale, max = 500, className, ...props }: LogViewerProps) => {
+  const [levels, setLevels] = useState<LogLevel[]>(["info", "warn", "error"]);
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState<string | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const atBottom = useRef(true);
+  const id = useId();
+  const time = useMemo(() => new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }), [locale]);
 
   const shown = lines.filter((l) => levels.includes(l.level) && (!q || `${l.message} ${l.source ?? ""}`.toLowerCase().includes(q.toLowerCase()))).slice(-max);
   const errors = lines.filter((l) => l.level === "error").length;
 
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     if (atBottom.current && box.current) box.current.scrollTop = box.current.scrollHeight;
   }, [shown.length]);
 
@@ -134,14 +134,14 @@ export function LogViewer({ lines, title = "Logs", live = false, paused = false,
       </p>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    OrderTicket — one order on a kitchen display
    ========================================================================== */
 
 export interface TicketItem { qty: number; name: string; mods?: string[]; done?: boolean }
-export interface OrderTicketProps extends Omit<React.ComponentProps<"article">, "onToggle"> {
+export interface OrderTicketProps extends Omit<ComponentProps<"article">, "onToggle"> {
   number: string;
   items: TicketItem[];
   placed: Date;
@@ -162,9 +162,9 @@ export interface OrderTicketProps extends Omit<React.ComponentProps<"article">, 
  * turns amber then red (with “Late” in words), items with their changes, and
  * a big Bump button when it's ready. Tap an item to cross it off.
  */
-export function OrderTicket({ number, items, placed, where, note, warnAfter = 8, lateAfter = 15, now, onToggleItem, onBump, className, ...props }: OrderTicketProps) {
-  const [tick, setTick] = React.useState(() => new Date());
-  React.useEffect(() => {
+export const OrderTicket = ({ number, items, placed, where, note, warnAfter = 8, lateAfter = 15, now, onToggleItem, onBump, className, ...props }: OrderTicketProps) => {
+  const [tick, setTick] = useState(() => new Date());
+  useEffect(() => {
     if (now) return;
     const t = setInterval(() => setTick(new Date()), 15_000);
     return () => clearInterval(t);
@@ -204,4 +204,4 @@ export function OrderTicket({ number, items, placed, where, note, warnAfter = 8,
       ) : null}
     </article>
   );
-}
+};

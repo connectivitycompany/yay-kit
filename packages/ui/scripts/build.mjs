@@ -16,12 +16,10 @@ const dist = path.join(root, "dist");
 
 const isSource = (f) => /\.(ts|tsx)$/.test(f) && !/\.(test|stories)\.(ts|tsx)$/.test(f) && !f.endsWith(".d.ts");
 
-function walk(dir) {
-  return readdirSync(dir).flatMap((name) => {
-    const p = path.join(dir, name);
-    return statSync(p).isDirectory() ? walk(p) : [p];
-  });
-}
+const walk = (dir) => readdirSync(dir).flatMap((name) => {
+  const p = path.join(dir, name);
+  return statSync(p).isDirectory() ? walk(p) : [p];
+});
 
 rmSync(dist, { recursive: true, force: true });
 
@@ -44,13 +42,13 @@ await build({
 execFileSync(path.join(root, "node_modules/.bin/tsc"), ["-p", path.join(root, "tsconfig.build.json")], { stdio: "inherit" });
 
 // 3. Make relative imports explicit: "./button" -> "./button.js", "./forms" -> "./forms/index.js"
-function resolveSpecifier(fromFile, spec) {
+const resolveSpecifier = (fromFile, spec) => {
   const fromSrcDir = path.dirname(path.join(src, path.relative(dist, fromFile)));
   const target = path.resolve(fromSrcDir, spec);
   for (const ext of [".ts", ".tsx"]) if (existsSync(target + ext)) return spec + ".js";
   for (const ext of [".ts", ".tsx"]) if (existsSync(path.join(target, "index" + ext))) return spec + "/index.js";
   return spec;
-}
+};
 const specifier = /(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|\bexport\s*\*\s*from\s*)(["'])(\.{1,2}\/[^"']*)\2/g;
 let rewritten = 0;
 for (const file of walk(dist).filter((f) => f.endsWith(".js") || f.endsWith(".d.ts"))) {
@@ -66,7 +64,7 @@ for (const file of walk(dist).filter((f) => f.endsWith(".js") || f.endsWith(".d.
 }
 
 // 4. CSS
-copyFileSync(path.join(src, "styles.css"), path.join(dist, "styles.css"));
+for (const file of ["styles.css", "shadcn.css"]) copyFileSync(path.join(src, file), path.join(dist, file));
 
 // 5. Sanity checks
 const missing = [];

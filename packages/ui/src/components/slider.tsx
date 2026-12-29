@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useMemo, type ComponentProps } from "react";
 import { Slider as SliderPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 
@@ -12,14 +12,14 @@ import { cn } from "../lib/cn";
  * or `aria-label` / `aria-labelledby` for a single knob.
  */
 
-export interface SliderProps extends React.ComponentProps<typeof SliderPrimitive.Root> {
+export interface SliderProps extends ComponentProps<typeof SliderPrimitive.Root> {
   /** One accessible label per knob. */
   thumbLabels?: string[];
   /** Spoken value for each knob, e.g. v => `${v} °C` or "1:05 of 3:20". */
   getValueText?: (value: number, index: number) => string;
 }
 
-export function Slider({
+export const Slider = ({
   className,
   defaultValue,
   value,
@@ -30,8 +30,8 @@ export function Slider({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...props
-}: SliderProps) {
-  const values = React.useMemo(
+}: SliderProps) => {
+  const values = useMemo(
     () => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min]),
     [value, defaultValue, min],
   );
@@ -76,7 +76,7 @@ export function Slider({
             // the calm and pebble styles have no sticker rims, so the knob would vanish on a white card
             "in-data-[style=calm]:border-primary in-data-[style=pebble]:border-primary",
             "after:absolute after:inset-[7px] after:rounded-full after:bg-primary/85",
-            "relative transition-[scale,box-shadow] duration-(--yay-duration-quick) ease-pop",
+            "relative transition-[scale,box-shadow] duration-(--yay-duration-base) ease-pop",
             "active:cursor-grabbing active:scale-95 active:shadow-sticker-press",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus",
             "motion-reduce:transition-none",
@@ -85,4 +85,4 @@ export function Slider({
       ))}
     </SliderPrimitive.Root>
   );
-}
+};

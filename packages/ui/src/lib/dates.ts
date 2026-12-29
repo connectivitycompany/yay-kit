@@ -7,11 +7,11 @@ export const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d
 export const startOfMonth = (d: Date) => new Date(d.getFullYear(), d.getMonth(), 1);
 export const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 
-export function addMonths(d: Date, n: number) {
+export const addMonths = (d: Date, n: number) => {
   const target = new Date(d.getFullYear(), d.getMonth() + n, 1);
   const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
   return new Date(target.getFullYear(), target.getMonth(), Math.min(d.getDate(), lastDay));
-}
+};
 
 export const isSameDay = (a?: Date | null, b?: Date | null) =>
   !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -24,7 +24,7 @@ export const compareDay = (a: Date, b: Date) => Math.sign(startOfDay(a).getTime(
 export const daysInMonth = (year: number, monthIndex: number) => new Date(year, monthIndex + 1, 0).getDate();
 
 /** First day of the week for a locale (0 = Sunday … 6 = Saturday). */
-export function weekStartFor(locale?: string): number {
+export const weekStartFor = (locale?: string): number => {
   try {
     const loc = new Intl.Locale(locale ?? navigatorLocale()) as Intl.Locale & {
       getWeekInfo?: () => { firstDay: number };
@@ -36,22 +36,20 @@ export function weekStartFor(locale?: string): number {
     /* unsupported → fall through */
   }
   return 1;
-}
+};
 
-export function navigatorLocale() {
-  return typeof navigator !== "undefined" ? navigator.language : "en-GB";
-}
+export const navigatorLocale = () => typeof navigator !== "undefined" ? navigator.language : "en-GB";
 
 /** 6 rows × 7 days covering the month, starting on the locale's first weekday. */
-export function monthGrid(month: Date, weekStartsOn: number): Date[][] {
+export const monthGrid = (month: Date, weekStartsOn: number): Date[][] => {
   const first = startOfMonth(month);
   const offset = (first.getDay() - weekStartsOn + 7) % 7;
   const start = addDays(first, -offset);
   return Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d)));
-}
+};
 
-export function clampDay(d: Date, min?: Date | null, max?: Date | null) {
+export const clampDay = (d: Date, min?: Date | null, max?: Date | null) => {
   if (min && compareDay(d, min) < 0) return startOfDay(min);
   if (max && compareDay(d, max) > 0) return startOfDay(max);
   return d;
-}
+};

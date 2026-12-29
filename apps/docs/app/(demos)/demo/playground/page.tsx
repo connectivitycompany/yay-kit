@@ -216,6 +216,6 @@ const Playground = () => {
   );
 };
 
-export default function PlaygroundPage() {
-  return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Playground /></ClientOnly>;
-}
+const PlaygroundPage = () => <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Playground /></ClientOnly>;
+
+export default PlaygroundPage;

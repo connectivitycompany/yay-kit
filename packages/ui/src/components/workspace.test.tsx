@@ -36,10 +36,10 @@ describe("MentionComposer", () => {
   it("suggests people after @, inserts with Enter and sends", async () => {
     const user = userEvent.setup();
     const sent = vi.fn();
-    function H() {
+    const H = () => {
       const [v, setV] = useState("");
       return <MentionComposer value={v} onValueChange={setV} onSubmit={(t) => { sent(t); setV(""); }} people={people} label="Message #general" />;
-    }
+    };
     const { container } = render(<H />);
     const box = screen.getByRole("textbox", { name: "Message #general" });
     await user.type(box, "Thanks @s");
@@ -59,10 +59,10 @@ describe("ApprovalCard", () => {
   it("approves, can always allow, and announces the result", async () => {
     const user = userEvent.setup();
     const approve = vi.fn();
-    function H() {
+    const H = () => {
       const [s, setS] = useState<ApprovalStatus>("pending");
       return <ApprovalCard agent="Scout" action="Send 3 emails" risk="high" details="to: anna@example.com" status={s} onApprove={(a) => { approve(a); setS("approved"); }} onDeny={() => setS("denied")} />;
-    }
+    };
     const { container } = render(<H />);
     expect(screen.getByRole("region", { name: "Send 3 emails" })).toHaveTextContent("High risk — can't be undone");
     await expectNoA11yViolations(container);

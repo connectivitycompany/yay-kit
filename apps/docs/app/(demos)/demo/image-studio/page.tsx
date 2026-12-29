@@ -19,7 +19,7 @@ const ratios = [
   { value: "16:9", label: "16:9" },
 ];
 
-export default function ImageStudio() {
+const ImageStudio = () => {
   const [prompt, setPrompt] = useState("");
   const [style, setStyle] = useState("pop");
   const [ratio, setRatio] = useState("1:1");
@@ -31,7 +31,7 @@ export default function ImageStudio() {
 
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
 
-  function run(text: string) {
+  const run = (text: string) => {
     const p = text.trim();
     if (!p || busy) return;
     setPrompt("");
@@ -48,12 +48,12 @@ export default function ImageStudio() {
         setBusy(null);
       } else setBusy({ prompt: p, p: v });
     }, 160);
-  }
-  function stop() {
+  };
+  const stop = () => {
     if (timer.current) clearInterval(timer.current);
     timer.current = null;
     setBusy(null);
-  }
+  };
   const latest = runs[0];
   const isSaved = (a: Art) => saved.some((s) => s.id === a.id);
 
@@ -154,4 +154,6 @@ export default function ImageStudio() {
       </aside>
     </div>
   );
-}
+};
+
+export default ImageStudio;

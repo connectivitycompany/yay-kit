@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { SparkIcon } from "../lib/icons";
 
@@ -14,16 +14,16 @@ import { SparkIcon } from "../lib/icons";
  *   />
  */
 
-export interface EmptyStateProps extends Omit<React.ComponentProps<"div">, "title"> {
-  icon?: React.ReactNode;
-  title: React.ReactNode;
-  description?: React.ReactNode;
-  actions?: React.ReactNode;
+export interface EmptyStateProps extends Omit<ComponentProps<"div">, "title"> {
+  icon?: ReactNode;
+  title: ReactNode;
+  description?: ReactNode;
+  actions?: ReactNode;
   /** Heading level for the title, to fit your page outline. */
   headingLevel?: 2 | 3 | 4;
 }
 
-export function EmptyState({
+export const EmptyState = ({
   icon,
   title,
   description,
@@ -31,7 +31,7 @@ export function EmptyState({
   headingLevel = 3,
   className,
   ...props
-}: EmptyStateProps) {
+}: EmptyStateProps) => {
   const Heading = `h${headingLevel}` as const;
   return (
     <div
@@ -55,4 +55,4 @@ export function EmptyState({
       {actions ? <div className="mt-1 flex flex-wrap justify-center gap-3">{actions}</div> : null}
     </div>
   );
-}
+};

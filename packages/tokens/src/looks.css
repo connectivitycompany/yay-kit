@@ -1,0 +1,694 @@
+/* ==========================================================================
+   YaYKit styles. Optional — import after tokens.css:
+     @import "@yaykit/tokens/looks.css";
+   then put data-look="swiss" (or minimal, editorial, retro, pop-art, y2k, clay, cyberpunk) on <html>.
+   One attribute sets the colours, corners, shadows, fonts and page background, in light and dark.
+   Use it instead of data-palette and data-style, not together with them.
+   Fonts: load the two named in each style, or set --yay-look-display and --yay-look-body to your own.
+   ========================================================================== */
+
+/* ---- minimal: Quiet greys, hairlines and room to breathe. ---- */
+[data-look="minimal"],
+[data-look="minimal"] [data-theme="light"]:not([data-look]) {
+  --yay-color-canvas: #fbfbfa;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #f3f3f1;
+  --yay-color-line: #e3e3df;
+  --yay-color-fg: #171717;
+  --yay-color-fg-muted: #5f5f5b;
+  --yay-color-primary: #171717;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #e6dfd0;
+  --yay-color-on-accent: #171717;
+  --yay-color-success: #2f6b4f;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b3261e;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #171717;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 82%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, black);
+  --yay-chart-1: #2a5fc9;
+  --yay-chart-2: #b8720a;
+  --yay-chart-3: #0f8a6a;
+  --yay-chart-4: #8a4fb8;
+  --yay-chart-5: #c2413a;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 20 24 32;
+  --yay-color-cutline: transparent;
+}
+[data-theme="dark"][data-look="minimal"],
+[data-theme="dark"] [data-look="minimal"],
+[data-look="minimal"] [data-theme="dark"]:not([data-look]) {
+  --yay-color-canvas: #111111;
+  --yay-color-surface: #191919;
+  --yay-color-sunken: #0b0b0b;
+  --yay-color-line: #2e2e2c;
+  --yay-color-fg: #f2f2ef;
+  --yay-color-fg-muted: #a5a5a0;
+  --yay-color-primary: #f2f2ef;
+  --yay-color-on-primary: #111111;
+  --yay-color-accent: #4a4539;
+  --yay-color-on-accent: #f7f3ea;
+  --yay-color-success: #7fc7a4;
+  --yay-color-on-success: #0d1f17;
+  --yay-color-danger: #ff8f85;
+  --yay-color-on-danger: #1f0604;
+  --yay-color-focus: #f2f2ef;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, white);
+  --yay-chart-1: #5b8def;
+  --yay-chart-2: #c08a1e;
+  --yay-chart-3: #22a37d;
+  --yay-chart-4: #a06cd5;
+  --yay-chart-5: #e0655a;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 0 0 0;
+}
+[data-look="minimal"],
+[data-look="minimal"] [data-theme]:not([data-look]) {
+  --yay-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-edge-width: 1px;
+  --yay-radius-sticker: 8px;
+  --yay-radius-card: 12px;
+  --yay-radius-scale: 0.7;
+  --yay-shadow-sticker: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 11%, transparent);
+  --yay-shadow-sticker-lift: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 14%, transparent), 0 16px 32px -20px rgb(0 0 0 / 0.3);
+  --yay-shadow-sticker-press: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 18%, transparent);
+  --yay-font-display-stack: var(--yay-look-display, var(--font-instrument, "Instrument Sans")), ui-sans-serif, system-ui, sans-serif;
+  --yay-font-body-stack: var(--yay-look-body, var(--font-instrument, "Instrument Sans")), ui-sans-serif, system-ui, sans-serif;
+  --yay-look-weight: 500;
+  --yay-look-paper: none;
+}
+
+/* ---- swiss: A strict grid, big type, one red. ---- */
+[data-look="swiss"],
+[data-look="swiss"] [data-theme="light"]:not([data-look]) {
+  --yay-color-canvas: #ffffff;
+  --yay-color-surface: #f3f3f3;
+  --yay-color-sunken: #e8e8e8;
+  --yay-color-line: #c9c9c9;
+  --yay-color-fg: #0a0a0a;
+  --yay-color-fg-muted: #545454;
+  --yay-color-primary: #d0021b;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #0a0a0a;
+  --yay-color-on-accent: #ffffff;
+  --yay-color-success: #076557;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #a80016;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #0a0a0a;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 82%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, black);
+  --yay-chart-1: #c2413a;
+  --yay-chart-2: #2a5fc9;
+  --yay-chart-3: #b8720a;
+  --yay-chart-4: #0f8a6a;
+  --yay-chart-5: #8a4fb8;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 20 24 32;
+  --yay-color-cutline: transparent;
+}
+[data-theme="dark"][data-look="swiss"],
+[data-theme="dark"] [data-look="swiss"],
+[data-look="swiss"] [data-theme="dark"]:not([data-look]) {
+  --yay-color-canvas: #0a0a0a;
+  --yay-color-surface: #171717;
+  --yay-color-sunken: #050505;
+  --yay-color-line: #3a3a3a;
+  --yay-color-fg: #ffffff;
+  --yay-color-fg-muted: #b3b3b3;
+  --yay-color-primary: #ff5a4d;
+  --yay-color-on-primary: #0a0a0a;
+  --yay-color-accent: #ffffff;
+  --yay-color-on-accent: #0a0a0a;
+  --yay-color-success: #5fd3ae;
+  --yay-color-on-success: #04231a;
+  --yay-color-danger: #ff8a80;
+  --yay-color-on-danger: #1f0604;
+  --yay-color-focus: #ffffff;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, white);
+  --yay-chart-1: #e0655a;
+  --yay-chart-2: #5b8def;
+  --yay-chart-3: #c08a1e;
+  --yay-chart-4: #22a37d;
+  --yay-chart-5: #a06cd5;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 0 0 0;
+}
+[data-look="swiss"],
+[data-look="swiss"] [data-theme]:not([data-look]) {
+  --yay-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-edge-width: 0px;
+  --yay-radius-sticker: 0px;
+  --yay-radius-card: 0px;
+  --yay-radius-pill: 0px;
+  --yay-radius-scale: 0;
+  --yay-look-outline: 100%;
+  --yay-shadow-sticker: 0 0 0 0 transparent;
+  --yay-shadow-sticker-lift: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 45%, transparent);
+  --yay-shadow-sticker-press: 0 0 0 0 transparent;
+  --yay-font-display-stack: var(--yay-look-display, var(--font-archivo, "Archivo")), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --yay-font-body-stack: var(--yay-look-body, var(--font-archivo, "Archivo")), ui-sans-serif, system-ui, sans-serif;
+  --yay-look-weight: 800;
+  --yay-look-corner: 0px;
+  --yay-look-paper: none;
+}
+
+/* ---- editorial: Serif headlines and warm paper, like a good magazine. ---- */
+[data-look="editorial"],
+[data-look="editorial"] [data-theme="light"]:not([data-look]) {
+  --yay-color-canvas: #f8f4ec;
+  --yay-color-surface: #fffdf8;
+  --yay-color-sunken: #eee7da;
+  --yay-color-line: #d5cab6;
+  --yay-color-fg: #1d1a16;
+  --yay-color-fg-muted: #655d51;
+  --yay-color-primary: #7a1f2b;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #d8c08f;
+  --yay-color-on-accent: #1d1a16;
+  --yay-color-success: #436651;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #a3271b;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #7a1f2b;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, black);
+  --yay-chart-1: #c2413a;
+  --yay-chart-2: #2a5fc9;
+  --yay-chart-3: #b8720a;
+  --yay-chart-4: #0f8a6a;
+  --yay-chart-5: #8a4fb8;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 20 24 32;
+  --yay-color-cutline: transparent;
+}
+[data-theme="dark"][data-look="editorial"],
+[data-theme="dark"] [data-look="editorial"],
+[data-look="editorial"] [data-theme="dark"]:not([data-look]) {
+  --yay-color-canvas: #171411;
+  --yay-color-surface: #211d19;
+  --yay-color-sunken: #0f0d0b;
+  --yay-color-line: #3d362d;
+  --yay-color-fg: #f5eee2;
+  --yay-color-fg-muted: #b5aa99;
+  --yay-color-primary: #e8a3a0;
+  --yay-color-on-primary: #2a0b0f;
+  --yay-color-accent: #dcae4b;
+  --yay-color-on-accent: #1d1a16;
+  --yay-color-success: #b0ddd2;
+  --yay-color-on-success: #10231a;
+  --yay-color-danger: #ff9a8a;
+  --yay-color-on-danger: #2a0705;
+  --yay-color-focus: #e8c98f;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, white);
+  --yay-chart-1: #e0655a;
+  --yay-chart-2: #5b8def;
+  --yay-chart-3: #c08a1e;
+  --yay-chart-4: #22a37d;
+  --yay-chart-5: #a06cd5;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 0 0 0;
+}
+[data-look="editorial"],
+[data-look="editorial"] [data-theme]:not([data-look]) {
+  --yay-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-edge-width: 1px;
+  --yay-radius-sticker: 2px;
+  --yay-radius-card: 2px;
+  --yay-radius-scale: 0.2;
+  --yay-shadow-sticker: 0 0 0 1px var(--yay-color-line);
+  --yay-shadow-sticker-lift: 0 0 0 1px var(--yay-color-fg);
+  --yay-shadow-sticker-press: 0 0 0 1px var(--yay-color-fg);
+  --yay-font-display-stack: var(--yay-look-display, var(--font-newsreader, "Newsreader")), Georgia, "Times New Roman", serif;
+  --yay-font-body-stack: var(--yay-look-body, var(--font-instrument, "Instrument Sans")), ui-sans-serif, system-ui, sans-serif;
+  --yay-look-weight: 500;
+  --yay-look-corner: 2px;
+  --yay-look-paper: none;
+}
+
+/* ---- retro: Burnt orange, mustard and teal, straight from 1974. ---- */
+[data-look="retro"],
+[data-look="retro"] [data-theme="light"]:not([data-look]) {
+  --yay-color-canvas: #f6e9d1;
+  --yay-color-surface: #fff7e6;
+  --yay-color-sunken: #ecdab8;
+  --yay-color-line: #d9bf90;
+  --yay-color-fg: #3a1f14;
+  --yay-color-fg-muted: #744f39;
+  --yay-color-primary: #a83e1a;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #e8a83a;
+  --yay-color-on-accent: #3a1f14;
+  --yay-color-success: #2a6a66;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #9c1f16;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #3a1f14;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, black);
+  --yay-chart-1: #0a8c80;
+  --yay-chart-2: #d0532e;
+  --yay-chart-3: #4a63c8;
+  --yay-chart-4: #a07a08;
+  --yay-chart-5: #b0418f;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 20 24 32;
+  --yay-color-cutline: transparent;
+}
+[data-theme="dark"][data-look="retro"],
+[data-theme="dark"] [data-look="retro"],
+[data-look="retro"] [data-theme="dark"]:not([data-look]) {
+  --yay-color-canvas: #23130d;
+  --yay-color-surface: #301c14;
+  --yay-color-sunken: #190d08;
+  --yay-color-line: #573827;
+  --yay-color-fg: #fbebd0;
+  --yay-color-fg-muted: #d3b392;
+  --yay-color-primary: #f58b57;
+  --yay-color-on-primary: #2a1008;
+  --yay-color-accent: #f7bb4d;
+  --yay-color-on-accent: #2a1508;
+  --yay-color-success: #7fc4bd;
+  --yay-color-on-success: #0c2422;
+  --yay-color-danger: #ff9a8a;
+  --yay-color-on-danger: #2a0705;
+  --yay-color-focus: #efb54c;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, white);
+  --yay-chart-1: #1fa595;
+  --yay-chart-2: #d9633f;
+  --yay-chart-3: #6c86ee;
+  --yay-chart-4: #a8861c;
+  --yay-chart-5: #c75aa6;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 0 0 0;
+}
+[data-look="retro"],
+[data-look="retro"] [data-theme]:not([data-look]) {
+  --yay-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-edge-width: 2px;
+  --yay-radius-sticker: 16px;
+  --yay-radius-card: 26px;
+  --yay-radius-scale: 1.3;
+  --yay-shadow-sticker: 0 4px 0 0 color-mix(in oklab, var(--yay-color-fg) 20%, transparent);
+  --yay-shadow-sticker-lift: 0 7px 0 0 color-mix(in oklab, var(--yay-color-fg) 22%, transparent);
+  --yay-shadow-sticker-press: 0 1px 0 0 color-mix(in oklab, var(--yay-color-fg) 24%, transparent);
+  --yay-font-display-stack: var(--yay-look-display, var(--font-caprasimo, "Caprasimo")), Cooper, Georgia, serif;
+  --yay-font-body-stack: var(--yay-look-body, var(--font-figtree, "Figtree")), ui-sans-serif, system-ui, sans-serif;
+  --yay-look-weight: 400;
+  --yay-look-paper: linear-gradient(var(--yay-color-primary) 0 6px, var(--yay-color-accent) 6px 12px, var(--yay-color-success) 12px 18px, transparent 18px);
+  --yay-look-paper-size: 100% 18px;
+  --yay-look-paper-repeat: no-repeat;
+}
+
+/* ---- pop-art: Primary colours, thick outlines and printed dots. ---- */
+[data-look="pop-art"],
+[data-look="pop-art"] [data-theme="light"]:not([data-look]) {
+  --yay-color-canvas: #fffdf4;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #f4efdd;
+  --yay-color-line: #0d0d0d;
+  --yay-color-fg: #0d0d0d;
+  --yay-color-fg-muted: #4d4d4d;
+  --yay-color-primary: #0b45d9;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #ffd400;
+  --yay-color-on-accent: #0d0d0d;
+  --yay-color-success: #007a5a;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #c4001a;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #0d0d0d;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, black);
+  --yay-chart-1: #0b45d9;
+  --yay-chart-2: #d3301f;
+  --yay-chart-3: #007a5a;
+  --yay-chart-4: #b27a00;
+  --yay-chart-5: #8a2fb0;
+  --yay-color-edge: var(--yay-color-fg);
+  --yay-look-ink: var(--yay-color-fg);
+  --yay-shadow-ink: 20 24 32;
+  --yay-color-cutline: transparent;
+}
+[data-theme="dark"][data-look="pop-art"],
+[data-theme="dark"] [data-look="pop-art"],
+[data-look="pop-art"] [data-theme="dark"]:not([data-look]) {
+  --yay-color-canvas: #0d0d12;
+  --yay-color-surface: #1a1a22;
+  --yay-color-sunken: #060609;
+  --yay-color-line: #f5f1e2;
+  --yay-color-fg: #fffdf4;
+  --yay-color-fg-muted: #c3c0b6;
+  --yay-color-primary: #6f9bff;
+  --yay-color-on-primary: #05103a;
+  --yay-color-accent: #ffd400;
+  --yay-color-on-accent: #0d0d0d;
+  --yay-color-success: #45d3a4;
+  --yay-color-on-success: #03251a;
+  --yay-color-danger: #ff7b80;
+  --yay-color-on-danger: #2a0306;
+  --yay-color-focus: #ffd400;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, white);
+  --yay-chart-1: #4d8dff;
+  --yay-chart-2: #cf7a10;
+  --yay-chart-3: #12a873;
+  --yay-chart-4: #b867e0;
+  --yay-chart-5: #f0567a;
+  --yay-color-edge: var(--yay-color-fg);
+  --yay-look-ink: color-mix(in oklab, var(--yay-color-fg) 45%, var(--yay-color-canvas));
+  --yay-shadow-ink: 0 0 0;
+}
+[data-look="pop-art"],
+[data-look="pop-art"] [data-theme]:not([data-look]) {
+  --yay-ease-pop: cubic-bezier(0.2, 0, 0, 1);
+  --yay-edge-width: 3px;
+  --yay-radius-sticker: 4px;
+  --yay-radius-card: 6px;
+  --yay-radius-scale: 0.4;
+  --yay-shadow-sticker: 4px 4px 0 0 var(--yay-look-ink);
+  --yay-shadow-sticker-lift: 7px 7px 0 0 var(--yay-look-ink);
+  --yay-shadow-sticker-press: 1px 1px 0 0 var(--yay-look-ink);
+  --yay-font-display-stack: var(--yay-look-display, var(--font-anton, "Anton")), Impact, sans-serif;
+  --yay-font-body-stack: var(--yay-look-body, var(--font-archivo, "Archivo")), ui-sans-serif, system-ui, sans-serif;
+  --yay-look-weight: 400;
+  --yay-look-corner: 4px;
+  --yay-look-paper: radial-gradient(circle, color-mix(in oklab, var(--yay-color-primary) 13%, transparent) 1.6px, transparent 1.9px);
+  --yay-look-paper-size: 14px 14px;
+  --yay-look-paper-repeat: repeat;
+}
+
+/* ---- y2k: Brushed silver, glossy buttons and a little pink. ---- */
+[data-look="y2k"],
+[data-look="y2k"] [data-theme="light"]:not([data-look]) {
+  --yay-color-canvas: #e6ebf4;
+  --yay-color-surface: #f8faff;
+  --yay-color-sunken: #d9e0ee;
+  --yay-color-line: #bcc7dc;
+  --yay-color-fg: #101a3a;
+  --yay-color-fg-muted: #4a5678;
+  --yay-color-primary: #2340b0;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #ffc2e8;
+  --yay-color-on-accent: #3a0c2c;
+  --yay-color-success: #006866;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b0134f;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #2340b0;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, black);
+  --yay-chart-1: #0a4fd1;
+  --yay-chart-2: #c25200;
+  --yay-chart-3: #0b8457;
+  --yay-chart-4: #8a2fb0;
+  --yay-chart-5: #8f6400;
+  --yay-color-edge: transparent;
+  --yay-look-shine: 0.9;
+  --yay-shadow-ink: 20 24 32;
+  --yay-color-cutline: transparent;
+}
+[data-theme="dark"][data-look="y2k"],
+[data-theme="dark"] [data-look="y2k"],
+[data-look="y2k"] [data-theme="dark"]:not([data-look]) {
+  --yay-color-canvas: #0b1024;
+  --yay-color-surface: #151c38;
+  --yay-color-sunken: #070a18;
+  --yay-color-line: #333f6b;
+  --yay-color-fg: #eef2ff;
+  --yay-color-fg-muted: #aab5da;
+  --yay-color-primary: #9db4ff;
+  --yay-color-on-primary: #0a1238;
+  --yay-color-accent: #e088bf;
+  --yay-color-on-accent: #3a0c2c;
+  --yay-color-success: #6fdcd6;
+  --yay-color-on-success: #042523;
+  --yay-color-danger: #ff8fae;
+  --yay-color-on-danger: #33040f;
+  --yay-color-focus: #ff9edb;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, white);
+  --yay-chart-1: #4d8dff;
+  --yay-chart-2: #cf7a10;
+  --yay-chart-3: #12a873;
+  --yay-chart-4: #b867e0;
+  --yay-chart-5: #f0567a;
+  --yay-color-edge: transparent;
+  --yay-look-shine: 0.16;
+  --yay-shadow-ink: 0 0 0;
+}
+[data-look="y2k"],
+[data-look="y2k"] [data-theme]:not([data-look]) {
+  --yay-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-edge-width: 1px;
+  --yay-radius-sticker: 20px;
+  --yay-radius-card: 26px;
+  --yay-radius-scale: 1.5;
+  --yay-shadow-sticker: inset 0 1px 0 rgb(255 255 255 / var(--yay-look-shine)), 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 16%, transparent), 0 10px 20px -14px rgb(var(--yay-shadow-ink) / 0.4);
+  --yay-shadow-sticker-lift: inset 0 1px 0 rgb(255 255 255 / var(--yay-look-shine)), 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 18%, transparent), 0 20px 34px -18px rgb(var(--yay-shadow-ink) / 0.5);
+  --yay-shadow-sticker-press: inset 0 2px 5px color-mix(in oklab, var(--yay-color-fg) 28%, transparent), 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 20%, transparent);
+  --yay-font-display-stack: var(--yay-look-display, var(--font-unbounded, "Unbounded")), ui-sans-serif, system-ui, sans-serif;
+  --yay-font-body-stack: var(--yay-look-body, var(--font-outfit, "Outfit")), ui-sans-serif, system-ui, sans-serif;
+  --yay-look-weight: 500;
+  --yay-look-paper: linear-gradient(180deg, color-mix(in oklab, var(--yay-color-surface) 92%, white) 0, var(--yay-color-canvas) 14rem, color-mix(in oklab, var(--yay-color-canvas) 86%, var(--yay-color-primary)) 34rem, var(--yay-color-canvas) 60rem);
+  --yay-look-paper-size: 100% 60rem;
+  --yay-look-paper-repeat: no-repeat;
+}
+
+/* ---- clay: Soft matte shapes you want to press. ---- */
+[data-look="clay"],
+[data-look="clay"] [data-theme="light"]:not([data-look]) {
+  --yay-color-canvas: #e7edf1;
+  --yay-color-surface: #f5f8fa;
+  --yay-color-sunken: #dbe3e9;
+  --yay-color-line: #c4d0d9;
+  --yay-color-fg: #1d2b36;
+  --yay-color-fg-muted: #4d5f6d;
+  --yay-color-primary: #35608c;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #f6b996;
+  --yay-color-on-accent: #3b1c0c;
+  --yay-color-success: #2c6f56;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #a93528;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #35608c;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, black);
+  --yay-chart-1: #0b7fa8;
+  --yay-chart-2: #c2623a;
+  --yay-chart-3: #7a57b8;
+  --yay-chart-4: #9a7414;
+  --yay-chart-5: #b0457f;
+  --yay-color-edge: transparent;
+  --yay-look-shine: 0.65;
+  --yay-shadow-ink: 20 24 32;
+  --yay-color-cutline: transparent;
+}
+[data-theme="dark"][data-look="clay"],
+[data-theme="dark"] [data-look="clay"],
+[data-look="clay"] [data-theme="dark"]:not([data-look]) {
+  --yay-color-canvas: #182129;
+  --yay-color-surface: #222e38;
+  --yay-color-sunken: #121920;
+  --yay-color-line: #3b4a57;
+  --yay-color-fg: #eef4f8;
+  --yay-color-fg-muted: #aebdc9;
+  --yay-color-primary: #9cc4ea;
+  --yay-color-on-primary: #0d2136;
+  --yay-color-accent: #f7b073;
+  --yay-color-on-accent: #3b1c0c;
+  --yay-color-success: #87d1b1;
+  --yay-color-on-success: #0a261b;
+  --yay-color-danger: #ff9a8c;
+  --yay-color-on-danger: #2a0705;
+  --yay-color-focus: #f3b08a;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, white);
+  --yay-chart-1: #3a9dbd;
+  --yay-chart-2: #d07448;
+  --yay-chart-3: #9b72c8;
+  --yay-chart-4: #ab8429;
+  --yay-chart-5: #cc6a9c;
+  --yay-color-edge: transparent;
+  --yay-look-shine: 0.12;
+  --yay-shadow-ink: 0 0 0;
+}
+[data-look="clay"],
+[data-look="clay"] [data-theme]:not([data-look]) {
+  --yay-ease-pop: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --yay-edge-width: 0px;
+  --yay-radius-sticker: 18px;
+  --yay-radius-card: 30px;
+  --yay-radius-scale: 1.5;
+  --yay-shadow-sticker: inset 0 2px 3px rgb(255 255 255 / var(--yay-look-shine)), inset 0 -4px 7px rgb(16 32 48 / 0.11), 0 12px 22px -14px rgb(16 32 48 / 0.5);
+  --yay-shadow-sticker-lift: inset 0 2px 3px rgb(255 255 255 / var(--yay-look-shine)), inset 0 -4px 7px rgb(16 32 48 / 0.11), 0 24px 36px -20px rgb(16 32 48 / 0.55);
+  --yay-shadow-sticker-press: inset 0 4px 8px rgb(16 32 48 / 0.24), inset 0 -1px 2px rgb(255 255 255 / 0.2);
+  --yay-font-display-stack: var(--yay-look-display, var(--font-nunito, "Nunito")), ui-rounded, system-ui, sans-serif;
+  --yay-font-body-stack: var(--yay-look-body, var(--font-nunito, "Nunito")), ui-sans-serif, system-ui, sans-serif;
+  --yay-look-weight: 800;
+  --yay-look-paper: none;
+}
+
+/* ---- cyberpunk: Acid yellow on black. Best in dark mode. ---- */
+[data-look="cyberpunk"],
+[data-look="cyberpunk"] [data-theme="light"]:not([data-look]) {
+  --yay-color-canvas: #eceef1;
+  --yay-color-surface: #f9fafb;
+  --yay-color-sunken: #dfe3e8;
+  --yay-color-line: #aab3bf;
+  --yay-color-fg: #0b0d12;
+  --yay-color-fg-muted: #4b5461;
+  --yay-color-primary: #8f0a55;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #dfff1f;
+  --yay-color-on-accent: #0b0d12;
+  --yay-color-success: #266489;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b3001e;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #8f0a55;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, black);
+  --yay-chart-1: #0a8c80;
+  --yay-chart-2: #d0532e;
+  --yay-chart-3: #4a63c8;
+  --yay-chart-4: #a07a08;
+  --yay-chart-5: #b0418f;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 20 24 32;
+  --yay-color-cutline: transparent;
+}
+[data-theme="dark"][data-look="cyberpunk"],
+[data-theme="dark"] [data-look="cyberpunk"],
+[data-look="cyberpunk"] [data-theme="dark"]:not([data-look]) {
+  --yay-color-canvas: #07080d;
+  --yay-color-surface: #10121b;
+  --yay-color-sunken: #030408;
+  --yay-color-line: #323a4e;
+  --yay-color-fg: #eef2f8;
+  --yay-color-fg-muted: #a3adbf;
+  --yay-color-primary: #e2ff29;
+  --yay-color-on-primary: #0b0d12;
+  --yay-color-accent: #ff5c9e;
+  --yay-color-on-accent: #2a0416;
+  --yay-color-success: #35e0d5;
+  --yay-color-on-success: #03211f;
+  --yay-color-danger: #ff7a7a;
+  --yay-color-on-danger: #2a0306;
+  --yay-color-focus: #e2ff29;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 87%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 87%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 87%, white);
+  --yay-chart-1: #1fa595;
+  --yay-chart-2: #d9633f;
+  --yay-chart-3: #6c86ee;
+  --yay-chart-4: #a8861c;
+  --yay-chart-5: #c75aa6;
+  --yay-color-edge: transparent;
+  --yay-shadow-ink: 0 0 0;
+}
+[data-look="cyberpunk"],
+[data-look="cyberpunk"] [data-theme]:not([data-look]) {
+  --yay-ease-pop: cubic-bezier(0.2, 0, 0, 1);
+  --yay-edge-width: 1px;
+  --yay-radius-sticker: 2px;
+  --yay-radius-card: 2px;
+  --yay-radius-pill: 2px;
+  --yay-radius-scale: 0.2;
+  --yay-shadow-sticker: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 22%, transparent);
+  --yay-shadow-sticker-lift: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 45%, transparent), 0 14px 28px -18px rgb(var(--yay-shadow-ink) / 0.5);
+  --yay-shadow-sticker-press: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 55%, transparent);
+  --yay-font-display-stack: var(--yay-look-display, var(--font-chakra, "Chakra Petch")), ui-sans-serif, system-ui, sans-serif;
+  --yay-font-body-stack: var(--yay-look-body, var(--font-plex, "IBM Plex Sans")), ui-sans-serif, system-ui, sans-serif;
+  --yay-look-weight: 700;
+  --yay-look-corner: 2px;
+  --yay-look-paper: linear-gradient(color-mix(in oklab, var(--yay-color-fg) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--yay-color-fg) 5%, transparent) 1px, transparent 1px);
+  --yay-look-paper-size: 48px 48px;
+  --yay-look-paper-repeat: repeat;
+}
+
+/* ---- every style ---- */
+html[data-look] body {
+  background: var(--yay-color-canvas) var(--yay-look-paper, none) 0 0 / var(--yay-look-paper-size, auto) var(--yay-look-paper-repeat, repeat);
+}
+[data-look] .font-display:is(.font-extrabold, .font-bold) {
+  font-weight: var(--yay-look-weight);
+}
+/* no decorative tilts; quarter and half turns (chevrons, ✕ icons) keep working */
+[data-look] [class*="rotate-"]:not([class*="rotate-45"], [class*="rotate-90"], [class*="rotate-180"], [class*="rotate-270"], [class*="rotate-[135"]) {
+  rotate: none !important;
+}
+/* corners written in pixels; circles, percentages and drawn devices keep theirs */
+:is([data-look="swiss"], [data-look="editorial"], [data-look="pop-art"], [data-look="cyberpunk"]) :is([class*="rounded-["], [class*="rounded-s-["], [class*="rounded-e-["], [class*="rounded-t-["], [class*="rounded-b-["], [class*="rounded-tl-["], [class*="rounded-ee-["], [class*="rounded-es-["]):not(.rounded-full, .border-ink, [class*="rounded-[50%]"], [class*="rounded-[22%]"], [class*="rounded-b-[50%]"], .border-ink > *),
+:is([data-look="swiss"], [data-look="editorial"], [data-look="pop-art"], [data-look="cyberpunk"]) :is([data-slot="switch"], [data-slot="switch-thumb"], [data-slot="slider-thumb"]) {
+  border-radius: var(--yay-look-corner);
+}
+
+/* ---- popups ----
+   Menus, dialogs and toasts look the same in every style: a thin grey line and a soft shadow, never a colour. */
+[data-look] .yay-popup:not(.shadow-none) {
+  border-color: transparent;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 16%, var(--yay-color-surface)), 0 18px 40px -18px rgb(var(--yay-shadow-ink) / 0.38);
+}
+
+/* ---- touches that belong to one style ---- */
+/* a paper button on a card of the same colour still needs an edge */
+:is([data-look="swiss"], [data-look="retro"], [data-look="clay"]) [data-slot="button"].bg-surface {
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--yay-color-fg) var(--yay-look-outline, 20%), transparent), var(--yay-shadow-sticker);
+}
+/* alerts lose their strip of tape */
+[data-look] [data-slot="alert"] > span[aria-hidden]:first-child:not([class*="row-span"]) {
+  display: none;
+}
+[data-look="swiss"] .font-display {
+  letter-spacing: -0.035em;
+}
+[data-look="editorial"] .font-display {
+  letter-spacing: -0.015em;
+}
+[data-look="editorial"] [data-slot="button"] {
+  font-family: var(--yay-font-body-stack);
+  letter-spacing: 0;
+}
+[data-look="retro"] .font-display,
+[data-look="pop-art"] .font-display {
+  letter-spacing: 0.005em;
+}
+[data-look="pop-art"] :is(h1, h2, h3).font-display {
+  text-transform: uppercase;
+}
+/* the gloss stops above the words, so they stay readable */
+[data-look="y2k"] [data-slot="button"].shadow-sticker {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.06) 46%, transparent 47%);
+}
+[data-look="y2k"] .font-display {
+  letter-spacing: -0.045em;
+}
+[data-look="y2k"] [data-slot="button"] {
+  font-family: var(--yay-font-body-stack);
+  letter-spacing: 0;
+}
+[data-look="cyberpunk"] .font-display {
+  letter-spacing: 0;
+}

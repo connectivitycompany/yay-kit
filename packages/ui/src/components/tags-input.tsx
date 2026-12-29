@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useRef, useState, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { cn } from "../lib/cn";
 import { useFieldControl } from "./field";
 import { Tag, type TagProps } from "./tag";
@@ -12,7 +12,7 @@ import { Tag, type TagProps } from "./tag";
  */
 
 export interface TagsInputProps
-  extends Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange"> {
+  extends Omit<ComponentProps<"input">, "value" | "defaultValue" | "onChange"> {
   value?: string[];
   defaultValue?: string[];
   onValueChange?: (tags: string[]) => void;
@@ -27,7 +27,7 @@ export interface TagsInputProps
   removedLabel?: (tag: string) => string;
 }
 
-export function TagsInput({
+export const TagsInput = ({
   value: valueProp,
   defaultValue = [],
   onValueChange,
@@ -44,22 +44,22 @@ export function TagsInput({
   onBlur,
   onPaste,
   ...props
-}: TagsInputProps) {
-  const controlProps = useFieldControl(props) as React.ComponentProps<"input">;
-  const [inner, setInner] = React.useState(defaultValue);
+}: TagsInputProps) => {
+  const controlProps = useFieldControl(props) as ComponentProps<"input">;
+  const [inner, setInner] = useState(defaultValue);
   const tags = valueProp ?? inner;
-  const [draft, setDraft] = React.useState("");
-  const [announce, setAnnounce] = React.useState("");
-  const [rejected, setRejected] = React.useState<string | null>(null);
-  const inputRef = React.useRef<HTMLInputElement>(null);
+  const [draft, setDraft] = useState("");
+  const [announce, setAnnounce] = useState("");
+  const [rejected, setRejected] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const full = max !== undefined && tags.length >= max;
 
-  function commit(next: string[]) {
+  const commit = (next: string[]) => {
     if (valueProp === undefined) setInner(next);
     onValueChange?.(next);
-  }
+  };
 
-  function addMany(raw: string[]) {
+  const addMany = (raw: string[]) => {
     let next = [...tags];
     const added: string[] = [];
     for (const r of raw) {
@@ -84,16 +84,16 @@ export function TagsInput({
       setAnnounce(added.map(addedLabel).join(", "));
     }
     return added.length > 0;
-  }
+  };
 
-  function remove(i: number) {
+  const remove = (i: number) => {
     const t = tags[i]!;
     commit(tags.filter((_, k) => k !== i));
     setAnnounce(removedLabel(t));
     inputRef.current?.focus();
-  }
+  };
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+  const handleKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented) return;
     if (delimiters.includes(e.key) && draft.trim()) {
@@ -104,7 +104,7 @@ export function TagsInput({
       e.preventDefault();
       remove(tags.length - 1);
     }
-  }
+  };
 
   return (
     <div className={cn("flex w-full flex-col gap-1.5", className)}>
@@ -169,4 +169,4 @@ export function TagsInput({
       ) : null}
     </div>
   );
-}
+};

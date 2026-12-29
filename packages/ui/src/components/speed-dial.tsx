@@ -1,6 +1,14 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -11,11 +19,11 @@ import { cn } from "../lib/cn";
 
 export interface SpeedDialAction {
   label: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   onSelect?: () => void;
 }
 
-export interface SpeedDialProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface SpeedDialProps extends Omit<ComponentProps<"div">, "children"> {
   /** Names the main button, e.g. "Quick actions". */
   label: string;
   actions: SpeedDialAction[];
@@ -25,12 +33,12 @@ export interface SpeedDialProps extends Omit<React.ComponentProps<"div">, "child
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   /** Main button icon; a plus that turns into × by default. */
-  icon?: React.ReactNode;
+  icon?: ReactNode;
 }
 
 const tones = ["bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink", "bg-berry text-[#fff]", "bg-surface text-fg"];
 
-export function SpeedDial({
+export const SpeedDial = ({
   label,
   actions,
   direction = "up",
@@ -40,19 +48,19 @@ export function SpeedDial({
   icon,
   className,
   ...props
-}: SpeedDialProps) {
-  const [inner, setInner] = React.useState(defaultOpen);
+}: SpeedDialProps) => {
+  const [inner, setInner] = useState(defaultOpen);
   const open = openProp ?? inner;
-  const triggerRef = React.useRef<HTMLButtonElement>(null);
-  const itemRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
-  const listId = React.useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listId = useId();
 
   const setOpen = (o: boolean) => {
     if (openProp === undefined) setInner(o);
     onOpenChange?.(o);
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
       const root = triggerRef.current?.parentElement;
@@ -65,7 +73,7 @@ export function SpeedDial({
 
   const vertical = direction === "up" || direction === "down";
 
-  function onKeyDown(e: React.KeyboardEvent) {
+  const onKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === "Escape" && open) {
       e.preventDefault();
       setOpen(false);
@@ -86,7 +94,7 @@ export function SpeedDial({
     // index 0 is the main button; higher indexes sit further along the fan
     const next = Math.min(all.length - 1, Math.max(0, i + step));
     all[next]?.focus();
-  }
+  };
 
   const flex = { up: "flex-col-reverse", down: "flex-col", left: "flex-row-reverse", right: "flex-row" }[direction];
   const labelSide = vertical ? "end-full me-3" : direction === "left" || direction === "right" ? "bottom-full mb-2 left-1/2 -translate-x-1/2" : "";
@@ -135,7 +143,7 @@ export function SpeedDial({
               className={cn(
                 "peer grid size-11 place-items-center rounded-full border-[3px] border-edge shadow-sticker [&_svg]:size-5",
                 i % 2 ? "rotate-6" : "-rotate-6",
-                "transition-[rotate] duration-(--yay-duration-quick) ease-pop focus-visible:rotate-0 motion-reduce:rotate-0",
+                "transition-[rotate] duration-(--yay-duration-base) ease-pop focus-visible:rotate-0 motion-reduce:rotate-0",
                 "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
                 tones[i % tones.length],
               )}
@@ -157,4 +165,4 @@ export function SpeedDial({
       </ul>
     </div>
   );
-}
+};

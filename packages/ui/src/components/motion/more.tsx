@@ -1,6 +1,24 @@
 "use client";
 
-import * as React from "react";
+import {
+  createContext,
+  Fragment,
+  use,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type FocusEvent as ReactFocusEvent,
+  type HTMLAttributes,
+  type Key,
+  type PointerEvent as ReactPointerEvent,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import { Slot, Tabs as TabsPrimitive } from "radix-ui";
 import { cn } from "../../lib/cn";
@@ -11,7 +29,7 @@ import { graphemes, isCalm, motionScale, useArmed, useInView } from "./hooks";
 
 /* ---- CountUp ----------------------------------------------------------------- */
 
-export interface CountUpProps extends Omit<React.ComponentProps<"span">, "children"> {
+export interface CountUpProps extends Omit<ComponentProps<"span">, "children"> {
   value: number;
   from?: number;
   /** ms for the whole count. */
@@ -21,20 +39,20 @@ export interface CountUpProps extends Omit<React.ComponentProps<"span">, "childr
 }
 
 /** CountUp — counts to its value when it scrolls into view, and on to a new value when it changes. The real number is what's read out. */
-export function CountUp({ value, from = 0, duration = 1400, format, locale = "en-US", className, ...props }: CountUpProps) {
-  const ref = React.useRef<HTMLSpanElement>(null);
-  const face = React.useRef<HTMLSpanElement>(null);
-  const at = React.useRef(from);
+export const CountUp = ({ value, from = 0, duration = 1400, format, locale = "en-US", className, ...props }: CountUpProps) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const face = useRef<HTMLSpanElement>(null);
+  const at = useRef(from);
   const inView = useInView(ref);
   const key = JSON.stringify(format);
-  const show = React.useMemo(() => {
+  const show = useMemo(() => {
     const f = new Intl.NumberFormat(locale, key ? JSON.parse(key) : undefined);
     // whole numbers stay whole on the way, unless the format asks for decimals
     const whole = Number.isInteger(value) && Number.isInteger(from);
     return (n: number) => f.format(whole ? Math.round(n) : n);
   }, [locale, key, value, from]);
 
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     const el = face.current;
     if (!el) return;
     if (isCalm(el)) {
@@ -65,11 +83,11 @@ export function CountUp({ value, from = 0, duration = 1400, format, locale = "en
       <span ref={face} aria-hidden="true" className="col-start-1 row-start-1 text-end">{final}</span>
     </span>
   );
-}
+};
 
 /* ---- NumberWheel ------------------------------------------------------------- */
 
-export interface NumberWheelProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface NumberWheelProps extends Omit<ComponentProps<"div">, "children"> {
   value: number;
   min?: number;
   max?: number;
@@ -80,8 +98,8 @@ export interface NumberWheelProps extends Omit<React.ComponentProps<"div">, "chi
 }
 
 /** NumberWheel — a drum of numbers that spins past the others and stops on yours. For show: use Number Input to let people choose. */
-export function NumberWheel({ value, min = 0, max = 100, step = 1, rows = 5, formatValue = (n) => n.toLocaleString("en-US"), className, ...props }: NumberWheelProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const NumberWheel = ({ value, min = 0, max = 100, step = 1, rows = 5, formatValue = (n) => n.toLocaleString("en-US"), className, ...props }: NumberWheelProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
   const count = Math.min(400, Math.floor((max - min) / step) + 1);
   const at = Math.min(count - 1, Math.max(0, Math.round((value - min) / step)));
@@ -111,50 +129,61 @@ export function NumberWheel({ value, min = 0, max = 100, step = 1, rows = 5, for
       </div>
     </div>
   );
-}
+};
 
 /* ---- SwapText ---------------------------------------------------------------- */
 
-export interface SwapTextProps extends Omit<React.ComponentProps<"span">, "children"> {
+export interface SwapTextProps extends Omit<ComponentProps<"span">, "children"> {
   children: string;
   /** Which way new letters arrive. */
   direction?: "up" | "down";
 }
 
 /** SwapText — change the text and only the letters that differ swap, one after another. For status labels, prices and buttons. */
-export function SwapText({ children: text, direction = "up", className, ...props }: SwapTextProps) {
-  const [{ now, old, turn }, set] = React.useState({ now: text, old: text, turn: 0 });
+export const SwapText = ({ children: text, direction = "up", className, ...props }: SwapTextProps) => {
+  const [{ now, old, turn }, set] = useState({ now: text, old: text, turn: 0 });
   if (text !== now) set({ now: text, old: now, turn: turn + 1 });
-  React.useEffect(() => {
+  useEffect(() => {
     if (old === now) return;
     // the old letters are gone by then; drop them so the line takes its new width
     const t = setTimeout(() => set((s) => ({ ...s, old: s.now })), 900);
     return () => clearTimeout(t);
   }, [old, now, turn]);
-  const a = [...old], b = [...now];
+  const line = useRef<HTMLSpanElement>(null);
+  // every slot goes from the old letter's width to the new one's, so the word stays in one piece all the way
+  useLayoutEffect(() => {
+    if (!line.current || isCalm(line.current)) return;
+    const duration = 260 * motionScale(line.current);
+    const wide = (el: Element | null) => (el ? parseFloat(getComputedStyle(el).width) || 0 : 0);
+    line.current.querySelectorAll<HTMLElement>("[data-swap]").forEach((slot) => {
+      const from = wide(slot.querySelector(".yay-swap-out")), to = wide(slot.querySelector(".yay-swap-in"));
+      if (from !== to) slot.animate?.([{ width: `${from}px` }, { width: `${to}px` }], { duration, easing: "ease-out" });
+    });
+  }, [turn]);
+  const a = graphemes(old), b = graphemes(now);
   let n = 0;
   return (
     <span data-slot="swap-text" data-direction={direction} className={cn("inline-block whitespace-pre", className)} {...props}>
       <span className="sr-only">{now}</span>
-      <span aria-hidden="true">
+      <span ref={line} aria-hidden="true">
         {Array.from({ length: Math.max(a.length, b.length) }, (_, i) => {
           if (a[i] === b[i]) return <span key={i} className="inline-block">{b[i]}</span>;
           const order = { ["--i" as string]: n++ };
           return (
-            <span key={`${i}-${turn}`} className="inline-grid" style={order}>
-              {b[i] === undefined ? null : <span data-fx="" className="yay-swap-in col-start-1 row-start-1">{b[i]}</span>}
-              {a[i] === undefined ? null : <span data-fx="" className="yay-swap-out col-start-1 row-start-1">{a[i]}</span>}
+            <span key={`${i}-${turn}`} data-swap="" className={cn("relative inline-grid justify-items-start", b[i] === undefined && "w-0")} style={order}>
+              {b[i] === undefined ? null : <span data-fx="" className="yay-swap-in">{b[i]}</span>}
+              {a[i] === undefined ? null : <span data-fx="" className={cn("yay-swap-out", b[i] !== undefined && "absolute start-0 top-0")}>{a[i]}</span>}
             </span>
           );
         })}
       </span>
     </span>
   );
-}
+};
 
 /* ---- SplitText --------------------------------------------------------------- */
 
-export interface SplitTextProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
+export interface SplitTextProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** The text. With by="line", put a line break (\n) where each line ends. */
   children: string;
   by?: "letter" | "word" | "line";
@@ -167,12 +196,12 @@ export interface SplitTextProps extends Omit<React.HTMLAttributes<HTMLElement>, 
 const gaps = { letter: 30, word: 80, line: 160 };
 
 /** SplitText — a heading that arrives letter by letter, word by word or line by line. Read as one phrase by screen readers. */
-export function SplitText({ children: text, by = "word", effect = "rise", gap = gaps[by], as: Tag = "span", className, ...props }: SplitTextProps) {
-  const ref = React.useRef<HTMLSpanElement>(null);
+export const SplitText = ({ children: text, by = "word", effect = "rise", gap = gaps[by], as: Tag = "span", className, ...props }: SplitTextProps) => {
+  const ref = useRef<HTMLSpanElement>(null);
   const armed = useArmed();
   const inView = useInView(ref);
   let n = 0;
-  const piece = (s: string, key: React.Key, cls = "inline-block") => (
+  const piece = (s: string, key: Key, cls = "inline-block") => (
     <span key={key} data-fx="" className={cn("yay-split-piece", cls)} style={{ ["--i" as string]: n++ }}>{s}</span>
   );
   const lines = text.split("\n");
@@ -181,32 +210,32 @@ export function SplitText({ children: text, by = "word", effect = "rise", gap = 
       <span className="sr-only">{text}</span>
       <span ref={ref} aria-hidden="true" data-effect={effect} data-armed={armed ? "" : undefined} data-state={inView ? "shown" : "hidden"} style={{ ["--gap" as string]: `${gap}ms` }}>
         {lines.map((line, l) => (
-          <React.Fragment key={l}>
+          <Fragment key={l}>
             {l > 0 && by !== "line" ? <br /> : null}
             {by === "line"
               ? piece(line, l, "block")
               : line.split(" ").map((word, w) => (
-                  <React.Fragment key={w}>
+                  <Fragment key={w}>
                     {w > 0 ? " " : null}
                     {by === "word" ? piece(word, w) : <span className="inline-block whitespace-nowrap">{graphemes(word).map((ch, c) => piece(ch, c))}</span>}
-                  </React.Fragment>
+                  </Fragment>
                 ))}
-          </React.Fragment>
+          </Fragment>
         ))}
       </span>
     </Tag>
   );
-}
+};
 
 /* ---- SlideTabs --------------------------------------------------------------- */
 
 export interface SlideTab {
   value: string;
-  label: React.ReactNode;
-  content: React.ReactNode;
+  label: ReactNode;
+  content: ReactNode;
 }
 
-export interface SlideTabsProps extends Omit<React.ComponentProps<"div">, "onChange" | "defaultValue" | "dir"> {
+export interface SlideTabsProps extends Omit<ComponentProps<"div">, "onChange" | "defaultValue" | "dir"> {
   tabs: SlideTab[];
   /** Names the row of tabs. */
   label: string;
@@ -216,13 +245,13 @@ export interface SlideTabsProps extends Omit<React.ComponentProps<"div">, "onCha
 }
 
 /** SlideTabs — panels sit side by side and slide across; the highlight glides and the height follows. */
-export function SlideTabs({ tabs, label, value, defaultValue = tabs[0]?.value, onValueChange, className, ...props }: SlideTabsProps) {
-  const [inner, setInner] = React.useState(defaultValue);
+export const SlideTabs = ({ tabs, label, value, defaultValue = tabs[0]?.value, onValueChange, className, ...props }: SlideTabsProps) => {
+  const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;
   const at = Math.max(0, tabs.findIndex((t) => t.value === current));
-  const track = React.useRef<HTMLDivElement>(null);
-  const [height, setHeight] = React.useState<number>();
-  React.useLayoutEffect(() => {
+  const track = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number>();
+  useLayoutEffect(() => {
     const panel = track.current?.children[at] as HTMLElement | undefined;
     if (!panel) return;
     const fit = () => setHeight(panel.offsetHeight || undefined);
@@ -249,7 +278,7 @@ export function SlideTabs({ tabs, label, value, defaultValue = tabs[0]?.value, o
             <GlideItem key={t.value} value={t.value} asChild>
               <TabsPrimitive.Trigger
                 value={t.value}
-                className="h-10 rounded-[12px] px-4 font-display text-[0.95rem] font-bold text-fg-muted outline-none transition-colors duration-200 hover:text-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus data-[state=active]:text-fg"
+                className="h-10 rounded-[12px] px-4 font-display text-[0.95rem] font-bold text-fg-muted outline-none transition-colors duration-300 hover:text-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus data-[state=active]:text-fg"
               >
                 {t.label}
               </TabsPrimitive.Trigger>
@@ -276,49 +305,49 @@ export function SlideTabs({ tabs, label, value, defaultValue = tabs[0]?.value, o
       </div>
     </TabsPrimitive.Root>
   );
-}
+};
 
 /* ---- TooltipGroup ------------------------------------------------------------ */
 
 interface Tip {
   id: string;
-  content: React.ReactNode;
+  content: ReactNode;
   el: HTMLElement;
 }
 
-const TipContext = React.createContext<{ open: (tip: Tip) => void; close: () => void; active: string | null } | null>(null);
+const TipContext = createContext<{ open: (tip: Tip) => void; close: () => void; active: string | null } | null>(null);
 
 export interface TooltipGroupProps {
-  children: React.ReactNode;
+  children: ReactNode;
   side?: "top" | "bottom";
   className?: string;
 }
 
 /** TooltipGroup — neighbours share one tooltip: it opens once, then glides from item to item. */
-export function TooltipGroup({ children, side = "top", className }: TooltipGroupProps) {
-  const [tip, setTip] = React.useState<Tip | null>(null);
-  const [spot, setSpot] = React.useState<{ x: number; y: number; nudge: number } | null>(null);
-  const [glide, setGlide] = React.useState(false);
-  const box = React.useRef<HTMLDivElement>(null);
-  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+export const TooltipGroup = ({ children, side = "top", className }: TooltipGroupProps) => {
+  const [tip, setTip] = useState<Tip | null>(null);
+  const [spot, setSpot] = useState<{ x: number; y: number; nudge: number } | null>(null);
+  const [glide, setGlide] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const given = usePortalContainer();
 
-  const stay = React.useCallback(() => clearTimeout(timer.current), []);
-  const close = React.useCallback(() => {
+  const stay = useCallback(() => clearTimeout(timer.current), []);
+  const close = useCallback(() => {
     clearTimeout(timer.current);
     // a short grace, enough to reach the next item or the tooltip itself
     timer.current = setTimeout(() => setTip(null), 120);
   }, []);
-  const open = React.useCallback((next: Tip) => {
+  const open = useCallback((next: Tip) => {
     clearTimeout(timer.current);
     setTip((was) => {
       setGlide(was !== null);
       return next;
     });
   }, []);
-  React.useEffect(() => stay, [stay]);
+  useEffect(() => stay, [stay]);
 
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     if (!tip) return setSpot(null);
     const r = tip.el.getBoundingClientRect();
     const half = (box.current?.offsetWidth ?? 0) / 2 + 8;
@@ -327,7 +356,7 @@ export function TooltipGroup({ children, side = "top", className }: TooltipGroup
     setSpot({ x, y: side === "top" ? r.top - 10 : r.bottom + 10, nudge: mid - x });
   }, [tip, side]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!tip) return;
     const hide = () => setTip(null);
     const key = (e: KeyboardEvent) => e.key === "Escape" && hide();
@@ -341,9 +370,9 @@ export function TooltipGroup({ children, side = "top", className }: TooltipGroup
     };
   }, [tip]);
 
-  const ctx = React.useMemo(() => ({ open, close, active: tip?.id ?? null }), [open, close, tip]);
+  const ctx = useMemo(() => ({ open, close, active: tip?.id ?? null }), [open, close, tip]);
   return (
-    <TipContext.Provider value={ctx}>
+    <TipContext value={ctx}>
       <div data-slot="tooltip-group" className={cn("flex items-center", className)}>{children}</div>
       {tip
         ? createPortal(
@@ -367,32 +396,32 @@ export function TooltipGroup({ children, side = "top", className }: TooltipGroup
             given ?? document.body,
           )
         : null}
-    </TipContext.Provider>
+    </TipContext>
   );
-}
+};
 
 export interface TooltipGroupItemProps {
   /** What the tooltip says. */
-  tip: React.ReactNode;
+  tip: ReactNode;
   /** One element that can be focused, such as a button or link. */
-  children: React.ReactElement;
+  children: ReactElement;
 }
 
 /** One item in a TooltipGroup. Its child gets data-tip-open while its tooltip shows. */
-export function TooltipGroupItem({ tip, children }: TooltipGroupItemProps) {
-  const ctx = React.useContext(TipContext);
-  const id = React.useId();
+export const TooltipGroupItem = ({ tip, children }: TooltipGroupItemProps) => {
+  const ctx = use(TipContext);
+  const id = useId();
   const show = (el: HTMLElement) => ctx?.open({ id, content: tip, el });
   return (
     <>
       <Slot.Root
         aria-describedby={id}
         data-tip-open={ctx?.active === id ? "" : undefined}
-        onPointerEnter={(e: React.PointerEvent<HTMLElement>) => {
+        onPointerEnter={(e: ReactPointerEvent<HTMLElement>) => {
           if (e.pointerType !== "touch") show(e.currentTarget);
         }}
         onPointerLeave={() => ctx?.close()}
-        onFocus={(e: React.FocusEvent<HTMLElement>) => {
+        onFocus={(e: ReactFocusEvent<HTMLElement>) => {
           if (e.currentTarget.matches(":focus-visible")) show(e.currentTarget);
         }}
         onBlur={() => ctx?.close()}
@@ -402,16 +431,16 @@ export function TooltipGroupItem({ tip, children }: TooltipGroupItemProps) {
       <span id={id} hidden>{tip}</span>
     </>
   );
-}
+};
 
 /* ---- LinkPreview ------------------------------------------------------------- */
 
-export interface LinkPreviewProps extends Omit<React.ComponentProps<"a">, "title"> {
+export interface LinkPreviewProps extends Omit<ComponentProps<"a">, "title"> {
   href: string;
   /** A screenshot or social picture of the page. Yours: nothing is fetched from elsewhere. */
   image?: string;
   /** Your own picture instead of `image`. */
-  preview?: React.ReactNode;
+  preview?: ReactNode;
   title?: string;
   description?: string;
   /** ms before it opens. */
@@ -419,7 +448,7 @@ export interface LinkPreviewProps extends Omit<React.ComponentProps<"a">, "title
 }
 
 /** LinkPreview — hover a link to peek at the page behind it. */
-export function LinkPreview({ href, image, preview, title, description, delay = 300, className, children, ...props }: LinkPreviewProps) {
+export const LinkPreview = ({ href, image, preview, title, description, delay = 300, className, children, ...props }: LinkPreviewProps) => {
   // another site opens in its own tab; your own pages don't
   const tab = /^https?:/i.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
@@ -451,19 +480,19 @@ export function LinkPreview({ href, image, preview, title, description, delay = 
       </HoverCardContent>
     </HoverCard>
   );
-}
+};
 
 /* ---- TiltCard ---------------------------------------------------------------- */
 
-export interface TiltCardProps extends React.ComponentProps<"div"> {
+export interface TiltCardProps extends ComponentProps<"div"> {
   /** The most it leans, in degrees. */
   max?: number;
   perspective?: number;
 }
 
 /** TiltCard — leans toward the pointer and settles flat when it leaves. Give a child translateZ to float it above. */
-export function TiltCard({ max = 10, perspective = 800, className, style, children, onPointerMove, onPointerLeave, ...props }: TiltCardProps) {
-  const inner = React.useRef<HTMLDivElement>(null);
+export const TiltCard = ({ max = 10, perspective = 800, className, style, children, onPointerMove, onPointerLeave, ...props }: TiltCardProps) => {
+  const inner = useRef<HTMLDivElement>(null);
   const lean = (x: number, y: number) => {
     inner.current?.style.setProperty("--tx", `${x.toFixed(2)}deg`);
     inner.current?.style.setProperty("--ty", `${y.toFixed(2)}deg`);
@@ -489,4 +518,4 @@ export function TiltCard({ max = 10, perspective = 800, className, style, childr
       <div ref={inner} data-fx="" className="yay-tilt">{children}</div>
     </div>
   );
-}
+};

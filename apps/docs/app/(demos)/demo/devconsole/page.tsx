@@ -205,6 +205,6 @@ const Console = () => {
   );
 };
 
-export default function DevConsolePage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Console /></ClientOnly>;
-}
+const DevConsolePage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Console /></ClientOnly>;
+
+export default DevConsolePage;

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { useFieldControl } from "./field";
 
@@ -19,7 +19,7 @@ const controlBase = [
   "disabled:cursor-not-allowed disabled:opacity-55",
 ];
 
-export function Input({ className, type = "text", ...props }: React.ComponentProps<"input">) {
+export const Input = ({ className, type = "text", ...props }: ComponentProps<"input">) => {
   const controlProps = useFieldControl(props);
   return (
     <input
@@ -34,9 +34,9 @@ export function Input({ className, type = "text", ...props }: React.ComponentPro
       {...controlProps}
     />
   );
-}
+};
 
-export function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+export const Textarea = ({ className, ...props }: ComponentProps<"textarea">) => {
   const controlProps = useFieldControl(props);
   return (
     <textarea
@@ -49,4 +49,4 @@ export function Textarea({ className, ...props }: React.ComponentProps<"textarea
       {...controlProps}
     />
   );
-}
+};

@@ -8,7 +8,7 @@ const goal = { name: "Four days in Lisbon", coin: 10, coins: 36 };
 const drops = [1, 2, 5];
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
 
-export default function CoinJar() {
+const CoinJar = () => {
   const [coins, setCoins] = useState(17);
   const add = (n: number) => setCoins((c) => Math.max(0, Math.min(goal.coins, c + n)));
   const left = (goal.coins - coins) * goal.coin;
@@ -52,4 +52,6 @@ export default function CoinJar() {
       </div>
     </div>
   );
-}
+};
+
+export default CoinJar;

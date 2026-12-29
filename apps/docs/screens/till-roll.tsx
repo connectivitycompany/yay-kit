@@ -27,7 +27,7 @@ const money = (n: number) => new Intl.NumberFormat("en-US", { style: "currency",
 const cost = (s: Sale) => s.count * s.price;
 const sum = (list: Sale[]) => list.reduce((n, s) => n + cost(s), 0);
 
-export default function TillRoll() {
+const TillRoll = () => {
   const [sales, setSales] = useState(morning);
   const waiting = next[sales.length - morning.length];
   const total = sum(sales);
@@ -77,4 +77,6 @@ export default function TillRoll() {
       </div>
     </div>
   );
-}
+};
+
+export default TillRoll;

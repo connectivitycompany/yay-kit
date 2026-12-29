@@ -27,7 +27,7 @@ export const sample: Receipt = {
   url: "https://example.com/orders/2048",
 };
 
-export default function receipt(data: Receipt, t: Theme = theme): Email {
+const receipt = (data: Receipt, t: Theme = theme): Email => {
   const money = (cents: number) => new Intl.NumberFormat("en", { style: "currency", currency: data.currency }).format(cents / 100);
   const total = data.items.reduce((sum, i) => sum + i.price * i.count, 0) + data.delivery;
   const subject = `Your receipt for order ${data.order}`;
@@ -58,4 +58,6 @@ ${button("See your order", data.url, t.primary, t.onPrimary)}
   ].join("\n\n");
 
   return { subject, html: page({ subject, peek: `${money(total)}, ${data.paidWith}`, body, theme: t }), text };
-}
+};
+
+export default receipt;

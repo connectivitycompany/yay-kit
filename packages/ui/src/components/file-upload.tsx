@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 import { AlertIcon } from "../lib/icons";
@@ -16,19 +16,19 @@ import { useFieldControl, useFieldLabelId } from "./field";
  * keyboard-accessible control, and it reads the Field for its label.
  */
 
-export interface FileUploadProps extends Omit<React.ComponentProps<"input">, "type" | "value" | "defaultValue" | "onChange"> {
+export interface FileUploadProps extends Omit<ComponentProps<"input">, "type" | "value" | "defaultValue" | "onChange"> {
   files?: File[];
   onFilesChange?: (files: File[]) => void;
   /** Max size per file in bytes. */
   maxSize?: number;
   maxFiles?: number;
-  heading?: React.ReactNode;
-  hint?: React.ReactNode;
+  heading?: ReactNode;
+  hint?: ReactNode;
   browseLabel?: string;
   locale?: string;
 }
 
-export function formatBytes(bytes: number, locale?: string) {
+export const formatBytes = (bytes: number, locale?: string) => {
   const units = ["byte", "kilobyte", "megabyte", "gigabyte"] as const;
   let i = 0;
   let n = bytes;
@@ -37,9 +37,9 @@ export function formatBytes(bytes: number, locale?: string) {
     i++;
   }
   return new Intl.NumberFormat(locale, { style: "unit", unit: units[i], unitDisplay: "short", maximumFractionDigits: i ? 1 : 0 }).format(n);
-}
+};
 
-function matchesAccept(file: File, accept?: string) {
+const matchesAccept = (file: File, accept?: string) => {
   if (!accept) return true;
   return accept.split(",").some((rule) => {
     const r = rule.trim().toLowerCase();
@@ -47,9 +47,9 @@ function matchesAccept(file: File, accept?: string) {
     if (r.endsWith("/*")) return file.type.startsWith(r.slice(0, -1));
     return file.type === r;
   });
-}
+};
 
-export function FileUpload({
+export const FileUpload = ({
   files: filesProp,
   onFilesChange,
   maxSize,
@@ -63,21 +63,21 @@ export function FileUpload({
   className,
   disabled,
   ...props
-}: FileUploadProps) {
-  const controlProps = useFieldControl({ disabled, ...props }) as React.ComponentProps<"input">;
-  const [inner, setInner] = React.useState<File[]>([]);
+}: FileUploadProps) => {
+  const controlProps = useFieldControl({ disabled, ...props }) as ComponentProps<"input">;
+  const [inner, setInner] = useState<File[]>([]);
   const files = filesProp ?? inner;
-  const [dragging, setDragging] = React.useState(false);
-  const [errors, setErrors] = React.useState<string[]>([]);
-  const [announce, setAnnounce] = React.useState("");
-  const inputRef = React.useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const [errors, setErrors] = useState<string[]>([]);
+  const [announce, setAnnounce] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
   const isDisabled = Boolean(controlProps.disabled);
   const activeLocale = useLocale(locale);
   // name the Browse button "<Field label>, Browse files"
   const labelId = useFieldLabelId();
-  const browseId = React.useId();
+  const browseId = useId();
 
-  function add(list: FileList | File[]) {
+  const add = (list: FileList | File[]) => {
     const incoming = Array.from(list);
     const ok: File[] = [];
     const bad: string[] = [];
@@ -97,15 +97,15 @@ export function FileUpload({
       onFilesChange?.(next);
       setAnnounce(`${ok.length} file${ok.length > 1 ? "s" : ""} added.`);
     }
-  }
+  };
 
-  function remove(i: number) {
+  const remove = (i: number) => {
     const f = files[i]!;
     const next = files.filter((_, k) => k !== i);
     if (filesProp === undefined) setInner(next);
     onFilesChange?.(next);
     setAnnounce(`${f.name} removed.`);
-  }
+  };
 
   return (
     <div data-slot="file-upload" className={cn("flex w-full flex-col gap-3", className)}>
@@ -217,4 +217,4 @@ export function FileUpload({
       ) : null}
     </div>
   );
-}
+};

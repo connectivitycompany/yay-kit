@@ -16,13 +16,13 @@ How to work with it:
 6. To change the look, use get_theme (palettes and CSS variables) instead of hard-coding colours.`;
 
 /** A ready MCP server with every tool, prompt and resource. */
-export function createServer(registry, base = "https://yay-kit.vercel.app") {
+export const createServer = (registry, base = "https://yay-kit.vercel.app") => {
   const server = new McpServer({ name: "yaykit", title: "YaYKit", version: VERSION }, { instructions: INSTRUCTIONS });
   registerTools(server, registry, base);
   registerPrompts(server);
   registerResources(server, registry, base);
   return server;
-}
+};
 
 const text = (t) => ({ content: [{ type: "text", text: t }] });
 const notFound = (kind, slug) => text(`No ${kind} called "${slug}". Try the search tool first.`);
@@ -32,7 +32,7 @@ const notFound = (kind, slug) => text(`No ${kind} called "${slug}". Try the sear
  * @param {() => Promise<any>} registry loads (and caches) registry.json
  * @param {string} [base] the docs site, for links
  */
-export function registerTools(server, registry, base = "https://yay-kit.vercel.app") {
+export const registerTools = (server, registry, base = "https://yay-kit.vercel.app") => {
   server.registerTool(
     "search",
     {
@@ -144,12 +144,12 @@ export function registerTools(server, registry, base = "https://yay-kit.vercel.a
   server.registerTool(
     "get_theme",
     {
-      title: "Get YaYKit colours and palettes",
-      description: "The design tokens (CSS variables) and the built-in palettes, so you can match or customise the look. Pass a palette name to see just its overrides.",
-      inputSchema: { palette: z.string().optional().describe("e.g. 'riso', 'pastel', 'mono', 'black-white'") },
+      title: "Get YaYKit colours, palettes and styles",
+      description: "The design tokens (CSS variables) and the built-in palettes, so you can match or customise the look. Pass a palette name to see just its overrides, or a style name for a complete look (colours, fonts, corners, shadows).",
+      inputSchema: { palette: z.string().optional().describe("e.g. 'riso', 'pastel', 'mono', 'black-white', 'cobalt', 'midnight', 'clinic', 'high-contrast'"), style: z.string().optional().describe("'minimal', 'swiss', 'editorial', 'retro', 'pop-art', 'y2k', 'clay' or 'cyberpunk'") },
       annotations: { readOnlyHint: true },
     },
-    async ({ palette }) => text(themeText(await registry(), palette)),
+    async ({ palette, style }) => text(themeText(await registry(), palette, style)),
   );
 
   server.registerTool(
@@ -168,10 +168,10 @@ export function registerTools(server, registry, base = "https://yay-kit.vercel.a
     { title: "How to set up YaYKit", description: "Install steps and the CSS imports a React 19 + Tailwind CSS 4 project needs.", inputSchema: {}, annotations: { readOnlyHint: true } },
     async () => text(setupText(await registry())),
   );
-}
+};
 
 /** Ready-made prompts; many apps show these as slash commands. */
-export function registerPrompts(server) {
+export const registerPrompts = (server) => {
   const say = (t) => ({ messages: [{ role: "user", content: { type: "text", text: t } }] });
   server.registerPrompt(
     "build-page",
@@ -203,14 +203,14 @@ ${code}
   );
   server.registerPrompt(
     "restyle",
-    { title: "Restyle with a YaYKit palette", description: "Switch the project to one of YaYKit's palettes, or tune the colours.", argsSchema: { palette: z.string().describe("riso, pastel, mono, black-white — or describe the colours you want") } },
+    { title: "Restyle with a YaYKit palette", description: "Switch the project to one of YaYKit's palettes, or tune the colours.", argsSchema: { palette: z.string().describe("riso, pastel, mono, black-white, cobalt, midnight, clinic, high-contrast — or describe the colours you want") } },
     ({ palette }) =>
-      say(`Restyle this project with YaYKit's theme. Call get_theme${/^(riso|pastel|night-market|mono|black-white|sage|rosewood|spring|vivid|earth|sticker)$/.test(palette.trim()) ? ` with palette "${palette.trim()}"` : ""} and apply it with data-palette on <html> or by overriding the --yay-* variables. Wanted: ${palette}. Keep text contrast at 4.5:1 or more in light and dark mode.`),
+      say(`Restyle this project with YaYKit's theme. Call get_theme${/^(riso|pastel|night-market|mono|black-white|cobalt|midnight|clinic|high-contrast|sage|rosewood|spring|vivid|earth|sticker)$/.test(palette.trim()) ? ` with palette "${palette.trim()}"` : ""}${/^(minimal|swiss|editorial|retro|pop-art|y2k|clay|cyberpunk)$/.test(palette.trim()) ? ` with style "${palette.trim()}"` : ""} and apply it with data-look (a complete style) or data-palette (colours only) on <html> or by overriding the --yay-* variables. Wanted: ${palette}. Keep text contrast at 4.5:1 or more in light and dark mode.`),
   );
-}
+};
 
 /** Primitives, sections, screens and templates as resources apps can attach to a chat. */
-export function registerResources(server, registry, base = "https://yay-kit.vercel.app") {
+export const registerResources = (server, registry, base = "https://yay-kit.vercel.app") => {
   const md = (uri, t) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: t }] });
   const kinds = [
     ["primitive", (reg, x) => primitiveText(x, base)],
@@ -241,4 +241,4 @@ export function registerResources(server, registry, base = "https://yay-kit.verc
   server.registerResource("yaykit-theme", "yaykit://theme", { title: "YaYKit theme", description: "Design tokens and palettes.", mimeType: "text/markdown" }, async (uri) =>
     md(uri, themeText(await registry())),
   );
-}
+};

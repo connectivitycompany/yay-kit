@@ -15,7 +15,7 @@ const columns: DataTableColumn<Order>[] = [
   { key: "status", header: "Status", sortable: true, cell: (o) => <Badge variant={statusTone[o.status]}>{o.status}</Badge> },
 ];
 
-export default function OrdersPage() {
+const OrdersPage = () => {
   const [status, setStatus] = useState("all");
   const [selected, setSelected] = useState<string[]>([]);
   const rows = useMemo(() => (status === "all" ? orders : orders.filter((o) => o.status === status)), [status]);
@@ -47,4 +47,6 @@ export default function OrdersPage() {
       </ActionBar>
     </>
   );
-}
+};
+
+export default OrdersPage;

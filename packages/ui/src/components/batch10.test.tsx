@@ -150,7 +150,7 @@ describe("Listbox", () => {
 
   it("multiple: Space toggles several", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [v, setV] = useState<string[]>([]);
       return (
         <>
@@ -158,7 +158,7 @@ describe("Listbox", () => {
           <output>{v.join(",") || "none"}</output>
         </>
       );
-    }
+    };
     render(<Demo />);
     const lb = screen.getByRole("listbox", { name: "Tags" });
     expect(lb).toHaveAttribute("aria-multiselectable", "true");

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useCalm } from "./motion/hooks";
 
@@ -23,7 +23,7 @@ export interface BracketRound {
   matches: BracketMatch[];
 }
 
-export interface KnockoutBracketProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
+export interface KnockoutBracketProps extends Omit<ComponentProps<"div">, "onSelect"> {
   rounds: BracketRound[];
   /** Names the whole bracket ("Sticker of the year"). */
   label: string;
@@ -36,51 +36,49 @@ export interface KnockoutBracketProps extends Omit<React.ComponentProps<"div">, 
  * dashed lines. Each round is a list, each match reads "A 3, B 1 — A won".
  * Pass onPick to turn it into a vote. Scrolls sideways on phones.
  */
-export function KnockoutBracket({ rounds, label, onPick, className, ...props }: KnockoutBracketProps) {
-  return (
-    <div
-      role="region"
-      aria-label={label}
-      tabIndex={0}
-      data-slot="knockout-bracket"
-      className={cn("overflow-x-auto rounded-[16px] pb-2 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus", className)}
-      {...props}
-    >
-      <div className="flex min-w-max gap-10">
-        {rounds.map((round, r) => {
-          const last = r === rounds.length - 1;
-          const pairs: BracketMatch[][] = [];
-          for (let i = 0; i < round.matches.length; i += last ? 1 : 2) pairs.push(round.matches.slice(i, i + (last ? 1 : 2)));
-          return (
-            <section key={round.name} aria-label={round.name} className="flex w-52 flex-col">
-              <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.1em] text-fg-muted">{round.name}</p>
-              <ol className="m-0 flex flex-1 list-none flex-col p-0">
-                {pairs.map((pair, p) => (
-                  <li key={p} className="relative flex flex-1 flex-col">
-                    {/* the line joining two matches, heading to the next round */}
-                    {!last && pair.length === 2 ? (
-                      <span aria-hidden="true" className="absolute -end-5 bottom-1/4 top-1/4 w-5 rounded-e-[10px] border-y-2 border-e-2 border-dashed border-fg-muted/50" />
-                    ) : null}
-                    {!last && pair.length === 2 ? <span aria-hidden="true" className="absolute -end-10 top-1/2 w-5 border-t-2 border-dashed border-fg-muted/50" /> : null}
-                    <ol className="m-0 flex flex-1 list-none flex-col p-0">
-                      {pair.map((m) => (
-                        <li key={m.id} className="flex flex-1 items-center py-2">
-                          <MatchCard match={m} onPick={onPick} />
-                        </li>
-                      ))}
-                    </ol>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          );
-        })}
-      </div>
+export const KnockoutBracket = ({ rounds, label, onPick, className, ...props }: KnockoutBracketProps) => (
+  <div
+    role="region"
+    aria-label={label}
+    tabIndex={0}
+    data-slot="knockout-bracket"
+    className={cn("overflow-x-auto rounded-[16px] pb-2 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus", className)}
+    {...props}
+  >
+    <div className="flex min-w-max gap-10">
+      {rounds.map((round, r) => {
+        const last = r === rounds.length - 1;
+        const pairs: BracketMatch[][] = [];
+        for (let i = 0; i < round.matches.length; i += last ? 1 : 2) pairs.push(round.matches.slice(i, i + (last ? 1 : 2)));
+        return (
+          <section key={round.name} aria-label={round.name} className="flex w-52 flex-col">
+            <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.1em] text-fg-muted">{round.name}</p>
+            <ol className="m-0 flex flex-1 list-none flex-col p-0">
+              {pairs.map((pair, p) => (
+                <li key={p} className="relative flex flex-1 flex-col">
+                  {/* the line joining two matches, heading to the next round */}
+                  {!last && pair.length === 2 ? (
+                    <span aria-hidden="true" className="absolute -end-5 bottom-1/4 top-1/4 w-5 rounded-e-[10px] border-y-2 border-e-2 border-dashed border-fg-muted/50" />
+                  ) : null}
+                  {!last && pair.length === 2 ? <span aria-hidden="true" className="absolute -end-10 top-1/2 w-5 border-t-2 border-dashed border-fg-muted/50" /> : null}
+                  <ol className="m-0 flex flex-1 list-none flex-col p-0">
+                    {pair.map((m) => (
+                      <li key={m.id} className="flex flex-1 items-center py-2">
+                        <MatchCard match={m} onPick={onPick} />
+                      </li>
+                    ))}
+                  </ol>
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
     </div>
-  );
-}
+  </div>
+);
 
-function MatchCard({ match, onPick }: { match: BracketMatch; onPick?: (id: string, side: "a" | "b") => void }) {
+const MatchCard = ({ match, onPick }: { match: BracketMatch; onPick?: (id: string, side: "a" | "b") => void }) => {
   const sides = (["a", "b"] as const).map((k) => ({ k, s: match[k] }));
   const winner = match.winner ? match[match.winner]?.name : undefined;
   const summary = [match.a, match.b].map((s) => (s ? `${s.name}${s.score !== undefined ? ` ${s.score}` : ""}` : "to be decided")).join(", ") + (winner ? ` — ${winner} won` : "");
@@ -120,7 +118,7 @@ function MatchCard({ match, onPick }: { match: BracketMatch; onPick?: (id: strin
       })}
     </div>
   );
-}
+};
 
 /* ---- InfiniteCanvas ------------------------------------------------------------ */
 
@@ -130,11 +128,11 @@ export interface CanvasItem {
   y: number;
   /** Spoken name, listed for screen readers. */
   label: string;
-  content: React.ReactNode;
+  content: ReactNode;
   rotate?: number;
 }
 
-export interface InfiniteCanvasProps extends React.ComponentProps<"div"> {
+export interface InfiniteCanvasProps extends ComponentProps<"div"> {
   items: CanvasItem[];
   /** Names the canvas ("Moodboard"). */
   label: string;
@@ -149,19 +147,19 @@ export interface InfiniteCanvasProps extends React.ComponentProps<"div"> {
  * Keyboard: focus the board, arrows pan, + and − zoom, 0 resets.
  * Plain scrolling still scrolls the page.
  */
-export function InfiniteCanvas({ items: itemsProp, label, minZoom = 0.4, maxZoom = 2.5, onItemsChange, className, style, ...props }: InfiniteCanvasProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const InfiniteCanvas = ({ items: itemsProp, label, minZoom = 0.4, maxZoom = 2.5, onItemsChange, className, style, ...props }: InfiniteCanvasProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const [items, setItems] = React.useState(itemsProp);
-  const [view, setView] = React.useState({ x: 0, y: 0, z: 1 });
-  const [smooth, setSmooth] = React.useState(false);
-  const drag = React.useRef<{ kind: "pan" | "item"; id?: string; sx: number; sy: number; ox: number; oy: number } | null>(null);
-  const [dragging, setDragging] = React.useState<string | null>(null);
-  const pointers = React.useRef(new Map<number, { x: number; y: number }>());
-  const pinch = React.useRef<{ d: number; z: number } | null>(null);
+  const [items, setItems] = useState(itemsProp);
+  const [view, setView] = useState({ x: 0, y: 0, z: 1 });
+  const [smooth, setSmooth] = useState(false);
+  const drag = useRef<{ kind: "pan" | "item"; id?: string; sx: number; sy: number; ox: number; oy: number } | null>(null);
+  const [dragging, setDragging] = useState<string | null>(null);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ d: number; z: number } | null>(null);
 
   const clampZ = (z: number) => Math.min(maxZoom, Math.max(minZoom, z));
-  const zoomAt = React.useCallback(
+  const zoomAt = useCallback(
     (factor: number, cx?: number, cy?: number, animate = false) => {
       const box = ref.current?.getBoundingClientRect();
       const px = cx ?? (box ? box.width / 2 : 0), py = cy ?? (box ? box.height / 2 : 0);
@@ -177,7 +175,7 @@ export function InfiniteCanvas({ items: itemsProp, label, minZoom = 0.4, maxZoom
   );
 
   // ctrl/⌘ + wheel (and trackpad pinch) zoom; plain wheel is left to the page
-  React.useEffect(() => {
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
@@ -190,10 +188,10 @@ export function InfiniteCanvas({ items: itemsProp, label, minZoom = 0.4, maxZoom
     return () => el.removeEventListener("wheel", onWheel);
   }, [zoomAt]);
 
-  function reset() {
+  const reset = () => {
     setSmooth(!calm);
     setView({ x: 0, y: 0, z: 1 });
-  }
+  };
 
   return (
     <div
@@ -286,7 +284,7 @@ export function InfiniteCanvas({ items: itemsProp, label, minZoom = 0.4, maxZoom
             key={it.id}
             data-canvas-item={it.id}
             aria-hidden="true"
-            className={cn("absolute cursor-grab transition-[rotate,scale] duration-200 ease-pop", dragging === it.id && "z-10 scale-105 rotate-0 cursor-grabbing")}
+            className={cn("absolute cursor-grab transition-[rotate,scale] duration-300 ease-pop", dragging === it.id && "z-10 scale-105 rotate-0 cursor-grabbing")}
             style={{ left: it.x, top: it.y, rotate: dragging === it.id ? "0deg" : `${it.rotate ?? 0}deg` }}
           >
             {it.content}
@@ -320,4 +318,4 @@ export function InfiniteCanvas({ items: itemsProp, label, minZoom = 0.4, maxZoom
       </div>
     </div>
   );
-}
+};

@@ -22,7 +22,7 @@ const Blank = ({ label, value, onChange, options }: { label: string; value: stri
   </span>
 );
 
-export default function FillInTheBlank() {
+const FillInTheBlank = () => {
   const [shop, setShop] = useState("bakery");
   const [wish, setWish] = useState<keyof typeof wishes>("queue");
   const { promise, action } = wishes[wish];
@@ -37,4 +37,6 @@ export default function FillInTheBlank() {
       </div>
     </section>
   );
-}
+};
+
+export default FillInTheBlank;

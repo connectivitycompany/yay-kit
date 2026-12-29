@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -5,6 +6,6 @@ export const metadata: Metadata = {
   description: "An animated landing page built with YaYKit motion primitives.",
 };
 
-export default function MotionLayout({ children }: { children: React.ReactNode }) {
-  return children;
-}
+const MotionLayout = ({ children }: { children: ReactNode }) => children;
+
+export default MotionLayout;

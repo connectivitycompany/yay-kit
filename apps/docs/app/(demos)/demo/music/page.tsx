@@ -90,7 +90,7 @@ const Player = () => {
         <nav aria-label="Your library" className="flex gap-2 overflow-x-auto border-b border-line p-3 md:flex-col md:overflow-visible md:border-b-0 md:border-e">
           <p className="m-0 hidden px-2 pb-2 font-display text-xl font-extrabold md:block">hum<span className="text-primary">.</span></p>
           {playlists.map((p) => (
-            <button key={p.id} type="button" aria-current={listId === p.id ? "page" : undefined} onClick={() => setListId(p.id)} className="flex shrink-0 items-center gap-3 rounded-[12px] p-2 text-start outline-none hover:bg-sunken aria-[current=page]:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">
+            <button key={p.id} type="button" aria-current={listId === p.id ? "page" : undefined} onClick={() => setListId(p.id)} className="flex shrink-0 items-center gap-3 rounded-[12px] p-2 text-start outline-none hover:bg-sunken aria-[current=page]:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">
               <span aria-hidden="true" className="grid size-11 place-items-center rounded-[10px] text-xl" style={{ background: `linear-gradient(135deg, ${p.cover[0]}, ${p.cover[1]})` }}>{p.cover[2]}</span>
               <span className="flex flex-col text-sm"><strong>{p.name}</strong><span className="text-fg-muted">{p.kind === "podcast" ? "Podcast" : "Playlist"} · {p.by}</span></span>
               {cur?.list === p.id && playing ? <span className="ms-auto text-primary" aria-hidden="true">♪</span> : null}
@@ -194,6 +194,6 @@ const Player = () => {
   );
 };
 
-export default function MusicPage() {
-  return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Player /></ClientOnly>;
-}
+const MusicPage = () => <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Player /></ClientOnly>;
+
+export default MusicPage;

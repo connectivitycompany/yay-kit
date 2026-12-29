@@ -38,7 +38,7 @@ With no command it starts the MCP server for AI assistants.`;
 const PEERS = ["radix-ui", "class-variance-authority", "tailwind-merge", "clsx"];
 
 /** Files to write: never outside `dir`, and never over someone's edits unless forced. */
-export async function writeFiles(files, { dir, force = false, dryRun = false, log = console.log }) {
+export const writeFiles = async (files, { dir, force = false, dryRun = false, log = console.log }) => {
   const root = resolve(dir);
   const plan = files.map((f) => {
     const path = resolve(root, f.path);
@@ -69,14 +69,14 @@ export async function writeFiles(files, { dir, force = false, dryRun = false, lo
     log(`  ${dryRun ? "would " : ""}${now === null ? "add" : "replace"}  ${shown}`);
   }
   return kept;
-}
+};
 
 /**
  * @param {string[]} argv
  * @param {{ registry: () => Promise<any>, log?: (line: string) => void }} io
  * @returns {Promise<number>} the exit code
  */
-export async function run(argv, { registry, log = console.log }) {
+export const run = async (argv, { registry, log = console.log }) => {
   let parsed;
   try {
     parsed = parseArgs({
@@ -214,4 +214,4 @@ export async function run(argv, { registry, log = console.log }) {
       log(`There's no "${command}" command.\n\n${HELP}`);
       return 1;
   }
-}
+};

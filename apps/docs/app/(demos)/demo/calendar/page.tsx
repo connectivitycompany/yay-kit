@@ -78,7 +78,7 @@ const CalendarApp = () => {
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
         <legend className="mb-2 font-display text-sm font-extrabold">My calendars</legend>
         {calendars.map((c) => (
-          <label key={c.id} className="flex cursor-pointer items-center gap-3 rounded-[calc(8px*var(--yay-radius-scale,1))] px-1 py-1 hover:bg-sunken">
+          <label key={c.id} className="flex cursor-pointer items-center gap-3 rounded-[calc(8px*var(--yay-radius-scale,1))] px-1 py-1 hover:bg-sunken transition-colors">
             <Checkbox
               checked={!hidden.includes(c.id)}
               onCheckedChange={(v) => setHidden((h) => (v ? h.filter((x) => x !== c.id) : [...h, c.id]))}
@@ -102,7 +102,7 @@ const CalendarApp = () => {
                     setDate(e.start);
                     setView("day");
                   }}
-                  className="flex w-full items-start gap-2.5 rounded-[calc(8px*var(--yay-radius-scale,1))] px-1 py-1 text-start outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus"
+                  className="flex w-full items-start gap-2.5 rounded-[calc(8px*var(--yay-radius-scale,1))] px-1 py-1 text-start outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors"
                 >
                   <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: `var(--yay-chart-${calendars.find((c) => c.id === e.calendarId)?.color ?? 2})` }} />
                   <span className="min-w-0">
@@ -188,10 +188,10 @@ const CalendarApp = () => {
 };
 
 /** Dates depend on the reader's clock and time zone, so the app renders in the browser. */
-export default function CalendarPage() {
-  return (
-    <ClientOnly fallback={<div className="min-h-dvh bg-canvas p-6"><Skeleton className="h-[80dvh] w-full rounded-card" /></div>}>
-      <CalendarApp />
-    </ClientOnly>
-  );
-}
+const CalendarPage = () => (
+  <ClientOnly fallback={<div className="min-h-dvh bg-canvas p-6"><Skeleton className="h-[80dvh] w-full rounded-card" /></div>}>
+    <CalendarApp />
+  </ClientOnly>
+);
+
+export default CalendarPage;

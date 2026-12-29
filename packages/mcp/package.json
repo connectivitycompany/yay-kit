@@ -1,7 +1,7 @@
 {
   "name": "@yaykit/mcp",
-  "version": "0.3.3",
-  "description": "An MCP server and command line for YaYKit: AI assistants (Claude, Cursor, Codex…) and people can search it and add its primitives and templates.",
+  "version": "0.3.4",
+  "description": "YaYKit for AI assistants and your terminal: find and add 500 React primitives, 76 sections and 63 templates.",
   "keywords": [
     "mcp",
     "model-context-protocol",

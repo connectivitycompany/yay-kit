@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: { absolute: "Scout · AI agent", template: "%s · Scout" } };
 
-export default function AgentLayout({ children }: { children: React.ReactNode }) {
-  return <div className="h-dvh overflow-hidden bg-canvas text-fg">{children}</div>;
-}
+const AgentLayout = ({ children }: { children: ReactNode }) => <div className="h-dvh overflow-hidden bg-canvas text-fg">{children}</div>;
+
+export default AgentLayout;

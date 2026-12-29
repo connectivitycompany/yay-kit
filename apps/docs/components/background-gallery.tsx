@@ -3,7 +3,7 @@
 import { NewLabel } from "@/components/new-label";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { CuttingMat, Fireworks, GlyphField, GradientWash, Halftone, HexGrid, HoloFoil, KoiPond, HarpStrings, Skyline, Circuit, Blueprint, Meadow, PaintBlobs, PaperPlanes, Rainfall, Starfield, StickerField, Topography, Tunnel } from "@yaykit/ui";
+import { Blueprint, Circuit, CuttingMat, Dandelions, Dominoes, Fireflies, Fireworks, GlyphField, GradientWash, Halftone, HarpStrings, HexGrid, HoloFoil, HotAirBalloons, IronFilings, Jellyfish, Kaleidoscope, KoiPond, Marbles, Meadow, NightWindows, PaintBlobs, PaperPlanes, PaperSea, PinArt, Pinwheels, Rainfall, SandGarden, Skyline, Spirograph, Starfield, StickerField, Topography, ToyTrain, Tunnel, WashingLine } from "@yaykit/ui";
 import { BlurIn } from "./blur-in";
 import { catalog } from "@/lib/catalog";
 
@@ -29,6 +29,22 @@ const live: Record<string, ReactNode> = {
   meadow: <Meadow className={fill} />,
   "paper-planes": <PaperPlanes count={4} className={fill} />,
   "koi-pond": <KoiPond count={5} className={fill} />,
+  "dominoes": <Dominoes row={54} className={fill} />,
+  "pin-art": <PinArt className={fill} />,
+  "pinwheels": <Pinwheels className={fill} />,
+  "iron-filings": <IronFilings className={fill} />,
+  "marbles": <Marbles count={9} className={fill} />,
+  "sand-garden": <SandGarden stones={2} className={fill} />,
+  "fireflies": <Fireflies count={22} className={fill} />,
+  "kaleidoscope": <Kaleidoscope className={fill} />,
+  "spirograph": <Spirograph className={fill} />,
+  "jellyfish": <Jellyfish count={4} className={fill} />,
+  "washing-line": <WashingLine className={fill} />,
+  "dandelions": <Dandelions count={5} className={fill} />,
+  "hot-air-balloons": <HotAirBalloons count={5} className={fill} />,
+  "toy-train": <ToyTrain cars={3} className={fill} />,
+  "paper-sea": <PaperSea className={fill} />,
+  "night-windows": <NightWindows className={fill} />,
 };
 
 export const BackgroundGallery = () => (

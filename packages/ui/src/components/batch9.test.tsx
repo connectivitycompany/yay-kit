@@ -58,15 +58,13 @@ describe("Layout primitives", () => {
 });
 
 describe("Resizable", () => {
-  function Demo() {
-    return (
-      <ResizablePanelGroup direction="horizontal" style={{ width: 1000 }}>
-        <ResizablePanel defaultSize={30} minSize={20} maxSize={60} label="Sidebar">Side</ResizablePanel>
-        <ResizableHandle withGrip />
-        <ResizablePanel>Main</ResizablePanel>
-      </ResizablePanelGroup>
-    );
-  }
+  const Demo = () => (
+    <ResizablePanelGroup direction="horizontal" style={{ width: 1000 }}>
+      <ResizablePanel defaultSize={30} minSize={20} maxSize={60} label="Sidebar">Side</ResizablePanel>
+      <ResizableHandle withGrip />
+      <ResizablePanel>Main</ResizablePanel>
+    </ResizablePanelGroup>
+  );
 
   it("is a keyboard-operable separator that clamps to min/max", async () => {
     const user = userEvent.setup();
@@ -129,7 +127,7 @@ describe("Utilities", () => {
   });
 
   it("Presence unmounts after exit (no animation in jsdom → immediately)", () => {
-    function Demo() {
+    const Demo = () => {
       const [open, setOpen] = useState(true);
       return (
         <>
@@ -139,7 +137,7 @@ describe("Utilities", () => {
           </Presence>
         </>
       );
-    }
+    };
     render(<Demo />);
     expect(screen.getByText("Panel")).toHaveAttribute("data-state", "open");
     fireEvent.click(screen.getByText("toggle"));

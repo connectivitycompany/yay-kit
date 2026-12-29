@@ -108,8 +108,8 @@ const readFileSandboxes = async (dir: string, file: string) => {
       ...[...imports].map(([from, list]) => `import { ${[...list].sort().join(", ")} } from "${from}";`),
     ];
     const b = body(render);
-    const inner = b.type === "BlockStatement" ? reindent(text(b), 0) : `{\n  return (\n    ${reindent(text(b), 4)}\n  );\n}`;
-    const code = [lines.join("\n"), ...helpers, ...consts, `export default function LiveDemo() ${inner}`].filter(Boolean).join("\n\n");
+    const inner = b.type === "BlockStatement" ? reindent(text(b), 0) : `(\n  ${reindent(text(b), 2)}\n)`;
+    const code = [lines.join("\n"), ...helpers, ...consts, `const LiveDemo = () => ${inner};\n\nexport default LiveDemo;`].filter(Boolean).join("\n\n");
     return { code, locals: [...imports.keys()].filter((f) => f.startsWith("./")) };
   };
 

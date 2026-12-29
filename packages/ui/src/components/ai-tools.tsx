@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Button } from "./button";
 import { StreamingText } from "./ai";
@@ -12,7 +12,7 @@ import { StreamingText } from "./ai";
 export type WordChange = { type: "same" | "add" | "remove"; text: string };
 
 /** Word-level diff (LCS). Keeps spaces attached so the text reads naturally. */
-export function diffWords(a: string, b: string): WordChange[] {
+export const diffWords = (a: string, b: string): WordChange[] => {
   const A = a.match(/\S+\s*/g) ?? [];
   const B = b.match(/\S+\s*/g) ?? [];
   const n = A.length;
@@ -38,9 +38,9 @@ export function diffWords(a: string, b: string): WordChange[] {
   while (i < n) push("remove", A[i++]!);
   while (j < m) push("add", B[j++]!);
   return out;
-}
+};
 
-export interface InlineSuggestionProps extends React.ComponentProps<"section"> {
+export interface InlineSuggestionProps extends ComponentProps<"section"> {
   original: string;
   suggestion: string;
   /** What was asked for, e.g. "Shorter" or "Friendlier". */
@@ -60,10 +60,10 @@ export interface InlineSuggestionProps extends React.ComponentProps<"section"> {
  * (“removed: … added: …”). Accept, Reject or Try again. Never applied
  * without a press.
  */
-export function InlineSuggestion({ original, suggestion, label, onAccept, onReject, onRetry, busy = false, view: viewProp, className, ...props }: InlineSuggestionProps) {
-  const [view, setView] = React.useState<"changes" | "clean">(viewProp ?? "changes");
-  const parts = React.useMemo(() => diffWords(original, suggestion), [original, suggestion]);
-  const id = React.useId();
+export const InlineSuggestion = ({ original, suggestion, label, onAccept, onReject, onRetry, busy = false, view: viewProp, className, ...props }: InlineSuggestionProps) => {
+  const [view, setView] = useState<"changes" | "clean">(viewProp ?? "changes");
+  const parts = useMemo(() => diffWords(original, suggestion), [original, suggestion]);
+  const id = useId();
   const added = parts.filter((p) => p.type === "add").reduce((a, p) => a + (p.text.match(/\S+/g)?.length ?? 0), 0);
   const removed = parts.filter((p) => p.type === "remove").reduce((a, p) => a + (p.text.match(/\S+/g)?.length ?? 0), 0);
   return (
@@ -84,7 +84,7 @@ export function InlineSuggestion({ original, suggestion, label, onAccept, onReje
           ? suggestion
           : parts.map((p, i) =>
               p.type === "same" ? (
-                <React.Fragment key={i}>{p.text}</React.Fragment>
+                <Fragment key={i}>{p.text}</Fragment>
               ) : p.type === "remove" ? (
                 <del key={i} className="rounded-[3px] bg-danger/10 text-fg-muted decoration-danger decoration-2"><span className="sr-only">[removed: </span>{p.text}<span className="sr-only">]</span></del>
               ) : (
@@ -99,7 +99,7 @@ export function InlineSuggestion({ original, suggestion, label, onAccept, onReje
       </div>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    ResponsePanel — one model's answer, with speed, size and cost
@@ -116,7 +116,7 @@ export interface ResponseStats {
   cost?: number;
 }
 
-export interface ResponsePanelProps extends React.ComponentProps<"article"> {
+export interface ResponsePanelProps extends ComponentProps<"article"> {
   model: string;
   /** e.g. "temp 0.7 · max 400". */
   settings?: string;
@@ -137,8 +137,8 @@ export interface ResponsePanelProps extends React.ComponentProps<"article"> {
  * (streaming), how fast it started and finished, tokens in and out, cost,
  * thumbs up / down and “Pick as best”. Errors are shown, not hidden.
  */
-export function ResponsePanel({ model, settings, text, streaming = false, error, stats, verdict = null, onVerdict, best = false, onBest, currency = "USD", locale, className, ...props }: ResponsePanelProps) {
-  const id = React.useId();
+export const ResponsePanel = ({ model, settings, text, streaming = false, error, stats, verdict = null, onVerdict, best = false, onBest, currency = "USD", locale, className, ...props }: ResponsePanelProps) => {
+  const id = useId();
   const n = (v: number) => new Intl.NumberFormat(locale).format(v);
   const secs = (ms: number) => `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(ms / 1000)} s`;
   // tiny per-call costs: keep 2 significant digits so $0.000012 doesn't read as $0.00
@@ -185,7 +185,7 @@ export function ResponsePanel({ model, settings, text, streaming = false, error,
       ) : null}
     </article>
   );
-}
+};
 
 /* ==========================================================================
    TokenMeter — how much of the model's context a prompt uses
@@ -193,7 +193,7 @@ export function ResponsePanel({ model, settings, text, streaming = false, error,
 
 export interface TokenPart { label: string; tokens: number }
 
-export interface TokenMeterProps extends React.ComponentProps<"div"> {
+export interface TokenMeterProps extends ComponentProps<"div"> {
   parts: TokenPart[];
   limit: number;
   label?: string;
@@ -207,12 +207,12 @@ const partTone = ["bg-[var(--yay-chart-1,var(--yay-color-primary))]", "bg-[var(-
  * prompt, room for the answer). A meter with the total in words; amber near
  * the limit, red and “over the limit” past it.
  */
-export function TokenMeter({ parts, limit, label = "Context used", locale, className, ...props }: TokenMeterProps) {
+export const TokenMeter = ({ parts, limit, label = "Context used", locale, className, ...props }: TokenMeterProps) => {
   const used = parts.reduce((a, p) => a + p.tokens, 0);
   const pct = Math.round((used / limit) * 100);
   const n = (v: number) => new Intl.NumberFormat(locale).format(v);
   const state = used > limit ? "over" : pct >= 85 ? "near" : "ok";
-  const id = React.useId();
+  const id = useId();
   return (
     <div data-slot="token-meter" data-state={state} className={cn("flex flex-col gap-1.5 text-xs", className)} {...props}>
       <div className="flex justify-between gap-2">
@@ -227,13 +227,13 @@ export function TokenMeter({ parts, limit, label = "Context used", locale, class
       </ul>
     </div>
   );
-}
+};
 
 /* ==========================================================================
    SourcePassage — the bit of a document an answer came from
    ========================================================================== */
 
-export interface SourcePassageProps extends React.ComponentProps<"article"> {
+export interface SourcePassageProps extends ComponentProps<"article"> {
   title: string;
   /** e.g. "Page 4 · Refunds" or "Updated 3 Nov". */
   location?: string;
@@ -242,7 +242,7 @@ export interface SourcePassageProps extends React.ComponentProps<"article"> {
   /** The exact words the answer used; highlighted in the text. */
   quote?: string;
   index?: number;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   onOpen?: () => void;
   openLabel?: string;
 }
@@ -252,11 +252,11 @@ export interface SourcePassageProps extends React.ComponentProps<"article"> {
  * it, and the passage with the quoted words marked (<mark>, also said as
  * “quoted:” for screen readers). Scrolls the quote into view when shown.
  */
-export function SourcePassage({ title, location, text, quote, index, icon = "📄", onOpen, openLabel = "Open document", className, ...props }: SourcePassageProps) {
-  const id = React.useId();
-  const markRef = React.useRef<HTMLElement>(null);
+export const SourcePassage = ({ title, location, text, quote, index, icon = "📄", onOpen, openLabel = "Open document", className, ...props }: SourcePassageProps) => {
+  const id = useId();
+  const markRef = useRef<HTMLElement>(null);
   const at = quote ? text.toLowerCase().indexOf(quote.toLowerCase()) : -1;
-  React.useEffect(() => {
+  useEffect(() => {
     markRef.current?.scrollIntoView({ block: "nearest" });
   }, [quote, text]);
   return (
@@ -280,4 +280,4 @@ export function SourcePassage({ title, location, text, quote, index, icon = "�
       {onOpen ? <Button size="sm" variant="paper" className="self-start" onClick={onOpen}>{openLabel} ↗</Button> : null}
     </article>
   );
-}
+};

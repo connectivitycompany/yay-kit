@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useState } from "react";
 import { cn } from "../lib/cn";
 import { buttonVariants, type ButtonProps } from "./button";
 import { Spinner } from "./spinner";
@@ -27,7 +27,7 @@ export interface DownloadTriggerProps extends Omit<ButtonProps, "asChild" | "onE
   preparingLabel?: string;
 }
 
-function save(url: string, fileName: string) {
+const save = (url: string, fileName: string) => {
   const a = document.createElement("a");
   a.href = url;
   a.download = fileName;
@@ -35,9 +35,9 @@ function save(url: string, fileName: string) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-}
+};
 
-export function DownloadTrigger({
+export const DownloadTrigger = ({
   data,
   href,
   fileName,
@@ -52,10 +52,10 @@ export function DownloadTrigger({
   children,
   disabled,
   ...props
-}: DownloadTriggerProps) {
-  const [busy, setBusy] = React.useState(false);
+}: DownloadTriggerProps) => {
+  const [busy, setBusy] = useState(false);
 
-  async function handleClick() {
+  const handleClick = async () => {
     try {
       if (href) {
         save(href, fileName);
@@ -73,7 +73,7 @@ export function DownloadTrigger({
     } finally {
       setBusy(false);
     }
-  }
+  };
 
   return (
     <button
@@ -95,4 +95,4 @@ export function DownloadTrigger({
       {busy ? preparingLabel : children}
     </button>
   );
-}
+};

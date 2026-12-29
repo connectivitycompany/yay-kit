@@ -4,7 +4,7 @@
  */
 
 export const floatingSurface = [
-  "z-50 rounded-[18px] border-[3px] border-edge bg-surface text-fg shadow-sticker-lift",
+  "yay-popup z-50 rounded-[18px] border-[3px] border-edge bg-surface text-fg shadow-sticker-lift",
   "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-pop-out motion-reduce:animate-none!",
   "outline-none",
 ].join(" ");

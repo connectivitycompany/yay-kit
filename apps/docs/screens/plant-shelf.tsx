@@ -14,27 +14,25 @@ const start = [
 ];
 const when = (n: number) => (n <= 0 ? "Thirsty" : n === 1 ? "Water tomorrow" : `Water in ${n} days`);
 
-function Plant({ droop, leaves, pot }: { droop: number; leaves: number; pot: string }) {
-  return (
-    <svg viewBox="0 0 120 130" aria-hidden="true" className="w-full overflow-visible">
-      {Array.from({ length: leaves }, (_, i) => {
-        const side = leaves === 1 ? 0 : (i / (leaves - 1)) * 2 - 1;
-        const angle = side * (34 + droop * 74);
-        const size = 1 - Math.abs(side) * 0.18;
-        return (
-          <g key={i} className="transition-transform duration-1000 ease-settle motion-reduce:transition-none" style={{ transformOrigin: "60px 88px", transform: `rotate(${angle.toFixed(1)}deg) scale(${size.toFixed(2)})` }}>
-            <path d="M60 90 C46 66 48 34 60 12 C72 34 74 66 60 90Z" className="fill-success stroke-canvas" strokeWidth="2.5" />
-            <path d="M60 84V30" className="stroke-on-success" strokeWidth="1.5" opacity=".5" />
-          </g>
-        );
-      })}
-      <path d="M34 84h52l-7 42a5 5 0 0 1-5 4H46a5 5 0 0 1-5-4Z" className={pot} />
-      <rect x="30" y="80" width="60" height="13" rx="4" className={`${pot} stroke-canvas`} strokeWidth="2.5" />
-    </svg>
-  );
-}
+const Plant = ({ droop, leaves, pot }: { droop: number; leaves: number; pot: string }) => (
+  <svg viewBox="0 0 120 130" aria-hidden="true" className="w-full overflow-visible">
+    {Array.from({ length: leaves }, (_, i) => {
+      const side = leaves === 1 ? 0 : (i / (leaves - 1)) * 2 - 1;
+      const angle = side * (34 + droop * 74);
+      const size = 1 - Math.abs(side) * 0.18;
+      return (
+        <g key={i} className="transition-transform duration-1000 ease-settle motion-reduce:transition-none" style={{ transformOrigin: "60px 88px", transform: `rotate(${angle.toFixed(1)}deg) scale(${size.toFixed(2)})` }}>
+          <path d="M60 90 C46 66 48 34 60 12 C72 34 74 66 60 90Z" className="fill-success stroke-canvas" strokeWidth="2.5" />
+          <path d="M60 84V30" className="stroke-on-success" strokeWidth="1.5" opacity=".5" />
+        </g>
+      );
+    })}
+    <path d="M34 84h52l-7 42a5 5 0 0 1-5 4H46a5 5 0 0 1-5-4Z" className={pot} />
+    <rect x="30" y="80" width="60" height="13" rx="4" className={`${pot} stroke-canvas`} strokeWidth="2.5" />
+  </svg>
+);
 
-export default function PlantShelf() {
+const PlantShelf = () => {
   const [plants, setPlants] = useState(start);
   const thirsty = plants.filter((p) => p.dry >= p.every);
   return (
@@ -66,4 +64,6 @@ export default function PlantShelf() {
       </div>
     </div>
   );
-}
+};
+
+export default PlantShelf;

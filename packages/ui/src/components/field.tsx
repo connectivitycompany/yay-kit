@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { createContext, use, useId, useMemo, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { AlertIcon } from "../lib/icons";
 import { Label } from "./label";
@@ -24,21 +24,21 @@ interface FieldContextValue {
   disabled: boolean;
 }
 
-const FieldContext = React.createContext<FieldContextValue | null>(null);
+const FieldContext = createContext<FieldContextValue | null>(null);
 
-export interface FieldProps extends Omit<React.ComponentProps<"div">, "children"> {
-  label: React.ReactNode;
-  hint?: React.ReactNode;
+export interface FieldProps extends Omit<ComponentProps<"div">, "children"> {
+  label: ReactNode;
+  hint?: ReactNode;
   /** Truthy error marks the control invalid and is announced to screen readers. */
-  error?: React.ReactNode;
+  error?: ReactNode;
   required?: boolean;
   disabled?: boolean;
   /** Override the generated id (useful when a label elsewhere needs it). */
   id?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
-export function Field({
+export const Field = ({
   label,
   hint,
   error,
@@ -48,20 +48,20 @@ export function Field({
   className,
   children,
   ...props
-}: FieldProps) {
-  const generatedId = React.useId();
+}: FieldProps) => {
+  const generatedId = useId();
   const id = idProp ?? generatedId;
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
-  const value = React.useMemo<FieldContextValue>(
+  const value = useMemo<FieldContextValue>(
     () => ({ id, describedBy, invalid: Boolean(error), required, disabled }),
     [id, describedBy, error, required, disabled],
   );
 
   return (
-    <FieldContext.Provider value={value}>
+    <FieldContext value={value}>
       <div
         data-slot="field"
         data-invalid={error ? "" : undefined}
@@ -94,19 +94,19 @@ export function Field({
           </p>
         ) : null}
       </div>
-    </FieldContext.Provider>
+    </FieldContext>
   );
-}
+};
 
 /** The id of the enclosing Field's label — for composite controls that need aria-labelledby. */
-export function useFieldLabelId() {
-  const field = React.useContext(FieldContext);
+export const useFieldLabelId = () => {
+  const field = use(FieldContext);
   return field ? `${field.id}-label` : undefined;
-}
+};
 
 /** For custom controls: spread the result onto your focusable element. */
-export function useFieldControl<P extends { "aria-describedby"?: string | undefined }>(props: P) {
-  const field = React.useContext(FieldContext);
+export const useFieldControl = <P extends { "aria-describedby"?: string | undefined }>(props: P) => {
+  const field = use(FieldContext);
   if (!field) return props;
   const own = props as P & {
     id?: string;
@@ -123,4 +123,4 @@ export function useFieldControl<P extends { "aria-describedby"?: string | undefi
     "aria-invalid": own["aria-invalid"] ?? (field.invalid || undefined),
     "aria-describedby": [field.describedBy, props["aria-describedby"]].filter(Boolean).join(" ") || undefined,
   };
-}
+};

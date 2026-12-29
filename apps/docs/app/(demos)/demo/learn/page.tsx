@@ -131,6 +131,6 @@ const Learn = () => {
   );
 };
 
-export default function Page() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Learn /></ClientOnly>;
-}
+const Page = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Learn /></ClientOnly>;
+
+export default Page;

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useState, type ComponentProps, type CSSProperties } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -12,7 +12,7 @@ import { cn } from "../lib/cn";
  * The repeated copy needed for a seamless loop is hidden from screen readers.
  */
 
-export interface MarqueeProps extends React.ComponentProps<"div"> {
+export interface MarqueeProps extends ComponentProps<"div"> {
   /** Seconds for one full loop. */
   duration?: number;
   reverse?: boolean;
@@ -25,7 +25,7 @@ export interface MarqueeProps extends React.ComponentProps<"div"> {
   playLabel?: string;
 }
 
-export function Marquee({
+export const Marquee = ({
   duration = 30,
   reverse = false,
   gap = "1.5rem",
@@ -36,8 +36,8 @@ export function Marquee({
   className,
   children,
   ...props
-}: MarqueeProps) {
-  const [paused, setPaused] = React.useState(false);
+}: MarqueeProps) => {
+  const [paused, setPaused] = useState(false);
 
   const track = (hidden: boolean) => (
     <div
@@ -77,7 +77,7 @@ export function Marquee({
             "rtl:[animation-direction:reverse]",
             "motion-reduce:animate-none",
           )}
-          style={{ "--yay-marquee-duration": `${duration}s` } as React.CSSProperties}
+          style={{ "--yay-marquee-duration": `${duration}s` } as CSSProperties}
         >
           {track(false)}
           <div className="contents motion-reduce:hidden">{track(true)}</div>
@@ -102,4 +102,4 @@ export function Marquee({
       ) : null}
     </section>
   );
-}
+};

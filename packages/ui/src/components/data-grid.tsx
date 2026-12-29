@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { cn } from "../lib/cn";
 
 export type GridColumnType = "text" | "number" | "select" | "checkbox" | "date";
@@ -17,7 +17,7 @@ export interface GridColumn {
 
 export type GridRow = { id: string } & Record<string, string | number | boolean | null | undefined>;
 
-export interface DataGridProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface DataGridProps extends Omit<ComponentProps<"div">, "onChange"> {
   columns: GridColumn[];
   rows: GridRow[];
   onRowsChange: (rows: GridRow[]) => void;
@@ -31,7 +31,7 @@ export interface DataGridProps extends Omit<React.ComponentProps<"div">, "onChan
 
 type Sort = { col: string; dir: "ascending" | "descending" } | null;
 
-function show(v: GridRow[string], type: GridColumnType, locale?: string) {
+const show = (v: GridRow[string], type: GridColumnType, locale?: string) => {
   if (v === null || v === undefined || v === "") return "";
   if (type === "number" && typeof v === "number") return new Intl.NumberFormat(locale).format(v);
   if (type === "date" && typeof v === "string") {
@@ -39,7 +39,7 @@ function show(v: GridRow[string], type: GridColumnType, locale?: string) {
     return y ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(new Date(y, (m ?? 1) - 1, d ?? 1)) : v;
   }
   return String(v);
-}
+};
 
 const chipTone = ["bg-primary/15", "bg-accent/25", "bg-success/20", "bg-sky/25", "bg-berry/20"];
 
@@ -49,21 +49,21 @@ const chipTone = ["bg-primary/15", "bg-accent/25", "bg-success/20", "bg-sky/25",
  * edits, Enter saves and moves down, Tab saves and moves right, Esc cancels,
  * Delete clears. Checkboxes toggle with Space. Click a header to sort.
  */
-export function DataGrid({ columns, rows, onRowsChange, label, readOnly, onAddRow, locale, className, ...props }: DataGridProps) {
-  const [active, setActive] = React.useState<[number, number]>([0, 0]);
-  const [editing, setEditingState] = React.useState<{ draft: string } | null>(null);
+export const DataGrid = ({ columns, rows, onRowsChange, label, readOnly, onAddRow, locale, className, ...props }: DataGridProps) => {
+  const [active, setActive] = useState<[number, number]>([0, 0]);
+  const [editing, setEditingState] = useState<{ draft: string } | null>(null);
   // a ref too, so a save that moves focus (and blurs the editor) only saves once
-  const editingRef = React.useRef<{ draft: string } | null>(null);
+  const editingRef = useRef<{ draft: string } | null>(null);
   const setEditing = (v: { draft: string } | null) => {
     editingRef.current = v;
     setEditingState(v);
   };
-  const [sort, setSort] = React.useState<Sort>(null);
-  const [said, setSaid] = React.useState("");
-  const cellRefs = React.useRef(new Map<string, HTMLElement>());
-  const gridId = React.useId();
+  const [sort, setSort] = useState<Sort>(null);
+  const [said, setSaid] = useState("");
+  const cellRefs = useRef(new Map<string, HTMLElement>());
+  const gridId = useId();
 
-  const view = React.useMemo(() => {
+  const view = useMemo(() => {
     if (!sort) return rows;
     const c = columns.find((x) => x.id === sort.col)!;
     const k = sort.dir === "ascending" ? 1 : -1;
@@ -108,7 +108,7 @@ export function DataGrid({ columns, rows, onRowsChange, label, readOnly, onAddRo
     else focusCell(r, c);
   };
 
-  const onCellKey = (e: React.KeyboardEvent, r: number, c: number) => {
+  const onCellKey = (e: ReactKeyboardEvent, r: number, c: number) => {
     const col = columns[c]!;
     const row = view[r]!;
     if (editing) return;
@@ -145,7 +145,7 @@ export function DataGrid({ columns, rows, onRowsChange, label, readOnly, onAddRo
       "aria-label": `${col.label}, row ${r + 1}`,
       className: "absolute inset-0 w-full bg-surface px-2 text-sm text-fg outline-2 -outline-offset-2 outline-focus",
       onBlur: () => commit(),
-      onKeyDown: (e: React.KeyboardEvent) => {
+      onKeyDown: (e: ReactKeyboardEvent) => {
         if (e.key === "Escape") { e.preventDefault(); setEditing(null); focusCell(r, c); }
         if (e.key === "Enter") { e.preventDefault(); commit([1, 0]); }
         if (e.key === "Tab") { e.preventDefault(); commit([0, e.shiftKey ? -1 : 1]); }
@@ -158,7 +158,8 @@ export function DataGrid({ columns, rows, onRowsChange, label, readOnly, onAddRo
           {col.options?.map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
       );
-    return <input {...common} type={col.type === "date" ? "date" : "text"} inputMode={col.type === "number" ? "decimal" : undefined} value={editing!.draft} onChange={(e) => setEditing({ draft: e.target.value })} />;
+    // dates are typed: the browser's own calendar doesn't follow the theme
+    return <input {...common} className={cn(common.className, "[&::-webkit-calendar-picker-indicator]:hidden")} type={col.type === "date" ? "date" : "text"} inputMode={col.type === "number" ? "decimal" : undefined} value={editing!.draft} onChange={(e) => setEditing({ draft: e.target.value })} />;
   };
 
   return (
@@ -233,4 +234,4 @@ export function DataGrid({ columns, rows, onRowsChange, label, readOnly, onAddRo
       <span role="status" className="sr-only">{said}</span>
     </div>
   );
-}
+};

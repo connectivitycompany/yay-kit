@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
@@ -26,17 +26,15 @@ export const spinnerVariants = cva(
 );
 
 export interface SpinnerProps
-  extends Omit<React.ComponentProps<"span">, "children">,
+  extends Omit<ComponentProps<"span">, "children">,
     VariantProps<typeof spinnerVariants> {
   /** Text for assistive tech. */
   label?: string;
 }
 
-export function Spinner({ className, size, tone, label = "Loading", ...props }: SpinnerProps) {
-  return (
-    <span role="status" data-slot="spinner" className="inline-flex" {...props}>
-      <span aria-hidden="true" className={cn(spinnerVariants({ size, tone }), className)} />
-      <span className="sr-only">{label}</span>
-    </span>
-  );
-}
+export const Spinner = ({ className, size, tone, label = "Loading", ...props }: SpinnerProps) => (
+  <span role="status" data-slot="spinner" className="inline-flex" {...props}>
+    <span aria-hidden="true" className={cn(spinnerVariants({ size, tone }), className)} />
+    <span className="sr-only">{label}</span>
+  </span>
+);

@@ -6,11 +6,11 @@ import { screenAliases, screenCatalog, screenDemo } from "@/lib/screens";
 import { sectionAliases, sectionCatalog, sectionDemo } from "@/lib/sections";
 import { ALIASES } from "@/lib/search";
 import { docsBySlug } from "@/lib/doc-text";
+import { readSources, uiSrc } from "@/lib/ui-source";
 
 export const dynamic = "force-static";
 
 const root = process.cwd();
-const uiSrc = join(root, "..", "..", "packages", "ui", "src");
 const tokensSrc = join(root, "..", "..", "packages", "tokens", "src");
 
 const exportedNames = async () => {
@@ -28,53 +28,29 @@ const exportedNames = async () => {
   return [...names].sort();
 };
 
-const sourceMap = async () => {
-  const files = (await readdir(uiSrc, { recursive: true, withFileTypes: true }))
-    .filter((e) => e.isFile() && /\.tsx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name) && e.name !== "index.ts")
-    .map((e) => join(e.parentPath, e.name));
-  const code: Record<string, string> = {};
-  const owner: Record<string, string> = {};
-  for (const f of files) {
-    const rel = relative(uiSrc, f);
-    const src = await readFile(f, "utf8");
-    code[rel] = src;
-    for (const m of src.matchAll(/^export (?:function|const|class) (\w+)/gm)) owner[m[1]!] ??= rel;
-  }
-  const deps = (rel: string, seen = new Set<string>()): Set<string> => {
-    if (seen.has(rel)) return seen;
-    seen.add(rel);
-    for (const m of code[rel]!.matchAll(/from "(\.{1,2}\/[^"]+)"/g)) {
-      const base = join(rel, "..", m[1]!);
-      const hit = [`${base}.tsx`, `${base}.ts`, join(base, "index.ts")].find((c) => code[c] !== undefined);
-      if (hit) deps(hit, seen);
-    }
-    return seen;
-  };
-  return { code, owner, deps };
-};
-
 const filesIn = async (dir: string) => {
   const entries = await readdir(dir, { recursive: true, withFileTypes: true });
   const paths = entries.filter((e) => e.isFile() && /\.(tsx?|css)$/.test(e.name)).map((e) => relative(dir, join(e.parentPath, e.name))).sort();
   return Promise.all(paths.map(async (path) => ({ path, code: await readFile(join(dir, path), "utf8") })));
 };
 
-export async function GET() {
+export const GET = async () => {
   const docs = await docsBySlug();
   const exports = await exportedNames();
-  const { code, owner, deps } = await sourceMap();
+  const { code, filesFor } = await readSources();
   const used = new Set<string>();
   const sourceFor = (importLine?: string) => {
-    const names = [...(importLine ?? "").matchAll(/import\s*\{([^}]*)\}/g)].flatMap((m) => m[1]!.split(",").map((x) => x.trim()).filter((x) => x && !x.startsWith("type ")));
-    const out = new Set<string>();
-    for (const n of names) if (owner[n]) for (const f of deps(owner[n]!)) out.add(f);
-    out.forEach((f) => used.add(f));
-    return [...out].sort((a, b) => (a.startsWith("components/") ? -1 : 1) - (b.startsWith("components/") ? -1 : 1) || a.localeCompare(b));
+    const files = filesFor(importLine);
+    files.forEach((f) => used.add(f));
+    return files;
   };
   const css = async (f: string) => readFile(join(tokensSrc, f), "utf8");
   const tokensCss = await css("tokens.css");
   const themesCss = await css("themes.css");
+  const looksCss = await css("looks.css");
   const colorsCss = await css("colors.css");
+  const silent = catalog.flatMap(({ items }) => items).filter(({ slug, status }) => status === "ready" && !docs[slug]?.importLine);
+  if (silent.length) throw new Error(`lib/doc-text.ts can't read the page of: ${silent.map(({ slug }) => slug).join(", ")}`);
   const components = catalog.flatMap((cat) =>
     cat.items.map((e) => ({
       slug: e.slug,
@@ -140,10 +116,12 @@ export async function GET() {
     exports,
     theme: {
       palettes: ["sticker", ...new Set([...themesCss.matchAll(/data-palette="([\w-]+)"/g)].map((m) => m[1]!))],
-      howTo: 'Import @yaykit/tokens/themes.css, then set data-palette="<name>" on <html> (or any element) to switch palette; data-season="winter" (or spring, summer, autumn, launch) on <html> for a seasonal look; data-style="calm", "block" or "pebble" for other shapes; data-theme="dark" for dark mode. Override any --yay-* variable to fine-tune. For 13 extra colour ramps (25–950) import @yaykit/tokens/colors.css and use classes like bg-rosewood-600 or text-lagoon-700. Bigger text: set --yay-type-scale (e.g. 1.125).',
+      howTo: 'For a complete style (colours, fonts, corners, shadows and background in one step), import @yaykit/tokens/looks.css and set data-look="minimal", "swiss", "editorial", "retro", "pop-art", "y2k", "clay" or "cyberpunk" on <html>, without data-palette or data-style; load the fonts it names. For parts of a look: import @yaykit/tokens/themes.css, then set data-palette="<name>" on <html> (or any element) to switch palette; data-season="winter" (or spring, summer, autumn, launch) on <html> for a seasonal look; data-style="calm", "block" or "pebble" for other shapes; data-theme="dark" for dark mode. Override any --yay-* variable to fine-tune. For 13 extra colour ramps (25–950) import @yaykit/tokens/colors.css and use classes like bg-rosewood-600 or text-lagoon-700. Bigger text: set --yay-type-scale (e.g. 1.125).',
+      looks: [...new Set([...looksCss.matchAll(/^\[data-look="([\w-]+)"\],$/gm)].map((m) => m[1]!))],
       ramps: [...new Set([...colorsCss.matchAll(/--yay-([a-z]+)-25:/g)].map((m) => m[1]!))],
       tokensCss,
       themesCss,
+      looksCss,
     },
     // the key stays "components" so already-installed versions of @yaykit/mcp keep working
     components,
@@ -152,4 +130,4 @@ export async function GET() {
     screens,
     templates,
   });
-}
+};

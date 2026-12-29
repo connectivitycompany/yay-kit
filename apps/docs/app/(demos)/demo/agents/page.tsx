@@ -22,7 +22,7 @@ const WithMentions = ({ text }: { text: string }) => {
   );
 };
 
-export default function Huddle() {
+const Huddle = () => {
   const [thread, setThread] = useState<Thread>("team");
   const [threads, setThreads] = useState<Record<Thread, Turn[]>>({});
   const [draft, setDraft] = useState("");
@@ -33,14 +33,14 @@ export default function Huddle() {
   const turns = threads[thread] ?? [];
   const busy = working !== null;
 
-  function push(t: Thread, turn: Turn) {
+  const push = (t: Thread, turn: Turn) => {
     setThreads((all) => ({ ...all, [t]: [...(all[t] ?? []), turn] }));
-  }
-  function finish(t: Thread, id: number) {
+  };
+  const finish = (t: Thread, id: number) => {
     setThreads((all) => ({ ...all, [t]: (all[t] ?? []).map((x) => (x.id === id ? { ...x, done: true } : x)) }));
-  }
+  };
 
-  function send(text: string) {
+  const send = (text: string) => {
     const p = text.trim();
     if (!p || busy) return;
     const t = thread;
@@ -64,7 +64,7 @@ export default function Huddle() {
       );
       delay += 1400 + reply(a, p, others).length * 18;
     });
-  }
+  };
 
   const unread = (id: Thread) => (threads[id] ?? []).length;
 
@@ -131,4 +131,6 @@ export default function Huddle() {
       </section>
     </div>
   );
-}
+};
+
+export default Huddle;

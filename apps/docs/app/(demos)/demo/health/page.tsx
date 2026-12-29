@@ -24,7 +24,7 @@ import { bloodPressure, medicines, notes, patient, visits, vitals } from "./_lib
 
 const day = (iso: string) => new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
-export default function Patient() {
+const Patient = () => {
   const [taken, setTaken] = useState<Record<string, boolean>>({ m2: true });
   return (
     <>
@@ -77,7 +77,7 @@ export default function Patient() {
                   type="button"
                   aria-pressed={Boolean(taken[m.id])}
                   onClick={() => setTaken((t) => ({ ...t, [m.id]: !t[m.id] }))}
-                  className="flex w-full items-center gap-3 rounded-[14px] border-2 border-line bg-surface p-3 text-start outline-none hover:bg-sunken aria-pressed:border-success aria-pressed:bg-success/15 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus"
+                  className="flex w-full items-center gap-3 rounded-[14px] border-2 border-line bg-surface p-3 text-start outline-none hover:bg-sunken aria-pressed:border-success aria-pressed:bg-success/15 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus transition-colors"
                 >
                   <MorphIcon icon="check" active={Boolean(taken[m.id])} className="size-7 shrink-0" />
                   <span className="min-w-0 flex-1">
@@ -117,4 +117,6 @@ export default function Patient() {
       </div>
     </>
   );
-}
+};
+
+export default Patient;

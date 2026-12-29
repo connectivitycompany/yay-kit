@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useState } from "react";
+import { useState, type ReactElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/axe";
 import {
@@ -36,6 +36,24 @@ import {
   Meadow,
   PaperPlanes,
   KoiPond,
+  Dominoes,
+  Kaleidoscope,
+  Spirograph,
+  Jellyfish,
+  WashingLine,
+  Dandelions,
+  HotAirBalloons,
+  ToyTrain,
+  PaperSea,
+  TippyText,
+  RollerText,
+  PinArt,
+  Pinwheels,
+  IronFilings,
+  Marbles,
+  SandGarden,
+  Fireflies,
+  NightWindows,
   HarpStrings,
   Skyline,
   Circuit,
@@ -96,6 +114,15 @@ describe("text", () => {
     const { container } = render(<p><ShimmerText>One</ShimmerText> <GradientText>Two</GradientText> <HighlighterText>Three</HighlighterText></p>);
     expect(container).toHaveTextContent("One Two Three");
     expect(container.querySelector("mark")).toHaveAttribute("data-state", "on");
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("toppling and painted text", () => {
+  it("keeps the whole line readable for screen readers", async () => {
+    const { container } = render(<><TippyText>Mind the gap</TippyText><RollerText>Wet paint</RollerText></>);
+    expect(container.querySelector("[data-slot=tippy-text]")).toHaveTextContent("Mind the gap");
+    expect(container.querySelector("[data-slot=roller-text]")).toHaveTextContent("Wet paint");
     await expectNoA11yViolations(container);
   });
 });
@@ -224,7 +251,7 @@ describe("effects", () => {
   });
 
   it("AnimatedIcon tints shapes only when filled, and leaves line icons alone", () => {
-    const tints = (el: React.ReactElement) => render(el).container.querySelectorAll('[data-slot="animated-icon-fill"]').length;
+    const tints = (el: ReactElement) => render(el).container.querySelectorAll('[data-slot="animated-icon-fill"]').length;
     expect(tints(<AnimatedIcon name="heart" />)).toBe(0);
     expect(tints(<AnimatedIcon name="heart" filled />)).toBe(1);
     expect(tints(<AnimatedIcon name="plus" filled />)).toBe(0);
@@ -238,8 +265,8 @@ describe("effects", () => {
 
 describe("backdrops", () => {
   it("are hidden from screen readers, ignore the pointer, and mount without a canvas", () => {
-    const { container, unmount } = render(<><Topography /><Starfield /><GlyphField /><HexGrid /><Fireworks /><Tunnel /><PaintBlobs /><GradientWash /><Rainfall /><Meadow /><PaperPlanes /><KoiPond /><HarpStrings /><Skyline /><Circuit /><Blueprint /></>);
-    expect(container.children).toHaveLength(16);
+    const { container, unmount } = render(<><Kaleidoscope /><Spirograph /><Jellyfish /><WashingLine /><Dandelions /><HotAirBalloons /><ToyTrain /><PaperSea /><Topography /><Starfield /><GlyphField /><HexGrid /><Fireworks /><Tunnel /><PaintBlobs /><GradientWash /><Rainfall /><Meadow /><PaperPlanes /><KoiPond /><HarpStrings /><Skyline /><Circuit /><Blueprint /><Dominoes /><PinArt /><Pinwheels /><IronFilings /><Marbles /><SandGarden /><Fireflies /><NightWindows /></>);
+    expect(container.children).toHaveLength(32);
     [...container.children].forEach((el) => {
       expect(el).toHaveAttribute("aria-hidden", "true");
       expect(el).toHaveClass("pointer-events-none");

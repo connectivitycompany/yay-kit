@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Card, DonutChart, FunnelChart, Gauge, RadialRings, SankeyChart, Slider, Sparkline, Stat, StatLabel, StatValue, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@yaykit/ui";
+import { Card, DonutChart, FunnelChart, Gauge, RadarChart, RadialRings, SankeyChart, ScatterChart, Slider, Sparkline, Stat, StatLabel, StatValue, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Treemap, WorldMap } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
@@ -16,6 +16,40 @@ const GaugeDemo = () => {
     </div>
   );
 };
+
+const eur = { style: "currency", currency: "EUR", maximumFractionDigits: 0 } as const;
+
+const ScatterDemo = () => (
+  <ScatterChart
+    title="Price and rating"
+    description="Each mark is a product. Bigger ones sold more."
+    trend
+    xLabel="Price"
+    yLabel="Rating"
+    sizeLabel="Sold"
+    xFormat={eur}
+    yFormat={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
+    series={[
+      { label: "Mugs", points: [{ label: "Enamel mug", x: 18, y: 4.7, size: 420 }, { label: "Tall mug", x: 24, y: 4.4, size: 180 }, { label: "Travel mug", x: 32, y: 3.9, size: 95 }, { label: "Espresso cup", x: 12, y: 4.8, size: 260 }] },
+      { label: "Bowls", points: [{ label: "Soup bowl", x: 28, y: 4.5, size: 150 }, { label: "Salad bowl", x: 46, y: 4.1, size: 70 }, { label: "Snack bowl", x: 15, y: 4.3, size: 210 }] },
+      { label: "Plates", points: [{ label: "Dinner plate", x: 38, y: 4.6, size: 130 }, { label: "Side plate", x: 21, y: 4.0, size: 110 }, { label: "Platter", x: 58, y: 3.7, size: 30 }] },
+    ]}
+  />
+);
+
+const RadarDemo = () => (
+  <RadarChart title="How two cafés compare" max={10} axes={["Coffee", "Food", "Seats", "Quiet", "Price", "Wi-Fi"]} series={[{ label: "Corner", values: [9, 6, 4, 7, 6, 8] }, { label: "Harbour", values: [6, 8, 9, 3, 8, 5] }]} />
+);
+
+const TreemapDemo = () => (
+  <Treemap title="Where the budget goes" description="This year, by team" valueFormat={{ ...eur, notation: "compact" }} items={[{ label: "Studio rent", value: 42000, group: "Places" }, { label: "Workshop", value: 18000, group: "Places" }, { label: "Market stalls", value: 7000, group: "Places" }, { label: "Clay", value: 26000, group: "Making" }, { label: "Glazes", value: 14000, group: "Making" }, { label: "Kiln power", value: 11000, group: "Making" }, { label: "Boxes", value: 6000, group: "Making" }, { label: "Photos", value: 9000, group: "Selling" }, { label: "Fairs", value: 12000, group: "Selling" }, { label: "Website", value: 5000, group: "Selling" }]} />
+);
+
+const MapDemo = () => (
+  <WorldMap title="Orders by country" description="Last 12 months" valueLabel="Orders" values={{ NL: 1840, DE: 1210, FR: 640, GB: 980, US: 1420, CA: 310, AM: 160, JP: 270, AU: 190, BR: 85, SE: 220, ES: 340, IN: 75, ZA: 40 }} markers={[{ lat: 51.92, lng: 4.48, label: "Rotterdam" }, { lat: 35.68, lng: 139.69, label: "Tokyo" }]} />
+);
+
+export { MapDemo, RadarDemo, ScatterDemo, TreemapDemo };
 
 export const chartsDocs: Record<string, ComponentDoc> = {
   "donut-chart": {
@@ -132,6 +166,81 @@ export const chartsDocs: Record<string, ComponentDoc> = {
       { name: "values", type: "number[]", description: "At least two." },
       { name: "label", type: "string", description: "What the numbers are." },
       { name: "width / height / area", type: "number / number / boolean", default: "96 / 28 / true", description: "Size and shading." },
+    ],
+  },
+  "scatter-chart": {
+    importLine: `import { ScatterChart } from "@yaykit/ui";`,
+    sections: [{ id: "scatter", title: "Price against rating", description: "Give points a size and it becomes a bubble chart.", code: `<ScatterChart
+  title="Price and rating"
+  xLabel="Price"
+  yLabel="Rating"
+  sizeLabel="Sold"
+  trend
+  series={[
+    { label: "Mugs", points: [{ label: "Enamel mug", x: 18, y: 4.7, size: 420 }, …] },
+    { label: "Bowls", points: [{ label: "Soup bowl", x: 28, y: 4.5, size: 150 }, …] },
+  ]}
+/>`, render: () => <div className="w-full max-w-2xl"><ScatterDemo /></div> }],
+    a11y: ["Each group has its own shape as well as its own colour.", tableNote],
+    props: [
+      { name: "series", type: "{ label; points: { label; x; y; size? }[] }[]", description: "Up to 5 groups." },
+      { name: "xLabel / yLabel / sizeLabel", type: "string", description: "What the numbers are." },
+      { name: "trend", type: "boolean", default: "false", description: "The straight line that fits best." },
+      { name: "xFormat / yFormat / sizeFormat", type: "Intl.NumberFormatOptions", description: "How to write each number." },
+      { name: "height", type: "number", default: "320", description: "In pixels. The width follows the space." },
+    ],
+  },
+  "radar-chart": {
+    importLine: `import { RadarChart } from "@yaykit/ui";`,
+    sections: [{ id: "radar", title: "Two cafés, six scores", code: `<RadarChart
+  title="How two cafés compare"
+  max={10}
+  axes={["Coffee", "Food", "Seats", "Quiet", "Price", "Wi-Fi"]}
+  series={[
+    { label: "Corner", values: [9, 6, 4, 7, 6, 8] },
+    { label: "Harbour", values: [6, 8, 9, 3, 8, 5] },
+  ]}
+/>`, render: () => <div className="w-full max-w-lg"><RadarDemo /></div> }],
+    a11y: ["The image's name reads every score.", "Each shape has its own line style and marks.", tableNote],
+    props: [
+      { name: "axes", type: "string[]", description: "The corners. 5 to 8 read best." },
+      { name: "series", type: "{ label; values: number[] }[]", description: "Up to 3 shapes, values in the order of the corners." },
+      { name: "max", type: "number", description: "The value at the edge." },
+      { name: "size", type: "number", default: "340", description: "Height in pixels." },
+    ],
+  },
+  treemap: {
+    importLine: `import { Treemap } from "@yaykit/ui";`,
+    sections: [{ id: "treemap", title: "A budget in one box", code: `<Treemap
+  title="Where the budget goes"
+  valueFormat={{ style: "currency", currency: "EUR", notation: "compact" }}
+  items={[
+    { label: "Studio rent", value: 42000, group: "Places" },
+    { label: "Clay", value: 26000, group: "Making" },
+    …
+  ]}
+/>`, render: () => <div className="w-full max-w-2xl"><TreemapDemo /></div> }],
+    a11y: ["Tiles too small for words still answer to the arrow keys and are in the table.", tableNote],
+    props: [
+      { name: "items", type: "{ label; value; group? }[]", description: "Groups keep together and share a colour. Up to 5 groups." },
+      { name: "height", type: "number", default: "320", description: "In pixels. The width follows the space." },
+      { name: "valueFormat", type: "Intl.NumberFormatOptions", description: "How to write the numbers." },
+    ],
+  },
+  "world-map": {
+    importLine: `import { WorldMap } from "@yaykit/ui";`,
+    sections: [{ id: "map", title: "Orders by country", description: "The whole map is about 3 KB. Country names come from the browser, in the reader's language.", code: `<WorldMap
+  title="Orders by country"
+  valueLabel="Orders"
+  values={{ NL: 1840, DE: 1210, US: 1420, JP: 270 }}
+  markers={[{ lat: 51.92, lng: 4.48, label: "Rotterdam" }]}
+/>`, render: () => <div className="w-full"><MapDemo /></div> }],
+    a11y: ["The image's name reads the five biggest countries and the marked places.", tableNote],
+    props: [
+      { name: "values", type: "Record<string, number>", description: "A number for each two-letter country code." },
+      { name: "markers", type: "{ lat; lng; label }[]", description: "Your own places." },
+      { name: "valueLabel / less / more", type: "string", default: `"Value" / "Less" / "More"`, description: "Words around the numbers." },
+      { name: "valueFormat / locale", type: "Intl.NumberFormatOptions / string", description: "Formatting and the language of the country names." },
     ],
   },
 };

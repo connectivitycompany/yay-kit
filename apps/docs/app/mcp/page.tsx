@@ -8,11 +8,11 @@ import { PageHero } from "@/components/page-hero";
 const description = "Connect YaYKit to Claude, Cursor, VS Code or Codex, so your AI assistant can find, add and check its parts.";
 
 export const metadata: Metadata = {
-  title: "YaYKit for AI agents",
+  title: "For AI agents",
   description,
   alternates: { canonical: "/mcp" },
-  openGraph: { siteName: "YaYKit", type: "website", title: "YaYKit for AI agents", description, url: "/mcp" },
-  twitter: { card: "summary_large_image", title: "YaYKit for AI agents", description },
+  openGraph: { siteName: "YaYKit", type: "website", title: "YaYKit | For AI agents", description, url: "/mcp" },
+  twitter: { card: "summary_large_image", title: "YaYKit | For AI agents", description },
 };
 
 const url = `${SITE_URL}/api/mcp`;
@@ -67,54 +67,54 @@ const Setup = ({ items }: { items: typeof hosted }) => (
   </Tabs>
 );
 
-export default function McpPage() {
-  return (
-    <div className="flex min-h-dvh flex-col">
-      <SiteHeader />
-      <main className="isolate mx-auto flex w-full max-w-3xl flex-col gap-12 px-5 pb-24 sm:px-8">
-        <PageHero label="MCP" title="YaYKit for AI agents">
-          Ask your assistant for “a date picker for bookings” and it pulls the real YaYKit primitive — not a guess. It works through MCP, the standard way AI apps connect to tools.
-        </PageHero>
+const McpPage = () => (
+  <div className="flex min-h-dvh flex-col">
+    <SiteHeader />
+    <main className="isolate mx-auto flex w-full max-w-3xl flex-col gap-12 px-5 pb-24 sm:px-8">
+      <PageHero label="MCP" title="YaYKit for AI agents">
+        Ask your assistant for “a date picker for bookings” and it pulls the real YaYKit primitive — not a guess. It works through MCP, the standard way AI apps connect to tools.
+      </PageHero>
 
-        <section className="flex flex-col gap-3" aria-labelledby="connect">
-          <h2 id="connect" className="m-0 font-display text-2xl font-extrabold">Connect it — nothing to install</h2>
-          <p className="m-0 text-fg-muted">
-            Point your assistant at <code className="rounded-[6px] bg-sunken px-1.5 font-mono text-[0.9em]">{url}</code>. It always matches this site, so new primitives show up for your assistant the day they're published.
-          </p>
-          <Setup items={hosted} />
-        </section>
+      <section className="flex flex-col gap-3" aria-labelledby="connect">
+        <h2 id="connect" className="m-0 font-display text-2xl font-extrabold">Connect it — nothing to install</h2>
+        <p className="m-0 text-fg-muted">
+          Point your assistant at <code className="rounded-[6px] bg-sunken px-1.5 font-mono text-[0.9em]">{url}</code>. It always matches this site, so new primitives show up for your assistant the day they're published.
+        </p>
+        <Setup items={hosted} />
+      </section>
 
-        <section className="flex flex-col gap-3" aria-labelledby="local">
-          <h2 id="local" className="m-0 font-display text-2xl font-extrabold">Or run it on your computer</h2>
-          <p className="m-0 text-fg-muted">
-            Needs Node.js. Same tools; it reads <a href="/registry.json" target="_blank" rel="noreferrer" className="underline decoration-primary decoration-2 underline-offset-2">/registry.json<span className="sr-only"> (opens in a new tab)</span></a> from this site, or set{" "}
-            <code className="font-mono">YAYKIT_REGISTRY</code> to your own copy (a URL or a file path).
-          </p>
-          <Setup items={local} />
-        </section>
+      <section className="flex flex-col gap-3" aria-labelledby="local">
+        <h2 id="local" className="m-0 font-display text-2xl font-extrabold">Or run it on your computer</h2>
+        <p className="m-0 text-fg-muted">
+          Needs Node.js. Same tools; it reads <a href="/registry.json" target="_blank" rel="noreferrer" className="underline decoration-primary decoration-2 underline-offset-2">/registry.json<span className="sr-only"> (opens in a new tab)</span></a> from this site, or set{" "}
+          <code className="font-mono">YAYKIT_REGISTRY</code> to your own copy (a URL or a file path).
+        </p>
+        <Setup items={local} />
+      </section>
 
-        <section className="flex flex-col gap-3" aria-labelledby="tools">
-          <h2 id="tools" className="m-0 font-display text-2xl font-extrabold">What it can do</h2>
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {tools.map(([n, d]) => (
-              <li key={n} className="flex flex-col gap-0.5 rounded-[14px] border-2 border-line bg-surface px-4 py-3 sm:flex-row sm:items-baseline sm:gap-4">
-                <code className="w-48 shrink-0 font-mono font-bold">{n}</code>
-                <span className="text-fg-muted">{d}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="m-0 text-sm text-fg-muted">Every tool only reads YaYKit's catalogue — none of them can change anything on your computer.</p>
-        </section>
+      <section className="flex flex-col gap-3" aria-labelledby="tools">
+        <h2 id="tools" className="m-0 font-display text-2xl font-extrabold">What it can do</h2>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {tools.map(([n, d]) => (
+            <li key={n} className="flex flex-col gap-0.5 rounded-[14px] border-2 border-line bg-surface px-4 py-3 sm:flex-row sm:items-baseline sm:gap-4">
+              <code className="w-48 shrink-0 font-mono font-bold">{n}</code>
+              <span className="text-fg-muted">{d}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="m-0 text-sm text-fg-muted">Every tool only reads YaYKit's catalogue — none of them can change anything on your computer.</p>
+      </section>
 
-        <section className="flex flex-col gap-3" aria-labelledby="try">
-          <h2 id="try" className="m-0 font-display text-2xl font-extrabold">Things to ask</h2>
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {asks.map((a) => (
-              <li key={a} className="rounded-[14px] border-2 border-dashed border-line px-4 py-3">“{a}”</li>
-            ))}
-          </ul>
-        </section>
-      </main>
-    </div>
-  );
-}
+      <section className="flex flex-col gap-3" aria-labelledby="try">
+        <h2 id="try" className="m-0 font-display text-2xl font-extrabold">Things to ask</h2>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {asks.map((a) => (
+            <li key={a} className="rounded-[14px] border-2 border-dashed border-line px-4 py-3">“{a}”</li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  </div>
+);
+
+export default McpPage;

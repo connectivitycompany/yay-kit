@@ -37,7 +37,7 @@ describe("InvoiceView", () => {
 describe("LineItemsEditor", () => {
   it("edits, adds (focusing the new line) and removes with announcements", async () => {
     const user = userEvent.setup();
-    function Harness() {
+    const Harness = () => {
       const [ls, setLs] = useState<InvoiceLine[]>(lines.slice(0, 1));
       return (
         <>
@@ -45,7 +45,7 @@ describe("LineItemsEditor", () => {
           <div data-testid="total">{invoiceTotals(ls).total}</div>
         </>
       );
-    }
+    };
     const { container } = render(<Harness />);
     const qty = screen.getByRole("textbox", { name: "Line 1 quantity" });
     await user.clear(qty);

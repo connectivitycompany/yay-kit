@@ -10,15 +10,13 @@ import { allEntries, findEntry } from "@/lib/catalog";
 import { componentDescription } from "@/lib/site";
 import { JsonLd, breadcrumbList } from "@/components/json-ld";
 
-export function generateStaticParams() {
-  return allEntries.map((e) => ({ slug: e.slug }));
-}
+export const generateStaticParams = () => allEntries.map((e) => ({ slug: e.slug }));
 
 export const dynamicParams = false;
 
 type Params = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export const generateMetadata = async ({ params }: Params): Promise<Metadata> => {
   const { slug } = await params;
   const found = findEntry(slug);
   if (!found) return {};
@@ -29,15 +27,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: name,
     description,
     alternates: { canonical: url },
-    openGraph: { siteName: "YaYKit", title: `${name} · YaYKit`, description, url, type: "article" },
-    twitter: { card: "summary_large_image", title: `${name} · YaYKit`, description },
+    openGraph: { siteName: "YaYKit", title: `YaYKit | ${name}`, description, url, type: "article" },
+    twitter: { card: "summary_large_image", title: `YaYKit | ${name}`, description },
     robots: found.entry.status === "ready" ? undefined : { index: false, follow: true },
   };
-}
+};
 
 const sourceLabel = { chakra: "Chakra UI", shadcn: "shadcn/ui", mui: "MUI", yaykit: "YaYKit original" } as const;
 
-export default async function ComponentPage({ params }: Params) {
+const ComponentPage = async ({ params }: Params) => {
   const { slug } = await params;
   const found = findEntry(slug);
   if (!found) notFound();
@@ -126,4 +124,6 @@ export default async function ComponentPage({ params }: Params) {
       )}
     </article>
   );
-}
+};
+
+export default ComponentPage;

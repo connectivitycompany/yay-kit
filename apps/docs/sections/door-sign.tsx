@@ -26,7 +26,7 @@ const status = ({ day, minute }: { day: number; minute: number }) => {
   return { open: false, line: "Back soon." };
 };
 
-export default function DoorSign() {
+const DoorSign = () => {
   // the time is only known in the browser, so the sign turns over once it loads
   const [now, setNow] = useState<{ day: number; minute: number } | null>(null);
   useEffect(() => {
@@ -64,4 +64,6 @@ export default function DoorSign() {
       </div>
     </section>
   );
-}
+};
+
+export default DoorSign;

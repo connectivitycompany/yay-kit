@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { encodeQr, type QrLevel } from "./qr";
 
 /** Render the matrix to RGBA pixels (4px modules + 4-module quiet zone) and decode it. */
-function decode(m: boolean[][]) {
+const decode = (m: boolean[][]) => {
   const scale = 4, quiet = 4, n = m.length + quiet * 2, w = n * scale;
   const px = new Uint8ClampedArray(w * w * 4).fill(255);
   m.forEach((row, y) => row.forEach((dark, x) => {
@@ -14,7 +14,7 @@ function decode(m: boolean[][]) {
     }
   }));
   return jsQR(px, w, w);
-}
+};
 
 describe("QR encoder (verified with the jsQR decoder)", () => {
   const samples = [

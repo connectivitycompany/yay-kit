@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
@@ -26,11 +26,11 @@ const bannerVariants = cva(
   },
 );
 
-export interface BannerProps extends Omit<React.ComponentProps<"section">, "title">, VariantProps<typeof bannerVariants> {
+export interface BannerProps extends Omit<ComponentProps<"section">, "title">, VariantProps<typeof bannerVariants> {
   /** Names the region for screen readers. */
   label?: string;
-  icon?: React.ReactNode;
-  action?: React.ReactNode;
+  icon?: ReactNode;
+  action?: ReactNode;
   dismissible?: boolean;
   /** Remember the close in localStorage under this key. */
   storageKey?: string;
@@ -38,7 +38,7 @@ export interface BannerProps extends Omit<React.ComponentProps<"section">, "titl
   closeLabel?: string;
 }
 
-export function Banner({
+export const Banner = ({
   tone,
   label = "Announcement",
   icon,
@@ -50,10 +50,10 @@ export function Banner({
   className,
   children,
   ...props
-}: BannerProps) {
-  const [open, setOpen] = React.useState(true);
+}: BannerProps) => {
+  const [open, setOpen] = useState(true);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!storageKey) return;
     try {
       if (localStorage.getItem(storageKey) === "dismissed") setOpen(false);
@@ -88,7 +88,7 @@ export function Banner({
             }
             onDismiss?.();
           }}
-          className="absolute end-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full transition-[background-color] duration-(--yay-duration-quick) hover:bg-[currentColor]/15 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-current"
+          className="absolute end-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full transition-[background-color] duration-(--yay-duration-base) hover:bg-[currentColor]/15 outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-current"
         >
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
@@ -97,6 +97,6 @@ export function Banner({
       ) : null}
     </section>
   );
-}
+};
 
 export { bannerVariants };

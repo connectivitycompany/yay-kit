@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { createContext, use, useCallback, useMemo, type ReactNode } from "react";
 
 /**
  * Sticker Sounds — tiny UI sounds made on the fly with the Web Audio API
@@ -17,12 +17,12 @@ interface SoundContextValue {
   enabled: boolean;
   volume: number;
 }
-const SoundContext = React.createContext<SoundContextValue>({ enabled: false, volume: 0.5 });
+const SoundContext = createContext<SoundContextValue>({ enabled: false, volume: 0.5 });
 
-export function SoundProvider({ enabled = false, volume = 0.5, children }: { enabled?: boolean; volume?: number; children: React.ReactNode }) {
-  const value = React.useMemo(() => ({ enabled, volume }), [enabled, volume]);
-  return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
-}
+export const SoundProvider = ({ enabled = false, volume = 0.5, children }: { enabled?: boolean; volume?: number; children: ReactNode }) => {
+  const value = useMemo(() => ({ enabled, volume }), [enabled, volume]);
+  return <SoundContext value={value}>{children}</SoundContext>;
+};
 
 let ctx: AudioContext | null = null;
 const audio = () => {
@@ -34,7 +34,7 @@ const audio = () => {
   return ctx;
 };
 
-function tone(a: AudioContext, out: AudioNode, { type = "sine", from, to, at = 0, dur, gain }: { type?: OscillatorType; from: number; to: number; at?: number; dur: number; gain: number }) {
+const tone = (a: AudioContext, out: AudioNode, { type = "sine", from, to, at = 0, dur, gain }: { type?: OscillatorType; from: number; to: number; at?: number; dur: number; gain: number }) => {
   const o = a.createOscillator();
   const g = a.createGain();
   const t = a.currentTime + at;
@@ -47,9 +47,9 @@ function tone(a: AudioContext, out: AudioNode, { type = "sine", from, to, at = 0
   o.connect(g).connect(out);
   o.start(t);
   o.stop(t + dur + 0.02);
-}
+};
 
-function noise(a: AudioContext, out: AudioNode, { at = 0, dur, gain, from, to }: { at?: number; dur: number; gain: number; from: number; to: number }) {
+const noise = (a: AudioContext, out: AudioNode, { at = 0, dur, gain, from, to }: { at?: number; dur: number; gain: number; from: number; to: number }) => {
   const len = Math.floor(a.sampleRate * dur);
   const buf = a.createBuffer(1, len, a.sampleRate);
   const data = buf.getChannelData(0);
@@ -65,10 +65,10 @@ function noise(a: AudioContext, out: AudioNode, { at = 0, dur, gain, from, to }:
   g.gain.setValueAtTime(gain, t);
   src.connect(f).connect(g).connect(out);
   src.start(t);
-}
+};
 
 /** Plays one sound right now (ignores the provider — prefer useSound). */
-export function playSound(name: SoundName, volume = 0.5) {
+export const playSound = (name: SoundName, volume = 0.5) => {
   const a = audio();
   if (!a) return;
   const out = a.createGain();
@@ -100,12 +100,12 @@ export function playSound(name: SoundName, volume = 0.5) {
       tone(a, out, { type: "sawtooth", from: 220, to: 160, dur: 0.22, gain: 0.25 });
       break;
   }
-}
+};
 
 /** Returns play(name): silent unless sounds are enabled and motion isn't reduced. */
-export function useSound() {
-  const { enabled, volume } = React.useContext(SoundContext);
-  return React.useCallback(
+export const useSound = () => {
+  const { enabled, volume } = use(SoundContext);
+  return useCallback(
     (name: SoundName) => {
       if (!enabled) return;
       if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
@@ -117,4 +117,4 @@ export function useSound() {
     },
     [enabled, volume],
   );
-}
+};

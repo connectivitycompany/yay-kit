@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { jitter, useCalm } from "./hooks";
 
@@ -11,7 +11,7 @@ import { jitter, useCalm } from "./hooks";
 
 /* ---- HoloFoil ---------------------------------------------------------------- */
 
-export interface HoloFoilProps extends React.ComponentProps<"div"> {
+export interface HoloFoilProps extends ComponentProps<"div"> {
   /** Follow the pointer and scroll, not just drift. */
   interactive?: boolean;
   /** 0–1. */
@@ -19,10 +19,10 @@ export interface HoloFoilProps extends React.ComponentProps<"div"> {
 }
 
 /** HoloFoil — a rainbow foil surface that drifts, and shifts with the pointer and scroll. */
-export function HoloFoil({ interactive = true, intensity = 0.8, className, ...props }: HoloFoilProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const HoloFoil = ({ interactive = true, intensity = 0.8, className, ...props }: HoloFoilProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  React.useEffect(() => {
+  useEffect(() => {
     if (!interactive || calm) return;
     const el = ref.current;
     if (!el) return;
@@ -60,11 +60,11 @@ export function HoloFoil({ interactive = true, intensity = 0.8, className, ...pr
       <div className="absolute inset-0 bg-[repeating-linear-gradient(115deg,rgb(255_255_255/0.25)_0_2px,transparent_2px_9px)] mix-blend-overlay" />
     </div>
   );
-}
+};
 
 /* ---- Halftone ---------------------------------------------------------------- */
 
-export interface HalftoneProps extends React.ComponentProps<"div"> {
+export interface HalftoneProps extends ComponentProps<"div"> {
   /** Dot radius in px. */
   dot?: number;
   /** Space between dots in px. */
@@ -74,23 +74,21 @@ export interface HalftoneProps extends React.ComponentProps<"div"> {
 }
 
 /** Halftone — printed-look dots that drift slowly, fading out across the area. Colour = currentColor. */
-export function Halftone({ dot = 1.6, gap = 14, fade = "radial-gradient(ellipse at 30% 20%, #000 10%, transparent 70%)", className, style, ...props }: HalftoneProps) {
-  return (
-    <div
-      aria-hidden="true"
-      data-slot="halftone"
-      className={cn("yay-halftone pointer-events-none text-fg/25", className)}
-      style={{ ["--dot" as string]: `${dot}px`, ["--gap" as string]: `${gap}px`, maskImage: fade, WebkitMaskImage: fade, ...style }}
-      {...props}
-    />
-  );
-}
+export const Halftone = ({ dot = 1.6, gap = 14, fade = "radial-gradient(ellipse at 30% 20%, #000 10%, transparent 70%)", className, style, ...props }: HalftoneProps) => (
+  <div
+    aria-hidden="true"
+    data-slot="halftone"
+    className={cn("yay-halftone pointer-events-none text-fg/25", className)}
+    style={{ ["--dot" as string]: `${dot}px`, ["--gap" as string]: `${gap}px`, maskImage: fade, WebkitMaskImage: fade, ...style }}
+    {...props}
+  />
+);
 
 /* ---- StickerField ------------------------------------------------------------ */
 
-export interface StickerFieldProps extends React.ComponentProps<"div"> {
+export interface StickerFieldProps extends ComponentProps<"div"> {
   /** What floats around; repeats to fill `count`. */
-  shapes?: React.ReactNode[];
+  shapes?: ReactNode[];
   count?: number;
 }
 
@@ -98,41 +96,39 @@ const defaultShapes = ["★", "●", "♥", "✦", "▲", "☺"];
 const tints = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink", "bg-berry text-[#fff]"];
 
 /** StickerField — tiny tilted stickers drifting lazily behind your content. */
-export function StickerField({ shapes = defaultShapes, count = 18, className, ...props }: StickerFieldProps) {
-  return (
-    <div aria-hidden="true" data-slot="sticker-field" className={cn("pointer-events-none overflow-hidden", className)} {...props}>
-      {Array.from({ length: count }, (_, i) => {
-        const size = 22 + Math.round(jitter(i, 2) * 26);
-        return (
-          <span
-            key={i}
-            className={cn("yay-float absolute grid place-items-center rounded-full border-[3px] border-[#fff] font-bold shadow-sticker", tints[i % tints.length])}
-            style={{
-              left: `${(jitter(i, 3) * 96).toFixed(1)}%`,
-              top: `${(jitter(i, 5) * 92).toFixed(1)}%`,
-              width: size,
-              height: size,
-              fontSize: size * 0.5,
-              opacity: Number((0.55 + jitter(i, 7) * 0.4).toFixed(2)),
-              ["--dur" as string]: `${(7 + jitter(i, 11) * 8).toFixed(2)}s`,
-              ["--delay" as string]: `${(jitter(i, 13) * 8).toFixed(2)}s`,
-              ["--dx" as string]: `${((jitter(i, 17) - 0.5) * 40).toFixed(0)}px`,
-              ["--dy" as string]: `${(-10 - jitter(i, 19) * 30).toFixed(0)}px`,
-              ["--r0" as string]: `${((jitter(i, 23) - 0.5) * 30).toFixed(0)}deg`,
-              ["--r1" as string]: `${((jitter(i, 29) - 0.5) * 30).toFixed(0)}deg`,
-            }}
-          >
-            {shapes[i % shapes.length]}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
+export const StickerField = ({ shapes = defaultShapes, count = 18, className, ...props }: StickerFieldProps) => (
+  <div aria-hidden="true" data-slot="sticker-field" className={cn("pointer-events-none overflow-hidden", className)} {...props}>
+    {Array.from({ length: count }, (_, i) => {
+      const size = 22 + Math.round(jitter(i, 2) * 26);
+      return (
+        <span
+          key={i}
+          className={cn("yay-float absolute grid place-items-center rounded-full border-[3px] border-[#fff] font-bold shadow-sticker", tints[i % tints.length])}
+          style={{
+            left: `${(jitter(i, 3) * 96).toFixed(1)}%`,
+            top: `${(jitter(i, 5) * 92).toFixed(1)}%`,
+            width: size,
+            height: size,
+            fontSize: size * 0.5,
+            opacity: Number((0.55 + jitter(i, 7) * 0.4).toFixed(2)),
+            ["--dur" as string]: `${(7 + jitter(i, 11) * 8).toFixed(2)}s`,
+            ["--delay" as string]: `${(jitter(i, 13) * 8).toFixed(2)}s`,
+            ["--dx" as string]: `${((jitter(i, 17) - 0.5) * 40).toFixed(0)}px`,
+            ["--dy" as string]: `${(-10 - jitter(i, 19) * 30).toFixed(0)}px`,
+            ["--r0" as string]: `${((jitter(i, 23) - 0.5) * 30).toFixed(0)}deg`,
+            ["--r1" as string]: `${((jitter(i, 29) - 0.5) * 30).toFixed(0)}deg`,
+          }}
+        >
+          {shapes[i % shapes.length]}
+        </span>
+      );
+    })}
+  </div>
+);
 
 /* ---- CuttingMat -------------------------------------------------------------- */
 
-export interface CuttingMatProps extends React.ComponentProps<"div"> {
+export interface CuttingMatProps extends ComponentProps<"div"> {
   /** Grid size in px. */
   cell?: number;
   /** How far lines bend toward the pointer. */
@@ -140,12 +136,12 @@ export interface CuttingMatProps extends React.ComponentProps<"div"> {
 }
 
 /** CuttingMat — the docs' grid, bending softly around the pointer. Line colour = currentColor. */
-export function CuttingMat({ cell = 28, warp = 18, className, ...props }: CuttingMatProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+export const CuttingMat = ({ cell = 28, warp = 18, className, ...props }: CuttingMatProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const calm = useCalm(ref);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const wrap = ref.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
@@ -221,4 +217,4 @@ export function CuttingMat({ cell = 28, warp = 18, className, ...props }: Cuttin
       <canvas ref={canvasRef} className="block" />
     </div>
   );
-}
+};

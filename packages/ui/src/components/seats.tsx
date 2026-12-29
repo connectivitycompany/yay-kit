@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 
 export type SeatStatus = "free" | "taken" | "accessible";
@@ -20,7 +20,7 @@ export interface SeatRow {
   seats: (Seat | null)[];
 }
 
-export interface SeatPickerProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface SeatPickerProps extends Omit<ComponentProps<"div">, "onChange"> {
   rows: SeatRow[];
   value: string[];
   onValueChange: (ids: string[]) => void;
@@ -36,19 +36,19 @@ export interface SeatPickerProps extends Omit<React.ComponentProps<"div">, "onCh
  * seats, Space/Enter picks. Every seat says its row, number and whether it's
  * free, taken, wheelchair-friendly or picked — not only by colour.
  */
-export function SeatPicker({ rows, value, onValueChange, max = 6, front = "Screen", label = "Choose seats", className, ...props }: SeatPickerProps) {
-  const [focus, setFocus] = React.useState<[number, number]>(() => {
+export const SeatPicker = ({ rows, value, onValueChange, max = 6, front = "Screen", label = "Choose seats", className, ...props }: SeatPickerProps) => {
+  const [focus, setFocus] = useState<[number, number]>(() => {
     for (let r = 0; r < rows.length; r++) {
       const c = rows[r]!.seats.findIndex((s) => s && s.status !== "taken");
       if (c >= 0) return [r, c];
     }
     return [0, 0];
   });
-  const [msg, setMsg] = React.useState("");
-  const refs = React.useRef(new Map<string, HTMLButtonElement>());
+  const [msg, setMsg] = useState("");
+  const refs = useRef(new Map<string, HTMLButtonElement>());
   const full = value.length >= max;
-  const scroller = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
     // on narrow screens start with the middle of the hall in view
     const el = scroller.current;
     if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
@@ -162,20 +162,18 @@ export function SeatPicker({ rows, value, onValueChange, max = 6, front = "Scree
       <span role="status" className="sr-only">{msg}</span>
     </div>
   );
-}
+};
 
 /** Build simple rows from strings: "a" free, "x" taken, "w" wheelchair, "v" VIP, "_" aisle. */
-export function seatRows(layout: string[], startRow = "A"): SeatRow[] {
-  return layout.map((line, i) => {
-    const label = String.fromCharCode(startRow.charCodeAt(0) + i);
-    let n = 0;
-    return {
-      label,
-      seats: [...line].map((ch) => {
-        if (ch === "_") return null;
-        n++;
-        return { id: `${label}${n}`, number: String(n), status: ch === "x" ? "taken" : ch === "w" ? "accessible" : "free", zone: ch === "v" ? "VIP" : undefined } satisfies Seat;
-      }),
-    };
-  });
-}
+export const seatRows = (layout: string[], startRow = "A"): SeatRow[] => layout.map((line, i) => {
+  const label = String.fromCharCode(startRow.charCodeAt(0) + i);
+  let n = 0;
+  return {
+    label,
+    seats: [...line].map((ch) => {
+      if (ch === "_") return null;
+      n++;
+      return { id: `${label}${n}`, number: String(n), status: ch === "x" ? "taken" : ch === "w" ? "accessible" : "free", zone: ch === "v" ? "VIP" : undefined } satisfies Seat;
+    }),
+  };
+});

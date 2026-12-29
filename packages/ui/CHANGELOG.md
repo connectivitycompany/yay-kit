@@ -1,5 +1,46 @@
 # @yaykit/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- Ten primitives for billing and teams: Card Form, Payment Methods, Plan Usage, Address Form, Invite People, Share Dialog, Role Permissions, API Keys, Activity Log and Repeat Picker. Four charts: Scatter Chart, Radar Chart, Treemap and World Map.
+
+  Eight for apps and settings: Condition Builder, Column Mapper, Opening Hours, Duration Input, Shortcut Recorder, Unsaved Bar, Session Timeout and Signed-in Devices. Eight to play with: Knob, Split Flap, Pull Cord, Prize Wheel, Punch Card, Polaroid, Dice and Magnet Words.
+
+  Five for shops: Variant Picker, Price Range, Tip Picker, Return Picker and Delivery Cutoff. Five for planning and editing: Meeting Planner, Budget Split, Photo Pins, Find & Replace and Unit Input. Six more toys: Combo Lock, Egg Timer, Beat Maker, Pixel Pad, Bubble Wrap and Magic Ball.
+
+  Eight backgrounds to touch: Dominoes, Pin Art, Pinwheels, Iron Filings, Marbles, Sand Garden, Fireflies and Night Windows. Two kinds of lettering: Neon Sign and Cut Letters. Four desk toys: Snow Globe, Newton's Cradle, Flip Book and Shredder.
+
+  Ten that save people time: Away Status, Contrast Check, Reading Settings, Zoom Control, Page Range, Sort Builder, Slug Input, Coupon Input, History Steps and RSVP. Ten objects: Zip Reveal, Matchbox, Picture Reel, Rotary Dial, Abacus, Typewriter, Tear Pad, Wax Seal, Hourglass and Sliding Puzzle.
+
+  Eight more backgrounds: Kaleidoscope, Spirograph, Jellyfish, Washing Line, Dandelions, Hot-air Balloons, Toy Train and Paper Sea. Two more for lettering: Tippy Text and Roller Text.
+
+  From the darkroom: Loupe, Contact Sheet, Light Table, Photo Mobile and Photo Cube for looking at pictures and picking them, then Broken Pane, Candle and Snake Game to play with, and Jelly Text and Sundial Text for headings.
+
+  Payments get their own group, with six new primitives: Bank Card, Live Card Form (the card fills in while you type and turns over for the code), Card Wallet, Pay Sheet, Express Checkout and Tap to Pay. Card Form has a new `onDraft` that reports what's typed so far.
+
+  AI gets its own group too, with twelve new primitives that work with any model: Voice Orb, Dictation Bar, Agent Plan, Agent Crew, Picture Maker, Source List, Answer Actions, Prompt Blanks, Assistant Dock, Sure Text, Memory List and Tone Pad.
+
+  Safari: Incident Timeline no longer reports an error on load when the browser writes a date differently from the server.
+
+  Everything that changes on hover, press or selection now fades instead of snapping. Your own `transition-*` classes still win.
+
+  Gauge: the needle no longer sits on top of the number.
+
+  Better: Opening Hours and Condition Builder use the kit's own time list and calendar, Card Form stops at the right number of digits, Swap Text stays in one piece while it changes, and Label Text has cleanly cut ends. The source you copy now uses arrow functions and React 19 patterns throughout.
+
+  Search fields have their own clear cross, in your text colour, instead of the browser's blue one.
+
+  Menus, dialogs, selects and pickers no longer leave a focus ring on their button after you use them with a mouse or finger. Keyboard users still see it, and it comes back with the next key press.
+
+  Hover changes now fade over 0.3 seconds everywhere, and Flip Button turns over again instead of swapping its text at once.
+- Works with the shadcn command: `npx shadcn@latest add https://yay-kit.vercel.app/r/button.json` copies any of the 500 primitives into a shadcn/ui project. The new `@yaykit/ui/shadcn.css` gives them that project's colours, corners and dark mode.
+
+  Menus, popovers, selects, hover cards and pickers now close by themselves when the button they hang from leaves the page, for example when a resize swaps the header. Before, they jumped to the corner of the screen.
+
+  The registry behind the MCP server and the command line now has the import line, examples and props of 84 newer primitives that were missing them.
+
 ## 0.4.0
 
 ### Minor Changes

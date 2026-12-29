@@ -34,7 +34,7 @@ const faqs = [
   { q: "Can I gift it?", a: "Yes — gift boxes open on launch day." },
 ];
 
-export default function Launch() {
+const Launch = () => {
   const launch = useMemo(() => new Date(Date.now() + ((9 * 24 + 6) * 60 + 30) * 60_000), []);
   const [joined, setJoined] = useState(false);
   const [count, setCount] = useState(2481);
@@ -108,4 +108,6 @@ export default function Launch() {
       <footer className="border-t-2 border-dashed border-line px-5 py-8 pb-20 text-center text-sm text-fg-muted">© 2026 {product.name}</footer>
     </main>
   );
-}
+};
+
+export default Launch;

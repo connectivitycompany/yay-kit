@@ -35,6 +35,15 @@ import { wave6Docs } from "@/lib/docs-wave6";
 import { wave7Docs } from "@/lib/docs-wave7";
 import { launchDocs } from "@/lib/docs-launch";
 import { engageDocs } from "@/lib/docs-engage";
+import { businessDocs } from "@/lib/docs-business";
+import { moreDocs } from "@/lib/docs-more";
+import { shopDocs } from "@/lib/docs-shop";
+import { handyDocs } from "@/lib/docs-handy";
+import { darkroomDocs } from "@/lib/docs-darkroom";
+import { walletDocs } from "@/lib/docs-wallet";
+import { aiStudioDocs } from "@/lib/docs-ai-studio";
+import { outdoorDocs } from "@/lib/docs-outdoors";
+import { playgroundDocs } from "@/lib/docs-playground";
 import { whiteboardDocs } from "@/lib/docs-whiteboard";
 import { adminDocs } from "@/lib/docs-batch-admin";
 import { workDocs } from "@/lib/docs-batch-work";
@@ -43,6 +52,7 @@ import { placesDocs } from "@/lib/docs-batch-places";
 import { aiToolsDocs } from "@/lib/docs-batch-ai";
 import { top12Docs } from "@/lib/docs-batch-top12";
 import { CodeView, DemoBlock } from "./demo-block";
+import { ShadcnCommand } from "./shadcn-command";
 import { Playground } from "./playground";
 import { playgrounds } from "@/lib/playgrounds";
 
@@ -81,6 +91,15 @@ const docs = {
   ...wave7Docs,
   ...launchDocs,
   ...engageDocs,
+  ...businessDocs,
+  ...moreDocs,
+  ...shopDocs,
+  ...handyDocs,
+  ...darkroomDocs,
+  ...walletDocs,
+  ...aiStudioDocs,
+  ...outdoorDocs,
+  ...playgroundDocs,
   ...whiteboardDocs,
   ...adminDocs,
   ...workDocs,
@@ -109,6 +128,9 @@ export const ComponentDocs = ({ slug }: { slug: string }) => {
       <section id="import" aria-labelledby="import-title" className="scroll-mt-6">
         <h2 id="import-title" className="mb-4 font-display text-2xl font-extrabold tracking-[-0.03em]">Import</h2>
         <CodeView code={doc.importLine} />
+        <h3 className="m-0 mt-6 font-display text-lg font-bold">Or own the code</h3>
+        <p className="m-0 mb-3 mt-1 text-fg-muted">In a shadcn/ui project, this copies the source in and gives it your theme.</p>
+        <ShadcnCommand slug={slug} />
       </section>
 
       {doc.sections.map((s) => (

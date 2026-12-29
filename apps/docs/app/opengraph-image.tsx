@@ -6,6 +6,6 @@ export const alt = "YaYKit — primitives that make you say yay. A free, open-so
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-export default async function Image() {
-  return new ImageResponse(<HomeOg count={Math.floor(counts.ready / 10) * 10} />, { ...OG_SIZE, fonts: await ogFonts() });
-}
+const Image = async () => new ImageResponse(<HomeOg count={Math.floor(counts.ready / 10) * 10} />, { ...OG_SIZE, fonts: await ogFonts() });
+
+export default Image;

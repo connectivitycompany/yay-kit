@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { QrCode } from "./qr-code";
 
@@ -17,7 +17,7 @@ export interface Ingredient {
   note?: string;
 }
 
-export interface IngredientListProps extends React.ComponentProps<"section"> {
+export interface IngredientListProps extends ComponentProps<"section"> {
   ingredients: Ingredient[];
   /** Servings the amounts are written for. */
   servings: number;
@@ -28,7 +28,7 @@ export interface IngredientListProps extends React.ComponentProps<"section"> {
 }
 
 /** Nice kitchen numbers: ½, ¼, ¾, ⅓, ⅔ and sensible rounding. */
-export function formatAmount(n: number, locale?: string): string {
+export const formatAmount = (n: number, locale?: string): string => {
   const whole = Math.floor(n);
   const frac = n - whole;
   const fr: [number, string][] = [[0.25, "¼"], [1 / 3, "⅓"], [0.5, "½"], [2 / 3, "⅔"], [0.75, "¾"]];
@@ -39,17 +39,17 @@ export function formatAmount(n: number, locale?: string): string {
     if (hit) return `${whole ? whole : ""}${hit[1]}`;
   }
   return new Intl.NumberFormat(locale, { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n >= 100 ? Math.round(n / 5) * 5 : n);
-}
+};
 
 /**
  * IngredientList — a servings stepper that rescales every amount, and a
  * checkbox per ingredient so cooks can tick off what's on the counter.
  * The new amounts are announced when servings change.
  */
-export function IngredientList({ ingredients, servings, minServings = 1, maxServings = 24, title = "Ingredients", locale, className, ...props }: IngredientListProps) {
-  const [count, setCount] = React.useState(servings);
-  const [have, setHave] = React.useState<string[]>([]);
-  const id = React.useId();
+export const IngredientList = ({ ingredients, servings, minServings = 1, maxServings = 24, title = "Ingredients", locale, className, ...props }: IngredientListProps) => {
+  const [count, setCount] = useState(servings);
+  const [have, setHave] = useState<string[]>([]);
+  const id = useId();
   const k = count / servings;
   const step = (d: number) => setCount((c) => Math.min(maxServings, Math.max(minServings, c + d)));
   const btn = "grid size-9 place-items-center rounded-full border-2 border-line bg-surface text-lg font-bold outline-none hover:border-fg disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-focus";
@@ -82,7 +82,7 @@ export function IngredientList({ ingredients, servings, minServings = 1, maxServ
       </ul>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    HabitGrid — habits × the last 7 days
@@ -96,7 +96,7 @@ export interface Habit {
   done: string[];
 }
 
-export interface HabitGridProps extends Omit<React.ComponentProps<"section">, "onToggle"> {
+export interface HabitGridProps extends Omit<ComponentProps<"section">, "onToggle"> {
   habits: Habit[];
   onToggle: (habitId: string, isoDate: string, done: boolean) => void;
   /** Last day shown. Default today. */
@@ -109,7 +109,7 @@ export interface HabitGridProps extends Omit<React.ComponentProps<"section">, "o
 const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /** Days in a row up to `end` (or up to yesterday if `end` isn't done yet). */
-export function habitStreak(done: string[], end = new Date()): number {
+export const habitStreak = (done: string[], end = new Date()): number => {
   const set = new Set(done);
   const d = new Date(end.getFullYear(), end.getMonth(), end.getDate());
   if (!set.has(isoDay(d))) d.setDate(d.getDate() - 1);
@@ -119,14 +119,14 @@ export function habitStreak(done: string[], end = new Date()): number {
     d.setDate(d.getDate() - 1);
   }
   return n;
-}
+};
 
 /**
  * HabitGrid — a table: one row per habit, one column per day. Each cell is a
  * checkbox named "Read, Tuesday 24 Nov". Streaks show as 🔥 with the number.
  */
-export function HabitGrid({ habits, onToggle, end, days = 7, title = "Habits", locale, className, ...props }: HabitGridProps) {
-  const id = React.useId();
+export const HabitGrid = ({ habits, onToggle, end, days = 7, title = "Habits", locale, className, ...props }: HabitGridProps) => {
+  const id = useId();
   const last = end ?? new Date();
   const cols = Array.from({ length: days }, (_, i) => new Date(last.getFullYear(), last.getMonth(), last.getDate() - (days - 1 - i)));
   const short = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
@@ -189,7 +189,7 @@ export function HabitGrid({ habits, onToggle, end, days = 7, title = "Habits", l
       </div>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    BoardingPass — a ticket for flights, trains, buses and shows
@@ -204,7 +204,7 @@ export interface PassEnd {
   time?: string;
 }
 
-export interface BoardingPassProps extends React.ComponentProps<"article"> {
+export interface BoardingPassProps extends ComponentProps<"article"> {
   kind?: "flight" | "train" | "bus" | "event";
   /** Carrier, venue or show name. */
   carrier: string;
@@ -231,7 +231,7 @@ const statusMark = { ok: "✓", warn: "!", bad: "✕" } as const;
  * is real text in a description list, so the gate, seat and time can be read
  * out; the status has a symbol and a word.
  */
-export function BoardingPass({ kind = "flight", carrier, from, to, passenger, passengerLabel = "Name", details, code, date, status, className, ...props }: BoardingPassProps) {
+export const BoardingPass = ({ kind = "flight", carrier, from, to, passenger, passengerLabel = "Name", details, code, date, status, className, ...props }: BoardingPassProps) => {
   const title = to ? `${carrier} ticket, ${from.name} to ${to.name}` : `${carrier} ticket, ${from.name}`;
   return (
     <article aria-label={title} data-slot="boarding-pass" className={cn("flex w-full max-w-md flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-fg shadow-sticker sm:flex-row sm:max-w-2xl", className)} {...props}>
@@ -275,4 +275,4 @@ export function BoardingPass({ kind = "flight", carrier, from, to, passenger, pa
       </div>
     </article>
   );
-}
+};

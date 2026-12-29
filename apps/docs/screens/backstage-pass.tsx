@@ -12,7 +12,7 @@ const shows = [
 ];
 const contact = [["Email", "noor@example.com"], ["Phone", "010 555 0142"], ["Union", "Yes, stage crew"]] as const;
 
-export default function BackstagePass() {
+const BackstagePass = () => {
   const [who, setWho] = useState(start);
   const [free, setFree] = useState(true);
   const [back, setBack] = useState(false);
@@ -74,4 +74,6 @@ export default function BackstagePass() {
       <style>{"@keyframes hang{0%{transform:rotate(-7deg)}30%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}85%{transform:rotate(.8deg)}}"}</style>
     </div>
   );
-}
+};
+
+export default BackstagePass;

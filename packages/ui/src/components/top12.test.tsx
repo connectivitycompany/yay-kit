@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useState } from "react";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -16,10 +16,10 @@ const milks = [
 
 describe("MultiSelect", () => {
   it("picks several, shows chips, removes with Backspace", async () => {
-    function Demo() {
-      const [v, setV] = React.useState<string[]>([]);
+    const Demo = () => {
+      const [v, setV] = useState<string[]>([]);
       return <Field label="Milks"><MultiSelect options={milks} value={v} onValueChange={setV} /></Field>;
-    }
+    };
     const { container } = render(<Demo />);
     const box = screen.getByRole("combobox", { name: "Milks" });
     await userEvent.click(box);
@@ -45,10 +45,10 @@ describe("MultiSelect", () => {
 
 describe("FilterBar", () => {
   it("toggles a facet and removes a chip", async () => {
-    function Demo() {
-      const [v, setV] = React.useState<FilterValue>({ status: [] });
+    const Demo = () => {
+      const [v, setV] = useState<FilterValue>({ status: [] });
       return <FilterBar facets={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open", count: 12 }, { value: "done", label: "Done", count: 3 }] }]} value={v} onValueChange={setV} search="" onSearchChange={() => {}} resultCount={v.status?.length ? 12 : 15} />;
-    }
+    };
     const { container } = render(<Demo />);
     expect(screen.getByRole("search", { name: "Filters" })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /Status/ }));
@@ -121,14 +121,14 @@ describe("ModelPicker and WorkspaceSwitcher", () => {
 describe("PricingTable", () => {
   it("switches billing and compares plans", async () => {
     const onSelect = vi.fn();
-    function Demo() {
-      const [b, setB] = React.useState<"month" | "year">("month");
+    const Demo = () => {
+      const [b, setB] = useState<"month" | "year">("month");
       return (
         <PricingTable billing={b} onBillingChange={setB} onSelect={onSelect} yearlyNote="2 months free" current="free"
           plans={[{ id: "free", name: "Free", price: { month: 0, year: 0 } }, { id: "pro", name: "Pro", price: { month: 12, year: 10 }, featured: true, badge: "Popular" }, { id: "biz", name: "Business", price: null }]}
           features={[{ label: "Projects", values: { free: "3", pro: "Unlimited", biz: "Unlimited" } }, { label: "SSO", group: "Security", values: { biz: true } }]} />
       );
-    }
+    };
     const { container } = render(<Demo />);
     expect(screen.getByText("$12.00")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("radio", { name: /Yearly/ }));
@@ -172,10 +172,10 @@ describe("Shop", () => {
   });
 
   it("CartSummary applies a code and removes lines", async () => {
-    function Demo() {
-      const [lines, setLines] = React.useState<CartLine[]>([{ id: "a", name: "Latte", price: 4, qty: 2 }, { id: "b", name: "Bagel", price: 3, qty: 1 }]);
+    const Demo = () => {
+      const [lines, setLines] = useState<CartLine[]>([{ id: "a", name: "Latte", price: 4, qty: 2 }, { id: "b", name: "Bagel", price: 3, qty: 1 }]);
       return <CartSummary lines={lines} shipping={4} freeShippingAt={20} onCheckout={() => {}} onQtyChange={(id, q) => setLines(lines.map((l) => (l.id === id ? { ...l, qty: q } : l)))} onRemove={(id) => setLines(lines.filter((l) => l.id !== id))} onApplyCoupon={(c) => (c.toUpperCase() === "HELLO" ? { discount: 2, label: "−$2 welcome" } : "That code isn't valid.")} />;
-    }
+    };
     const { container } = render(<Demo />);
     expect(screen.getByText("Add $9.00 more for free shipping")).toBeInTheDocument();
     await userEvent.type(screen.getByRole("textbox", { name: "Discount code" }), "nope{Enter}");

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useId, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Checkbox } from "./checkbox";
 import { EmptyState } from "./empty-state";
@@ -29,18 +29,18 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 
 export interface DataTableColumn<T> {
   key: string;
-  header: React.ReactNode;
+  header: ReactNode;
   /** How to read the value for sorting and searching. Defaults to row[key]. */
   accessor?: (row: T) => string | number | null | undefined;
   /** How to show the cell. Defaults to the accessor's value. */
-  cell?: (row: T) => React.ReactNode;
+  cell?: (row: T) => ReactNode;
   sortable?: boolean;
   searchable?: boolean;
   align?: "start" | "end" | "center";
   className?: string;
 }
 
-export interface DataTableProps<T> extends Omit<React.ComponentProps<"div">, "children"> {
+export interface DataTableProps<T> extends Omit<ComponentProps<"div">, "children"> {
   data: T[];
   columns: DataTableColumn<T>[];
   rowKey: (row: T) => string;
@@ -54,14 +54,14 @@ export interface DataTableProps<T> extends Omit<React.ComponentProps<"div">, "ch
   selected?: string[];
   onSelectedChange?: (keys: string[]) => void;
   /** Rendered above the table on the end side, e.g. an export button or an ActionBar trigger. */
-  toolbar?: React.ReactNode;
-  emptyTitle?: React.ReactNode;
+  toolbar?: ReactNode;
+  emptyTitle?: ReactNode;
   locale?: string;
 }
 
 const alignClass = { start: "text-start", end: "text-end", center: "text-center" } as const;
 
-export function DataTable<T>({
+export const DataTable = <T,>({
   data,
   columns,
   rowKey,
@@ -78,30 +78,30 @@ export function DataTable<T>({
   locale,
   className,
   ...props
-}: DataTableProps<T>) {
-  const [query, setQuery] = React.useState("");
-  const [sort, setSort] = React.useState<{ key: string; dir: "ascending" | "descending" } | null>(null);
-  const [page, setPage] = React.useState(1);
-  const [pageSize, setPageSize] = React.useState(defaultPageSize ?? pageSizes[0] ?? 10);
-  const [innerSel, setInnerSel] = React.useState<string[]>([]);
+}: DataTableProps<T>) => {
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<{ key: string; dir: "ascending" | "descending" } | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(defaultPageSize ?? pageSizes[0] ?? 10);
+  const [innerSel, setInnerSel] = useState<string[]>([]);
   const selected = selectedProp ?? innerSel;
-  const [announce, setAnnounce] = React.useState("");
-  const searchId = React.useId();
-  const collator = React.useMemo(() => new Intl.Collator(locale, { numeric: true, sensitivity: "base" }), [locale]);
+  const [announce, setAnnounce] = useState("");
+  const searchId = useId();
+  const collator = useMemo(() => new Intl.Collator(locale, { numeric: true, sensitivity: "base" }), [locale]);
 
-  const read = React.useCallback(
+  const read = useCallback(
     (row: T, col: DataTableColumn<T>) => (col.accessor ? col.accessor(row) : (row as Record<string, unknown>)[col.key]) as string | number | null | undefined,
     [],
   );
 
-  const filtered = React.useMemo(() => {
+  const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return data;
     const cols = columns.filter((c) => c.searchable !== false);
     return data.filter((row) => cols.some((c) => String(read(row, c) ?? "").toLowerCase().includes(q)));
   }, [data, columns, query, read]);
 
-  const sorted = React.useMemo(() => {
+  const sorted = useMemo(() => {
     if (!sort) return filtered;
     const col = columns.find((c) => c.key === sort.key);
     if (!col) return filtered;
@@ -117,18 +117,18 @@ export function DataTable<T>({
   const current = Math.min(page, pageCount);
   const rows = sorted.slice((current - 1) * pageSize, current * pageSize);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setAnnounce(`${sorted.length} ${sorted.length === 1 ? "row" : "rows"}${query ? ` match “${query}”` : ""}`);
   }, [sorted.length, query]);
 
-  function setSel(next: string[]) {
+  const setSel = (next: string[]) => {
     if (selectedProp === undefined) setInnerSel(next);
     onSelectedChange?.(next);
-  }
+  };
 
-  function toggleSort(key: string) {
+  const toggleSort = (key: string) => {
     setSort((s) => (!s || s.key !== key ? { key, dir: "ascending" } : s.dir === "ascending" ? { key, dir: "descending" } : null));
-  }
+  };
 
   const pageKeys = rows.map(rowKey);
   const allOnPage = pageKeys.length > 0 && pageKeys.every((k) => selected.includes(k));
@@ -244,4 +244,4 @@ export function DataTable<T>({
       </div>
     </div>
   );
-}
+};

@@ -1,6 +1,13 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 import { useCalm } from "./motion/hooks";
 import { Slider } from "./slider";
@@ -14,10 +21,10 @@ export interface CoverflowItem {
   id: string;
   /** Spoken name of the slide. */
   label: string;
-  content: React.ReactNode;
+  content: ReactNode;
 }
 
-export interface CoverflowCarouselProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface CoverflowCarouselProps extends Omit<ComponentProps<"div">, "onChange"> {
   items: CoverflowItem[];
   /** Names the carousel. */
   label: string;
@@ -32,11 +39,11 @@ export interface CoverflowCarouselProps extends Omit<React.ComponentProps<"div">
  * turn away. Arrow keys, the buttons, a swipe or a click on a side card move
  * it. Only the middle card can be tabbed into.
  */
-export function CoverflowCarousel({ items, label, defaultIndex = 0, onIndexChange, cardWidth = 220, className, ...props }: CoverflowCarouselProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const CoverflowCarousel = ({ items, label, defaultIndex = 0, onIndexChange, cardWidth = 220, className, ...props }: CoverflowCarouselProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const [index, setIndex] = React.useState(Math.min(defaultIndex, items.length - 1));
-  const swipe = React.useRef<number | null>(null);
+  const [index, setIndex] = useState(Math.min(defaultIndex, items.length - 1));
+  const swipe = useRef<number | null>(null);
   const go = (i: number) => {
     const n = Math.max(0, Math.min(items.length - 1, i));
     setIndex(n);
@@ -125,7 +132,7 @@ export function CoverflowCarousel({ items, label, defaultIndex = 0, onIndexChang
       </div>
     </div>
   );
-}
+};
 
 /* ---- VideoPlayer --------------------------------------------------------------- */
 
@@ -136,7 +143,7 @@ export interface VideoTrack {
   default?: boolean;
 }
 
-export interface VideoPlayerProps extends Omit<React.ComponentProps<"div">, "title"> {
+export interface VideoPlayerProps extends Omit<ComponentProps<"div">, "title"> {
   src: string;
   /** Names the player ("Making a sticker, 2 min"). */
   title: string;
@@ -158,33 +165,33 @@ const fmtTime = (s: number) => {
  * volume, speed, captions and full screen. Keyboard (when the player has
  * focus): Space/K play, ←/→ 5 s, ↑/↓ volume, M mute, C captions, F full screen.
  */
-export function VideoPlayer({ src, title, poster, tracks = [], speeds = [0.5, 1, 1.25, 1.5, 2], crossOrigin, className, ...props }: VideoPlayerProps) {
-  const wrap = React.useRef<HTMLDivElement>(null);
-  const video = React.useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = React.useState(false);
-  const [time, setTime] = React.useState(0);
-  const [duration, setDuration] = React.useState(0);
-  const [volume, setVolume] = React.useState(1);
-  const [muted, setMuted] = React.useState(false);
-  const [speed, setSpeed] = React.useState(1);
-  const [captions, setCaptions] = React.useState(tracks.some((t) => t.default));
-  const [full, setFull] = React.useState(false);
-  const [msg, setMsg] = React.useState("");
+export const VideoPlayer = ({ src, title, poster, tracks = [], speeds = [0.5, 1, 1.25, 1.5, 2], crossOrigin, className, ...props }: VideoPlayerProps) => {
+  const wrap = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [muted, setMuted] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [captions, setCaptions] = useState(tracks.some((t) => t.default));
+  const [full, setFull] = useState(false);
+  const [msg, setMsg] = useState("");
 
   const v = () => video.current;
-  function toggle() {
+  const toggle = () => {
     const el = v();
     if (!el) return;
     if (el.paused) void el.play?.()?.catch?.(() => setPlaying(false));
     else el.pause();
-  }
-  function seek(t: number) {
+  };
+  const seek = (t: number) => {
     const el = v();
     if (!el) return;
     el.currentTime = Math.max(0, Math.min(duration || el.duration || 0, t));
     setTime(el.currentTime);
-  }
-  function setVol(x: number) {
+  };
+  const setVol = (x: number) => {
     const el = v();
     const n = Math.max(0, Math.min(1, x));
     setVolume(n);
@@ -193,37 +200,37 @@ export function VideoPlayer({ src, title, poster, tracks = [], speeds = [0.5, 1,
       el.muted = n === 0;
     }
     setMuted(n === 0);
-  }
-  function toggleMute() {
+  };
+  const toggleMute = () => {
     const el = v();
     const m = !muted;
     setMuted(m);
     if (el) el.muted = m;
     setMsg(m ? "Muted" : "Sound on");
-  }
-  function cycleSpeed() {
+  };
+  const cycleSpeed = () => {
     const i = speeds.indexOf(speed);
     const next = speeds[(i + 1) % speeds.length] ?? 1;
     setSpeed(next);
     if (v()) v()!.playbackRate = next;
     setMsg(`Speed ${next}×`);
-  }
-  React.useEffect(() => {
+  };
+  useEffect(() => {
     const el = v();
     if (!el?.textTracks) return;
     for (const t of Array.from(el.textTracks)) t.mode = captions && t.language === (tracks.find((x) => x.default) ?? tracks[0])?.srcLang ? "showing" : "hidden";
   }, [captions, tracks]);
-  React.useEffect(() => {
+  useEffect(() => {
     const on = () => setFull(document.fullscreenElement === wrap.current);
     document.addEventListener("fullscreenchange", on);
     return () => document.removeEventListener("fullscreenchange", on);
   }, []);
-  function toggleFull() {
+  const toggleFull = () => {
     if (document.fullscreenElement) void document.exitFullscreen?.();
     else void wrap.current?.requestFullscreen?.();
-  }
+  };
 
-  function onKeyDown(e: React.KeyboardEvent) {
+  const onKeyDown = (e: ReactKeyboardEvent) => {
     if ((e.target as HTMLElement).closest("[role=slider]")) return; // sliders keep their own arrows
     const k = e.key.toLowerCase();
     const acts: Record<string, () => void> = {
@@ -241,9 +248,9 @@ export function VideoPlayer({ src, title, poster, tracks = [], speeds = [0.5, 1,
     if (!f || (k === " " && (e.target as HTMLElement).tagName === "BUTTON")) return;
     e.preventDefault();
     f();
-  }
+  };
 
-  const icon = (d: React.ReactNode) => (
+  const icon = (d: ReactNode) => (
     <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
   );
   const ctrl =
@@ -344,4 +351,4 @@ export function VideoPlayer({ src, title, poster, tracks = [], speeds = [0.5, 1,
       <span role="status" className="sr-only">{msg}</span>
     </div>
   );
-}
+};

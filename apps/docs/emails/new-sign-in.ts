@@ -5,7 +5,7 @@ export type NewSignIn = { when: string; device: string; place: string; ip: strin
 
 export const sample: NewSignIn = { when: "28 December 2026, 09:14 CET", device: "Chrome on macOS", place: "Utrecht, Netherlands", ip: "203.0.113.24", url: "https://example.com/security" };
 
-export default function newSignIn(data: NewSignIn, t: Theme = theme): Email {
+const newSignIn = (data: NewSignIn, t: Theme = theme): Email => {
   const subject = `New sign-in from ${data.place}`;
   const rows: [string, string][] = [["When", data.when], ["Device", data.device], ["Near", data.place], ["IP address", data.ip]];
   const body = card(
@@ -23,4 +23,6 @@ ${button("Secure my account", data.url, t.primary, t.onPrimary)}`,
   );
   const text = plain("Someone signed in to your account on a new device.", rows.map((r) => r.join(": ")).join("\n"), "Was it you? Then you're done, there's nothing to do.", `Not you? Secure your account now: ${data.url}`);
   return { subject, html: page({ subject, peek: `${data.device}, ${data.when}. Was it you?`, body, theme: t, foot: "We send this for every new device. The place is a guess from the IP address.<br>" }), text };
-}
+};
+
+export default newSignIn;

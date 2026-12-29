@@ -27,13 +27,13 @@ export const DocView = ({ page }: { page: DocPage }) => {
         </Prose>
         <nav aria-label="Pager" className="mt-14 grid gap-4 border-t-2 border-dashed border-line pt-8 sm:grid-cols-2">
           {prev ? (
-            <Link href={href(prev.slug)} className="flex flex-col gap-1 rounded-[16px] border-2 border-line p-4 hover:border-fg-muted/60">
+            <Link href={href(prev.slug)} className="flex flex-col gap-1 rounded-[16px] border-2 border-line p-4 hover:border-fg-muted/60 transition-colors">
               <span className="text-xs text-fg-muted">← Previous</span>
               <span className="font-display font-bold">{prev.title}</span>
             </Link>
           ) : <span />}
           {next ? (
-            <Link href={href(next.slug)} className="flex flex-col items-end gap-1 rounded-[16px] border-2 border-line p-4 text-end hover:border-fg-muted/60">
+            <Link href={href(next.slug)} className="flex flex-col items-end gap-1 rounded-[16px] border-2 border-line p-4 text-end hover:border-fg-muted/60 transition-colors">
               <span className="text-xs text-fg-muted">Next →</span>
               <span className="font-display font-bold">{next.title}</span>
             </Link>
@@ -44,7 +44,7 @@ export const DocView = ({ page }: { page: DocPage }) => {
         <nav aria-label="On this page" className="sticky top-24 flex flex-col gap-2 text-sm">
           <p className="m-0 font-display text-[0.72rem] font-bold uppercase tracking-[0.12em] text-fg-muted">On this page</p>
           {page.sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="text-fg-muted hover:text-fg">{s.title}</a>
+            <a key={s.id} href={`#${s.id}`} className="text-fg-muted hover:text-fg transition-colors">{s.title}</a>
           ))}
         </nav>
       </aside>

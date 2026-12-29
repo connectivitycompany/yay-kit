@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
@@ -34,54 +34,42 @@ export const cardVariants = cva(
 );
 
 export interface CardProps
-  extends React.ComponentProps<"div">,
+  extends ComponentProps<"div">,
     VariantProps<typeof cardVariants> {}
 
-export function Card({ className, tilt, interactive, ...props }: CardProps) {
-  return (
-    <div
-      data-slot="card"
-      className={cn(cardVariants({ tilt, interactive }), className)}
-      {...props}
-    />
-  );
-}
+export const Card = ({ className, tilt, interactive, ...props }: CardProps) => (
+  <div
+    data-slot="card"
+    className={cn(cardVariants({ tilt, interactive }), className)}
+    {...props}
+  />
+);
 
-export function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card-header" className={cn("flex flex-col gap-1.5", className)} {...props} />;
-}
+export const CardHeader = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="card-header" className={cn("flex flex-col gap-1.5", className)} {...props} />;
 
 /** Renders an h3; pass `as="h2"` (or h4) so the card fits the page's heading outline. */
-export function CardTitle({ className, as: Tag = "h3", ...props }: React.ComponentProps<"h3"> & { as?: "h2" | "h3" | "h4" }) {
-  return (
-    <Tag
-      data-slot="card-title"
-      className={cn("font-display text-xl font-extrabold leading-tight tracking-[-0.02em]", className)}
-      {...props}
-    />
-  );
-}
+export const CardTitle = ({ className, as: Tag = "h3", ...props }: ComponentProps<"h3"> & { as?: "h2" | "h3" | "h4" }) => (
+  <Tag
+    data-slot="card-title"
+    className={cn("font-display text-xl font-extrabold leading-tight tracking-[-0.02em]", className)}
+    {...props}
+  />
+);
 
-export function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return (
-    <p
-      data-slot="card-description"
-      className={cn("text-sm leading-relaxed text-fg-muted", className)}
-      {...props}
-    />
-  );
-}
+export const CardDescription = ({ className, ...props }: ComponentProps<"p">) => (
+  <p
+    data-slot="card-description"
+    className={cn("text-sm leading-relaxed text-fg-muted", className)}
+    {...props}
+  />
+);
 
-export function CardContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card-content" className={cn("text-base", className)} {...props} />;
-}
+export const CardContent = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="card-content" className={cn("text-base", className)} {...props} />;
 
-export function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-footer"
-      className={cn("mt-auto flex flex-wrap items-center gap-3 pt-2", className)}
-      {...props}
-    />
-  );
-}
+export const CardFooter = ({ className, ...props }: ComponentProps<"div">) => (
+  <div
+    data-slot="card-footer"
+    className={cn("mt-auto flex flex-wrap items-center gap-3 pt-2", className)}
+    {...props}
+  />
+);

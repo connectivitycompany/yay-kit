@@ -22,7 +22,7 @@ const boards = {
 };
 const letters = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:";
 
-function Flaps({ text, length, wait = 0 }: { text: string; length: number; wait?: number }) {
+const Flaps = ({ text, length, wait = 0 }: { text: string; length: number; wait?: number }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const calm = useCalm(ref);
   const goal = text.toUpperCase().padEnd(length).slice(0, length);
@@ -56,9 +56,9 @@ function Flaps({ text, length, wait = 0 }: { text: string; length: number; wait?
       ))}
     </span>
   );
-}
+};
 
-export default function DepartureBoard() {
+const DepartureBoard = () => {
   const [way, setWay] = useState<"out" | "in">("out");
   const [open, setOpen] = useState<number | null>(null);
   return (
@@ -87,4 +87,6 @@ export default function DepartureBoard() {
       </div>
     </div>
   );
-}
+};
+
+export default DepartureBoard;

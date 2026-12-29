@@ -21,7 +21,7 @@ const themeOf = (file: string) => {
 };
 
 /** Runs code from the editor on a docs page. It only works inside a sandboxed frame: see runner.tsx. */
-export default async function LivePage() {
+const LivePage = async () => {
   const read = (...path: string[]) => readFile(join(process.cwd(), ...path), "utf8");
   const tokens = join("..", "..", "packages", "tokens", "src");
   const [tailwind, base, colors] = await Promise.all([read("node_modules", "tailwindcss", "theme.css"), read(tokens, "tokens.css"), read(tokens, "colors.css")]);
@@ -31,4 +31,6 @@ ${themeOf(base)}
 ${themeOf(colors)}
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));`;
   return <Runner css={css} />;
-}
+};
+
+export default LivePage;

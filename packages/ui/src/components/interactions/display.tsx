@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { useCalm } from "../motion/hooks";
 
@@ -8,7 +8,7 @@ const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-da
 
 /* ---- HeatMap ----------------------------------------------------------------- */
 
-export interface HeatMapProps extends Omit<React.ComponentProps<"figure">, "children"> {
+export interface HeatMapProps extends Omit<ComponentProps<"figure">, "children"> {
   /** One entry per day (ISO date → count). Missing days count as 0. */
   data: Record<string, number>;
   /** Last day shown (default today). */
@@ -23,7 +23,7 @@ const levels = ["bg-fg/8", "bg-success/35", "bg-success/60", "bg-success/85", "b
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /** HeatMap — a year of activity in little squares, like a contribution calendar. */
-export function HeatMap({ data, end, weeks = 26, label, unit = "contributions", locale, className, ...props }: HeatMapProps) {
+export const HeatMap = ({ data, end, weeks = 26, label, unit = "contributions", locale, className, ...props }: HeatMapProps) => {
   const last = end ?? new Date();
   const lastDay = new Date(last.getFullYear(), last.getMonth(), last.getDate());
   const startDay = new Date(lastDay);
@@ -58,19 +58,19 @@ export function HeatMap({ data, end, weeks = 26, label, unit = "contributions", 
       </div>
     </figure>
   );
-}
+};
 
 /* ---- HuddleCard -------------------------------------------------------------- */
 
 export interface HuddlePerson {
   name: string;
-  avatar?: React.ReactNode;
+  avatar?: ReactNode;
   speaking?: boolean;
   muted?: boolean;
 }
 
-export interface HuddleCardProps extends Omit<React.ComponentProps<"section">, "title"> {
-  title: React.ReactNode;
+export interface HuddleCardProps extends Omit<ComponentProps<"section">, "title"> {
+  title: ReactNode;
   people: HuddlePerson[];
   joined?: boolean;
   onJoinedChange?: (joined: boolean) => void;
@@ -79,51 +79,49 @@ export interface HuddleCardProps extends Omit<React.ComponentProps<"section">, "
 }
 
 /** HuddleCard — who's in the call, who's talking, and a big Join button. */
-export function HuddleCard({ title, people, joined = false, onJoinedChange, joinLabel = "Join huddle", leaveLabel = "Leave", className, ...props }: HuddleCardProps) {
-  return (
-    <section data-slot="huddle-card" className={cn("flex w-full max-w-sm flex-col gap-5 rounded-card border-(length:--yay-edge-width) border-edge bg-surface p-5 shadow-sticker", className)} {...props}>
-      <div className="flex items-center justify-between">
-        <h3 className="m-0 font-display text-lg font-extrabold">{title}</h3>
-        <span className="flex items-center gap-1.5 text-xs font-bold text-success"><span className="size-2 animate-yay-breathe rounded-full bg-success motion-reduce:animate-none" /> Live</span>
-      </div>
-      <ul className="m-0 flex list-none flex-wrap justify-center gap-5 p-0">
-        {people.map((p) => (
-          <li key={p.name} className="flex flex-col items-center gap-1.5">
-            <span className={cn("relative grid size-16 place-items-center rounded-full", p.speaking && "outline-3 outline-offset-2 outline-success motion-safe:animate-yay-breathe")}>
-              {p.avatar ?? <span className="grid size-16 place-items-center rounded-full border-[3px] border-[#fff] bg-accent font-display text-xl font-extrabold text-on-accent shadow-sticker">{p.name.slice(0, 1)}</span>}
-              {p.muted ? <span aria-hidden="true" className="absolute -bottom-1 -end-1 grid size-6 place-items-center rounded-full border-2 border-surface bg-danger text-[10px] text-on-danger">✕</span> : null}
-            </span>
-            <span className="text-sm font-semibold">{p.name}</span>
-            <span className="sr-only">{[p.speaking && "speaking", p.muted && "muted"].filter(Boolean).join(", ")}</span>
-          </li>
-        ))}
-      </ul>
-      <button
-        type="button"
-        aria-pressed={joined}
-        onClick={() => onJoinedChange?.(!joined)}
-        className={cn("h-12 rounded-pill border-[3px] border-edge font-display font-extrabold shadow-sticker transition-[background-color]", joined ? "bg-danger text-on-danger" : "bg-fg text-canvas", focusRing)}
-      >
-        {joined ? leaveLabel : joinLabel}
-      </button>
-    </section>
-  );
-}
+export const HuddleCard = ({ title, people, joined = false, onJoinedChange, joinLabel = "Join huddle", leaveLabel = "Leave", className, ...props }: HuddleCardProps) => (
+  <section data-slot="huddle-card" className={cn("flex w-full max-w-sm flex-col gap-5 rounded-card border-(length:--yay-edge-width) border-edge bg-surface p-5 shadow-sticker", className)} {...props}>
+    <div className="flex items-center justify-between">
+      <h3 className="m-0 font-display text-lg font-extrabold">{title}</h3>
+      <span className="flex items-center gap-1.5 text-xs font-bold text-success"><span className="size-2 animate-yay-breathe rounded-full bg-success motion-reduce:animate-none" /> Live</span>
+    </div>
+    <ul className="m-0 flex list-none flex-wrap justify-center gap-5 p-0">
+      {people.map((p) => (
+        <li key={p.name} className="flex flex-col items-center gap-1.5">
+          <span className={cn("relative grid size-16 place-items-center rounded-full", p.speaking && "outline-3 outline-offset-2 outline-success motion-safe:animate-yay-breathe")}>
+            {p.avatar ?? <span className="grid size-16 place-items-center rounded-full border-[3px] border-[#fff] bg-accent font-display text-xl font-extrabold text-on-accent shadow-sticker">{p.name.slice(0, 1)}</span>}
+            {p.muted ? <span aria-hidden="true" className="absolute -bottom-1 -end-1 grid size-6 place-items-center rounded-full border-2 border-surface bg-danger text-[10px] text-on-danger">✕</span> : null}
+          </span>
+          <span className="text-sm font-semibold">{p.name}</span>
+          <span className="sr-only">{[p.speaking && "speaking", p.muted && "muted"].filter(Boolean).join(", ")}</span>
+        </li>
+      ))}
+    </ul>
+    <button
+      type="button"
+      aria-pressed={joined}
+      onClick={() => onJoinedChange?.(!joined)}
+      className={cn("h-12 rounded-pill border-[3px] border-edge font-display font-extrabold shadow-sticker transition-[background-color]", joined ? "bg-danger text-on-danger" : "bg-fg text-canvas", focusRing)}
+    >
+      {joined ? leaveLabel : joinLabel}
+    </button>
+  </section>
+);
 
 /* ---- FoldingReceipt ---------------------------------------------------------- */
 
-export interface FoldingReceiptProps extends Omit<React.ComponentProps<"div">, "title"> {
-  title: React.ReactNode;
-  lines: { label: React.ReactNode; amount: number }[];
+export interface FoldingReceiptProps extends Omit<ComponentProps<"div">, "title"> {
+  title: ReactNode;
+  lines: { label: ReactNode; amount: number }[];
   currency?: string;
   locale?: string;
   totalLabel?: string;
 }
 
 /** FoldingReceipt — shows the total; unfold it to see every line, folding open like paper. */
-export function FoldingReceipt({ title, lines, currency = "USD", locale, totalLabel = "Total", className, ...props }: FoldingReceiptProps) {
-  const [open, setOpen] = React.useState(false);
-  const id = React.useId();
+export const FoldingReceipt = ({ title, lines, currency = "USD", locale, totalLabel = "Total", className, ...props }: FoldingReceiptProps) => {
+  const [open, setOpen] = useState(false);
+  const id = useId();
   const fmt = new Intl.NumberFormat(locale ?? "en-US", { style: "currency", currency });
   const total = lines.reduce((n, l) => n + l.amount, 0);
   return (
@@ -150,25 +148,25 @@ export function FoldingReceipt({ title, lines, currency = "USD", locale, totalLa
       <div aria-hidden="true" className="h-3 border-x-2 border-line bg-surface [mask:radial-gradient(circle_at_6px_100%,transparent_5px,#000_5.5px)_0_0/12px_100%_repeat-x]" />
     </div>
   );
-}
+};
 
 /* ---- ImageAccordion ---------------------------------------------------------- */
 
 export interface ImageAccordionItem {
   title: string;
-  body?: React.ReactNode;
-  media: React.ReactNode;
+  body?: ReactNode;
+  media: ReactNode;
 }
 
-export interface ImageAccordionProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface ImageAccordionProps extends Omit<ComponentProps<"div">, "children"> {
   items: ImageAccordionItem[];
   defaultIndex?: number;
   label?: string;
 }
 
 /** ImageAccordion — picture panels side by side; the active one widens and shows its text. Hover, click or Tab. */
-export function ImageAccordion({ items, defaultIndex = 0, label = "Gallery", className, ...props }: ImageAccordionProps) {
-  const [active, setActive] = React.useState(defaultIndex);
+export const ImageAccordion = ({ items, defaultIndex = 0, label = "Gallery", className, ...props }: ImageAccordionProps) => {
+  const [active, setActive] = useState(defaultIndex);
   return (
     <div data-slot="image-accordion" role="group" aria-label={label} className={cn("flex h-80 w-full gap-2", className)} {...props}>
       {items.map((it, i) => {
@@ -199,23 +197,23 @@ export function ImageAccordion({ items, defaultIndex = 0, label = "Gallery", cla
       })}
     </div>
   );
-}
+};
 
 /* ---- EyeTracker -------------------------------------------------------------- */
 
-export interface EyeTrackerProps extends React.ComponentProps<"div"> {
+export interface EyeTrackerProps extends ComponentProps<"div"> {
   size?: number;
   /** Speak a name to make it meaningful; otherwise it's decorative. */
   label?: string;
 }
 
 /** EyeTracker — a little sticker mascot whose eyes follow your pointer and blink now and then. */
-export function EyeTracker({ size = 120, label, className, ...props }: EyeTrackerProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const EyeTracker = ({ size = 120, label, className, ...props }: EyeTrackerProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const [look, setLook] = React.useState({ x: 0, y: 0 });
-  const [blink, setBlink] = React.useState(false);
-  React.useEffect(() => {
+  const [look, setLook] = useState({ x: 0, y: 0 });
+  const [blink, setBlink] = useState(false);
+  useEffect(() => {
     if (calm) return;
     const onMove = (e: PointerEvent) => {
       const r = ref.current?.getBoundingClientRect();
@@ -248,7 +246,7 @@ export function EyeTracker({ size = 120, label, className, ...props }: EyeTracke
       </svg>
     </div>
   );
-}
+};
 
 /* ---- FlowCanvas -------------------------------------------------------------- */
 
@@ -258,11 +256,11 @@ export interface FlowNodeData {
   y: number;
   title: string;
   subtitle?: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   status?: "idle" | "running" | "done" | "error";
 }
 
-export interface FlowCanvasProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface FlowCanvasProps extends Omit<ComponentProps<"div">, "children"> {
   nodes: FlowNodeData[];
   edges: { from: string; to: string }[];
   label: string;
@@ -273,7 +271,7 @@ const NODE_W = 210, NODE_H = 72;
 const statusTone = { idle: "bg-fg/20", running: "bg-accent animate-yay-breathe motion-reduce:animate-none", done: "bg-success", error: "bg-danger" };
 
 /** FlowCanvas — workflow nodes joined by curved wires, like an automation builder. Read as an ordered list. */
-export function FlowCanvas({ nodes, edges, label, height = 320, className, ...props }: FlowCanvasProps) {
+export const FlowCanvas = ({ nodes, edges, label, height = 320, className, ...props }: FlowCanvasProps) => {
   const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const w = Math.max(...nodes.map((n) => n.x + NODE_W)) + 20;
   return (
@@ -307,4 +305,4 @@ export function FlowCanvas({ nodes, edges, label, height = 320, className, ...pr
       </ol>
     </div>
   );
-}
+};

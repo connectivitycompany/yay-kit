@@ -9,7 +9,7 @@ const strips = [
   { words: ["Sticky contents", "Do not iron", "Contains stickers"], look: "bg-primary text-on-primary rotate-2", way: 1 },
 ];
 
-export default function PackingTape() {
+const PackingTape = () => {
   const ref = useRef<HTMLElement>(null);
   const seen = useScrollProgress(ref);
   const calm = useCalm(ref);
@@ -36,4 +36,6 @@ export default function PackingTape() {
       {tape(strips[1]!)}
     </section>
   );
-}
+};
+
+export default PackingTape;

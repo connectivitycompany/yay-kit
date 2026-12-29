@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { createContext, use, type ComponentProps } from "react";
 import { Toggle as TogglePrimitive, ToggleGroup as ToggleGroupPrimitive } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -15,7 +15,7 @@ export const toggleVariants = cva(
     "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
     "font-display font-bold",
     "border-(length:--yay-edge-width) border-edge rounded-sticker bg-surface text-fg shadow-sticker",
-    "transition-[translate,box-shadow,background-color,color] duration-(--yay-duration-quick) ease-pop",
+    "transition-[translate,box-shadow,background-color,color] duration-(--yay-duration-base) ease-pop",
     "hover:shadow-sticker-lift",
     "data-[state=on]:translate-y-px data-[state=on]:bg-accent data-[state=on]:text-on-accent",
     "data-[state=on]:shadow-[inset_0_2px_4px_rgb(var(--yay-shadow-ink)/0.25),0_0_0_1px_var(--yay-color-cutline)]",
@@ -37,47 +37,43 @@ export const toggleVariants = cva(
 );
 
 export interface ToggleProps
-  extends React.ComponentProps<typeof TogglePrimitive.Root>,
+  extends ComponentProps<typeof TogglePrimitive.Root>,
     VariantProps<typeof toggleVariants> {}
 
-export function Toggle({ className, size, ...props }: ToggleProps) {
-  return <TogglePrimitive.Root data-slot="toggle" className={cn(toggleVariants({ size }), className)} {...props} />;
-}
+export const Toggle = ({ className, size, ...props }: ToggleProps) => <TogglePrimitive.Root data-slot="toggle" className={cn(toggleVariants({ size }), className)} {...props} />;
 
 /* ---- Toggle Group ---------------------------------------------------------- */
 
-const ToggleGroupSize = React.createContext<VariantProps<typeof toggleVariants>["size"]>("md");
+const ToggleGroupSize = createContext<VariantProps<typeof toggleVariants>["size"]>("md");
 
 /**
  * ToggleGroup — a row of toggles joined into one strip.
  * type="single" works like a radio group; type="multiple" like checkboxes.
  */
-export function ToggleGroup({
+export const ToggleGroup = ({
   className,
   size = "md",
   orientation = "horizontal",
   children,
   ...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive.Root> & VariantProps<typeof toggleVariants>) {
-  return (
-    <ToggleGroupPrimitive.Root
-      data-slot="toggle-group"
-      orientation={orientation}
-      data-orientation={orientation}
-      className={cn(
-        "group/tg inline-flex w-fit items-center rounded-sticker shadow-sticker",
-        "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
-        className,
-      )}
-      {...props}
-    >
-      <ToggleGroupSize.Provider value={size}>{children}</ToggleGroupSize.Provider>
-    </ToggleGroupPrimitive.Root>
-  );
-}
+}: ComponentProps<typeof ToggleGroupPrimitive.Root> & VariantProps<typeof toggleVariants>) => (
+  <ToggleGroupPrimitive.Root
+    data-slot="toggle-group"
+    orientation={orientation}
+    data-orientation={orientation}
+    className={cn(
+      "group/tg inline-flex w-fit items-center rounded-sticker shadow-sticker",
+      "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+      className,
+    )}
+    {...props}
+  >
+    <ToggleGroupSize value={size}>{children}</ToggleGroupSize>
+  </ToggleGroupPrimitive.Root>
+);
 
-export function ToggleGroupItem({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item>) {
-  const size = React.useContext(ToggleGroupSize);
+export const ToggleGroupItem = ({ className, ...props }: ComponentProps<typeof ToggleGroupPrimitive.Item>) => {
+  const size = use(ToggleGroupSize);
   return (
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
@@ -95,4 +91,4 @@ export function ToggleGroupItem({ className, ...props }: React.ComponentProps<ty
       {...props}
     />
   );
-}
+};

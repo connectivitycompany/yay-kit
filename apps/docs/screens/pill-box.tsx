@@ -10,7 +10,7 @@ const now = { day: 3, time: 1 };
 const key = (d: number, t: number) => `${d}-${t}`;
 const order = (d: number, t: number) => d * times.length + t;
 
-export default function PillBox() {
+const PillBox = () => {
   const [taken, setTaken] = useState(["0-0", "0-1", "1-0", "2-0", "2-1", "3-0"]);
   const toggle = (k: string) => setTaken((all) => (all.includes(k) ? all.filter((x) => x !== k) : [...all, k]));
   const next = key(now.day, now.time);
@@ -63,4 +63,6 @@ export default function PillBox() {
       </div>
     </div>
   );
-}
+};
+
+export default PillBox;

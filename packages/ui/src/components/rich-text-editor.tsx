@@ -1,6 +1,15 @@
 "use client";
 
-import * as React from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { isTouchDevice } from "../lib/input-modality";
@@ -8,6 +17,7 @@ import { floatingSurface } from "../lib/surfaces";
 import { Button } from "./button";
 import { useFieldControl, useFieldLabelId } from "./field";
 import { Input } from "./input";
+import { Popover, PopoverTrigger } from "./popover";
 import { usePortalContainer } from "./utilities";
 
 /**
@@ -25,7 +35,7 @@ import { usePortalContainer } from "./utilities";
 
 type Cmd = "bold" | "italic" | "strikeThrough" | "insertUnorderedList" | "insertOrderedList";
 
-export interface RichTextEditorProps extends Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> {
+export interface RichTextEditorProps extends Omit<ComponentProps<"div">, "onChange" | "defaultValue"> {
   defaultValue?: string;
   onValueChange?: (html: string) => void;
   placeholder?: string;
@@ -35,25 +45,25 @@ export interface RichTextEditorProps extends Omit<React.ComponentProps<"div">, "
   disabled?: boolean;
 }
 
-function exec(cmd: string, value?: string) {
+const exec = (cmd: string, value?: string) => {
   // execCommand is deprecated but still the only cross-browser contenteditable API
   (document as Document & { execCommand?: (c: string, u: boolean, v?: string) => boolean }).execCommand?.(cmd, false, value);
-}
-function query(cmd: string) {
+};
+const query = (cmd: string) => {
   try {
     return (document as Document & { queryCommandState?: (c: string) => boolean }).queryCommandState?.(cmd) ?? false;
   } catch {
     return false;
   }
-}
+};
 
-const I = ({ d, ...p }: { d: string } & React.ComponentProps<"svg">) => (
+const I = ({ d, ...p }: { d: string } & ComponentProps<"svg">) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
     <path d={d} />
   </svg>
 );
 
-export function RichTextEditor({
+export const RichTextEditor = ({
   defaultValue = "",
   onValueChange,
   placeholder = "Write something…",
@@ -62,7 +72,7 @@ export function RichTextEditor({
   disabled: disabledProp,
   className,
   ...props
-}: RichTextEditorProps) {
+}: RichTextEditorProps) => {
   const control = useFieldControl({ disabled: disabledProp, "aria-describedby": props["aria-describedby"] }) as {
     id?: string;
     disabled?: boolean;
@@ -71,23 +81,23 @@ export function RichTextEditor({
   };
   const labelId = useFieldLabelId();
   const disabled = Boolean(control.disabled);
-  const editorRef = React.useRef<HTMLDivElement>(null);
-  const toolbarRef = React.useRef<HTMLDivElement>(null);
-  const savedRange = React.useRef<Range | null>(null);
-  const [state, setState] = React.useState<Record<string, boolean>>({});
-  const [empty, setEmpty] = React.useState(!defaultValue);
-  const [linkOpen, setLinkOpen] = React.useState(false);
-  const [linkUrl, setLinkUrl] = React.useState("https://");
+  const editorRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const savedRange = useRef<Range | null>(null);
+  const [state, setState] = useState<Record<string, boolean>>({});
+  const [empty, setEmpty] = useState(!defaultValue);
+  const [linkOpen, setLinkOpen] = useState(false);
+  const [linkUrl, setLinkUrl] = useState("https://");
   const portal = usePortalContainer();
-  const editorId = React.useId();
+  const editorId = useId();
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (editorRef.current) editorRef.current.innerHTML = defaultValue;
     // set once — the DOM owns the content afterwards
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const refresh = React.useCallback(() => {
+  const refresh = useCallback(() => {
     const el = editorRef.current;
     if (!el) return;
     const sel = el.ownerDocument.getSelection();
@@ -106,35 +116,35 @@ export function RichTextEditor({
     });
   }, []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const doc = editorRef.current?.ownerDocument ?? document;
     doc.addEventListener("selectionchange", refresh);
     return () => doc.removeEventListener("selectionchange", refresh);
   }, [refresh]);
 
-  function emit() {
+  const emit = () => {
     const el = editorRef.current;
     if (!el) return;
     const text = el.textContent?.trim() ?? "";
     setEmpty(!text && !el.querySelector("img,li"));
     onValueChange?.(el.innerHTML);
-  }
+  };
 
-  function run(cmd: Cmd | "h2" | "quote" | "undo" | "redo" | "removeFormat") {
+  const run = (cmd: Cmd | "h2" | "quote" | "undo" | "redo" | "removeFormat") => {
     editorRef.current?.focus();
     if (cmd === "h2") exec("formatBlock", state.h2 ? "<p>" : "<h2>");
     else if (cmd === "quote") exec("formatBlock", state.quote ? "<p>" : "<blockquote>");
     else exec(cmd);
     emit();
     refresh();
-  }
+  };
 
-  function saveSelection() {
+  const saveSelection = () => {
     const sel = editorRef.current?.ownerDocument.getSelection();
     savedRange.current = sel && sel.rangeCount && editorRef.current?.contains(sel.anchorNode) ? sel.getRangeAt(0).cloneRange() : null;
-  }
+  };
 
-  function applyLink() {
+  const applyLink = () => {
     const url = linkUrl.trim();
     editorRef.current?.focus();
     const sel = editorRef.current?.ownerDocument.getSelection();
@@ -148,9 +158,9 @@ export function RichTextEditor({
     } else exec("unlink");
     setLinkOpen(false);
     emit();
-  }
+  };
 
-  function toolbarKeys(e: React.KeyboardEvent) {
+  const toolbarKeys = (e: ReactKeyboardEvent) => {
     const items = Array.from(toolbarRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? []);
     const i = items.indexOf(e.target as HTMLButtonElement);
     if (e.key === "Escape") {
@@ -169,9 +179,9 @@ export function RichTextEditor({
     e.preventDefault();
     items.forEach((b, k) => (b.tabIndex = k === to ? 0 : -1));
     items[to]!.focus();
-  }
+  };
 
-  const tools: { cmd: Parameters<typeof run>[0]; label: string; key?: string; icon: React.ReactNode; pressed?: boolean }[] = [
+  const tools: { cmd: Parameters<typeof run>[0]; label: string; key?: string; icon: ReactNode; pressed?: boolean }[] = [
     { cmd: "bold", label: "Bold", key: "⌘B", icon: <I d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" strokeWidth="2.8" />, pressed: state.bold },
     { cmd: "italic", label: "Italic", key: "⌘I", icon: <I d="M14 5h-4M14 19h-4M14 5l-4 14" />, pressed: state.italic },
     { cmd: "strikeThrough", label: "Strikethrough", icon: <I d="M5 12h14M16 7.5C15.4 6 14 5 12 5c-2.5 0-4 1.3-4 3 0 3.5 8 2.5 8 7 0 1.8-1.7 3-4 3-2.2 0-3.7-1-4.3-2.5" />, pressed: state.strikeThrough },
@@ -182,7 +192,7 @@ export function RichTextEditor({
   ];
 
   const btn = cn(
-    "grid size-9 place-items-center rounded-[10px] text-fg transition-[background-color,rotate] duration-100",
+    "grid size-9 place-items-center rounded-[10px] text-fg transition-[background-color,rotate] duration-300",
     "hover:bg-fg/8 aria-pressed:-rotate-3 aria-pressed:bg-accent aria-pressed:text-on-accent motion-reduce:aria-pressed:rotate-0",
     "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
     "disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4",
@@ -226,18 +236,18 @@ export function RichTextEditor({
           </button>
         ))}
         <span aria-hidden="true" className="mx-1 h-5 border-s-2 border-dashed border-line" />
-        <PopoverPrimitive.Root
+        <Popover
           open={linkOpen}
           onOpenChange={(o) => {
             if (o) saveSelection();
             setLinkOpen(o);
           }}
         >
-          <PopoverPrimitive.Trigger asChild>
+          <PopoverTrigger asChild>
             <button type="button" tabIndex={-1} disabled={disabled} aria-label="Link" title="Link" onMouseDown={(e) => e.preventDefault()} className={btn}>
               <I d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
             </button>
-          </PopoverPrimitive.Trigger>
+          </PopoverTrigger>
           <PopoverPrimitive.Portal container={portal}>
             <PopoverPrimitive.Content sideOffset={8} align="start" className={cn(floatingSurface, "w-72 p-3")}>
               <form
@@ -256,7 +266,7 @@ export function RichTextEditor({
               </form>
             </PopoverPrimitive.Content>
           </PopoverPrimitive.Portal>
-        </PopoverPrimitive.Root>
+        </Popover>
         <button type="button" tabIndex={-1} disabled={disabled} aria-label="Clear formatting" title="Clear formatting" onMouseDown={(e) => e.preventDefault()} onClick={() => run("removeFormat")} className={btn}>
           <I d="M6 5h12M12 5l-3 14M4 20l16-16" />
         </button>
@@ -309,4 +319,4 @@ export function RichTextEditor({
       />
     </div>
   );
-}
+};

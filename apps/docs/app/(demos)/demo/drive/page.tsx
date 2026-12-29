@@ -102,7 +102,7 @@ const Shelf = () => {
   const menu = (i: Item) => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button type="button" aria-label={`More for ${i.name}`} className="grid size-8 place-items-center rounded-full outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">⋯</button>
+        <button type="button" aria-label={`More for ${i.name}`} className="grid size-8 place-items-center rounded-full outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">⋯</button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {i.trashed ? (
@@ -156,7 +156,7 @@ const Shelf = () => {
           <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
             {PLACES.map((p) => (
               <li key={p.id}>
-                <button type="button" aria-current={place === p.id && !q ? "page" : undefined} onClick={() => { setPlace(p.id); setFolder(null); setSelected(null); setQ(""); }} className="flex w-full items-center gap-2 rounded-[10px] px-3 py-2 text-start text-sm outline-none hover:bg-sunken aria-[current=page]:bg-sunken aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-focus">
+                <button type="button" aria-current={place === p.id && !q ? "page" : undefined} onClick={() => { setPlace(p.id); setFolder(null); setSelected(null); setQ(""); }} className="flex w-full items-center gap-2 rounded-[10px] px-3 py-2 text-start text-sm outline-none hover:bg-sunken aria-[current=page]:bg-sunken aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-focus transition-colors">
                   <span aria-hidden="true">{p.icon}</span>{p.name}
                 </button>
               </li>
@@ -180,11 +180,11 @@ const Shelf = () => {
         <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
           <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
             <ol className="m-0 flex list-none items-center gap-1 p-0 font-display text-lg font-extrabold">
-              <li><button type="button" onClick={() => { setFolder(null); setSelected(null); }} className="rounded-[8px] px-1 outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus" aria-current={!folder ? "page" : undefined}>{q ? "Search" : PLACES.find((p) => p.id === place)!.name}</button></li>
+              <li><button type="button" onClick={() => { setFolder(null); setSelected(null); }} className="rounded-[8px] px-1 outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors" aria-current={!folder ? "page" : undefined}>{q ? "Search" : PLACES.find((p) => p.id === place)!.name}</button></li>
               {crumbs.map((c, i) => (
                 <li key={c.id} className="flex min-w-0 items-center gap-1">
                   <span aria-hidden="true" className="text-fg-muted">/</span>
-                  <button type="button" aria-current={i === crumbs.length - 1 ? "page" : undefined} onClick={() => setFolder(c.id)} className="truncate rounded-[8px] px-1 outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">{c.name}</button>
+                  <button type="button" aria-current={i === crumbs.length - 1 ? "page" : undefined} onClick={() => setFolder(c.id)} className="truncate rounded-[8px] px-1 outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">{c.name}</button>
                 </li>
               ))}
             </ol>
@@ -255,7 +255,7 @@ const Shelf = () => {
             <aside aria-label="Details" className="hidden w-72 shrink-0 flex-col gap-4 overflow-y-auto border-s border-line bg-surface p-4 lg:flex">
               <div className="flex items-center justify-between">
                 <h2 className="m-0 truncate text-base font-bold">{sel.name}</h2>
-                <button type="button" aria-label="Close details" onClick={() => setSelected(null)} className="grid size-8 place-items-center rounded-full outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">✕</button>
+                <button type="button" aria-label="Close details" onClick={() => setSelected(null)} className="grid size-8 place-items-center rounded-full outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">✕</button>
               </div>
               {thumb(sel, true)}
               <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
@@ -293,6 +293,6 @@ const Shelf = () => {
   );
 };
 
-export default function DrivePage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Shelf /></ClientOnly>;
-}
+const DrivePage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Shelf /></ClientOnly>;
+
+export default DrivePage;

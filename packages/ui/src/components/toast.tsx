@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { Toast as ToastPrimitive } from "radix-ui";
 import { cva } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -25,7 +25,7 @@ import { buttonVariants } from "./button";
 export type ToastTone = "paper" | "success" | "danger" | "sunny";
 
 export interface ToastOptions {
-  description?: React.ReactNode;
+  description?: ReactNode;
   tone?: ToastTone;
   /** ms before auto-dismiss. Default 5000. */
   duration?: number;
@@ -34,7 +34,7 @@ export interface ToastOptions {
 
 interface ToastRecord extends ToastOptions {
   id: number;
-  title: React.ReactNode;
+  title: ReactNode;
   open: boolean;
 }
 
@@ -48,44 +48,44 @@ let nextId = 1;
 const listeners = new Set<() => void>();
 const emptyRecords: ToastRecord[] = [];
 
-function emit() {
+const emit = () => {
   for (const listener of listeners) listener();
-}
+};
 
-function subscribe(listener: () => void) {
+const subscribe = (listener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
-}
+};
 
-function add(title: React.ReactNode, options: ToastOptions = {}) {
+const add = (title: ReactNode, options: ToastOptions = {}) => {
   const id = nextId++;
   records = [...records, { id, title, open: true, ...options }].slice(-MAX_TOASTS);
   emit();
   return id;
-}
+};
 
-function dismiss(id?: number) {
+const dismiss = (id?: number) => {
   records = records.map((r) => (id === undefined || r.id === id ? { ...r, open: false } : r));
   emit();
   setTimeout(() => {
     records = records.filter((r) => r.open);
     emit();
   }, REMOVE_AFTER_CLOSE_MS);
-}
+};
 
-type ToastFn = ((title: React.ReactNode, options?: ToastOptions) => number) & {
-  success: (title: React.ReactNode, options?: Omit<ToastOptions, "tone">) => number;
-  danger: (title: React.ReactNode, options?: Omit<ToastOptions, "tone">) => number;
-  sunny: (title: React.ReactNode, options?: Omit<ToastOptions, "tone">) => number;
+type ToastFn = ((title: ReactNode, options?: ToastOptions) => number) & {
+  success: (title: ReactNode, options?: Omit<ToastOptions, "tone">) => number;
+  danger: (title: ReactNode, options?: Omit<ToastOptions, "tone">) => number;
+  sunny: (title: ReactNode, options?: Omit<ToastOptions, "tone">) => number;
   dismiss: (id?: number) => void;
 };
 
 export const toast: ToastFn = Object.assign(add, {
-  success: (title: React.ReactNode, options?: Omit<ToastOptions, "tone">) =>
+  success: (title: ReactNode, options?: Omit<ToastOptions, "tone">) =>
     add(title, { ...options, tone: "success" }),
-  danger: (title: React.ReactNode, options?: Omit<ToastOptions, "tone">) =>
+  danger: (title: ReactNode, options?: Omit<ToastOptions, "tone">) =>
     add(title, { ...options, tone: "danger" }),
-  sunny: (title: React.ReactNode, options?: Omit<ToastOptions, "tone">) =>
+  sunny: (title: ReactNode, options?: Omit<ToastOptions, "tone">) =>
     add(title, { ...options, tone: "sunny" }),
   dismiss,
 });
@@ -95,7 +95,7 @@ export const toast: ToastFn = Object.assign(add, {
 const toastVariants = cva(
   [
     "group pointer-events-auto relative grid w-full grid-cols-[auto_1fr_auto] items-start gap-x-3 gap-y-1 p-4 pe-3",
-    "rounded-[18px] border-[3px] border-edge shadow-sticker-lift",
+    "yay-popup rounded-[18px] border-[3px] border-edge shadow-sticker-lift",
     // alternate tilt so a stack looks hand-placed
     "even:rotate-[1deg] odd:-rotate-[0.8deg] motion-reduce:rotate-0",
     "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-pop-out",
@@ -117,7 +117,7 @@ const toastVariants = cva(
   },
 );
 
-const toneIcon: Record<ToastTone, React.ReactNode> = {
+const toneIcon: Record<ToastTone, ReactNode> = {
   paper: <SparkIcon className="size-5 text-primary" />,
   success: <CheckIcon className="size-5" />,
   danger: <AlertIcon className="size-5" />,
@@ -132,8 +132,8 @@ export interface ToasterProps {
   className?: string;
 }
 
-export function Toaster({ label = "Notifications ({hotkey})", toastLabel = "Notification", className }: ToasterProps) {
-  const items = React.useSyncExternalStore(
+export const Toaster = ({ label = "Notifications ({hotkey})", toastLabel = "Notification", className }: ToasterProps) => {
+  const items = useSyncExternalStore(
     subscribe,
     () => records,
     () => emptyRecords,
@@ -200,4 +200,4 @@ export function Toaster({ label = "Notifications ({hotkey})", toastLabel = "Noti
       />
     </ToastPrimitive.Provider>
   );
-}
+};

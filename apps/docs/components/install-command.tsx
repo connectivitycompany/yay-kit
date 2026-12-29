@@ -4,16 +4,18 @@ import { useSyncExternalStore, type CSSProperties } from "react";
 import { ClipboardButton, cn } from "@yaykit/ui";
 
 const managers = [
-  { id: "pnpm", verb: "add" },
-  { id: "npm", verb: "install" },
-  { id: "yarn", verb: "add" },
-  { id: "bun", verb: "add" },
+  { id: "pnpm", install: "pnpm add", run: "pnpm dlx" },
+  { id: "npm", install: "npm install", run: "npx" },
+  { id: "yarn", install: "yarn add", run: "yarn dlx" },
+  { id: "bun", install: "bun add", run: "bunx --bun" },
 ] as const;
 
 type Manager = (typeof managers)[number]["id"];
 
 type InstallCommandProps = {
   pkg?: string;
+  /** `install` adds the package, `run` starts it once, like `npx`. */
+  kind?: "install" | "run";
   tone?: "surface" | "primary";
   variant?: "card" | "hero";
   className?: string;
@@ -113,13 +115,14 @@ const ManagerTabs = ({ current, animate, pillClassName, activeClassName, idleCla
 type CommandTrackProps = {
   current: Manager;
   pkg: string;
+  kind: "install" | "run";
   animate: boolean;
   promptClassName: string;
   className: string;
 };
 
 /** Every command sits side by side on one track. Choosing a manager slides its command in and blurs the rest. */
-const CommandTrack = ({ current, pkg, animate, promptClassName, className }: CommandTrackProps) => {
+const CommandTrack = ({ current, pkg, kind, animate, promptClassName, className }: CommandTrackProps) => {
   const index = managers.findIndex(({ id }) => id === current);
   return (
     <div
@@ -127,7 +130,7 @@ const CommandTrack = ({ current, pkg, animate, promptClassName, className }: Com
       className="min-w-0 flex-1 overflow-hidden text-start [mask-image:linear-gradient(to_right,transparent,#000_14px,#000_calc(100%-14px),transparent)]"
     >
       <div style={{ translate: `${index * -100}% 0` }} className={cn("flex", animate && `transition-[translate] ${glide}`)}>
-        {managers.map(({ id, verb }) => {
+        {managers.map(({ id, [kind]: start }) => {
           const active = id === current;
           return (
             <p
@@ -144,10 +147,10 @@ const CommandTrack = ({ current, pkg, animate, promptClassName, className }: Com
                 $
               </span>
               <code className="font-display">
-                {[`${id} ${verb}`, ...pkg.split(" ")].map((part, i) => (
+                {[start, ...pkg.split(" ")].map((part, i) => (
                   <span key={part}>
                     {i > 0 && " "}
-                    <span className="whitespace-nowrap">{part}</span>
+                    <span className={part.startsWith("http") ? "break-all" : "whitespace-nowrap"}>{part}</span>
                   </span>
                 ))}
               </code>
@@ -162,11 +165,11 @@ const CommandTrack = ({ current, pkg, animate, promptClassName, className }: Com
   );
 };
 
-export const InstallCommand = ({ pkg = "@yaykit/ui", tone = "surface", variant = "card", className }: InstallCommandProps) => {
+export const InstallCommand = ({ pkg = "@yaykit/ui", kind = "install", tone = "surface", variant = "card", className }: InstallCommandProps) => {
   const current = useManager();
   const animate = useTouched();
-  const { verb } = managers.find(({ id }) => id === current) ?? managers[0];
-  const command = `${current} ${verb} ${pkg}`;
+  const { [kind]: start } = managers.find(({ id }) => id === current) ?? managers[0];
+  const command = `${start} ${pkg}`;
 
   if (variant === "hero") {
     return (
@@ -183,11 +186,12 @@ export const InstallCommand = ({ pkg = "@yaykit/ui", tone = "surface", variant =
           <CommandTrack
             current={current}
             pkg={pkg}
+            kind={kind}
             animate={animate}
             promptClassName="text-fg-muted"
             className="py-3 ps-4 pe-3 text-[13px] sm:ps-5 sm:pe-4 sm:text-lg"
           />
-          <ClipboardButton value={command} size="sm" aria-label={`Copy the install command: ${command}`} className="shrink-0">
+          <ClipboardButton value={command} size="sm" aria-label={`Copy the command: ${command}`} className="shrink-0">
             <span className="max-sm:sr-only">Copy</span>
           </ClipboardButton>
         </div>
@@ -220,13 +224,14 @@ export const InstallCommand = ({ pkg = "@yaykit/ui", tone = "surface", variant =
           activeClassName="text-fg"
           idleClassName={onPrimary ? "text-canvas/75 hover:text-canvas" : "text-fg-muted hover:text-fg"}
         />
-        <ClipboardButton value={command} size="sm" aria-label={`Copy the install command: ${command}`} className="shrink-0">
+        <ClipboardButton value={command} size="sm" aria-label={`Copy the command: ${command}`} className="shrink-0">
           <span className="max-sm:sr-only">Copy</span>
         </ClipboardButton>
       </div>
       <CommandTrack
         current={current}
         pkg={pkg}
+            kind={kind}
         animate={animate}
         promptClassName={onPrimary ? "text-canvas/45" : "text-fg-muted"}
         className="px-4 py-3.5 text-sm sm:text-base"

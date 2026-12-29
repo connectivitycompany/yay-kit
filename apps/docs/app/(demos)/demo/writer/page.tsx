@@ -108,7 +108,7 @@ const Writer = () => {
           </div>
           <div role="toolbar" aria-label="Writing help" aria-describedby="tb-hint" className="flex flex-wrap items-center gap-1.5">
             {actions.map((a) => (
-              <button key={a.id} type="button" disabled={pending?.busy} onClick={() => run(a.id)} className="rounded-pill border-2 border-line bg-surface px-3 py-1 text-sm font-semibold outline-none hover:border-fg disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+              <button key={a.id} type="button" disabled={pending?.busy} onClick={() => run(a.id)} className="rounded-pill border-2 border-line bg-surface px-3 py-1 text-sm font-semibold outline-none hover:border-fg disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus transition">
                 {a.label}
               </button>
             ))}
@@ -195,6 +195,6 @@ const Writer = () => {
   );
 };
 
-export default function WriterPage() {
-  return <ClientOnly fallback={<Skeleton className="m-6 h-[80dvh] rounded-card" />}><Writer /></ClientOnly>;
-}
+const WriterPage = () => <ClientOnly fallback={<Skeleton className="m-6 h-[80dvh] rounded-card" />}><Writer /></ClientOnly>;
+
+export default WriterPage;

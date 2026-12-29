@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Component, useEffect, useRef, useState, type ComponentType, type ReactNode, type RefObject } from "react";
 import * as jsxRuntime from "react/jsx-runtime";
 import * as kit from "@yaykit/ui";
 import { transform } from "sucrase";
@@ -14,7 +15,7 @@ const words = (e: unknown) => (e instanceof Error ? e.message : String(e)).split
 const tick = makeTick();
 
 /** Turns the files into a component. `import` reaches React, the kit and the files next to it, nothing else. */
-const load = (files: Files): React.ComponentType => {
+const load = (files: Files): ComponentType => {
   const done: Record<string, Record<string, unknown>> = {};
   const file = (path: string) => {
     if (done[path]) return done[path];
@@ -33,7 +34,7 @@ const load = (files: Files): React.ComponentType => {
   };
   const main = file(MAIN).default;
   if (typeof main !== "function") throw new Error("Keep one “export default” component, so there's something to show.");
-  return main as React.ComponentType;
+  return main as ComponentType;
 };
 
 /** Every class the page's own stylesheet has, so ours can hold them all in the right order. */
@@ -55,7 +56,7 @@ const pageClasses = () => {
   return [...found];
 };
 
-class Catch extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+class Catch extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError = () => ({ failed: true });
   componentDidCatch(e: unknown) {
@@ -66,16 +67,16 @@ class Catch extends React.Component<{ children: React.ReactNode }, { failed: boo
   }
 }
 
-const Ran = ({ box }: { box: React.RefObject<HTMLDivElement | null> }) => {
-  React.useEffect(() => say({ yay: "ran", height: box.current!.scrollHeight }), [box]);
+const Ran = ({ box }: { box: RefObject<HTMLDivElement | null> }) => {
+  useEffect(() => say({ yay: "ran", height: box.current!.scrollHeight }), [box]);
   return null;
 };
 
 export const Runner = ({ css }: { css: string }) => {
-  const box = React.useRef<HTMLDivElement>(null);
-  const [demo, setDemo] = React.useState<{ Demo: React.ComponentType; full: boolean; n: number } | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [demo, setDemo] = useState<{ Demo: ComponentType; full: boolean; n: number } | null>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     // Without the sandbox this code would run as the site itself, so another site could put its own code in.
     if ((SEALED && self.origin !== "null") || window.parent === window) return;
 
@@ -128,7 +129,7 @@ export const Runner = ({ css }: { css: string }) => {
     <div ref={box}>
       {demo ? (
         <Catch key={demo.n}>
-          {demo.full ? <demo.Demo /> : <div className="flex min-h-65 flex-wrap content-center items-center justify-center gap-5 p-8 *:max-w-full"><demo.Demo /></div>}
+          {demo.full ? <demo.Demo /> : <div className="flex min-h-65 flex-wrap content-center items-center justify-center gap-5 p-8 [:where(&>*)]:max-w-full"><demo.Demo /></div>}
           <Ran box={box} />
         </Catch>
       ) : null}

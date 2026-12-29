@@ -27,7 +27,8 @@ utilities made from them (`bg-primary`, `border-edge`, `shadow-sticker`, `rounde
 | File | What it adds |
 | --- | --- |
 | `tokens.css` | Everything you need: light and dark colours, type, shape, motion. |
-| `themes.css` | Optional palettes and shapes: set `data-palette="sage"` (or `rosewood`, `spring`, `vivid`, `earth`, `riso`, `pastel`, `night-market`, `mono`, `black-white`), and `data-style="calm"` for flat, straight shapes (or `block` for square corners with a hard shadow, `pebble` for very round, soft ones). Also seasons: `data-season="winter"` (or `spring`, `summer`, `autumn`, `launch`) brings its own colours and something that drifts behind the page. |
+| `themes.css` | Optional palettes and shapes: set `data-palette="sage"` (or `rosewood`, `mono`, `black-white`, `cobalt`, `midnight`, `clinic`, `high-contrast`), and `data-style="calm"` for flat, straight shapes (or `block` for square corners with a hard shadow, `pebble` for very round, soft ones). Also seasons: `data-season="winter"` (or `spring`, `summer`, `autumn`, `launch`) brings its own colours and something that drifts behind the page. |
+| `looks.css` | Optional complete styles: set `data-look="swiss"` (or `minimal`, `editorial`, `retro`, `pop-art`, `y2k`, `clay`, `cyberpunk`) for colours, fonts, corners, shadows and background together. Use it instead of a palette and a shape. The fonts to install are on the [Themes](https://yay-kit.vercel.app/themes) page. |
 | `colors.css` | Optional colour ramps: 13 hues × 12 steps, as Tailwind classes (`bg-rosewood-600`) and variables (`--yay-rosewood-600`). |
 
 Dark mode switches on with `data-theme="dark"` on `<html>` or any element. The docs site uses

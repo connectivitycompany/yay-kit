@@ -1,22 +1,22 @@
 "use client";
 
-import * as React from "react";
+import { useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { useCalm, useScrollProgress } from "./hooks";
 
 /* ---- DeviceScroll ------------------------------------------------------------ */
 
-export interface DeviceScrollProps extends Omit<React.ComponentProps<"section">, "title"> {
+export interface DeviceScrollProps extends Omit<ComponentProps<"section">, "title"> {
   /** Shown above the device. */
-  title?: React.ReactNode;
+  title?: ReactNode;
   /** The screen content (an image or a live UI). */
-  children: React.ReactNode;
+  children: ReactNode;
   device?: "laptop" | "tablet";
 }
 
 /** DeviceScroll — a screen that tilts up flat and grows as it scrolls into view. */
-export function DeviceScroll({ title, children, device = "laptop", className, ...props }: DeviceScrollProps) {
-  const ref = React.useRef<HTMLElement>(null);
+export const DeviceScroll = ({ title, children, device = "laptop", className, ...props }: DeviceScrollProps) => {
+  const ref = useRef<HTMLElement>(null);
   const calm = useCalm(ref);
   const p = useScrollProgress(ref);
   const t = calm ? 1 : Math.min(1, Math.max(0, (p - 0.1) / 0.45));
@@ -31,20 +31,20 @@ export function DeviceScroll({ title, children, device = "laptop", className, ..
       </div>
     </section>
   );
-}
+};
 
 /* ---- MediaExpand ------------------------------------------------------------- */
 
-export interface MediaExpandProps extends Omit<React.ComponentProps<"section">, "title" | "children"> {
-  media: React.ReactNode;
-  title: React.ReactNode;
+export interface MediaExpandProps extends Omit<ComponentProps<"section">, "title" | "children"> {
+  media: ReactNode;
+  title: ReactNode;
   /** Shown once the media is full-size. */
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
 /** MediaExpand — a small picture that grows to fill the screen as you scroll, then the story continues. */
-export function MediaExpand({ media, title, children, className, ...props }: MediaExpandProps) {
-  const ref = React.useRef<HTMLElement>(null);
+export const MediaExpand = ({ media, title, children, className, ...props }: MediaExpandProps) => {
+  const ref = useRef<HTMLElement>(null);
   const calm = useCalm(ref);
   const p = useScrollProgress(ref, "pinned");
   const t = calm ? 1 : Math.min(1, p / 0.7);
@@ -74,20 +74,20 @@ export function MediaExpand({ media, title, children, className, ...props }: Med
       </div>
     </section>
   );
-}
+};
 
 /* ---- ScrollMorph ------------------------------------------------------------- */
 
-export interface ScrollMorphProps extends Omit<React.ComponentProps<"section">, "children"> {
+export interface ScrollMorphProps extends Omit<ComponentProps<"section">, "children"> {
   /** One panel per stage; the sticker shape morphs between them. */
-  stages: { title: React.ReactNode; body?: React.ReactNode; tone: string }[];
+  stages: { title: ReactNode; body?: ReactNode; tone: string }[];
 }
 
 const shapes = ["50%", "18%", "50% 50% 12% 50%", "30% 70% 70% 30% / 30% 30% 70% 70%"];
 
 /** ScrollMorph — one big sticker that changes shape and colour as you scroll through the stages. */
-export function ScrollMorph({ stages, className, ...props }: ScrollMorphProps) {
-  const ref = React.useRef<HTMLElement>(null);
+export const ScrollMorph = ({ stages, className, ...props }: ScrollMorphProps) => {
+  const ref = useRef<HTMLElement>(null);
   const calm = useCalm(ref);
   const p = useScrollProgress(ref, "pinned");
   const i = Math.min(stages.length - 1, Math.floor(p * stages.length));
@@ -109,4 +109,4 @@ export function ScrollMorph({ stages, className, ...props }: ScrollMorphProps) {
       </div>
     </section>
   );
-}
+};

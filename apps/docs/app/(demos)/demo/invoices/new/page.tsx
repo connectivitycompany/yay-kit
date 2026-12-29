@@ -2,18 +2,16 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button, Card, ClientOnly, Field, InvoiceView, Input, LineItemsEditor, NativeSelect, Skeleton, Textarea, invoiceTotals, toast, type InvoiceLine } from "@yaykit/ui";
+import { Button, Card, ClientOnly, DatePicker, Field, InvoiceView, Input, LineItemsEditor, NativeSelect, Skeleton, Textarea, invoiceTotals, toast, type InvoiceLine } from "@yaykit/ui";
 import { BASE, business, currency, money } from "../_lib/config";
 import { clients, loadInvoices, nextNumber, saveInvoices, type Invoice } from "../_lib/store";
 import { PageHead } from "../_lib/shell";
 
-const iso = (d: Date) => d.toISOString().slice(0, 10);
-
 const Editor = () => {
   const router = useRouter();
   const [clientId, setClientId] = useState(clients[0]!.id);
-  const [issued, setIssued] = useState(() => iso(new Date()));
-  const [due, setDue] = useState(() => iso(new Date(Date.now() + 14 * 864e5)));
+  const [issued, setIssued] = useState(() => new Date());
+  const [due, setDue] = useState(() => new Date(Date.now() + 14 * 864e5));
   const [lines, setLines] = useState<InvoiceLine[]>([{ id: "l1", description: "Sticker design", quantity: 1, unitPrice: 40, taxRate: 20 }]);
   const [discount, setDiscount] = useState(0);
   const [notes, setNotes] = useState("Thank you for your business!");
@@ -31,8 +29,8 @@ const Editor = () => {
       number,
       clientId,
       status: send ? "sent" : "draft",
-      issued: new Date(issued).toISOString(),
-      due: new Date(due).toISOString(),
+      issued: issued.toISOString(),
+      due: due.toISOString(),
       lines,
       discountPercent: discount,
       notes,
@@ -57,8 +55,8 @@ const Editor = () => {
                 {clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </NativeSelect>
             </Field>
-            <Field label="Issued"><Input type="date" value={issued} onChange={(e) => setIssued(e.target.value)} /></Field>
-            <Field label="Due"><Input type="date" value={due} onChange={(e) => setDue(e.target.value)} /></Field>
+            <Field label="Issued"><DatePicker locale="en-US" value={issued} onValueChange={(d) => d && setIssued(d)} /></Field>
+            <Field label="Due"><DatePicker locale="en-US" value={due} min={issued} onValueChange={(d) => d && setDue(d)} /></Field>
           </div>
           <LineItemsEditor
             lines={lines}
@@ -74,13 +72,13 @@ const Editor = () => {
         </Card>
         <section aria-label="Preview" className="flex flex-col gap-2">
           <p className="m-0 text-sm font-semibold text-fg-muted">Preview — what {client.name} will see</p>
-          <InvoiceView number={number} status="draft" issued={new Date(issued)} due={new Date(due)} from={business} to={{ name: client.name, lines: [...client.lines, client.email] }} lines={lines} discountPercent={discount} currency={currency} locale="en-US" notes={notes} />
+          <InvoiceView number={number} status="draft" issued={issued} due={due} from={business} to={{ name: client.name, lines: [...client.lines, client.email] }} lines={lines} discountPercent={discount} currency={currency} locale="en-US" notes={notes} />
         </section>
       </div>
     </>
   );
 };
 
-export default function NewInvoice() {
-  return <ClientOnly fallback={<Skeleton className="h-[640px] w-full rounded-card" />}><Editor /></ClientOnly>;
-}
+const NewInvoice = () => <ClientOnly fallback={<Skeleton className="h-[640px] w-full rounded-card" />}><Editor /></ClientOnly>;
+
+export default NewInvoice;

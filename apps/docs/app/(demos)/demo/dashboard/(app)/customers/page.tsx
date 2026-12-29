@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, Card, Input } from "@yaykit/ui";
 import { useState } from "react";
 import { customerList, money } from "../../_lib/data";
 
-export default function CustomersPage() {
+const CustomersPage = () => {
   const [q, setQ] = useState("");
   const shown = customerList.filter((c) => (c.name + c.email).toLowerCase().includes(q.toLowerCase()));
   return (
@@ -31,4 +31,6 @@ export default function CustomersPage() {
       </ul>
     </>
   );
-}
+};
+
+export default CustomersPage;

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Switch as SwitchPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { useFieldControl } from "./field";
@@ -9,7 +9,7 @@ import { useFieldControl } from "./field";
  * Switch — a round sticker that rolls along its track.
  * The thumb turns a half-turn as it travels, so the little notch shows the motion.
  */
-export function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimitive.Root>) {
+export const Switch = ({ className, ...props }: ComponentProps<typeof SwitchPrimitive.Root>) => {
   const controlProps = useFieldControl(props);
   return (
     <SwitchPrimitive.Root
@@ -45,4 +45,4 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
       />
     </SwitchPrimitive.Root>
   );
-}
+};

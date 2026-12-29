@@ -69,7 +69,7 @@ describe("TransferList", () => {
 describe("BottomNavigation", () => {
   it("marks the current tab and reports changes", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [v, setV] = useState("home");
       return (
         <BottomNavigation
@@ -81,7 +81,7 @@ describe("BottomNavigation", () => {
           ]}
         />
       );
-    }
+    };
     const { container } = render(<Demo />);
     expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Home/ })).toHaveAttribute("aria-current", "page");
@@ -151,10 +151,10 @@ describe("DateRangePicker", () => {
 });
 
 describe("SortableList", () => {
-  function Demo() {
+  const Demo = () => {
     const [items, setItems] = useState(["Holo", "Matte", "Vinyl"]);
     return <SortableList label="Finishes" items={items} getKey={(s) => s} getLabel={(s) => s} renderItem={(s) => s} onReorder={setItems} />;
-  }
+  };
   const order = () => screen.getAllByRole("listitem").map((li) => li.textContent);
 
   it("reorders with Space + arrows and announces moves", async () => {

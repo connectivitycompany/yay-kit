@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type FormEvent } from "react";
 import { cn } from "../lib/cn";
 import { addDays, startOfDay } from "../lib/dates";
 import { Button } from "./button";
@@ -62,7 +62,7 @@ export interface FreeSlotOptions {
 }
 
 /** Start times on `day` that fit inside opening hours and don't touch busy time. */
-export function freeSlots({ day, hours, busy = [], minutes, step = 30, buffer = 0, minNotice = 0, now = new Date() }: FreeSlotOptions): Date[] {
+export const freeSlots = ({ day, hours, busy = [], minutes, step = 30, buffer = 0, minNotice = 0, now = new Date() }: FreeSlotOptions): Date[] => {
   const ranges = hours[day.getDay() as 0] ?? [];
   const earliest = now.getTime() + minNotice * 60_000;
   const out: Date[] = [];
@@ -77,10 +77,10 @@ export function freeSlots({ day, hours, busy = [], minutes, step = 30, buffer = 
     }
   }
   return out;
-}
+};
 
 /** An .ics file so people can add the booking to their own calendar. */
-export function bookingIcs(b: BookingResult, title = b.service.name) {
+export const bookingIcs = (b: BookingResult, title = b.service.name) => {
   const z = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const esc = (t: string) => t.replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\n/g, "\\n");
   return [
@@ -99,13 +99,13 @@ export function bookingIcs(b: BookingResult, title = b.service.name) {
   ]
     .filter(Boolean)
     .join("\r\n");
-}
+};
 
 /* ==========================================================================
    Component
    ========================================================================== */
 
-export interface BookingPickerProps extends Omit<React.ComponentProps<"div">, "onSubmit"> {
+export interface BookingPickerProps extends Omit<ComponentProps<"div">, "onSubmit"> {
   services: BookingService[];
   hours: WeeklyHours;
   /** Already-booked time (your calendar). */
@@ -133,7 +133,7 @@ const STEPS: Step[] = ["service", "time", "details", "done"];
  * heading gets focus, so screen-reader and keyboard users always know
  * where they are.
  */
-export function BookingPicker({
+export const BookingPicker = ({
   services,
   hours,
   busy = [],
@@ -147,23 +147,23 @@ export function BookingPicker({
   label = "Book an appointment",
   className,
   ...props
-}: BookingPickerProps) {
+}: BookingPickerProps) => {
   const locale = useLocale(localeProp);
-  const [stage, setStage] = React.useState<Step>("service");
-  const [serviceId, setServiceId] = React.useState<string>(services[0]?.id ?? "");
-  const [day, setDay] = React.useState<Date | null>(null);
-  const [time, setTime] = React.useState<string | null>(null);
-  const [name, setName] = React.useState("");
-  const [email, setEmail] = React.useState("");
-  const [notes, setNotes] = React.useState("");
-  const [busyState, setBusyState] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
-  const [result, setResult] = React.useState<BookingResult | null>(null);
-  const [now, setNow] = React.useState<Date | null>(null);
-  React.useEffect(() => setNow(new Date()), []);
-  const headingRef = React.useRef<HTMLHeadingElement>(null);
-  const first = React.useRef(true);
-  React.useEffect(() => {
+  const [stage, setStage] = useState<Step>("service");
+  const [serviceId, setServiceId] = useState<string>(services[0]?.id ?? "");
+  const [day, setDay] = useState<Date | null>(null);
+  const [time, setTime] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [notes, setNotes] = useState("");
+  const [busyState, setBusyState] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<BookingResult | null>(null);
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
@@ -174,12 +174,12 @@ export function BookingPicker({
   const service = services.find((s) => s.id === serviceId) ?? services[0]!;
   const today = startOfDay(now ?? new Date());
   const lastDay = addDays(today, daysAhead);
-  const slotsFor = React.useCallback(
+  const slotsFor = useCallback(
     (d: Date) => (now ? freeSlots({ day: d, hours, busy, minutes: service.minutes, step, buffer, minNotice, now }) : []),
     [now, hours, busy, service.minutes, step, buffer, minNotice],
   );
   // first day with free time, so the calendar opens somewhere useful
-  React.useEffect(() => {
+  useEffect(() => {
     if (!now || day) return;
     for (let i = 0; i <= daysAhead; i++) {
       const d = addDays(today, i);
@@ -206,7 +206,7 @@ export function BookingPicker({
   const index = STEPS.indexOf(stage);
   const titles: Record<Step, string> = { service: "What would you like?", time: "Pick a time", details: "Your details", done: "You're booked" };
 
-  async function confirm(e: React.FormEvent) {
+  const confirm = async (e: FormEvent) => {
     e.preventDefault();
     if (!start || !end) return;
     if (!name.trim() || !/^\S+@\S+\.\S+$/.test(email)) {
@@ -225,7 +225,7 @@ export function BookingPicker({
     } finally {
       setBusyState(false);
     }
-  }
+  };
 
   return (
     <section
@@ -363,4 +363,4 @@ export function BookingPicker({
       ) : null}
     </section>
   );
-}
+};

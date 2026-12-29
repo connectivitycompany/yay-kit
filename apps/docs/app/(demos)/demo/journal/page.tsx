@@ -101,7 +101,7 @@ const Journal = () => {
                 key={p}
                 type="button"
                 onClick={() => setText((t) => (t ? `${t}\n\n${p} ` : `${p} `))}
-                className="rounded-pill border-2 border-dashed border-line px-3 py-1 text-sm outline-none hover:border-fg focus-visible:outline-2 focus-visible:outline-focus"
+                className="rounded-pill border-2 border-dashed border-line px-3 py-1 text-sm outline-none hover:border-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors"
               >
                 {p}
               </button>
@@ -146,6 +146,6 @@ const Journal = () => {
   );
 };
 
-export default function Page() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-2xl rounded-card" />}><Journal /></ClientOnly>;
-}
+const Page = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-2xl rounded-card" />}><Journal /></ClientOnly>;
+
+export default Page;

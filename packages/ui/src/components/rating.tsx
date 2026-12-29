@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useState, type ComponentProps } from "react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { selectFocusedRadioOnArrow } from "../lib/radio-arrow-fix";
@@ -15,7 +15,7 @@ import { selectFocusedRadioOnArrow } from "../lib/radio-arrow-fix";
  */
 
 export interface RatingProps
-  extends Omit<React.ComponentProps<typeof RadioGroupPrimitive.Root>, "value" | "defaultValue" | "onValueChange"> {
+  extends Omit<ComponentProps<typeof RadioGroupPrimitive.Root>, "value" | "defaultValue" | "onValueChange"> {
   value?: number;
   defaultValue?: number;
   onValueChange?: (value: number) => void;
@@ -31,26 +31,24 @@ export interface RatingProps
 const sizes = { sm: "size-5", md: "size-8", lg: "size-11" } as const;
 const tilts = ["-rotate-6", "rotate-3", "-rotate-2", "rotate-6", "-rotate-3"];
 
-function Star({ filled, preview, size }: { filled: boolean; preview: boolean; size: keyof typeof sizes }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={cn(sizes[size], "overflow-visible")}>
-      <path
-        d="M12 2.6l2.85 5.9 6.45.9-4.7 4.5 1.15 6.4L12 17.2l-5.75 3.1 1.15-6.4-4.7-4.5 6.45-.9Z"
-        strokeLinejoin="round"
-        className={cn(
-          "transition-[fill,stroke] duration-(--yay-duration-quick)",
-          filled
-            ? "fill-accent stroke-edge [stroke-width:2.6px] [filter:drop-shadow(0_2px_2px_rgb(var(--yay-shadow-ink)/0.3))]"
-            : preview
-              ? "fill-accent/45 stroke-edge [stroke-width:2.2px]"
-              : "fill-sunken stroke-fg-muted/45 [stroke-width:1.8px] [stroke-dasharray:2.5_2]",
-        )}
-      />
-    </svg>
-  );
-}
+const Star = ({ filled, preview, size }: { filled: boolean; preview: boolean; size: keyof typeof sizes }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className={cn(sizes[size], "overflow-visible")}>
+    <path
+      d="M12 2.6l2.85 5.9 6.45.9-4.7 4.5 1.15 6.4L12 17.2l-5.75 3.1 1.15-6.4-4.7-4.5 6.45-.9Z"
+      strokeLinejoin="round"
+      className={cn(
+        "transition-[fill,stroke] duration-(--yay-duration-base)",
+        filled
+          ? "fill-accent stroke-edge [stroke-width:2.6px] [filter:drop-shadow(0_2px_2px_rgb(var(--yay-shadow-ink)/0.3))]"
+          : preview
+            ? "fill-accent/45 stroke-edge [stroke-width:2.2px]"
+            : "fill-sunken stroke-fg-muted/45 [stroke-width:1.8px] [stroke-dasharray:2.5_2]",
+      )}
+    />
+  </svg>
+);
 
-export function Rating({
+export const Rating = ({
   value: valueProp,
   defaultValue = 0,
   onValueChange,
@@ -61,10 +59,10 @@ export function Rating({
   readOnlyLabel = (v, m) => `Rated ${v} out of ${m} stars`,
   className,
   ...props
-}: RatingProps) {
-  const [inner, setInner] = React.useState(defaultValue);
+}: RatingProps) => {
+  const [inner, setInner] = useState(defaultValue);
   const value = valueProp ?? inner;
-  const [hover, setHover] = React.useState<number | null>(null);
+  const [hover, setHover] = useState<number | null>(null);
   const shown = hover ?? value;
 
   if (readOnly) {
@@ -121,4 +119,4 @@ export function Rating({
       })}
     </RadioGroupPrimitive.Root>
   );
-}
+};

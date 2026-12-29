@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 
@@ -14,13 +14,13 @@ export interface MapPin {
   x: number;
   y: number;
   /** What the pin shows, e.g. "€120" or "🛵". Keep it short. */
-  label: React.ReactNode;
+  label: ReactNode;
   /** Full name for screen readers, e.g. "Loft by the river, €120 a night". */
   name: string;
   tone?: "price" | "place" | "courier" | "home";
 }
 
-export interface PinMapProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
+export interface PinMapProps extends Omit<ComponentProps<"div">, "onSelect"> {
   pins: MapPin[];
   /** Names the map, e.g. "Stays on the map". */
   label: string;
@@ -37,16 +37,16 @@ export interface PinMapProps extends Omit<React.ComponentProps<"div">, "onSelect
 }
 
 /** Deterministic, integer-hash random so server and browser draw the same map. */
-function rand(seed: number) {
+const rand = (seed: number) => {
   let s = seed >>> 0 || 1;
   return () => {
     s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909);
     s ^= s >>> 16;
     return (s >>> 0) / 4294967296;
   };
-}
+};
 
-function pointAt(route: { x: number; y: number }[], t: number) {
+const pointAt = (route: { x: number; y: number }[], t: number) => {
   if (route.length < 2) return route[0] ?? { x: 0, y: 0 };
   const segs = route.slice(1).map((p, i) => Math.hypot(p.x - route[i]!.x, p.y - route[i]!.y));
   let d = segs.reduce((a, b) => a + b, 0) * Math.min(1, Math.max(0, t));
@@ -60,7 +60,7 @@ function pointAt(route: { x: number; y: number }[], t: number) {
     d -= segs[i]!;
   }
   return route[route.length - 1]!;
-}
+};
 
 /**
  * PinMap — a light, drawn street map (no map service, no API key) with pins
@@ -68,8 +68,8 @@ function pointAt(route: { x: number; y: number }[], t: number) {
  * with a keyboard and a screen reader. Pass a route for delivery tracking.
  * For real maps, keep the same pins API and swap the drawing.
  */
-export function PinMap({ pins, label, selected, onSelect, highlighted, route, routeProgress = 0, seed = 7, className, children, ...props }: PinMapProps) {
-  const art = React.useMemo(() => {
+export const PinMap = ({ pins, label, selected, onSelect, highlighted, route, routeProgress = 0, seed = 7, className, children, ...props }: PinMapProps) => {
+  const art = useMemo(() => {
     const r = rand(seed);
     const streets: string[] = [];
     for (let i = 0; i < 9; i++) {
@@ -138,7 +138,7 @@ export function PinMap({ pins, label, selected, onSelect, highlighted, route, ro
       {children}
     </div>
   );
-}
+};
 
 /* ==========================================================================
    TrackList — songs or episodes, with the one playing marked
@@ -152,10 +152,10 @@ export interface Track {
   duration: number;
   explicit?: boolean;
   /** Small cover art (an img or an emoji block). */
-  art?: React.ReactNode;
+  art?: ReactNode;
 }
 
-export interface TrackListProps extends Omit<React.ComponentProps<"ol">, "onPlay"> {
+export interface TrackListProps extends Omit<ComponentProps<"ol">, "onPlay"> {
   tracks: Track[];
   /** Names the list, e.g. "Morning Coffee playlist". */
   label: string;
@@ -183,49 +183,47 @@ const spokenDuration = (s: number) => {
  * playing row has aria-current and a small equaliser that stops when
  * motion is reduced.
  */
-export function TrackList({ tracks, label, current, playing = false, onPlay, className, ...props }: TrackListProps) {
-  return (
-    <ol aria-label={label} data-slot="track-list" className={cn("m-0 flex list-none flex-col p-0", className)} {...props}>
-      {tracks.map((t, i) => {
-        const isCur = current === t.id;
-        const isPlaying = isCur && playing;
-        return (
-          <li key={t.id} aria-current={isCur ? "true" : undefined}>
-            <button
-              type="button"
-              onClick={() => onPlay(t.id)}
-              aria-label={`${isPlaying ? "Pause" : "Play"} ${t.title} by ${t.artist}, ${spokenDuration(t.duration)}${t.explicit ? ", explicit" : ""}`}
-              className={cn("group grid w-full grid-cols-[2rem_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-[12px] px-2 py-2 text-start outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus", isCur && "bg-sunken")}
-            >
-              <span aria-hidden="true" className="grid place-items-center text-sm tabular-nums text-fg-muted">
-                {isPlaying ? (
-                  <span className="flex h-3.5 items-end gap-0.5">
-                    {[0, 1, 2].map((b) => <span key={b} className="w-[3px] animate-[yay-eq_0.9s_ease-in-out_infinite] rounded-full bg-primary motion-reduce:animate-none" style={{ height: `${[60, 100, 40][b]}%`, animationDelay: `${b * 0.15}s` }} />)}
-                  </span>
-                ) : (
-                  <>
-                    <span className={cn("group-hover:hidden group-focus-visible:hidden", isCur && "text-primary")}>{i + 1}</span>
-                    <span className="hidden group-hover:inline group-focus-visible:inline">▶</span>
-                  </>
-                )}
-              </span>
-              {t.art ? <span aria-hidden="true" className="size-10 shrink-0 overflow-hidden rounded-[8px]">{t.art}</span> : <span />}
-              <span className="flex min-w-0 flex-col">
-                <span className={cn("truncate font-semibold", isCur && "text-primary")}>{t.title}</span>
-                <span className="flex min-w-0 items-center gap-1.5 text-sm text-fg-muted">
-                  {t.explicit ? <span aria-hidden="true" className="rounded-[3px] bg-fg-muted px-1 text-[10px] font-bold text-canvas">E</span> : null}
-                  <span className="truncate">{t.artist}</span>
+export const TrackList = ({ tracks, label, current, playing = false, onPlay, className, ...props }: TrackListProps) => (
+  <ol aria-label={label} data-slot="track-list" className={cn("m-0 flex list-none flex-col p-0", className)} {...props}>
+    {tracks.map((t, i) => {
+      const isCur = current === t.id;
+      const isPlaying = isCur && playing;
+      return (
+        <li key={t.id} aria-current={isCur ? "true" : undefined}>
+          <button
+            type="button"
+            onClick={() => onPlay(t.id)}
+            aria-label={`${isPlaying ? "Pause" : "Play"} ${t.title} by ${t.artist}, ${spokenDuration(t.duration)}${t.explicit ? ", explicit" : ""}`}
+            className={cn("group grid w-full grid-cols-[2rem_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-[12px] px-2 py-2 text-start outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus", isCur && "bg-sunken")}
+          >
+            <span aria-hidden="true" className="grid place-items-center text-sm tabular-nums text-fg-muted">
+              {isPlaying ? (
+                <span className="flex h-3.5 items-end gap-0.5">
+                  {[0, 1, 2].map((b) => <span key={b} className="w-[3px] animate-[yay-eq_0.9s_ease-in-out_infinite] rounded-full bg-primary motion-reduce:animate-none" style={{ height: `${[60, 100, 40][b]}%`, animationDelay: `${b * 0.15}s` }} />)}
                 </span>
+              ) : (
+                <>
+                  <span className={cn("group-hover:hidden group-focus-visible:hidden", isCur && "text-primary")}>{i + 1}</span>
+                  <span className="hidden group-hover:inline group-focus-visible:inline">▶</span>
+                </>
+              )}
+            </span>
+            {t.art ? <span aria-hidden="true" className="size-10 shrink-0 overflow-hidden rounded-[8px]">{t.art}</span> : <span />}
+            <span className="flex min-w-0 flex-col">
+              <span className={cn("truncate font-semibold", isCur && "text-primary")}>{t.title}</span>
+              <span className="flex min-w-0 items-center gap-1.5 text-sm text-fg-muted">
+                {t.explicit ? <span aria-hidden="true" className="rounded-[3px] bg-fg-muted px-1 text-[10px] font-bold text-canvas">E</span> : null}
+                <span className="truncate">{t.artist}</span>
               </span>
-              <span aria-hidden="true" className="text-sm tabular-nums text-fg-muted">{formatDuration(t.duration)}</span>
-            </button>
-          </li>
-        );
-      })}
-      <style>{`@keyframes yay-eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}`}</style>
-    </ol>
-  );
-}
+            </span>
+            <span aria-hidden="true" className="text-sm tabular-nums text-fg-muted">{formatDuration(t.duration)}</span>
+          </button>
+        </li>
+      );
+    })}
+    <style>{`@keyframes yay-eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}`}</style>
+  </ol>
+);
 
 /* ==========================================================================
    TransactionList — money in and out, grouped by day
@@ -240,12 +238,12 @@ export interface Transaction {
   amount: number;
   currency?: string;
   category?: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   pending?: boolean;
   declined?: boolean;
 }
 
-export interface TransactionListProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
+export interface TransactionListProps extends Omit<ComponentProps<"div">, "onSelect"> {
   transactions: Transaction[];
   label?: string;
   currency?: string;
@@ -264,9 +262,9 @@ const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
  * dates. Amounts say “spent” or “received” in words (not just colour or a
  * minus sign), pending and declined are labelled, and rows can open.
  */
-export function TransactionList({ transactions, label = "Transactions", currency = "EUR", locale: loc, onSelect, dayTotals = false, now, className, ...props }: TransactionListProps) {
+export const TransactionList = ({ transactions, label = "Transactions", currency = "EUR", locale: loc, onSelect, dayTotals = false, now, className, ...props }: TransactionListProps) => {
   const locale = useLocale(loc);
-  const [today] = React.useState(() => now ?? new Date());
+  const [today] = useState(() => now ?? new Date());
   const ref = now ?? today;
   const money = (n: number, cur = currency) => new Intl.NumberFormat(locale, { style: "currency", currency: cur }).format(n);
   const yest = new Date(ref);
@@ -280,7 +278,7 @@ export function TransactionList({ transactions, label = "Transactions", currency
     if (g) g.items.push(t);
     else groups.push({ key: k, date: t.at, items: [t] });
   }
-  const id = React.useId();
+  const id = useId();
 
   return (
     <div role="region" aria-label={label} data-slot="transaction-list" className={cn("flex flex-col gap-4", className)} {...props}>
@@ -335,13 +333,13 @@ export function TransactionList({ transactions, label = "Transactions", currency
       })}
     </div>
   );
-}
+};
 
 /* ==========================================================================
    AmountInput — a big money field for sending, paying or saving
    ========================================================================== */
 
-export interface AmountInputProps extends Omit<React.ComponentProps<"input">, "value" | "onChange" | "defaultValue" | "max"> {
+export interface AmountInputProps extends Omit<ComponentProps<"input">, "value" | "onChange" | "defaultValue" | "max"> {
   value: number | null;
   onValueChange: (value: number | null) => void;
   label: string;
@@ -359,18 +357,18 @@ export interface AmountInputProps extends Omit<React.ComponentProps<"input">, "v
  * the locale's decimal sign, quick-amount buttons and a balance check
  * (“That's more than your €1,240.50”), announced as an error.
  */
-export function AmountInput({ value, onValueChange, label, currency = "EUR", locale: loc, max, maxLabel = "Available", quick, className, id: idProp, ...props }: AmountInputProps) {
+export const AmountInput = ({ value, onValueChange, label, currency = "EUR", locale: loc, max, maxLabel = "Available", quick, className, id: idProp, ...props }: AmountInputProps) => {
   const locale = useLocale(loc);
-  const auto = React.useId();
+  const auto = useId();
   const id = idProp ?? auto;
-  const parts = React.useMemo(() => new Intl.NumberFormat(locale, { style: "currency", currency }).formatToParts(1234.5), [locale, currency]);
+  const parts = useMemo(() => new Intl.NumberFormat(locale, { style: "currency", currency }).formatToParts(1234.5), [locale, currency]);
   const symbol = parts.find((p) => p.type === "currency")?.value ?? currency;
   const dec = parts.find((p) => p.type === "decimal")?.value ?? ".";
   const before = parts.findIndex((p) => p.type === "currency") < parts.findIndex((p) => p.type === "integer");
   const digits = new Intl.NumberFormat(locale, { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2;
   const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(n);
-  const [text, setText] = React.useState(value === null ? "" : String(value).replace(".", dec));
-  const last = React.useRef(value);
+  const [text, setText] = useState(value === null ? "" : String(value).replace(".", dec));
+  const last = useRef(value);
   if (last.current !== value) {
     last.current = value;
     const parsed = Number(text.replace(dec, ".").replace(/[^\d.]/g, ""));
@@ -420,4 +418,4 @@ export function AmountInput({ value, onValueChange, label, currency = "EUR", loc
       ) : null}
     </div>
   );
-}
+};

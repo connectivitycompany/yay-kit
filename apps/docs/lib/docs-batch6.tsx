@@ -275,13 +275,11 @@ const MenubarDemo = () => {
 
 const sampleCode = `import { Button, toast } from "@yaykit/ui";
 
-export function SayYay() {
-  return (
-    <Button onClick={() => toast.success("Yay!")}>
-      Say yay
-    </Button>
-  );
-}`;
+export const SayYay = () => (
+  <Button onClick={() => toast.success("Yay!")}>
+    Say yay
+  </Button>
+);`;
 
 export const batch6Docs: Record<string, ComponentDoc> = {
   table: {

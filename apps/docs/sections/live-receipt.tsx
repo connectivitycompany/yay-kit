@@ -8,7 +8,7 @@ const tiers = [{ upTo: 100, each: 0.9 }, { upTo: 500, each: 0.75 }, { upTo: Infi
 const extras = [{ id: "foil", label: "Foil finish", each: 0.12 }, { id: "rush", label: "Print it tomorrow", flat: 25 }, { id: "wrap", label: "Pack in tens", each: 0.05 }];
 const money = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 
-export default function LiveReceipt() {
+const LiveReceipt = () => {
   const [count, setCount] = useState(250);
   const [on, setOn] = useState<string[]>([]);
   const each = tiers.find((t) => count <= t.upTo)!.each;
@@ -57,4 +57,6 @@ export default function LiveReceipt() {
       </div>
     </section>
   );
-}
+};
+
+export default LiveReceipt;

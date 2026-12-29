@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { CloseButton } from "./close-button";
 import { Portal } from "./utilities";
@@ -11,10 +11,10 @@ import { Portal } from "./utilities";
  * arrow keys move between its buttons. The count is announced politely.
  */
 
-export interface ActionBarProps extends Omit<React.ComponentProps<"div">, "title"> {
+export interface ActionBarProps extends Omit<ComponentProps<"div">, "title"> {
   open: boolean;
   /** e.g. "3 selected" */
-  title: React.ReactNode;
+  title: ReactNode;
   onClose?: () => void;
   closeLabel?: string;
   /** Render in place instead of fixed at the bottom of the screen. */
@@ -22,10 +22,10 @@ export interface ActionBarProps extends Omit<React.ComponentProps<"div">, "title
   label?: string;
 }
 
-export function ActionBar({ open, title, onClose, closeLabel = "Clear selection", inline = false, label = "Selection actions", className, children, ...props }: ActionBarProps) {
-  const barRef = React.useRef<HTMLDivElement>(null);
+export const ActionBar = ({ open, title, onClose, closeLabel = "Clear selection", inline = false, label = "Selection actions", className, children, ...props }: ActionBarProps) => {
+  const barRef = useRef<HTMLDivElement>(null);
 
-  function handleKeyDown(e: React.KeyboardEvent) {
+  const handleKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === "Escape" && onClose) {
       e.preventDefault();
       onClose();
@@ -41,10 +41,10 @@ export function ActionBar({ open, title, onClose, closeLabel = "Clear selection"
     e.preventDefault();
     items.forEach((el, k) => el.setAttribute("tabindex", k === next ? "0" : "-1"));
     items[next]?.focus();
-  }
+  };
 
   // roving tabindex: only the first control is a Tab stop
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) return;
     const items = Array.from(barRef.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]") ?? []);
     items.forEach((el, k) => el.setAttribute("tabindex", k === 0 ? "0" : "-1"));
@@ -74,4 +74,4 @@ export function ActionBar({ open, title, onClose, closeLabel = "Clear selection"
   );
 
   return inline ? bar : <Portal>{bar}</Portal>;
-}
+};

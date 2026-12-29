@@ -45,7 +45,7 @@ const Threads = ({ active, onPick, onNew }: { active: string; onPick: (id: strin
   </div>
 );
 
-export default function AiChat() {
+const AiChat = () => {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -61,7 +61,7 @@ export default function AiChat() {
   };
   useEffect(() => () => stop(), []);
 
-  function send(text: string) {
+  const send = (text: string) => {
     const r = reply(text);
     const id = Date.now();
     setDraft("");
@@ -77,7 +77,7 @@ export default function AiChat() {
         if (i >= words.length) stop();
       }, 60);
     }, 700);
-  }
+  };
 
   const newChat = () => (stop(), setTurns([]), setThread("new"));
 
@@ -143,4 +143,6 @@ export default function AiChat() {
       </main>
     </div>
   );
-}
+};
+
+export default AiChat;

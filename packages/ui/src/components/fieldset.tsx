@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -11,13 +11,13 @@ import { cn } from "../lib/cn";
  *   </Fieldset>
  */
 
-export interface FieldsetProps extends React.ComponentProps<"fieldset"> {
-  legend: React.ReactNode;
-  description?: React.ReactNode;
+export interface FieldsetProps extends ComponentProps<"fieldset"> {
+  legend: ReactNode;
+  description?: ReactNode;
 }
 
-export function Fieldset({ legend, description, className, children, ...props }: FieldsetProps) {
-  const descId = React.useId();
+export const Fieldset = ({ legend, description, className, children, ...props }: FieldsetProps) => {
+  const descId = useId();
   return (
     <fieldset
       data-slot="fieldset"
@@ -42,4 +42,4 @@ export function Fieldset({ legend, description, className, children, ...props }:
       {children}
     </fieldset>
   );
-}
+};

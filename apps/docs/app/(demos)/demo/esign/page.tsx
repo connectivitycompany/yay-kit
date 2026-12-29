@@ -150,6 +150,6 @@ const Inkwell = () => {
   );
 };
 
-export default function EsignPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Inkwell /></ClientOnly>;
-}
+const EsignPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Inkwell /></ClientOnly>;
+
+export default EsignPage;

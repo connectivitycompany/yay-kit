@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Avatar, AvatarFallback, type AvatarTone } from "./avatar";
 import { Button } from "./button";
@@ -22,7 +22,7 @@ export interface Person {
    MessageRow — a flat team-chat message (Slack / Discord style)
    ========================================================================== */
 
-export interface MessageRowProps extends Omit<React.ComponentProps<"article">, "onReset"> {
+export interface MessageRowProps extends Omit<ComponentProps<"article">, "onReset"> {
   author: Person;
   at: Date | string;
   /** Same author a moment ago: hide the avatar and name, keep the time on hover. */
@@ -44,8 +44,8 @@ export interface MessageRowProps extends Omit<React.ComponentProps<"article">, "
  * hover and on keyboard focus. Grouped messages from the same person hide the
  * repeated avatar and name.
  */
-export function MessageRow({ author, at, continued = false, edited, reactions, onReact, replies, onOpenThread, highlight, locale, className, children, ...props }: MessageRowProps) {
-  const nameId = React.useId();
+export const MessageRow = ({ author, at, continued = false, edited, reactions, onReact, replies, onOpenThread, highlight, locale, className, children, ...props }: MessageRowProps) => {
+  const nameId = useId();
   return (
     <article
       aria-labelledby={nameId}
@@ -112,13 +112,13 @@ export function MessageRow({ author, at, continued = false, edited, reactions, o
       ) : null}
     </article>
   );
-}
+};
 
 /* ==========================================================================
    MentionComposer — a message box with @mention suggestions
    ========================================================================== */
 
-export interface MentionComposerProps extends Omit<React.ComponentProps<"form">, "onSubmit"> {
+export interface MentionComposerProps extends Omit<ComponentProps<"form">, "onSubmit"> {
   value: string;
   onValueChange: (v: string) => void;
   onSubmit: (v: string) => void;
@@ -126,7 +126,7 @@ export interface MentionComposerProps extends Omit<React.ComponentProps<"form">,
   placeholder?: string;
   label?: string;
   /** Buttons shown under the box (attach, emoji…). */
-  tools?: React.ReactNode;
+  tools?: ReactNode;
   disabled?: boolean;
 }
 
@@ -138,11 +138,11 @@ const handleOf = (p: Person) => (p.handle ?? p.name.split(" ")[0]!).toLowerCase(
  * The box keeps focus the whole time (aria-activedescendant), and the number
  * of suggestions is announced.
  */
-export function MentionComposer({ value, onValueChange, onSubmit, people, placeholder = "Write a message…", label = "Message", tools, disabled, className, ...props }: MentionComposerProps) {
-  const ref = React.useRef<HTMLTextAreaElement>(null);
-  const listId = React.useId();
-  const [query, setQuery] = React.useState<string | null>(null);
-  const [active, setActive] = React.useState(0);
+export const MentionComposer = ({ value, onValueChange, onSubmit, people, placeholder = "Write a message…", label = "Message", tools, disabled, className, ...props }: MentionComposerProps) => {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  const listId = useId();
+  const [query, setQuery] = useState<string | null>(null);
+  const [active, setActive] = useState(0);
 
   const matches = query === null ? [] : people.filter((p) => handleOf(p).startsWith(query) || p.name.toLowerCase().split(/\s+/).some((w) => w.startsWith(query))).slice(0, 6);
   const open = matches.length > 0;
@@ -184,7 +184,7 @@ export function MentionComposer({ value, onValueChange, onSubmit, people, placeh
       {...props}
     >
       {open ? (
-        <ul id={listId} role="listbox" aria-label="People to mention" className="absolute inset-x-2 bottom-full mb-2 flex max-h-64 flex-col overflow-y-auto rounded-[14px] border-2 border-line bg-surface p-1 shadow-sticker-lift">
+        <ul id={listId} role="listbox" aria-label="People to mention" className="yay-popup absolute inset-x-2 bottom-full mb-2 flex max-h-64 flex-col overflow-y-auto rounded-[14px] border-2 border-line bg-surface p-1 shadow-sticker-lift">
           {matches.map((p, i) => (
             <li
               key={p.id}
@@ -239,7 +239,7 @@ export function MentionComposer({ value, onValueChange, onSubmit, people, placeh
       <span role="status" className="sr-only">{open ? `${matches.length} ${matches.length === 1 ? "person" : "people"} to mention. Use up and down arrows.` : ""}</span>
     </form>
   );
-}
+};
 
 /* ==========================================================================
    ApprovalCard — an agent asks before it acts
@@ -247,13 +247,13 @@ export function MentionComposer({ value, onValueChange, onSubmit, people, placeh
 
 export type ApprovalStatus = "pending" | "approved" | "denied" | "expired";
 
-export interface ApprovalCardProps extends React.ComponentProps<"section"> {
+export interface ApprovalCardProps extends ComponentProps<"section"> {
   /** What the agent wants to do, e.g. "Send 3 emails". */
   action: string;
   agent?: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   /** The exact thing it will do: recipients, a diff, a command. */
-  details?: React.ReactNode;
+  details?: ReactNode;
   risk?: "low" | "medium" | "high";
   status: ApprovalStatus;
   /** `always` is true when "Always allow this" was ticked. */
@@ -270,9 +270,9 @@ const statusCopy = { approved: "✓ Approved — the agent is doing it now.", de
  * do and exactly how; you approve, deny or always allow. The risk level is in
  * words, and the decision is announced.
  */
-export function ApprovalCard({ action, agent = "The agent", description, details, risk = "medium", status, onApprove, onDeny, className, ...props }: ApprovalCardProps) {
-  const [always, setAlways] = React.useState(false);
-  const id = React.useId();
+export const ApprovalCard = ({ action, agent = "The agent", description, details, risk = "medium", status, onApprove, onDeny, className, ...props }: ApprovalCardProps) => {
+  const [always, setAlways] = useState(false);
+  const id = useId();
   return (
     <section
       aria-labelledby={id}
@@ -304,7 +304,7 @@ export function ApprovalCard({ action, agent = "The agent", description, details
       </p>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    GanttChart — tasks as bars across days
@@ -322,7 +322,7 @@ export interface GanttTask {
   assignee?: Person;
 }
 
-export interface GanttChartProps extends React.ComponentProps<"section"> {
+export interface GanttChartProps extends ComponentProps<"section"> {
   tasks: GanttTask[];
   /** First day shown (default: a day before the earliest task). */
   from?: Date;
@@ -344,8 +344,8 @@ const groupTone = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg
  * words, so it reads well as a list; the bars are for looking. With
  * onTaskClick each bar is a button. Scrolls sideways on small screens.
  */
-export function GanttChart({ tasks, from, days, onTaskClick, title = "Timeline", locale, today, className, ...props }: GanttChartProps) {
-  const id = React.useId();
+export const GanttChart = ({ tasks, from, days, onTaskClick, title = "Timeline", locale, today, className, ...props }: GanttChartProps) => {
+  const id = useId();
   const first = startOfDay(from ?? new Date(Math.min(...tasks.map((t) => +t.start)) - dayMs));
   const lastTask = Math.max(...tasks.map((t) => +t.end));
   const span = days ?? Math.max(7, Math.ceil((lastTask - +first) / dayMs) + 2);
@@ -357,9 +357,9 @@ export function GanttChart({ tasks, from, days, onTaskClick, title = "Timeline",
   const pos = (d: Date) => ((+startOfDay(d) - +first) / dayMs / span) * 100;
   const todayPct = today ? pos(today) + 100 / span / 2 : null;
   const colW = 2.5; // rem per day
-  const scroller = React.useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   // open with today in view (a little in from the start)
-  React.useEffect(() => {
+  useEffect(() => {
     const el = scroller.current;
     if (!el || todayPct === null) return;
     const label = el.firstElementChild?.firstElementChild as HTMLElement | null;
@@ -408,7 +408,7 @@ export function GanttChart({ tasks, from, days, onTaskClick, title = "Timeline",
                     {todayPct !== null && todayPct >= 0 && todayPct <= 100 ? <span aria-hidden="true" className="absolute inset-y-0 w-0.5 bg-danger/70" style={{ insetInlineStart: `${todayPct}%` }} /> : null}
                     <span className="absolute inset-y-1.5" style={{ insetInlineStart: `${left}%`, width: `${width}%` }}>
                       {onTaskClick ? (
-                        <button type="button" aria-label={`Open ${words}`} onClick={() => onTaskClick(t)} className={cn("block size-full rounded-[8px] outline-none hover:brightness-110 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus", tone)}>
+                        <button type="button" aria-label={`Open ${words}`} onClick={() => onTaskClick(t)} className={cn("block size-full rounded-[8px] outline-none transition-[filter] hover:brightness-110 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus", tone)}>
                           {bar}
                         </button>
                       ) : (
@@ -429,4 +429,4 @@ export function GanttChart({ tasks, from, days, onTaskClick, title = "Timeline",
       ) : null}
     </section>
   );
-}
+};

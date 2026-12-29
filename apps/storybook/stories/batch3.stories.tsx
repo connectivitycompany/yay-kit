@@ -106,10 +106,10 @@ export const BreadcrumbStory: Story = {
   ),
 };
 
-function PaginationDemo() {
+const PaginationDemo = () => {
   const [page, setPage] = useState(7);
   return <Pagination count={20} page={page} onPageChange={setPage} />;
-}
+};
 
 export const PaginationStory: Story = { name: "Pagination", render: () => <PaginationDemo /> };
 

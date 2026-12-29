@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon } from "../lib/icons";
 import { Button } from "./button";
@@ -64,9 +64,9 @@ const english: WaitlistLabels = {
   unlocked: "unlocked",
 };
 
-export interface WaitlistProps extends Omit<React.ComponentProps<"section">, "title"> {
-  title: React.ReactNode;
-  description?: React.ReactNode;
+export interface WaitlistProps extends Omit<ComponentProps<"section">, "title"> {
+  title: ReactNode;
+  description?: ReactNode;
   /** Save the email. Return the person's place, or a message to show if it didn't work. */
   onJoin: (email: string) => Promise<WaitlistPlace | string | void> | WaitlistPlace | string | void;
   /** Shows the ticket straight away, for people who joined before. */
@@ -74,32 +74,32 @@ export interface WaitlistProps extends Omit<React.ComponentProps<"section">, "ti
   /** How many are waiting. Leave it out until you have a number worth showing. */
   count?: number;
   /** Shown beside the count, e.g. an AvatarGroup. */
-  people?: React.ReactNode;
+  people?: ReactNode;
   /** What inviting friends earns. */
   rewards?: WaitlistReward[];
   labels?: Partial<WaitlistLabels>;
   locale?: string;
 }
 
-export function Waitlist({ title, description, onJoin, place, count, people, rewards = [], labels, locale: localeProp, className, ...props }: WaitlistProps) {
+export const Waitlist = ({ title, description, onJoin, place, count, people, rewards = [], labels, locale: localeProp, className, ...props }: WaitlistProps) => {
   const l = { ...english, ...labels };
   const locale = useLocale(localeProp);
-  const id = React.useId();
-  const input = React.useRef<HTMLInputElement>(null);
-  const heading = React.useRef<HTMLHeadingElement>(null);
-  const [email, setEmail] = React.useState("");
-  const [error, setError] = React.useState("");
-  const [busy, setBusy] = React.useState(false);
-  const [mine, setMine] = React.useState<WaitlistPlace | null>(null);
+  const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [mine, setMine] = useState<WaitlistPlace | null>(null);
   const ticket = place ?? mine;
   const number = (n: number) => new Intl.NumberFormat(locale).format(n);
 
   // the form and its button are gone, so focus goes to the news instead of getting lost
-  React.useEffect(() => {
+  useEffect(() => {
     if (mine) heading.current?.focus();
   }, [mine]);
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
     const address = email.trim();
@@ -188,4 +188,4 @@ export function Waitlist({ title, description, onJoin, place, count, people, rew
       )}
     </section>
   );
-}
+};

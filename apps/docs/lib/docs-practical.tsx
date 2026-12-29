@@ -107,7 +107,7 @@ const DateTimeDemo = () => {
       <Field label="Pickup" hint="We hold orders for 3 days.">
         <DateTimeInput defaultValue={new Date(2026, 11, 3, 14, 30)} onValueChange={setV} name="pickup" />
       </Field>
-      <p className="text-sm text-fg-muted">Value: {v ? v.toLocaleString() : "not complete yet"}</p>
+      <p className="text-sm text-fg-muted" suppressHydrationWarning>Value: {v ? v.toLocaleString() : "not complete yet"}</p>
     </div>
   );
 };

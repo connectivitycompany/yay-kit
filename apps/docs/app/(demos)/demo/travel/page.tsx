@@ -121,6 +121,6 @@ const Trip = () => {
   );
 };
 
-export default function TravelPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-4xl rounded-card" />}><Trip /></ClientOnly>;
-}
+const TravelPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-4xl rounded-card" />}><Trip /></ClientOnly>;
+
+export default TravelPage;

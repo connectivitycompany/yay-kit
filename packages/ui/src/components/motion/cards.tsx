@@ -1,12 +1,12 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, useState, type ComponentProps, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { useCalm } from "./hooks";
 
 /* ---- HoloCard ---------------------------------------------------------------- */
 
-export interface HoloCardProps extends React.ComponentProps<"div"> {
+export interface HoloCardProps extends ComponentProps<"div"> {
   /** Max tilt in degrees. */
   tilt?: number;
   /** Foil strength 0–1. */
@@ -17,12 +17,12 @@ export interface HoloCardProps extends React.ComponentProps<"div"> {
  * HoloCard — a sticker card that tilts toward the pointer while a rainbow foil
  * slides across it. Keyboard focus gives it a gentle shine too. Calm mode: flat, faint foil.
  */
-export function HoloCard({ tilt = 12, shine = 0.55, className, style, children, onPointerMove, onPointerLeave, ...props }: HoloCardProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const HoloCard = ({ tilt = 12, shine = 0.55, className, style, children, onPointerMove, onPointerLeave, ...props }: HoloCardProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const [on, setOn] = React.useState(false);
+  const [on, setOn] = useState(false);
 
-  function move(e: React.PointerEvent<HTMLDivElement>) {
+  const move = (e: ReactPointerEvent<HTMLDivElement>) => {
     onPointerMove?.(e);
     const el = ref.current;
     if (!el || calm || e.pointerType === "touch") return;
@@ -37,14 +37,14 @@ export function HoloCard({ tilt = 12, shine = 0.55, className, style, children, 
     el.style.setProperty("--by", `${(y * 100).toFixed(1)}%`);
     el.style.setProperty("--hue", `${((x - y) * 60).toFixed(1)}deg`);
     setOn(true);
-  }
-  function leave(e: React.PointerEvent<HTMLDivElement>) {
+  };
+  const leave = (e: ReactPointerEvent<HTMLDivElement>) => {
     onPointerLeave?.(e);
     const el = ref.current;
     if (!el) return;
     ["--rx", "--ry"].forEach((k) => el.style.setProperty(k, "0deg"));
     setOn(false);
-  }
+  };
 
   return (
     <div
@@ -54,7 +54,7 @@ export function HoloCard({ tilt = 12, shine = 0.55, className, style, children, 
       onPointerLeave={leave}
       className={cn(
         "group/holo relative isolate overflow-hidden rounded-card border-[5px] border-[#fff] bg-surface shadow-sticker-lift",
-        "transition-[rotate,translate,scale,box-shadow] duration-200 ease-out [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))]",
+        "transition-[rotate,translate,scale,box-shadow] duration-300 ease-out [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))]",
         "has-[:focus-visible]:-translate-y-1",
         on && "scale-[1.02]",
         className,
@@ -70,13 +70,13 @@ export function HoloCard({ tilt = 12, shine = 0.55, className, style, children, 
       />
     </div>
   );
-}
+};
 
 /* ---- FlipCard ---------------------------------------------------------------- */
 
-export interface FlipCardProps extends Omit<React.ComponentProps<"div">, "children"> {
-  front: React.ReactNode;
-  back: React.ReactNode;
+export interface FlipCardProps extends Omit<ComponentProps<"div">, "children"> {
+  front: ReactNode;
+  back: ReactNode;
   flipped?: boolean;
   defaultFlipped?: boolean;
   onFlippedChange?: (flipped: boolean) => void;
@@ -88,8 +88,8 @@ export interface FlipCardProps extends Omit<React.ComponentProps<"div">, "childr
  * FlipCard — front and back, like turning a sticker over to its backing paper.
  * The flip button is a toggle; the hidden side is inert so focus never lands on it.
  */
-export function FlipCard({ front, back, flipped: flippedProp, defaultFlipped = false, onFlippedChange, flipLabel = "Flip card", className, ...props }: FlipCardProps) {
-  const [inner, setInner] = React.useState(defaultFlipped);
+export const FlipCard = ({ front, back, flipped: flippedProp, defaultFlipped = false, onFlippedChange, flipLabel = "Flip card", className, ...props }: FlipCardProps) => {
+  const [inner, setInner] = useState(defaultFlipped);
   const flipped = flippedProp ?? inner;
   const set = (v: boolean) => {
     if (flippedProp === undefined) setInner(v);
@@ -111,7 +111,7 @@ export function FlipCard({ front, back, flipped: flippedProp, defaultFlipped = f
         aria-pressed={flipped}
         aria-label={flipLabel}
         onClick={() => set(!flipped)}
-        className="absolute -bottom-3 end-4 z-10 grid size-10 place-items-center rounded-full border-[3px] border-edge bg-accent text-on-accent shadow-sticker transition-[background-color] duration-200 hover:bg-accent-hover outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="absolute -bottom-3 end-4 z-10 grid size-10 place-items-center rounded-full border-[3px] border-edge bg-accent text-on-accent shadow-sticker transition-[background-color] duration-300 hover:bg-accent-hover outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" />
@@ -119,12 +119,12 @@ export function FlipCard({ front, back, flipped: flippedProp, defaultFlipped = f
       </button>
     </div>
   );
-}
+};
 
 /* ---- CardStack --------------------------------------------------------------- */
 
-export interface CardStackProps extends Omit<React.ComponentProps<"div">, "children"> {
-  cards: React.ReactNode[];
+export interface CardStackProps extends Omit<ComponentProps<"div">, "children"> {
+  cards: ReactNode[];
   label: string;
   labels?: { next?: string; previous?: string; position?: (i: number, n: number) => string };
 }
@@ -133,15 +133,15 @@ export interface CardStackProps extends Omit<React.ComponentProps<"div">, "child
  * CardStack — a fanned deck. Flick the top card away (it goes to the back), or
  * use the buttons / ← → keys. The current position is announced.
  */
-export function CardStack({ cards, label, labels: l, className, ...props }: CardStackProps) {
+export const CardStack = ({ cards, label, labels: l, className, ...props }: CardStackProps) => {
   const labels = { next: "Next card", previous: "Previous card", position: (i: number, n: number) => `Card ${i} of ${n}`, ...l };
-  const ref = React.useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
   const n = cards.length;
-  const [top, setTop] = React.useState(0);
-  const [drag, setDrag] = React.useState<{ x: number; y: number; id: number } | null>(null);
-  const [fling, setFling] = React.useState<{ dir: number } | null>(null);
-  const start = React.useRef<{ x: number; y: number } | null>(null);
+  const [top, setTop] = useState(0);
+  const [drag, setDrag] = useState<{ x: number; y: number; id: number } | null>(null);
+  const [fling, setFling] = useState<{ dir: number } | null>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
 
   const go = (d: number) => setTop((t) => (t + d + n) % n);
   const flingAway = (dir: number) => {
@@ -231,12 +231,12 @@ export function CardStack({ cards, label, labels: l, className, ...props }: Card
       </div>
     </div>
   );
-}
-const stackBtn = "grid size-10 place-items-center rounded-full border-[3px] border-edge bg-surface shadow-sticker transition-[background-color] duration-150 hover:bg-sunken outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
+};
+const stackBtn = "grid size-10 place-items-center rounded-full border-[3px] border-edge bg-surface shadow-sticker transition-[background-color] duration-300 hover:bg-sunken outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /* ---- PeelButton -------------------------------------------------------------- */
 
-export interface PeelButtonProps extends React.ComponentProps<"button"> {
+export interface PeelButtonProps extends ComponentProps<"button"> {
   /** Colour revealed underneath. */
   under?: "sunny" | "mint" | "tomato" | "ink";
   tone?: "tomato" | "sunny" | "mint" | "ink";
@@ -245,31 +245,29 @@ export interface PeelButtonProps extends React.ComponentProps<"button"> {
 const toneBg = { tomato: "bg-primary text-on-primary", sunny: "bg-accent text-on-accent", mint: "bg-success text-on-success", ink: "bg-ink text-[#fff]" };
 
 /** PeelButton — the corner curls up on hover/focus and the sticker peels to show another colour. */
-export function PeelButton({ under = "sunny", tone = "tomato", className, children, ...props }: PeelButtonProps) {
-  return (
-    <button
-      type="button"
-      data-slot="peel-button"
-      className={cn(
-        "yay-peel-btn group relative inline-grid h-12 min-w-32 place-items-center rounded-[14px] px-6 font-display text-base font-extrabold shadow-sticker",
-        "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus active:translate-y-px",
-        toneBg[under],
-        className,
-      )}
-      {...props}
-    >
-      <span aria-hidden="true" className="col-start-1 row-start-1">{children}</span>
-      <span className={cn("yay-peel-top col-start-1 row-start-1 grid size-full place-items-center rounded-[14px] border-[3px] border-[#fff] px-6", toneBg[tone])}>
-        {children}
-      </span>
-      <span aria-hidden="true" className="yay-peel-flap pointer-events-none absolute bottom-0 end-0 rounded-tl-[12px] bg-[linear-gradient(135deg,#fff_45%,#e8dccb_100%)] shadow-[-3px_-3px_6px_rgb(0_0_0/0.18)] rtl:rounded-tl-none rtl:rounded-tr-[12px]" />
-    </button>
-  );
-}
+export const PeelButton = ({ under = "sunny", tone = "tomato", className, children, ...props }: PeelButtonProps) => (
+  <button
+    type="button"
+    data-slot="peel-button"
+    className={cn(
+      "yay-peel-btn group relative inline-grid h-12 min-w-32 place-items-center rounded-[14px] px-6 font-display text-base font-extrabold shadow-sticker",
+      "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus active:translate-y-px",
+      toneBg[under],
+      className,
+    )}
+    {...props}
+  >
+    <span aria-hidden="true" className="col-start-1 row-start-1">{children}</span>
+    <span className={cn("yay-peel-top col-start-1 row-start-1 grid size-full place-items-center rounded-[14px] border-[3px] border-[#fff] px-6", toneBg[tone])}>
+      {children}
+    </span>
+    <span aria-hidden="true" className="yay-peel-flap pointer-events-none absolute bottom-0 end-0 rounded-tl-[12px] bg-[linear-gradient(135deg,#fff_45%,#e8dccb_100%)] shadow-[-3px_-3px_6px_rgb(0_0_0/0.18)] rtl:rounded-tl-none rtl:rounded-tr-[12px]" />
+  </button>
+);
 
 /* ---- Magnetic ---------------------------------------------------------------- */
 
-export interface MagneticProps extends React.ComponentProps<"div"> {
+export interface MagneticProps extends ComponentProps<"div"> {
   /** 0–1: how far it follows. */
   strength?: number;
   /** px around the element that start pulling it. */
@@ -277,11 +275,11 @@ export interface MagneticProps extends React.ComponentProps<"div"> {
 }
 
 /** Magnetic — the child leans toward a nearby pointer and springs back when it leaves. Mouse only. */
-export function Magnetic({ strength = 0.35, radius = 90, className, children, ...props }: MagneticProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const Magnetic = ({ strength = 0.35, radius = 90, className, children, ...props }: MagneticProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const [pos, setPos] = React.useState({ x: 0, y: 0 });
-  React.useEffect(() => {
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  useEffect(() => {
     if (calm) return;
     const fine = window.matchMedia?.("(pointer: fine)").matches;
     if (!fine) return;
@@ -307,4 +305,4 @@ export function Magnetic({ strength = 0.35, radius = 90, className, children, ..
       </div>
     </div>
   );
-}
+};

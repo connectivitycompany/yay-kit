@@ -29,7 +29,7 @@ export const Site = ({ site }: { site: SitePack }) => {
           <span className="font-display text-lg font-extrabold tracking-[-0.02em]">{site.name}</span>
           <nav aria-label="Sections" className="ms-auto hidden gap-1 md:flex">
             {[["#services", "Services"], ["#team", "Team"], ["#visit", "Visit"], ["#faq", "FAQ"]].map(([h, l]) => (
-              <a key={h} href={h} className="rounded-pill px-3 py-1.5 text-sm font-semibold hover:bg-sunken">{l}</a>
+              <a key={h} href={h} className="rounded-pill px-3 py-1.5 text-sm font-semibold hover:bg-sunken transition-colors">{l}</a>
             ))}
           </nav>
           <Button asChild size="sm" className="ms-auto md:ms-2"><a href="#book">{site.bookCta}</a></Button>

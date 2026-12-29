@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -12,32 +12,30 @@ import { cn } from "../lib/cn";
  *   </ButtonGroup>
  */
 
-export interface ButtonGroupProps extends React.ComponentProps<"div"> {
+export interface ButtonGroupProps extends ComponentProps<"div"> {
   orientation?: "horizontal" | "vertical";
 }
 
-export function ButtonGroup({ className, orientation = "horizontal", ...props }: ButtonGroupProps) {
-  return (
-    <div
-      data-slot="button-group"
-      role="group"
-      data-orientation={orientation}
-      className={cn(
-        "inline-flex w-fit",
-        orientation === "vertical" ? "flex-col" : "flex-row",
-        "*:relative *:hover:z-10 *:focus-visible:z-20",
-        orientation === "horizontal"
-          ? [
-              "*:not-first:rounded-s-none *:not-last:rounded-e-none",
-              "*:not-first:-ms-(--yay-edge-width)",
-            ]
-          : [
-              "*:not-first:rounded-t-none *:not-last:rounded-b-none",
-              "*:not-first:-mt-(--yay-edge-width)",
-            ],
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export const ButtonGroup = ({ className, orientation = "horizontal", ...props }: ButtonGroupProps) => (
+  <div
+    data-slot="button-group"
+    role="group"
+    data-orientation={orientation}
+    className={cn(
+      "inline-flex w-fit",
+      orientation === "vertical" ? "flex-col" : "flex-row",
+      "*:relative *:hover:z-10 *:focus-visible:z-20",
+      orientation === "horizontal"
+        ? [
+            "*:not-first:rounded-s-none *:not-last:rounded-e-none",
+            "*:not-first:-ms-(--yay-edge-width)",
+          ]
+        : [
+            "*:not-first:rounded-t-none *:not-last:rounded-b-none",
+            "*:not-first:-mt-(--yay-edge-width)",
+          ],
+      className,
+    )}
+    {...props}
+  />
+);

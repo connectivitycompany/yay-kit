@@ -1,8 +1,18 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
+import { Popover, PopoverAnchor } from "./popover";
 import { usePortalContainer } from "./utilities";
 import { CheckIcon, ChevronDownIcon } from "../lib/icons";
 import { menuItem, menuSurface } from "../lib/surfaces";
@@ -29,16 +39,16 @@ export interface ComboboxOption {
 }
 
 export interface ComboboxProps
-  extends Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange"> {
+  extends Omit<ComponentProps<"input">, "value" | "defaultValue" | "onChange"> {
   options: ComboboxOption[];
   value?: string | null;
   defaultValue?: string | null;
   onValueChange?: (value: string | null) => void;
-  emptyText?: React.ReactNode;
+  emptyText?: ReactNode;
   toggleLabel?: string;
 }
 
-export function Combobox({
+export const Combobox = ({
   options,
   value: valueProp,
   defaultValue = null,
@@ -50,28 +60,28 @@ export function Combobox({
   onKeyDown,
   onBlur,
   ...props
-}: ComboboxProps) {
-  const controlProps = useFieldControl(props) as React.ComponentProps<"input">;
+}: ComboboxProps) => {
+  const controlProps = useFieldControl(props) as ComponentProps<"input">;
   const labelId = useFieldLabelId();
-  const [inner, setInner] = React.useState<string | null>(defaultValue);
+  const [inner, setInner] = useState<string | null>(defaultValue);
   const value = valueProp !== undefined ? valueProp : inner;
   const selected = options.find((o) => o.value === value) ?? null;
 
-  const [open, setOpen] = React.useState(false);
-  const [query, setQuery] = React.useState(selected?.label ?? "");
-  const [typing, setTyping] = React.useState(false);
-  const [active, setActive] = React.useState(0);
-  const listId = React.useId();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState(selected?.label ?? "");
+  const [typing, setTyping] = useState(false);
+  const [active, setActive] = useState(0);
+  const listId = useId();
   const optionId = (i: number) => `${listId}-opt-${i}`;
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  const anchorRef = React.useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
 
   // when the value changes from outside, show its label
-  React.useEffect(() => {
+  useEffect(() => {
     if (!typing) setQuery(selected?.label ?? "");
   }, [selected?.label, typing]);
 
-  const filtered = React.useMemo(() => {
+  const filtered = useMemo(() => {
     const q = typing ? query.trim().toLowerCase() : "";
     if (!q) return options;
     return options.filter((o) => [o.label, ...(o.keywords ?? [])].some((s) => s.toLowerCase().includes(q)));
@@ -79,32 +89,32 @@ export function Combobox({
 
   const enabledIndexes = filtered.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
 
-  function openList(startAt?: "selected" | "first" | "last") {
+  const openList = (startAt?: "selected" | "first" | "last") => {
     setOpen(true);
     const selIdx = filtered.findIndex((o) => o.value === value);
     if (startAt === "last") setActive(enabledIndexes[enabledIndexes.length - 1] ?? 0);
     else if (startAt === "selected" && selIdx >= 0) setActive(selIdx);
     else setActive(enabledIndexes[0] ?? 0);
-  }
+  };
 
-  function choose(option: ComboboxOption) {
+  const choose = (option: ComboboxOption) => {
     if (option.disabled) return;
     if (valueProp === undefined) setInner(option.value);
     onValueChange?.(option.value);
     setQuery(option.label);
     setTyping(false);
     setOpen(false);
-  }
+  };
 
-  function step(delta: number) {
+  const step = (delta: number) => {
     if (enabledIndexes.length === 0) return;
     const pos = enabledIndexes.indexOf(active);
     const next = pos < 0 ? enabledIndexes[delta > 0 ? 0 : enabledIndexes.length - 1]! : enabledIndexes[(pos + delta + enabledIndexes.length) % enabledIndexes.length]!;
     setActive(next);
     inputRef.current?.ownerDocument.getElementById(optionId(next))?.scrollIntoView?.({ block: "nearest" });
-  }
+  };
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+  const handleKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented) return;
     switch (e.key) {
@@ -141,13 +151,13 @@ export function Combobox({
         setOpen(false);
         break;
     }
-  }
+  };
 
   const activeOption = open && filtered[active] ? optionId(active) : undefined;
 
   return (
-    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-      <PopoverPrimitive.Anchor asChild>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverAnchor asChild>
         <div
           ref={anchorRef}
           data-slot="combobox"
@@ -216,7 +226,7 @@ export function Combobox({
             <ChevronDownIcon className="size-4" />
           </button>
         </div>
-      </PopoverPrimitive.Anchor>
+      </PopoverAnchor>
       <PopoverPrimitive.Portal container={usePortalContainer()}>
         <PopoverPrimitive.Content
           sideOffset={8}
@@ -275,6 +285,6 @@ export function Combobox({
           </div>
         </PopoverPrimitive.Content>
       </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+    </Popover>
   );
-}
+};

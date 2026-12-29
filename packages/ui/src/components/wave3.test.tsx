@@ -19,7 +19,7 @@ describe("stories", () => {
   it("opens from the ring, steps with arrows and marks seen", async () => {
     const user = userEvent.setup();
     const seen = vi.fn();
-    function H() {
+    const H = () => {
       const [open, setOpen] = useState<number | null>(null);
       return (
         <>
@@ -27,7 +27,7 @@ describe("stories", () => {
           <StoryViewer stories={stories} openIndex={open} onOpenIndexChange={setOpen} onSeen={seen} />
         </>
       );
-    }
+    };
     render(<H />);
     expect(screen.getByRole("button", { name: "Sam Lee's story, 1 part, seen" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Gor Meshinyan's story/ }));
@@ -69,10 +69,10 @@ describe("PostCard", () => {
 describe("SeatPicker", () => {
   it("picks seats, skips taken ones and walks with arrows", async () => {
     const user = userEvent.setup();
-    function H() {
+    const H = () => {
       const [v, setV] = useState<string[]>([]);
       return <SeatPicker rows={seatRows(["aax_aa", "awa_av"])} value={v} onValueChange={setV} max={2} />;
-    }
+    };
     const { container } = render(<H />);
     const a1 = screen.getByRole("button", { name: "Row A, seat 1, free" });
     await user.click(a1);

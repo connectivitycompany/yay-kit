@@ -1,6 +1,15 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./table";
@@ -13,18 +22,18 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
  * Escape clears) with a polite readout, and a real data table.
  */
 
-const color = (i: number) => (i < 5 ? `var(--yay-chart-${i + 1})` : "var(--yay-color-fg-muted)");
-const focusSvg = "block max-w-full overflow-visible rounded-[12px] outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus";
+export const color = (i: number) => (i < 5 ? `var(--yay-chart-${i + 1})` : "var(--yay-color-fg-muted)");
+export const focusSvg = "block max-w-full overflow-visible rounded-[12px] outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus";
 
-function useFmt(locale: string | undefined, opts?: Intl.NumberFormatOptions) {
+export const useFmt = (locale: string | undefined, opts?: Intl.NumberFormatOptions) => {
   const l = useLocale(locale);
-  return React.useMemo(() => new Intl.NumberFormat(l, opts), [l, opts]);
-}
+  return useMemo(() => new Intl.NumberFormat(l, opts), [l, opts]);
+};
 
 /** Keyboard + pointer "which item is active" for item charts. */
-function useActive(n: number) {
-  const [active, setActive] = React.useState<number | null>(null);
-  const onKeyDown = (e: React.KeyboardEvent) => {
+export const useActive = (n: number) => {
+  const [active, setActive] = useState<number | null>(null);
+  const onKeyDown = (e: ReactKeyboardEvent) => {
     if (!n) return;
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
     const next = ["ArrowDown", rtl ? "ArrowLeft" : "ArrowRight"];
@@ -38,12 +47,12 @@ function useActive(n: number) {
     e.preventDefault();
   };
   return { active, setActive, svgProps: { tabIndex: 0, onKeyDown, onBlur: () => setActive(null), onPointerLeave: () => setActive(null) } };
-}
+};
 
-function useWidth(initial = 480) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [w, setW] = React.useState(initial);
-  React.useEffect(() => {
+export const useWidth = (initial = 480) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(initial);
+  useEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(([e]) => setW(Math.max(200, Math.round(e!.contentRect.width))));
@@ -51,23 +60,23 @@ function useWidth(initial = 480) {
     return () => ro.disconnect();
   }, []);
   return { ref, w };
-}
+};
 
 /* ---- shared frame ------------------------------------------------------------ */
 
-interface FrameProps extends Omit<React.ComponentProps<"figure">, "title"> {
+interface FrameProps extends Omit<ComponentProps<"figure">, "title"> {
   title: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   legend?: { label: string; color: string; value?: string }[];
   table: { head: string[]; rows: (string | number)[][] };
-  readout?: React.ReactNode;
+  readout?: ReactNode;
   showTableToggle?: boolean;
   slot: string;
 }
 
-function ChartFrame({ title, description, legend, table, readout, showTableToggle = true, slot, className, children, ...props }: FrameProps) {
-  const id = React.useId();
-  const [open, setOpen] = React.useState(false);
+export const ChartFrame = ({ title, description, legend, table, readout, showTableToggle = true, slot, className, children, ...props }: FrameProps) => {
+  const id = useId();
+  const [open, setOpen] = useState(false);
   const tbl = (
     <Table aria-label={`${title} — data`} containerClassName="shadow-none">
       <TableHeader>
@@ -75,7 +84,7 @@ function ChartFrame({ title, description, legend, table, readout, showTableToggl
       </TableHeader>
       <TableBody>
         {table.rows.map((r, ri) => (
-          <TableRow key={ri}>{r.map((c, ci) => <TableCell key={ci} className={ci ? "text-end tabular-nums" : "font-semibold"}>{c}</TableCell>)}</TableRow>
+          <TableRow key={ri}>{r.map((c, ci) => <TableCell key={ci} suppressHydrationWarning className={ci ? "text-end tabular-nums" : "font-semibold"}>{c}</TableCell>)}</TableRow>
         ))}
       </TableBody>
     </Table>
@@ -88,7 +97,7 @@ function ChartFrame({ title, description, legend, table, readout, showTableToggl
       </figcaption>
       <div className="relative">
         {children}
-        <div role="status" aria-live="polite" className={cn("pointer-events-none absolute end-0 top-0 z-10 rounded-[12px] border-2 border-edge bg-surface px-3 py-2 text-sm shadow-sticker-lift transition-opacity", readout ? "opacity-100" : "opacity-0")}>
+        <div role="status" aria-live="polite" className={cn("pointer-events-none absolute end-0 top-0 z-10 yay-popup rounded-[12px] border-2 border-edge bg-surface px-3 py-2 text-sm shadow-sticker-lift transition-opacity", readout ? "opacity-100" : "opacity-0")}>
           {readout}
         </div>
       </div>
@@ -98,7 +107,7 @@ function ChartFrame({ title, description, legend, table, readout, showTableToggl
             <li key={l.label} className="flex items-center gap-1.5">
               <span aria-hidden="true" className="size-3 rounded-[3px]" style={{ background: l.color }} />
               <span className="text-fg-muted">{l.label}</span>
-              {l.value ? <span className="font-semibold tabular-nums">{l.value}</span> : null}
+              {l.value ? <span suppressHydrationWarning className="font-semibold tabular-nums">{l.value}</span> : null}
             </li>
           ))}
         </ul>
@@ -115,9 +124,9 @@ function ChartFrame({ title, description, legend, table, readout, showTableToggl
       )}
     </figure>
   );
-}
+};
 
-const Readout = ({ label, value, sub, swatch }: { label: string; value: string; sub?: string; swatch?: string }) => (
+export const Readout = ({ label, value, sub, swatch }: { label: string; value: string; sub?: string; swatch?: string }) => (
   <span className="flex flex-col">
     <span className="flex items-center gap-1.5 text-fg-muted">
       {swatch ? <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: swatch }} /> : null}
@@ -136,10 +145,10 @@ const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
 
 /* ---- DonutChart -------------------------------------------------------------- */
 
-export interface DonutChartProps extends Omit<React.ComponentProps<"figure">, "title"> {
+export interface DonutChartProps extends Omit<ComponentProps<"figure">, "title"> {
   data: { label: string; value: number }[];
   title: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   /** Text under the total in the middle. */
   centerLabel?: string;
   valueFormat?: Intl.NumberFormatOptions;
@@ -149,10 +158,10 @@ export interface DonutChartProps extends Omit<React.ComponentProps<"figure">, "t
 }
 
 /** DonutChart — parts of a whole. More than five slices fold into “Other”. */
-export function DonutChart({ data: raw, title, description, centerLabel = "Total", valueFormat, locale, size = 220, showTableToggle, ...props }: DonutChartProps) {
+export const DonutChart = ({ data: raw, title, description, centerLabel = "Total", valueFormat, locale, size = 220, showTableToggle, ...props }: DonutChartProps) => {
   const fmt = useFmt(locale, valueFormat);
   const pct = useFmt(locale, { style: "percent", maximumFractionDigits: 1 });
-  const data = React.useMemo(() => {
+  const data = useMemo(() => {
     const sorted = [...raw].sort((a, b) => b.value - a.value);
     if (sorted.length <= 5) return sorted;
     return [...sorted.slice(0, 4), { label: "Other", value: sorted.slice(4).reduce((n, d) => n + d.value, 0) }];
@@ -202,14 +211,14 @@ export function DonutChart({ data: raw, title, description, centerLabel = "Total
       </svg>
     </ChartFrame>
   );
-}
+};
 
 /* ---- RadialRings ------------------------------------------------------------- */
 
-export interface RadialRingsProps extends Omit<React.ComponentProps<"figure">, "title"> {
+export interface RadialRingsProps extends Omit<ComponentProps<"figure">, "title"> {
   rings: { label: string; value: number; max: number }[];
   title: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   valueFormat?: Intl.NumberFormatOptions;
   locale?: string;
   size?: number;
@@ -217,7 +226,7 @@ export interface RadialRingsProps extends Omit<React.ComponentProps<"figure">, "
 }
 
 /** RadialRings — progress toward several goals as nested rings (up to 4). */
-export function RadialRings({ rings: raw, title, description, valueFormat, locale, size = 220, showTableToggle, ...props }: RadialRingsProps) {
+export const RadialRings = ({ rings: raw, title, description, valueFormat, locale, size = 220, showTableToggle, ...props }: RadialRingsProps) => {
   const rings = raw.slice(0, 4);
   const fmt = useFmt(locale, valueFormat);
   const pct = useFmt(locale, { style: "percent", maximumFractionDigits: 0 });
@@ -249,16 +258,16 @@ export function RadialRings({ rings: raw, title, description, valueFormat, local
       </svg>
     </ChartFrame>
   );
-}
+};
 
 /* ---- Gauge ------------------------------------------------------------------- */
 
-export interface GaugeProps extends Omit<React.ComponentProps<"figure">, "title"> {
+export interface GaugeProps extends Omit<ComponentProps<"figure">, "title"> {
   value: number;
   min?: number;
   max?: number;
   title: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   /** Zone edges, e.g. [60, 85] → low / middle / high. Higher is better unless `lowIsGood`. */
   zones?: [number, number];
   lowIsGood?: boolean;
@@ -269,7 +278,7 @@ export interface GaugeProps extends Omit<React.ComponentProps<"figure">, "title"
 }
 
 /** Gauge — a half-circle meter with good / okay / poor zones. The zone is said in words, not only colour. */
-export function Gauge({ value, min = 0, max = 100, title, description, zones = [50, 80], lowIsGood = false, zoneLabels, valueFormat, locale, size = 240, ...props }: GaugeProps) {
+export const Gauge = ({ value, min = 0, max = 100, title, description, zones = [50, 80], lowIsGood = false, zoneLabels, valueFormat, locale, size = 240, ...props }: GaugeProps) => {
   const fmt = useFmt(locale, valueFormat);
   const t = (v: number) => (Math.min(max, Math.max(min, v)) - min) / (max - min);
   const c = size / 2, r = c - 18, sw = 18;
@@ -289,32 +298,32 @@ export function Gauge({ value, min = 0, max = 100, title, description, zones = [
       table={{ head: ["Value", "Zone", "Range"], rows: [[fmt.format(value), names[zi]!, `${fmt.format(min)}–${fmt.format(max)}`]] }}
       {...props}
     >
-      <svg role="meter" aria-label={title} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={`${fmt.format(value)} — ${names[zi]}`} viewBox={`0 0 ${size} ${c + 24}`} width={size} height={c + 24} className="mx-auto block max-w-full overflow-visible">
+      <svg role="meter" aria-label={title} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={`${fmt.format(value)} — ${names[zi]}`} viewBox={`0 0 ${size} ${c + 36}`} width={size} height={c + 36} className="mx-auto block max-w-full overflow-visible">
         {[0, 1, 2].map((i) => (
           <path key={i} d={arc(c, c, r, ang(t(bounds[i]!)) + (i ? 0.02 : 0), ang(t(bounds[i + 1]!)) - (i < 2 ? 0.02 : 0))} fill="none" stroke={tones[i]} strokeWidth={sw} strokeLinecap={i === 0 || i === 2 ? "round" : "butt"} opacity={i === zi ? 1 : 0.35} />
         ))}
         <line x1={c} y1={c} x2={(c + Math.cos(needle) * (r - 6)).toFixed(2)} y2={(c + Math.sin(needle) * (r - 6)).toFixed(2)} strokeWidth={5} strokeLinecap="round" className="stroke-fg" style={{ transition: "all 600ms var(--yay-ease-pop)" }} />
         <circle cx={c} cy={c} r={10} className="fill-fg stroke-surface" strokeWidth={4} />
-        <text x={c} y={c + 24} textAnchor="middle" className="fill-fg font-display text-[22px] font-extrabold tabular-nums">{fmt.format(value)}</text>
+        <text x={c} y={c + 34} textAnchor="middle" className="fill-fg font-display text-[22px] font-extrabold tabular-nums">{fmt.format(value)}</text>
       </svg>
       <p className="m-0 text-center font-display font-extrabold" aria-hidden="true">{names[zi]}</p>
     </ChartFrame>
   );
-}
+};
 
 /* ---- FunnelChart ------------------------------------------------------------- */
 
-export interface FunnelChartProps extends Omit<React.ComponentProps<"figure">, "title"> {
+export interface FunnelChartProps extends Omit<ComponentProps<"figure">, "title"> {
   steps: { label: string; value: number }[];
   title: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   valueFormat?: Intl.NumberFormatOptions;
   locale?: string;
   showTableToggle?: boolean;
 }
 
 /** FunnelChart — how many people make it through each step, with the drop-off between steps. */
-export function FunnelChart({ steps, title, description, valueFormat, locale, showTableToggle, ...props }: FunnelChartProps) {
+export const FunnelChart = ({ steps, title, description, valueFormat, locale, showTableToggle, ...props }: FunnelChartProps) => {
   const fmt = useFmt(locale, valueFormat);
   const pct = useFmt(locale, { style: "percent", maximumFractionDigits: 1 });
   const { ref, w } = useWidth(520);
@@ -356,7 +365,7 @@ export function FunnelChart({ steps, title, description, valueFormat, locale, sh
       </div>
     </ChartFrame>
   );
-}
+};
 
 /* ---- SankeyChart ------------------------------------------------------------- */
 
@@ -366,10 +375,10 @@ export interface SankeyLink {
   value: number;
 }
 
-export interface SankeyChartProps extends Omit<React.ComponentProps<"figure">, "title"> {
+export interface SankeyChartProps extends Omit<ComponentProps<"figure">, "title"> {
   links: SankeyLink[];
   title: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   valueFormat?: Intl.NumberFormatOptions;
   locale?: string;
   height?: number;
@@ -380,12 +389,12 @@ export interface SankeyChartProps extends Omit<React.ComponentProps<"figure">, "
  * SankeyChart — where things flow: money from income to spending, visitors
  * from sources to pages. Arrows step through the flows one by one.
  */
-export function SankeyChart({ links, title, description, valueFormat, locale, height = 320, showTableToggle, ...props }: SankeyChartProps) {
+export const SankeyChart = ({ links, title, description, valueFormat, locale, height = 320, showTableToggle, ...props }: SankeyChartProps) => {
   const fmt = useFmt(locale, valueFormat);
   const { ref, w } = useWidth(640);
   const { active, setActive, svgProps } = useActive(links.length);
 
-  const layout = React.useMemo(() => {
+  const layout = useMemo(() => {
     const names = [...new Set(links.flatMap((l) => [l.source, l.target]))];
     const depth: Record<string, number> = Object.fromEntries(names.map((n) => [n, 0]));
     for (let k = 0; k < names.length; k++) for (const l of links) depth[l.target] = Math.max(depth[l.target]!, depth[l.source]! + 1);
@@ -482,11 +491,11 @@ export function SankeyChart({ links, title, description, valueFormat, locale, he
       </div>
     </ChartFrame>
   );
-}
+};
 
 /* ---- Sparkline --------------------------------------------------------------- */
 
-export interface SparklineProps extends Omit<React.ComponentProps<"svg">, "values"> {
+export interface SparklineProps extends Omit<ComponentProps<"svg">, "values"> {
   values: number[];
   /** What the numbers are, for the spoken summary ("orders"). */
   label: string;
@@ -498,7 +507,7 @@ export interface SparklineProps extends Omit<React.ComponentProps<"svg">, "value
 }
 
 /** Sparkline — a tiny trend line for tables and stat cards. Read as one sentence: “orders went from 12 to 30, up 150%”. */
-export function Sparkline({ values, label, width = 96, height = 28, area = true, locale, className, ...props }: SparklineProps) {
+export const Sparkline = ({ values, label, width = 96, height = 28, area = true, locale, className, ...props }: SparklineProps) => {
   const fmt = useFmt(locale);
   const pct = useFmt(locale, { style: "percent", maximumFractionDigits: 0, signDisplay: "exceptZero" });
   if (values.length < 2) return null;
@@ -525,4 +534,4 @@ export function Sparkline({ values, label, width = 96, height = 28, area = true,
       <circle cx={pts.at(-1)![0]} cy={pts.at(-1)![1]} r={3} fill={color(0)} className="stroke-surface" strokeWidth={1.5} />
     </svg>
   );
-}
+};

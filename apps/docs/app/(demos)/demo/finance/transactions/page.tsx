@@ -5,7 +5,7 @@ import { Badge, Card, EmptyState, PowerSearch, Table, TableBody, TableCell, Tabl
 import { accounts, categories, money, transactions } from "../_lib/data";
 import { PageHead } from "../_lib/shell";
 
-export default function Transactions() {
+const Transactions = () => {
   const [q, setQ] = useState<PowerSearchQuery>({ text: "", filters: [] });
   const rows = useMemo(() => {
     const text = q.text.toLowerCase();
@@ -62,4 +62,6 @@ export default function Transactions() {
       </p>
     </>
   );
-}
+};
+
+export default Transactions;

@@ -16,12 +16,10 @@ class ResizeObserverStub {
 globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
 
 const proto = window.HTMLElement.prototype;
-proto.scrollIntoView ??= function scrollIntoView() {};
-proto.hasPointerCapture ??= function hasPointerCapture() {
-  return false;
-};
-proto.setPointerCapture ??= function setPointerCapture() {};
-proto.releasePointerCapture ??= function releasePointerCapture() {};
+proto.scrollIntoView ??= () => {};
+proto.hasPointerCapture ??= () => false;
+proto.setPointerCapture ??= () => {};
+proto.releasePointerCapture ??= () => {};
 
 window.matchMedia ??= ((query: string) => ({
   matches: false,

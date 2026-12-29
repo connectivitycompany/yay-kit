@@ -24,7 +24,7 @@ const shipping = [
   { value: "express", title: "Express", description: "1–2 days", price: 9 },
 ];
 
-export default function CheckoutPage() {
+const CheckoutPage = () => {
   const cart = useCart();
   const [step, setStep] = useState(0);
   const [ship, setShip] = useState("standard");
@@ -122,4 +122,6 @@ export default function CheckoutPage() {
       </div>
     </div>
   );
-}
+};
+
+export default CheckoutPage;

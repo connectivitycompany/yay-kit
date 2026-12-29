@@ -170,7 +170,7 @@ const Review = () => {
             <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
               {stats.map((s) => (
                 <li key={s.name}>
-                  <a href={`#file-${s.name.replace(/\W/g, "-")}`} className="flex items-center gap-2 rounded-[8px] px-2 py-1.5 no-underline outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">
+                  <a href={`#file-${s.name.replace(/\W/g, "-")}`} className="flex items-center gap-2 rounded-[8px] px-2 py-1.5 no-underline outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">
                     <span aria-hidden="true">{viewed.includes(s.name) ? "✓" : "📄"}</span>
                     <span className="min-w-0 flex-1 truncate font-mono text-xs">{s.name.split("/").pop()}</span>
                     <span className="text-xs"><span className="text-success">+{s.add}</span> <span className="text-danger">−{s.del}</span></span>
@@ -201,6 +201,6 @@ const Review = () => {
   );
 };
 
-export default function ReviewPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Review /></ClientOnly>;
-}
+const ReviewPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Review /></ClientOnly>;
+
+export default ReviewPage;

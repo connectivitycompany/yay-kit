@@ -72,7 +72,7 @@ const Ideas = () => {
     <li key={i.id} className={`flex items-start gap-3 rounded-card border-2 border-line bg-surface ${compact ? "p-3" : "p-4"}`}>
       <UpvoteButton label={i.title} count={i.votes} voted={!!i.voted} onVotedChange={(on) => vote(i.id, on)} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <button type="button" onClick={() => setOpenId(i.id)} className="rounded-[6px] text-start font-semibold outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus">{i.title}</button>
+        <button type="button" onClick={() => setOpenId(i.id)} className="rounded-[6px] text-start font-semibold outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus transition-colors">{i.title}</button>
         {!compact ? <p className="m-0 line-clamp-2 text-sm text-fg-muted">{i.body}</p> : null}
         <span className="flex flex-wrap items-center gap-2 text-xs">
           <span className={`rounded-pill px-2 py-0.5 font-bold ${STATUS[i.status].tone}`}>{STATUS[i.status].label}</span>
@@ -181,6 +181,6 @@ const Ideas = () => {
   );
 };
 
-export default function RoadmapPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Ideas /></ClientOnly>;
-}
+const RoadmapPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Ideas /></ClientOnly>;
+
+export default RoadmapPage;

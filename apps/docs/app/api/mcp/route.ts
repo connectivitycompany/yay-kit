@@ -36,6 +36,4 @@ const handle = async (request: Request) => {
 export const GET = handle;
 export const POST = handle;
 export const DELETE = handle;
-export function OPTIONS() {
-  return new Response(null, { status: 204, headers: cors });
-}
+export const OPTIONS = () => new Response(null, { status: 204, headers: cors });

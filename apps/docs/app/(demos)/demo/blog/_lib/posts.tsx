@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /* Posts as data. Move to MDX, a CMS or a database when you're ready. */
 
 export interface Author {
@@ -15,7 +17,7 @@ export interface Post {
   author: Author;
   minutes: number;
   cover: string;
-  body: React.ReactNode;
+  body: ReactNode;
 }
 
 const maria: Author = { name: "Maria K.", role: "Founder", initials: "MK", tone: "tomato" };

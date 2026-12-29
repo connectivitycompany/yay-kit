@@ -4,7 +4,7 @@ import { switchLook } from "@/lib/switch-look";
 import { useEffect, useState } from "react";
 import { Button, toast } from "@yaykit/ui";
 import { setSeason } from "@/lib/season";
-import { bestText, coloursOfTheYear, palettes2026, ramps, trendGroups, type PaletteRoles } from "@/lib/colors";
+import { bestText, coloursOfTheYear, palettes, ramps, trendGroups, type PaletteRoles } from "@/lib/colors";
 
 const PALETTE_KEY = "yay-palette";
 const SITE_DEFAULT = "sage";
@@ -25,7 +25,7 @@ const Swatch = ({ hex, step, cls }: { hex: string; step: number; cls: string }) 
         type="button"
         onClick={() => copy(hex, `${cls} (${hex})`)}
         title={`${cls} · ${hex}`}
-        className="relative flex w-full flex-col overflow-hidden rounded-[calc(12px*var(--yay-radius-scale,1))] border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="relative flex w-full flex-col overflow-hidden rounded-[calc(12px*var(--yay-radius-scale,1))] border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-300 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         <span className="flex h-14 items-start justify-start p-1.5 text-[11px] font-bold tabular-nums" style={{ background: hex, color: t.on }}>
           {shown}<span className="sr-only"> contrast with {t.on === "#ffffff" ? "white" : "dark"} text, </span>
@@ -99,7 +99,7 @@ export const ColorsView = () => {
       document.documentElement.dataset.palette = id;
     });
     setSite(id);
-    toast.success(`${palettes2026.find((p) => p.id === id)?.name} is now on the whole site`);
+    toast.success(`${palettes.find((p) => p.id === id)?.name} is now on the whole site`);
   };
 
   return (
@@ -109,7 +109,7 @@ export const ColorsView = () => {
         <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
           {coloursOfTheYear.map((c) => (
             <li key={c.name}>
-              <button type="button" onClick={() => copy(c.hex, `${c.name} (${c.hex})`)} className="flex w-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+              <button type="button" onClick={() => copy(c.hex, `${c.name} (${c.hex})`)} className="flex w-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-300 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
                 <span aria-hidden="true" className="h-36 border-b-2 border-line" style={{ background: c.hex }} />
                 <span className="flex flex-col gap-1 p-4">
                   <span className="text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">{c.by}</span>
@@ -126,8 +126,8 @@ export const ColorsView = () => {
       <section aria-labelledby="palettes" className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="palettes" className="m-0 font-display text-3xl font-extrabold tracking-[-0.03em]">2026 palettes</h2>
-            <p className="m-0 mt-1 max-w-[60ch] text-fg-muted">Ready-made themes from these colours. Every text and background pair passes WCAG AA in light and dark.</p>
+            <h2 id="palettes" className="m-0 font-display text-3xl font-extrabold tracking-[-0.03em]">Palettes</h2>
+            <p className="m-0 mt-1 max-w-[60ch] text-fg-muted">Two ready-made themes. Every text and background pair passes WCAG AA in light and dark.</p>
           </div>
           <div role="group" aria-label="Preview in" className="flex gap-1 rounded-pill bg-sunken p-1">
             {(["light", "dark"] as const).map((m) => (
@@ -137,8 +137,8 @@ export const ColorsView = () => {
             ))}
           </div>
         </div>
-        <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
-          {palettes2026.map((p) => (
+        <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2">
+          {palettes.map((p) => (
             <PalettePreview key={p.id} id={p.id} name={p.name} blurb={p.blurb} roles={p[mode]} mode={mode} active={site === p.id} onUse={() => use(p.id)} />
           ))}
         </ul>
@@ -158,7 +158,7 @@ export const ColorsView = () => {
             <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4 lg:grid-cols-8">
               {g.colors.map((c) => (
                 <li key={c.name}>
-                  <button type="button" onClick={() => copy(c.hex, `${c.name} (${c.hex})`)} className="flex w-full flex-col overflow-hidden rounded-[14px] border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+                  <button type="button" onClick={() => copy(c.hex, `${c.name} (${c.hex})`)} className="flex w-full flex-col overflow-hidden rounded-[14px] border-2 border-line bg-surface text-start outline-none transition-[box-shadow] duration-300 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
                     <span aria-hidden="true" className="aspect-[4/5]" style={{ background: c.hex }} />
                     <span className="flex flex-col p-2 text-xs leading-snug">
                       <span className="font-semibold">{c.name}</span>

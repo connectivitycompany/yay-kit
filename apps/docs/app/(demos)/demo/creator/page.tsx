@@ -97,6 +97,6 @@ const Studio = () => {
   );
 };
 
-export default function Page() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Studio /></ClientOnly>;
-}
+const Page = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Studio /></ClientOnly>;
+
+export default Page;

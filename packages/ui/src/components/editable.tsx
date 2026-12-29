@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -9,7 +9,7 @@ import { cn } from "../lib/cn";
  * The resting text has a dashed "you can write here" underline and a pencil.
  */
 
-export interface EditableProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onSubmit" | "onChange"> {
+export interface EditableProps extends Omit<ComponentProps<"div">, "defaultValue" | "onSubmit" | "onChange"> {
   value?: string;
   defaultValue?: string;
   /** Called with the new text when the edit is saved. */
@@ -26,7 +26,7 @@ export interface EditableProps extends Omit<React.ComponentProps<"div">, "defaul
   textClassName?: string;
 }
 
-export function Editable({
+export const Editable = ({
   value: valueProp,
   defaultValue = "",
   onSubmit,
@@ -40,16 +40,16 @@ export function Editable({
   className,
   textClassName,
   ...props
-}: EditableProps) {
-  const [inner, setInner] = React.useState(defaultValue);
+}: EditableProps) => {
+  const [inner, setInner] = useState(defaultValue);
   const value = valueProp ?? inner;
-  const [editing, setEditing] = React.useState(false);
-  const [draft, setDraft] = React.useState(value);
-  const inputRef = React.useRef<HTMLInputElement & HTMLTextAreaElement>(null);
-  const previewRef = React.useRef<HTMLButtonElement>(null);
-  const returnFocus = React.useRef(false);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(value);
+  const inputRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
+  const previewRef = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (editing) {
       inputRef.current?.focus();
       inputRef.current?.select();
@@ -59,13 +59,13 @@ export function Editable({
     }
   }, [editing]);
 
-  function start() {
+  const start = () => {
     if (disabled) return;
     setDraft(value);
     setEditing(true);
-  }
+  };
 
-  function save(refocus: boolean) {
+  const save = (refocus: boolean) => {
     const next = draft.trim();
     if (required && !next) {
       cancel(refocus);
@@ -75,14 +75,14 @@ export function Editable({
     if (next !== value) onSubmit?.(next);
     returnFocus.current = refocus;
     setEditing(false);
-  }
+  };
 
-  function cancel(refocus: boolean) {
+  const cancel = (refocus: boolean) => {
     setDraft(value);
     returnFocus.current = refocus;
     setEditing(false);
     onCancel?.();
-  }
+  };
 
   const shared = cn(
     "w-full rounded-[10px] px-2 py-1 -mx-2 text-inherit",
@@ -140,7 +140,7 @@ export function Editable({
           className={cn(
             shared,
             "group/edit flex w-full items-start justify-between gap-2 border-2 border-transparent text-start",
-            "transition-[background-color,border-color] duration-150 hover:border-dashed hover:border-line hover:bg-fg/4",
+            "transition-[background-color,border-color] duration-300 hover:border-dashed hover:border-line hover:bg-fg/4",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
             "disabled:cursor-not-allowed disabled:opacity-60",
           )}
@@ -170,4 +170,4 @@ export function Editable({
       )}
     </div>
   );
-}
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
 const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -9,13 +9,13 @@ const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-da
 
 export interface SwipeAction {
   label: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   tone?: "danger" | "success" | "accent" | "neutral";
   onSelect: () => void;
 }
 
-export interface SwipeActionsProps extends Omit<React.ComponentProps<"div">, "children"> {
-  children: React.ReactNode;
+export interface SwipeActionsProps extends Omit<ComponentProps<"div">, "children"> {
+  children: ReactNode;
   /** Revealed by swiping left (end side). */
   actions: SwipeAction[];
 }
@@ -26,10 +26,10 @@ const tone = { danger: "bg-danger text-on-danger", success: "bg-success text-on-
  * SwipeActions — swipe a row to reveal actions behind it. They're real buttons:
  * Tab into the row and they slide out, so keyboards never need to swipe.
  */
-export function SwipeActions({ children, actions, className, ...props }: SwipeActionsProps) {
-  const [x, setX] = React.useState(0);
-  const [open, setOpen] = React.useState(false);
-  const start = React.useRef<{ x: number; base: number } | null>(null);
+export const SwipeActions = ({ children, actions, className, ...props }: SwipeActionsProps) => {
+  const [x, setX] = useState(0);
+  const [open, setOpen] = useState(false);
+  const start = useRef<{ x: number; base: number } | null>(null);
   const width = actions.length * 80;
   const shown = start.current ? x : open ? -width : 0;
   return (
@@ -83,7 +83,7 @@ export function SwipeActions({ children, actions, className, ...props }: SwipeAc
       </div>
     </div>
   );
-}
+};
 
 /* ---- TodoTower --------------------------------------------------------------- */
 
@@ -93,7 +93,7 @@ export interface TodoItem {
   done?: boolean;
 }
 
-export interface TodoTowerProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface TodoTowerProps extends Omit<ComponentProps<"div">, "onChange"> {
   items: TodoItem[];
   onItemsChange: (items: TodoItem[]) => void;
   label?: string;
@@ -103,9 +103,9 @@ export interface TodoTowerProps extends Omit<React.ComponentProps<"div">, "onCha
 const towerTones = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-sky text-ink", "bg-berry text-[#fff]"];
 
 /** TodoTower — to-dos stack up like stickers; ticking one peels it off the pile. */
-export function TodoTower({ items, onItemsChange, label = "To-do", placeholder = "Add a to-do…", className, ...props }: TodoTowerProps) {
-  const [draft, setDraft] = React.useState("");
-  const [peeling, setPeeling] = React.useState<string | null>(null);
+export const TodoTower = ({ items, onItemsChange, label = "To-do", placeholder = "Add a to-do…", className, ...props }: TodoTowerProps) => {
+  const [draft, setDraft] = useState("");
+  const [peeling, setPeeling] = useState<string | null>(null);
   const open = items.filter((i) => !i.done);
   const done = items.length - open.length;
   return (
@@ -160,4 +160,4 @@ export function TodoTower({ items, onItemsChange, label = "To-do", placeholder =
       </p>
     </div>
   );
-}
+};

@@ -5,7 +5,7 @@ export type Refund = { name: string; order: string; amount: number; currency: st
 
 export const sample: Refund = { name: "Mika", order: "2048", amount: 3900, currency: "EUR", to: "Visa ending 4242", from: "Wednesday", until: "Monday, 4 January", items: ["Linen apron"], url: "https://example.com/orders/2048" };
 
-export default function refund(data: Refund, t: Theme = theme): Email {
+const refund = (data: Refund, t: Theme = theme): Email => {
   const price = money(data.amount, data.currency), subject = `${price} is on its way back to you`;
   const rows: [string, string][] = [["Going to", data.to], ["Order", data.order], ["For", data.items.join(", ")]];
   const body = table(
@@ -27,4 +27,6 @@ ${button("See the order", data.url, t.primary, t.onPrimary)}
   );
   const text = plain(`${data.name}, we've sent back ${price}. It should be with you by ${data.until}.`, rows.map((r) => r.join(": ")).join("\n"), "Your bank decides the exact day. It may show up as the original payment disappearing instead of as a new line.", `See the order: ${data.url}`);
   return { subject, html: page({ subject, peek: `With you by ${data.until}.`, body, theme: t }), text };
-}
+};
+
+export default refund;

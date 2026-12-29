@@ -1,6 +1,14 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { cn } from "../lib/cn";
 import { isTouchDevice } from "../lib/input-modality";
 
@@ -17,7 +25,7 @@ export type WbTool = "select" | "sticky" | "rect" | "ellipse" | "text" | "arrow"
 
 export interface WbCursor { id: string; name: string; x: number; y: number; color: string }
 
-export interface WhiteboardProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface WhiteboardProps extends Omit<ComponentProps<"div">, "onChange"> {
   items: WbItem[];
   onItemsChange: (items: WbItem[]) => void;
   /** Names the board, e.g. "Sprint retro board". */
@@ -56,7 +64,7 @@ const uid = (p: string) => `${p}${Date.now().toString(36)}${(seq++).toString(36)
 const isShape = (i: WbItem): i is WbShape => i.kind !== "arrow" && i.kind !== "path";
 
 /** Point where the line from a shape's centre towards (tx, ty) leaves its box. */
-function edgePoint(s: WbShape, tx: number, ty: number): [number, number] {
+const edgePoint = (s: WbShape, tx: number, ty: number): [number, number] => {
   const cx = s.x + s.w / 2;
   const cy = s.y + s.h / 2;
   const dx = tx - cx;
@@ -64,10 +72,10 @@ function edgePoint(s: WbShape, tx: number, ty: number): [number, number] {
   if (!dx && !dy) return [cx, cy];
   const k = Math.min(Math.abs(s.w / 2 / (dx || 1e-9)), Math.abs(s.h / 2 / (dy || 1e-9)));
   return [cx + dx * k, cy + dy * k];
-}
+};
 
 /** Describe an item in words, for the outline and screen readers. */
-export function describeItem(i: WbItem, all: WbItem[]): string {
+export const describeItem = (i: WbItem, all: WbItem[]): string => {
   if (i.kind === "arrow") {
     const a = all.find((x) => x.id === i.from) as WbShape | undefined;
     const b = all.find((x) => x.id === i.to) as WbShape | undefined;
@@ -75,7 +83,7 @@ export function describeItem(i: WbItem, all: WbItem[]): string {
   }
   if (i.kind === "path") return "Drawing";
   return `${kindName[i.kind]}: ${i.text || "empty"}`;
-}
+};
 
 /**
  * Whiteboard — an endless board with sticky notes, shapes, text, arrows and a
@@ -84,26 +92,26 @@ export function describeItem(i: WbItem, all: WbItem[]): string {
  * Enter edits, Delete removes, tool keys V S R O T A P, ⌘Z / ⇧⌘Z undo and redo.
  * An "Outline" lists every item in words.
  */
-export function Whiteboard({ items, onItemsChange, label, cursors = [], colors = WB_COLORS, fitOnMount = true, className, ...props }: WhiteboardProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [view, setView] = React.useState({ x: 40, y: 40, z: 1 });
-  const [tool, setTool] = React.useState<WbTool>("select");
-  const [selected, setSelected] = React.useState<string | null>(null);
-  const [editing, setEditing] = React.useState<string | null>(null);
-  const [arrowFrom, setArrowFrom] = React.useState<string | null>(null);
-  const [outline, setOutline] = React.useState(false);
-  const [said, setSaid] = React.useState("");
-  const past = React.useRef<WbItem[][]>([]);
-  const future = React.useRef<WbItem[][]>([]);
-  const drag = React.useRef<
+export const Whiteboard = ({ items, onItemsChange, label, cursors = [], colors = WB_COLORS, fitOnMount = true, className, ...props }: WhiteboardProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState({ x: 40, y: 40, z: 1 });
+  const [tool, setTool] = useState<WbTool>("select");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [arrowFrom, setArrowFrom] = useState<string | null>(null);
+  const [outline, setOutline] = useState(false);
+  const [said, setSaid] = useState("");
+  const past = useRef<WbItem[][]>([]);
+  const future = useRef<WbItem[][]>([]);
+  const drag = useRef<
     | { kind: "pan"; sx: number; sy: number; ox: number; oy: number }
     | { kind: "move"; id: string; sx: number; sy: number; ox: number; oy: number; moved: boolean }
     | { kind: "resize"; id: string; sx: number; sy: number; ow: number; oh: number }
     | { kind: "pen"; id: string }
     | null
   >(null);
-  const itemRefs = React.useRef(new Map<string, HTMLDivElement>());
-  const helpId = React.useId();
+  const itemRefs = useRef(new Map<string, HTMLDivElement>());
+  const helpId = useId();
 
   const commit = (next: WbItem[]) => {
     past.current = [...past.current.slice(-49), items];
@@ -181,7 +189,7 @@ export function Whiteboard({ items, onItemsChange, label, cursors = [], colors =
   };
 
   // put the cursor in the text box whenever an item starts editing
-  React.useEffect(() => {
+  useEffect(() => {
     if (!editing) return;
     const t = itemRefs.current.get(editing)?.querySelector("textarea");
     if (t && document.activeElement !== t) {
@@ -191,15 +199,15 @@ export function Whiteboard({ items, onItemsChange, label, cursors = [], colors =
   }, [editing]);
 
   // show everything on first paint (leaving room for the tool rail on the left)
-  const fitted = React.useRef(false);
-  React.useEffect(() => {
+  const fitted = useRef(false);
+  useEffect(() => {
     if (!fitOnMount || fitted.current || !ref.current || !ref.current.clientWidth) return;
     fitted.current = true;
     fit();
   });
 
   // wheel: ctrl/pinch zooms, otherwise pans (non-passive so we can stop page scroll)
-  React.useEffect(() => {
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
@@ -211,7 +219,7 @@ export function Whiteboard({ items, onItemsChange, label, cursors = [], colors =
     return () => el.removeEventListener("wheel", onWheel);
   });
 
-  const onBoardDown = (e: React.PointerEvent) => {
+  const onBoardDown = (e: ReactPointerEvent) => {
     if (e.button !== 0 || e.target !== e.currentTarget) return;
     const [wx, wy] = toWorld(e.clientX, e.clientY);
     if (tool === "sticky" || tool === "rect" || tool === "ellipse" || tool === "text") {
@@ -246,7 +254,7 @@ export function Whiteboard({ items, onItemsChange, label, cursors = [], colors =
     }
   };
 
-  const onItemDown = (e: React.PointerEvent, s: WbShape) => {
+  const onItemDown = (e: ReactPointerEvent, s: WbShape) => {
     if (e.button !== 0 || editing === s.id) return;
     e.stopPropagation();
     if (tool === "arrow") return arrowPick(s);
@@ -257,7 +265,7 @@ export function Whiteboard({ items, onItemsChange, label, cursors = [], colors =
     ref.current!.setPointerCapture(e.pointerId);
   };
 
-  const onMove = (e: React.PointerEvent) => {
+  const onMove = (e: ReactPointerEvent) => {
     const d = drag.current;
     if (!d) return;
     if (d.kind === "pan") setView((v) => ({ ...v, x: d.ox + e.clientX - d.sx, y: d.oy + e.clientY - d.sy }));
@@ -281,7 +289,7 @@ export function Whiteboard({ items, onItemsChange, label, cursors = [], colors =
     if (d?.kind === "move" && !d.moved) past.current.pop(); // a click, not a move
   };
 
-  const onKey = (e: React.KeyboardEvent) => {
+  const onKey = (e: ReactKeyboardEvent) => {
     if (editing) return;
     const mod = e.metaKey || e.ctrlKey;
     if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
@@ -492,4 +500,4 @@ export function Whiteboard({ items, onItemsChange, label, cursors = [], colors =
       <span role="status" className="sr-only">{said}</span>
     </div>
   );
-}
+};

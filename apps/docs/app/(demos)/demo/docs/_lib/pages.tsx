@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 /*
  * Your documentation, as data. Each page has a slug, a section for the sidebar,
  * and a body made of sections (each becomes a heading + an "On this page" link).
@@ -8,7 +9,7 @@ import { Alert, AlertDescription, AlertTitle, CodeBlock, Kbd } from "@yaykit/ui"
 export interface DocSection {
   id: string;
   title: string;
-  body: React.ReactNode;
+  body: ReactNode;
 }
 export interface DocPage {
   slug: string;

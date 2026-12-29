@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { isTouchDevice } from "../lib/input-modality";
 import { Avatar, AvatarFallback } from "./avatar";
@@ -25,7 +25,7 @@ export interface Comment {
   replies?: Comment[];
 }
 
-export interface CommentThreadProps extends Omit<React.ComponentProps<"section">, "onSubmit"> {
+export interface CommentThreadProps extends Omit<ComponentProps<"section">, "onSubmit"> {
   comments: Comment[];
   /** Called with the parent id (null = top level) and the text. */
   onReply?: (parentId: string | null, text: string) => void;
@@ -38,9 +38,9 @@ export interface CommentThreadProps extends Omit<React.ComponentProps<"section">
 
 const countAll = (cs: Comment[]): number => cs.reduce((n, c) => n + 1 + countAll(c.replies ?? []), 0);
 
-function ReplyBox({ label, onSend, onCancel, autoFocus }: { label: string; onSend: (t: string) => void; onCancel?: () => void; autoFocus?: boolean }) {
-  const [text, setText] = React.useState("");
-  const id = React.useId();
+const ReplyBox = ({ label, onSend, onCancel, autoFocus }: { label: string; onSend: (t: string) => void; onCancel?: () => void; autoFocus?: boolean }) => {
+  const [text, setText] = useState("");
+  const id = useId();
   return (
     <form
       className="flex flex-col gap-2"
@@ -71,15 +71,15 @@ function ReplyBox({ label, onSend, onCancel, autoFocus }: { label: string; onSen
       </div>
     </form>
   );
-}
+};
 
-function CommentItem({ c, depth, ctx }: { c: Comment; depth: number; ctx: { onReply?: CommentThreadProps["onReply"]; onLikeChange?: CommentThreadProps["onLikeChange"]; maxDepth: number; locale?: string } }) {
-  const [liked, setLiked] = React.useState(!!c.liked);
-  const [replying, setReplying] = React.useState(false);
-  const [collapsed, setCollapsed] = React.useState(false);
+const CommentItem = ({ c, depth, ctx }: { c: Comment; depth: number; ctx: { onReply?: CommentThreadProps["onReply"]; onLikeChange?: CommentThreadProps["onLikeChange"]; maxDepth: number; locale?: string } }) => {
+  const [liked, setLiked] = useState(!!c.liked);
+  const [replying, setReplying] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const likes = (c.likes ?? 0) - (c.liked ? 1 : 0) + (liked ? 1 : 0);
   const kids = c.replies ?? [];
-  const nameId = React.useId();
+  const nameId = useId();
   return (
     <li aria-labelledby={nameId} className="flex flex-col gap-2">
       <div className="flex gap-3">
@@ -137,15 +137,15 @@ function CommentItem({ c, depth, ctx }: { c: Comment; depth: number; ctx: { onRe
       ) : null}
     </li>
   );
-}
+};
 
 /**
  * CommentThread — comments with replies under them. Each comment is a list
  * item named by its author; Like is a toggle with the count; Reply opens a box
  * right there (⌘/Ctrl+Enter posts, Esc cancels); long threads collapse.
  */
-export function CommentThread({ comments, onReply, onLikeChange, title = "Comments", maxDepth = 3, locale, className, ...props }: CommentThreadProps) {
-  const id = React.useId();
+export const CommentThread = ({ comments, onReply, onLikeChange, title = "Comments", maxDepth = 3, locale, className, ...props }: CommentThreadProps) => {
+  const id = useId();
   const total = countAll(comments);
   return (
     <section aria-labelledby={id} data-slot="comment-thread" className={cn("flex flex-col gap-5 text-fg", className)} {...props}>
@@ -162,13 +162,13 @@ export function CommentThread({ comments, onReply, onLikeChange, title = "Commen
       )}
     </section>
   );
-}
+};
 
 /** Add a reply to a comment tree without mutating it. */
-export function addReply(comments: Comment[], parentId: string | null, reply: Comment): Comment[] {
+export const addReply = (comments: Comment[], parentId: string | null, reply: Comment): Comment[] => {
   if (parentId === null) return [...comments, reply];
   return comments.map((c) => (c.id === parentId ? { ...c, replies: [...(c.replies ?? []), reply] } : { ...c, replies: c.replies ? addReply(c.replies, parentId, reply) : c.replies }));
-}
+};
 
 /* ==========================================================================
    NotificationCenter — a bell with an inbox popover
@@ -181,7 +181,7 @@ export interface AppNotification {
   at: Date | string;
   read?: boolean;
   /** A small emoji or icon on the left. */
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   href?: string;
 }
 
@@ -193,7 +193,7 @@ export interface NotificationCenterProps {
   locale?: string;
   className?: string;
   /** Shown when the list is empty. */
-  empty?: React.ReactNode;
+  empty?: ReactNode;
 }
 
 /**
@@ -201,12 +201,12 @@ export interface NotificationCenterProps {
  * list with All / Unread tabs and "Mark all as read". Unread items have a dot
  * and the words "Unread" for screen readers.
  */
-export function NotificationCenter({ notifications, onRead, onReadAll, onOpen, locale, className, empty = "You're all caught up." }: NotificationCenterProps) {
-  const [tab, setTab] = React.useState<"all" | "unread">("all");
-  const [open, setOpen] = React.useState(false);
+export const NotificationCenter = ({ notifications, onRead, onReadAll, onOpen, locale, className, empty = "You're all caught up." }: NotificationCenterProps) => {
+  const [tab, setTab] = useState<"all" | "unread">("all");
+  const [open, setOpen] = useState(false);
   const unread = notifications.filter((n) => !n.read).length;
   const list = tab === "unread" ? notifications.filter((n) => !n.read) : notifications;
-  const headingId = React.useId();
+  const headingId = useId();
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
@@ -273,7 +273,7 @@ export function NotificationCenter({ notifications, onRead, onReadAll, onOpen, l
       </PopoverContent>
     </Popover>
   );
-}
+};
 
 /* ==========================================================================
    Poll — vote, then see results
@@ -281,14 +281,14 @@ export function NotificationCenter({ notifications, onRead, onReadAll, onOpen, l
 
 export interface PollOption { id: string; label: string; votes: number }
 
-export interface PollProps extends Omit<React.ComponentProps<"form">, "onSubmit"> {
+export interface PollProps extends Omit<ComponentProps<"form">, "onSubmit"> {
   question: string;
   options: PollOption[];
   /** The id you voted for, if any; results show when set. */
   value?: string | null;
   onVote?: (id: string) => void;
   /** Footnote, e.g. "Closes in 2 days". */
-  meta?: React.ReactNode;
+  meta?: ReactNode;
   locale?: string;
 }
 
@@ -296,11 +296,11 @@ export interface PollProps extends Omit<React.ComponentProps<"form">, "onSubmit"
  * Poll — pick one answer and vote; then each answer shows its share as a bar
  * with the percent and count in words. Your pick is marked with ✓.
  */
-export function Poll({ question, options, value: valueProp, onVote, meta, locale, className, ...props }: PollProps) {
-  const [picked, setPicked] = React.useState<string | null>(null);
-  const [own, setOwn] = React.useState<string | null>(null);
+export const Poll = ({ question, options, value: valueProp, onVote, meta, locale, className, ...props }: PollProps) => {
+  const [picked, setPicked] = useState<string | null>(null);
+  const [own, setOwn] = useState<string | null>(null);
   const voted = valueProp !== undefined ? valueProp : own;
-  const qid = React.useId();
+  const qid = useId();
   const n = new Intl.NumberFormat(locale);
   const total = options.reduce((a, o) => a + o.votes, 0) + (voted && valueProp === undefined ? 1 : 0);
   const votesFor = (o: PollOption) => o.votes + (voted === o.id && valueProp === undefined ? 1 : 0);
@@ -353,7 +353,7 @@ export function Poll({ question, options, value: valueProp, onVote, meta, locale
       </div>
     </form>
   );
-}
+};
 
 /* ==========================================================================
    Leaderboard — ranked people with a podium for the top three
@@ -371,7 +371,7 @@ export interface LeaderboardEntry {
   me?: boolean;
 }
 
-export interface LeaderboardProps extends React.ComponentProps<"section"> {
+export interface LeaderboardProps extends ComponentProps<"section"> {
   entries: LeaderboardEntry[];
   title?: string;
   unit?: string;
@@ -387,8 +387,8 @@ const medal = ["🥇", "🥈", "🥉"];
  * your own row is highlighted and always shown, even below the limit.
  * Rank, name, score and movement are all read out in words.
  */
-export function Leaderboard({ entries, title = "Leaderboard", unit = "points", locale, limit = 10, className, ...props }: LeaderboardProps) {
-  const id = React.useId();
+export const Leaderboard = ({ entries, title = "Leaderboard", unit = "points", locale, limit = 10, className, ...props }: LeaderboardProps) => {
+  const id = useId();
   const n = new Intl.NumberFormat(locale);
   const ranked = [...entries].sort((a, b) => b.score - a.score).map((e, i) => ({ ...e, rank: i + 1 }));
   const shown = ranked.slice(0, limit);
@@ -418,7 +418,7 @@ export function Leaderboard({ entries, title = "Leaderboard", unit = "points", l
       </ol>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    CookieConsent — a fair cookie banner
@@ -432,7 +432,7 @@ export interface ConsentCategory {
   required?: boolean;
 }
 
-export interface CookieConsentProps extends Omit<React.ComponentProps<"section">, "onChange"> {
+export interface CookieConsentProps extends Omit<ComponentProps<"section">, "onChange"> {
   categories?: ConsentCategory[];
   /** Called with the ids people allowed. */
   onDecide: (allowed: string[]) => void;
@@ -453,10 +453,10 @@ const defaultCategories: ConsentCategory[] = [
  * first, so saying no is as easy as saying yes. "Choose" opens switches for
  * each kind. It's a labelled region, not a modal, so the page stays usable.
  */
-export function CookieConsent({ categories = defaultCategories, onDecide, policyHref, position = "bottom", className, ...props }: CookieConsentProps) {
-  const [choosing, setChoosing] = React.useState(false);
-  const [on, setOn] = React.useState<string[]>(categories.filter((c) => c.required).map((c) => c.id));
-  const id = React.useId();
+export const CookieConsent = ({ categories = defaultCategories, onDecide, policyHref, position = "bottom", className, ...props }: CookieConsentProps) => {
+  const [choosing, setChoosing] = useState(false);
+  const [on, setOn] = useState<string[]>(categories.filter((c) => c.required).map((c) => c.id));
+  const id = useId();
   const needed = categories.filter((c) => c.required).map((c) => c.id);
   return (
     <section
@@ -512,4 +512,4 @@ export function CookieConsent({ categories = defaultCategories, onDecide, policy
       </div>
     </section>
   );
-}
+};

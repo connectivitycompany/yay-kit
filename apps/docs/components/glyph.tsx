@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Glyph as GlyphName } from "@/lib/catalog";
 
 const s = {
@@ -8,7 +9,7 @@ const s = {
   strokeLinejoin: "round",
 } as const;
 
-const shapes: Record<GlyphName, React.ReactNode> = {
+const shapes: Record<GlyphName, ReactNode> = {
   box: <rect x="24" y="12" width="32" height="32" rx="7" {...s} />,
   frame: (
     <>
@@ -166,10 +167,8 @@ const shapes: Record<GlyphName, React.ReactNode> = {
   ring: <circle cx="40" cy="28" r="16" {...s} strokeDasharray="6 5" />,
 };
 
-export function Glyph({ name, className }: { name: GlyphName; className?: string }) {
-  return (
-    <svg viewBox="0 0 80 56" className={className} aria-hidden="true">
-      {shapes[name]}
-    </svg>
-  );
-}
+export const Glyph = ({ name, className }: { name: GlyphName; className?: string }) => (
+  <svg viewBox="0 0 80 56" className={className} aria-hidden="true">
+    {shapes[name]}
+  </svg>
+);

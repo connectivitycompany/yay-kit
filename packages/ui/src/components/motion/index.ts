@@ -150,3 +150,28 @@ export {
   type ShaderProps,
   type ShaderLook,
 } from "./shaders";
+export {
+  Dominoes,
+  PinArt,
+  Pinwheels,
+  IronFilings,
+  Marbles,
+  SandGarden,
+  Fireflies,
+  NightWindows,
+  type DominoesProps,
+  type PinArtProps,
+  type PinwheelsProps,
+  type IronFilingsProps,
+  type MarblesProps,
+  type SandGardenProps,
+  type FirefliesProps,
+  type NightWindowsProps,
+} from "./playground";
+export { NeonSign, CutLetters, type NeonSignProps, type CutLettersProps } from "./signs";
+export {
+  Kaleidoscope, Spirograph, Jellyfish, WashingLine, Dandelions, HotAirBalloons, ToyTrain, PaperSea,
+  type KaleidoscopeProps, type SpirographProps, type JellyfishProps, type WashingLineProps, type DandelionsProps, type HotAirBalloonsProps, type ToyTrainProps, type PaperSeaProps,
+} from "./outdoors";
+export { JellyText, SundialText, type JellyTextProps, type SundialTextProps } from "./lettering-play";
+export { TippyText, RollerText, type TippyTextProps, type RollerTextProps } from "./lettering";

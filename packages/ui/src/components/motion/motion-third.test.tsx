@@ -35,6 +35,11 @@ describe("motion, third set", () => {
     expect(container.querySelectorAll(".yay-swap-out")).toHaveLength(1);
     act(() => void vi.advanceTimersByTime(1000));
     expect(container.querySelectorAll(".yay-swap-out")).toHaveLength(0);
+    // letters that go away take no room, and an emoji is one letter
+    rerender(<SwapText>Pick 👩‍🚀</SwapText>);
+    expect(container.querySelectorAll("[data-swap]")).toHaveLength(2);
+    rerender(<SwapText>Pi</SwapText>);
+    expect(container.querySelectorAll("[data-swap].w-0")).toHaveLength(4);
   });
 
   it("SplitText is one phrase, split by letter, word or line", () => {

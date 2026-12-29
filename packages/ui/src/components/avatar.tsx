@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { Children, type ComponentProps } from "react";
 import { Avatar as AvatarPrimitive } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -34,52 +34,46 @@ const toneClass = {
 export type AvatarTone = keyof typeof toneClass;
 
 export interface AvatarProps
-  extends React.ComponentProps<typeof AvatarPrimitive.Root>,
+  extends ComponentProps<typeof AvatarPrimitive.Root>,
     VariantProps<typeof avatarVariants> {}
 
-export function Avatar({ className, size, ...props }: AvatarProps) {
-  return (
-    <AvatarPrimitive.Root
-      data-slot="avatar"
-      className={cn(avatarVariants({ size }), className)}
-      {...props}
-    />
-  );
-}
+export const Avatar = ({ className, size, ...props }: AvatarProps) => (
+  <AvatarPrimitive.Root
+    data-slot="avatar"
+    className={cn(avatarVariants({ size }), className)}
+    {...props}
+  />
+);
 
-export function AvatarImage({
+export const AvatarImage = ({
   className,
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Image>) {
-  return (
-    <AvatarPrimitive.Image
-      data-slot="avatar-image"
-      className={cn("aspect-square size-full object-cover", className)}
-      {...props}
-    />
-  );
-}
+}: ComponentProps<typeof AvatarPrimitive.Image>) => (
+  <AvatarPrimitive.Image
+    data-slot="avatar-image"
+    className={cn("aspect-square size-full object-cover", className)}
+    {...props}
+  />
+);
 
 export interface AvatarFallbackProps
-  extends React.ComponentProps<typeof AvatarPrimitive.Fallback> {
+  extends ComponentProps<typeof AvatarPrimitive.Fallback> {
   tone?: AvatarTone;
 }
 
-export function AvatarFallback({ className, tone = "sunny", ...props }: AvatarFallbackProps) {
-  return (
-    <AvatarPrimitive.Fallback
-      data-slot="avatar-fallback"
-      className={cn(
-        "flex size-full items-center justify-center font-display font-extrabold uppercase tracking-tight",
-        toneClass[tone],
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export const AvatarFallback = ({ className, tone = "sunny", ...props }: AvatarFallbackProps) => (
+  <AvatarPrimitive.Fallback
+    data-slot="avatar-fallback"
+    className={cn(
+      "flex size-full items-center justify-center font-display font-extrabold uppercase tracking-tight",
+      toneClass[tone],
+      className,
+    )}
+    {...props}
+  />
+);
 
-export interface AvatarGroupProps extends React.ComponentProps<"div"> {
+export interface AvatarGroupProps extends ComponentProps<"div"> {
   /** Show at most this many; the rest become a "+N" sticker. */
   max?: number;
   /** The real headcount when you only pass some avatars (e.g. 3 of 48). */
@@ -90,8 +84,8 @@ export interface AvatarGroupProps extends React.ComponentProps<"div"> {
 }
 
 /** Overlapping stack, each avatar slapped on at its own angle. */
-export function AvatarGroup({ className, max, total, size, moreLabel = (n) => `${n} more`, children, ...props }: AvatarGroupProps) {
-  const kids = React.Children.toArray(children);
+export const AvatarGroup = ({ className, max, total, size, moreLabel = (n) => `${n} more`, children, ...props }: AvatarGroupProps) => {
+  const kids = Children.toArray(children);
   const shown = max !== undefined ? kids.slice(0, max) : kids;
   const hidden = Math.max(0, (total ?? kids.length) - shown.length);
   return (
@@ -100,7 +94,7 @@ export function AvatarGroup({ className, max, total, size, moreLabel = (n) => `$
       role={props["aria-label"] ? "group" : undefined}
       className={cn(
         "flex items-center -space-x-3 rtl:space-x-reverse",
-        "*:data-[slot=avatar]:transition-[translate,rotate] *:data-[slot=avatar]:duration-200 *:data-[slot=avatar]:ease-pop",
+        "*:data-[slot=avatar]:transition-[translate,rotate] *:data-[slot=avatar]:duration-300 *:data-[slot=avatar]:ease-pop",
         "[&>[data-slot=avatar]:nth-child(odd)]:-rotate-6 [&>[data-slot=avatar]:nth-child(even)]:rotate-6",
         "*:data-[slot=avatar]:hover:z-10",
         "motion-reduce:*:data-[slot=avatar]:transition-none",
@@ -121,7 +115,7 @@ export function AvatarGroup({ className, max, total, size, moreLabel = (n) => `$
       ) : null}
     </div>
   );
-}
+};
 
 const statusStyle = {
   online: { label: "Online", dot: "bg-success", mark: null },
@@ -132,7 +126,7 @@ const statusStyle = {
 
 export type AvatarStatusValue = keyof typeof statusStyle;
 
-export interface AvatarStatusProps extends React.ComponentProps<"span"> {
+export interface AvatarStatusProps extends ComponentProps<"span"> {
   status: AvatarStatusValue;
   /** Override the spoken word ("In a meeting"). */
   label?: string;
@@ -143,7 +137,7 @@ export interface AvatarStatusProps extends React.ComponentProps<"span"> {
  * own shape as well as colour (busy has a bar, away a bite, offline is hollow),
  * and the word is there for screen readers.
  */
-export function AvatarStatus({ status, label, className, children, ...props }: AvatarStatusProps) {
+export const AvatarStatus = ({ status, label, className, children, ...props }: AvatarStatusProps) => {
   const s = statusStyle[status];
   return (
     <span data-slot="avatar-status" data-status={status} className={cn("relative inline-flex shrink-0", className)} {...props}>
@@ -162,4 +156,4 @@ export function AvatarStatus({ status, label, className, children, ...props }: A
       <span className="sr-only">{label ?? s.label}</span>
     </span>
   );
-}
+};

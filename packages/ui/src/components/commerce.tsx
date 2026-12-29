@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Button } from "./button";
 import { useLocale } from "./i18n";
@@ -40,26 +40,24 @@ export interface ItemOptionsResult {
 }
 
 /** Unit price × quantity for a set of picks. */
-export function optionsTotal(basePrice: number, groups: OptionGroup[], selections: OptionSelections, quantity = 1) {
+export const optionsTotal = (basePrice: number, groups: OptionGroup[], selections: OptionSelections, quantity = 1) => {
   const extras = groups.reduce((sum, g) => sum + (selections[g.id] ?? []).reduce((s, id) => s + (g.choices.find((c) => c.id === id)?.price ?? 0), 0), 0);
   const unitPrice = Math.round((basePrice + extras) * 100) / 100;
   return { unitPrice, total: Math.round(unitPrice * quantity * 100) / 100 };
-}
+};
 
 /** Required groups that still need a choice. */
-export function missingGroups(groups: OptionGroup[], selections: OptionSelections) {
-  return groups.filter((g) => g.required && !(selections[g.id]?.length));
-}
+export const missingGroups = (groups: OptionGroup[], selections: OptionSelections) => groups.filter((g) => g.required && !(selections[g.id]?.length));
 
-export interface ItemOptionsProps extends Omit<React.ComponentProps<"div">, "onSubmit"> {
+export interface ItemOptionsProps extends Omit<ComponentProps<"div">, "onSubmit"> {
   name: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   basePrice: number;
   groups?: OptionGroup[];
   currency?: string;
   locale?: string;
   /** A photo or illustration at the top. */
-  media?: React.ReactNode;
+  media?: ReactNode;
   /** Starting picks (e.g. the default size). */
   defaultSelections?: OptionSelections;
   /** Show a "notes for the kitchen" box. */
@@ -78,7 +76,7 @@ export interface ItemOptionsProps extends Omit<React.ComponentProps<"div">, "onS
  * go. Groups are real radio groups or checkbox groups; required ones say so,
  * and the add button tells you what's still missing.
  */
-export function ItemOptions({
+export const ItemOptions = ({
   name,
   description,
   basePrice,
@@ -95,14 +93,14 @@ export function ItemOptions({
   addLabel = (q, t) => `Add ${q} · ${t}`,
   className,
   ...props
-}: ItemOptionsProps) {
+}: ItemOptionsProps) => {
   const locale = useLocale(localeProp);
-  const money = React.useMemo(() => new Intl.NumberFormat(locale, { style: "currency", currency }), [locale, currency]);
-  const [sel, setSel] = React.useState<OptionSelections>(() => defaultSelections ?? {});
-  const [qty, setQty] = React.useState(1);
-  const [note, setNote] = React.useState("");
-  const [tried, setTried] = React.useState(false);
-  const id = React.useId();
+  const money = useMemo(() => new Intl.NumberFormat(locale, { style: "currency", currency }), [locale, currency]);
+  const [sel, setSel] = useState<OptionSelections>(() => defaultSelections ?? {});
+  const [qty, setQty] = useState(1);
+  const [note, setNote] = useState("");
+  const [tried, setTried] = useState(false);
+  const id = useId();
   const { unitPrice, total } = optionsTotal(basePrice, groups, sel, qty);
   const missing = missingGroups(groups, sel);
 
@@ -200,7 +198,7 @@ export function ItemOptions({
       ) : null}
     </div>
   );
-}
+};
 
 const stepBtn =
   "grid size-9 place-items-center rounded-full text-lg font-bold outline-none hover:bg-sunken disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-focus";
@@ -215,17 +213,17 @@ export interface OrderStep {
   description?: string;
   /** When it happened, e.g. "12:04". */
   time?: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
 }
 
-export interface OrderTrackerProps extends React.ComponentProps<"section"> {
+export interface OrderTrackerProps extends ComponentProps<"section"> {
   steps: OrderStep[];
   /** Index of the step happening now. */
   current: number;
   /** "cancelled" greys everything after the current step. */
   status?: "active" | "done" | "cancelled";
   /** Big line at the top, e.g. "Ready in about 8 minutes". */
-  headline?: React.ReactNode;
+  headline?: ReactNode;
   label?: string;
   orientation?: "vertical" | "horizontal";
 }
@@ -234,7 +232,7 @@ export interface OrderTrackerProps extends React.ComponentProps<"section"> {
  * OrderTracker — "Received → Preparing → Ready". The current step is marked
  * with aria-current and announced when it changes; finished steps get a tick.
  */
-export function OrderTracker({ steps, current, status = "active", headline, label = "Order status", orientation = "vertical", className, ...props }: OrderTrackerProps) {
+export const OrderTracker = ({ steps, current, status = "active", headline, label = "Order status", orientation = "vertical", className, ...props }: OrderTrackerProps) => {
   const cur = Math.max(0, Math.min(steps.length - 1, current));
   const done = status === "done";
   const announce = status === "cancelled" ? `Cancelled at: ${steps[cur]?.label}` : done ? `${steps[steps.length - 1]?.label}` : `Now: ${steps[cur]?.label}`;
@@ -285,4 +283,4 @@ export function OrderTracker({ steps, current, status = "active", headline, labe
       <span role="status" className="sr-only">{announce}</span>
     </section>
   );
-}
+};

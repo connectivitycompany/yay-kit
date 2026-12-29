@@ -1,6 +1,15 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 import { CloseButton } from "./close-button";
 import { Portal } from "./utilities";
@@ -13,10 +22,10 @@ import { Portal } from "./utilities";
  * focus the corner grip and use arrows to resize. Escape closes.
  */
 
-export interface FloatingPanelProps extends Omit<React.ComponentProps<"div">, "title"> {
+export interface FloatingPanelProps extends Omit<ComponentProps<"div">, "title"> {
   open: boolean;
   onOpenChange?: (open: boolean) => void;
-  title: React.ReactNode;
+  title: ReactNode;
   defaultPosition?: { x: number; y: number };
   defaultSize?: { width: number; height: number };
   minSize?: { width: number; height: number };
@@ -24,7 +33,7 @@ export interface FloatingPanelProps extends Omit<React.ComponentProps<"div">, "t
   inline?: boolean;
 }
 
-export function FloatingPanel({
+export const FloatingPanel = ({
   open,
   onOpenChange,
   title,
@@ -35,16 +44,16 @@ export function FloatingPanel({
   className,
   children,
   ...props
-}: FloatingPanelProps) {
-  const [pos, setPos] = React.useState(defaultPosition);
-  const [size, setSize] = React.useState(defaultSize);
-  const [minimized, setMinimized] = React.useState(false);
-  const [dragging, setDragging] = React.useState<null | "move" | "resize">(null);
-  const start = React.useRef({ x: 0, y: 0, px: 0, py: 0, w: 0, h: 0 });
-  const titleId = React.useId();
-  const panelRef = React.useRef<HTMLDivElement>(null);
+}: FloatingPanelProps) => {
+  const [pos, setPos] = useState(defaultPosition);
+  const [size, setSize] = useState(defaultSize);
+  const [minimized, setMinimized] = useState(false);
+  const [dragging, setDragging] = useState<null | "move" | "resize">(null);
+  const start = useRef({ x: 0, y: 0, px: 0, py: 0, w: 0, h: 0 });
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) return;
     const id = requestAnimationFrame(() => {
       const el = panelRef.current;
@@ -54,12 +63,12 @@ export function FloatingPanel({
     return () => cancelAnimationFrame(id);
   }, [open]);
 
-  function bounds() {
+  const bounds = () => {
     const parent = inline ? panelRef.current?.offsetParent : null;
     const w = parent ? (parent as HTMLElement).clientWidth : window.innerWidth;
     const h = parent ? (parent as HTMLElement).clientHeight : window.innerHeight;
     return { w, h };
-  }
+  };
   const clampPos = (x: number, y: number) => {
     const { w, h } = bounds();
     return { x: Math.min(Math.max(0, x), Math.max(0, w - 80)), y: Math.min(Math.max(0, y), Math.max(0, h - 48)) };
@@ -69,21 +78,21 @@ export function FloatingPanel({
     height: Math.max(minSize.height, Math.min(height, bounds().h)),
   });
 
-  function onPointerDown(kind: "move" | "resize", e: React.PointerEvent) {
+  const onPointerDown = (kind: "move" | "resize", e: ReactPointerEvent) => {
     if ((e.target as HTMLElement).closest("button") && kind === "move") return;
     e.preventDefault();
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     start.current = { x: e.clientX, y: e.clientY, px: pos.x, py: pos.y, w: size.width, h: size.height };
     setDragging(kind);
-  }
-  function onPointerMove(e: React.PointerEvent) {
+  };
+  const onPointerMove = (e: ReactPointerEvent) => {
     if (!dragging) return;
     const dx = e.clientX - start.current.x, dy = e.clientY - start.current.y;
     if (dragging === "move") setPos(clampPos(start.current.px + dx, start.current.py + dy));
     else setSize(clampSize(start.current.w + dx, start.current.h + dy));
-  }
+  };
 
-  function keyMove(e: React.KeyboardEvent, kind: "move" | "resize") {
+  const keyMove = (e: ReactKeyboardEvent, kind: "move" | "resize") => {
     const step = e.shiftKey ? 40 : 10;
     const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key as "ArrowLeft"];
     if (!d) return;
@@ -91,7 +100,7 @@ export function FloatingPanel({
     e.stopPropagation();
     if (kind === "move") setPos((p) => clampPos(p.x + d[0]!, p.y + d[1]!));
     else setSize((s) => clampSize(s.width + d[0]!, s.height + d[1]!));
-  }
+  };
 
   if (!open) return null;
 
@@ -115,7 +124,7 @@ export function FloatingPanel({
       onPointerCancel={() => setDragging(null)}
       className={cn(
         inline ? "absolute" : "fixed",
-        "z-40 flex flex-col overflow-hidden rounded-[20px] border-[4px] border-edge bg-surface text-fg shadow-sticker-lift outline-none",
+        "yay-popup z-40 flex flex-col overflow-hidden rounded-[20px] border-[4px] border-edge bg-surface text-fg shadow-sticker-lift outline-none",
         "animate-yay-pop-in motion-reduce:animate-none",
         "data-dragging:-rotate-1 data-dragging:shadow-[0_0_0_1px_var(--yay-color-cutline),0_26px_40px_-12px_rgb(var(--yay-shadow-ink)/0.45)] motion-reduce:data-dragging:rotate-0",
         "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus",
@@ -179,4 +188,4 @@ export function FloatingPanel({
   );
 
   return inline ? panel : <Portal>{panel}</Portal>;
-}
+};

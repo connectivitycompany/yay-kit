@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { CrumpledFoil, Glitter, InkPull, Lenticular, Linocut, Marbling, Misprint, SatinStitch, Sequins, Shader, StainedGlass, Terrazzo, Watercolor, Silk, BrushedMetal, Letterpress, CarbonWeave, CrackleGlaze, Airbrush, Guilloche, PoolLight, type ShaderLook } from "@yaykit/ui";
 import type { ComponentDoc, PropRow } from "./doc-types";
 
@@ -17,7 +17,7 @@ const props: PropRow[] = [
   { name: "interactive", type: "boolean", default: "true", description: "Follow the pointer." },
 ];
 
-const Panel = ({ children, title, note }: { children: React.ReactNode; title: string; note: string }) => (
+const Panel = ({ children, title, note }: { children: ReactNode; title: string; note: string }) => (
   <div className="relative isolate grid h-96 w-full place-items-center overflow-hidden rounded-card border-2 border-line bg-surface">
     {children}
     <div className="pointer-events-none relative z-10 mx-4 flex flex-col items-center gap-1 rounded-card border-2 border-edge bg-surface px-6 py-4 text-center">

@@ -25,7 +25,7 @@ test("primitive text has the import, examples and props", () => {
 test("sections are found by what they're for, and come as one file", () => {
   assert.equal(search(reg, "pricing", "section")[0].slug, "live-receipt");
   assert.ok(suggest(reg, "landing page with a pricing calculator").sections.some((s) => s.slug === "live-receipt"));
-  assert.match(pieceText("section", find(reg, "section", "live-receipt")), /components\/sections\/live-receipt\.tsx[\s\S]*export default function LiveReceipt/);
+  assert.match(pieceText("section", find(reg, "section", "live-receipt")), /components\/sections\/live-receipt\.tsx[\s\S]*export default (?:function )?LiveReceipt/);
   assert.equal(search(reg, "smart home", "screen")[0].slug, "fuse-box");
   assert.match(pieceText("screen", find(reg, "screen", "fuse-box")), /components\/screens\/fuse-box\.tsx/);
   assert.deepEqual(search({ ...reg, sections: undefined }, "receipt", "section"), [], "older registries have no sections");
@@ -41,10 +41,10 @@ test("primitive source gives the own file in full and lists helpers to fetch", (
   const gauge = find(reg, "primitive", "gauge");
   const t = primitiveSourceText(reg, gauge);
   assert.match(t, /## components\/charts\.tsx \(\d+ lines\)/);
-  assert.match(t, /export function Gauge/);
+  assert.match(t, /export (?:function|const) Gauge/);
   assert.match(t, /- lib\/cn\.ts \(\d+ lines\)/);
-  assert.doesNotMatch(t, /export function cn\b/, "helpers aren't inlined");
-  assert.match(primitiveSourceText(reg, gauge, "lib/cn.ts"), /export function cn/);
+  assert.doesNotMatch(t, /export (?:function|const) cn\b/, "helpers aren't inlined");
+  assert.match(primitiveSourceText(reg, gauge, "lib/cn.ts"), /export (?:function|const) cn\b/);
   assert.match(primitiveSourceText(reg, gauge, "nope.ts"), /doesn't use "nope.ts"/);
 });
 

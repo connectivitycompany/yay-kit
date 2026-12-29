@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@yaykit/tokens/tokens.css";
 @import "@yaykit/tokens/themes.css";
+@import "@yaykit/tokens/looks.css";
 @import "@yaykit/tokens/colors.css";
 @import "@yaykit/ui/styles.css";
 
@@ -35,6 +36,7 @@
   [data-style][data-theme="dark"] body {
     background-image: none;
   }
+  [data-look] body::before,
   [data-style] body::before {
     display: none;
   }
@@ -181,6 +183,10 @@
 html:has([data-sticky-header]) {
   scroll-padding-top: 4.5rem;
 }
+/* the header itself is always in view: without this, focusing a button in it (closing a menu, Tab) scrolls the page */
+[data-sticky-header] * {
+  scroll-margin-top: -4.5rem;
+}
 
 /* docs sidebar */
 .sidebar-scroll {
@@ -190,6 +196,18 @@ html:has([data-sticky-header]) {
 .sidebar-scroll:hover,
 .sidebar-scroll:focus-within {
   scrollbar-color: var(--yay-scrollbar-thumb) transparent;
+}
+
+/* everything outside the kit's own pieces fades on hover too, see "soft changes" in @yaykit/ui/styles.css */
+@layer base {
+  body {
+    --default-transition-duration: 300ms;
+  }
+  :where(a, button, summary, input, textarea, select, .sidebar-scroll, [class*="hover:"], [class*="hover/"], [class*="aria-pressed:"], [class*="aria-current"], [class*="data-[state"]) {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, filter, scrollbar-color;
+    transition-duration: 300ms;
+    transition-timing-function: ease-out;
+  }
 }
 
 /* pause transitions while the look switches (lib/switch-look.ts) */

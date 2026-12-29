@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Button } from "./button";
 
@@ -17,13 +17,13 @@ export interface ChecklistStep {
   action?: { label: string; onClick: () => void };
 }
 
-export interface OnboardingChecklistProps extends React.ComponentProps<"section"> {
+export interface OnboardingChecklistProps extends ComponentProps<"section"> {
   steps: ChecklistStep[];
   title?: string;
   /** Lets people hide the whole checklist. */
   onDismiss?: () => void;
   /** Shown when every step is done. */
-  doneMessage?: React.ReactNode;
+  doneMessage?: ReactNode;
 }
 
 /**
@@ -31,12 +31,12 @@ export interface OnboardingChecklistProps extends React.ComponentProps<"section"
  * that isn't done is open; finished steps collapse to a tick. Progress is a
  * real progressbar with “3 of 5 done”.
  */
-export function OnboardingChecklist({ steps, title = "Get set up", onDismiss, doneMessage = "You're all set!", className, ...props }: OnboardingChecklistProps) {
+export const OnboardingChecklist = ({ steps, title = "Get set up", onDismiss, doneMessage = "You're all set!", className, ...props }: OnboardingChecklistProps) => {
   const done = steps.filter((s) => s.done).length;
   const nextId = steps.find((s) => !s.done)?.id;
-  const [open, setOpen] = React.useState<string | null>(nextId ?? null);
-  React.useEffect(() => setOpen(nextId ?? null), [nextId]);
-  const id = React.useId();
+  const [open, setOpen] = useState<string | null>(nextId ?? null);
+  useEffect(() => setOpen(nextId ?? null), [nextId]);
+  const id = useId();
   const all = done === steps.length;
 
   return (
@@ -87,7 +87,7 @@ export function OnboardingChecklist({ steps, title = "Get set up", onDismiss, do
       </ol>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    BentoCard — a tile for bento dashboards and feature grids
@@ -101,14 +101,14 @@ const bentoTone = {
   sunken: "bg-sunken text-fg border-line",
 } as const;
 
-export interface BentoCardProps extends Omit<React.ComponentProps<"div">, "title"> {
+export interface BentoCardProps extends Omit<ComponentProps<"div">, "title"> {
   /** Small label on top. */
-  eyebrow?: React.ReactNode;
-  title?: React.ReactNode;
+  eyebrow?: ReactNode;
+  title?: ReactNode;
   /** A big number or word. */
-  value?: React.ReactNode;
+  value?: ReactNode;
   /** A line under the value ("+12% this week"). */
-  caption?: React.ReactNode;
+  caption?: ReactNode;
   tone?: keyof typeof bentoTone;
   /** Columns / rows to span in a CSS grid (e.g. 2). */
   colSpan?: 1 | 2 | 3;
@@ -122,7 +122,7 @@ export interface BentoCardProps extends Omit<React.ComponentProps<"div">, "title
  * else (a chart, a list, a quote). Use several in a grid; colSpan/rowSpan
  * make bigger tiles. With href the whole tile is one link.
  */
-export function BentoCard({ eyebrow, title, value, caption, tone = "paper", colSpan = 1, rowSpan = 1, href, className, children, ...props }: BentoCardProps) {
+export const BentoCard = ({ eyebrow, title, value, caption, tone = "paper", colSpan = 1, rowSpan = 1, href, className, children, ...props }: BentoCardProps) => {
   const body = (
     <>
       {eyebrow ? <p className="m-0 text-xs font-bold uppercase tracking-[0.08em] opacity-90">{eyebrow}</p> : null}
@@ -136,7 +136,7 @@ export function BentoCard({ eyebrow, title, value, caption, tone = "paper", colS
     <div
       data-slot="bento-card"
       className={cn(
-        "group relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-card border-2 p-5 transition-[translate,box-shadow] duration-200 ease-pop motion-reduce:transition-none",
+        "group relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-card border-2 p-5 transition-[translate,box-shadow] duration-300 ease-pop motion-reduce:transition-none",
         bentoTone[tone],
         colSpan === 2 && "sm:col-span-2",
         colSpan === 3 && "sm:col-span-2 lg:col-span-3",
@@ -154,4 +154,4 @@ export function BentoCard({ eyebrow, title, value, caption, tone = "paper", colS
       ) : null}
     </div>
   );
-}
+};

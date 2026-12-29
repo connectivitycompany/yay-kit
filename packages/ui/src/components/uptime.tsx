@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 
@@ -26,16 +26,16 @@ const healthCls: Record<DayHealth, string> = {
 };
 
 /** Percent of minutes that were up (degraded minutes count half). */
-export function uptimePercent(days: UptimeDay[]) {
+export const uptimePercent = (days: UptimeDay[]) => {
   const counted = days.filter((d) => d.status !== "none");
   if (!counted.length) return 100;
   const lost = counted.reduce((s, d) => s + (d.status === "down" ? d.minutesDown ?? 60 : d.status === "degraded" ? (d.minutesDown ?? 60) / 2 : 0), 0);
   return Math.round((1 - lost / (counted.length * 1440)) * 10000) / 100;
-}
+};
 
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
-export interface UptimeBarsProps extends React.ComponentProps<"section"> {
+export interface UptimeBarsProps extends ComponentProps<"section"> {
   name: string;
   days: UptimeDay[];
   locale?: string;
@@ -46,14 +46,14 @@ export interface UptimeBarsProps extends React.ComponentProps<"section"> {
  * (date, what happened, minutes affected). Problem days also get a shorter,
  * marked bar, so colour isn't the only signal.
  */
-export function UptimeBars({ name, days, locale: localeProp, className, ...props }: UptimeBarsProps) {
+export const UptimeBars = ({ name, days, locale: localeProp, className, ...props }: UptimeBarsProps) => {
   const locale = useLocale(localeProp);
   const date = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" });
-  const [active, setActive] = React.useState<number | null>(null);
+  const [active, setActive] = useState<number | null>(null);
   const pct = uptimePercent(days);
   const worst = days.some((d) => d.status === "down") ? "down" : days.some((d) => d.status === "degraded") ? "degraded" : "up";
   const a = active !== null ? days[active] : null;
-  const id = React.useId();
+  const id = useId();
   const today = days.at(-1);
 
   return (
@@ -112,7 +112,7 @@ export function UptimeBars({ name, days, locale: localeProp, className, ...props
       </p>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    IncidentTimeline — what went wrong and the updates since
@@ -134,17 +134,17 @@ export interface Incident {
 const stageLabel: Record<IncidentStage, string> = { investigating: "Investigating", identified: "Found the cause", monitoring: "Fixed, watching", resolved: "Resolved" };
 const impactCls = { minor: "border-accent bg-accent/20", major: "border-chart-1 bg-chart-1/10", critical: "border-danger bg-danger/10" };
 
-export interface IncidentTimelineProps extends React.ComponentProps<"section"> {
+export interface IncidentTimelineProps extends ComponentProps<"section"> {
   incidents: Incident[];
   title?: string;
   locale?: string;
 }
 
 /** IncidentTimeline — each incident with its updates, newest first. */
-export function IncidentTimeline({ incidents, title = "Incidents", locale: localeProp, className, ...props }: IncidentTimelineProps) {
+export const IncidentTimeline = ({ incidents, title = "Incidents", locale: localeProp, className, ...props }: IncidentTimelineProps) => {
   const locale = useLocale(localeProp);
   const when = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-  const id = React.useId();
+  const id = useId();
   return (
     <section aria-labelledby={id} data-slot="incident-timeline" className={cn("flex flex-col gap-4", className)} {...props}>
       <h3 id={id} className="m-0 font-display text-xl font-extrabold">{title}</h3>
@@ -164,7 +164,7 @@ export function IncidentTimeline({ incidents, title = "Incidents", locale: local
                     <li key={i} className="relative">
                       <span aria-hidden="true" className={cn("absolute -start-[1.4rem] top-1.5 size-2.5 rounded-full border-2 border-surface", u.stage === "resolved" ? "bg-success" : i === 0 ? "bg-primary" : "bg-line")} />
                       <p className="m-0 text-sm"><strong>{stageLabel[u.stage]}</strong> — {u.text}</p>
-                      <p className="m-0 text-xs text-fg-muted"><time dateTime={u.at.toISOString()}>{when.format(u.at)}</time></p>
+                      <p className="m-0 text-xs text-fg-muted"><time dateTime={u.at.toISOString()} suppressHydrationWarning>{when.format(u.at)}</time></p>
                     </li>
                   ))}
                 </ol>
@@ -177,4 +177,4 @@ export function IncidentTimeline({ incidents, title = "Incidents", locale: local
       )}
     </section>
   );
-}
+};

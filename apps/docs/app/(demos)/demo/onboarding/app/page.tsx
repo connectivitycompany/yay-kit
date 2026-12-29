@@ -18,9 +18,9 @@ const Home = () => {
       <nav id="tour-nav" aria-label="Main" className="hidden w-56 shrink-0 flex-col gap-1 border-e border-line bg-surface p-4 md:flex">
         <p className="m-0 mb-3 font-display text-lg font-extrabold">{ws}</p>
         {["🏠 Home", "📁 Projects", "✅ My tasks", "💬 Messages"].map((l, i) => (
-          <a key={l} href="#" aria-current={i === 0 ? "page" : undefined} className="rounded-[10px] px-3 py-2 text-sm no-underline outline-none hover:bg-sunken aria-[current=page]:bg-sunken aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-focus">{l}</a>
+          <a key={l} href="#" aria-current={i === 0 ? "page" : undefined} className="rounded-[10px] px-3 py-2 text-sm no-underline outline-none hover:bg-sunken aria-[current=page]:bg-sunken aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-focus transition-colors">{l}</a>
         ))}
-        <a id="tour-settings" href="/demo/settings" className="mt-auto rounded-[10px] px-3 py-2 text-sm no-underline outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">⚙️ Settings</a>
+        <a id="tour-settings" href="/demo/settings" className="mt-auto rounded-[10px] px-3 py-2 text-sm no-underline outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">⚙️ Settings</a>
       </nav>
       <main className="flex min-w-0 flex-1 flex-col gap-6 p-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
@@ -64,6 +64,6 @@ const Home = () => {
   );
 };
 
-export default function OnboardingApp() {
-  return <Suspense><Home /></Suspense>;
-}
+const OnboardingApp = () => <Suspense><Home /></Suspense>;
+
+export default OnboardingApp;

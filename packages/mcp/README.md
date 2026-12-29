@@ -66,7 +66,7 @@ All tools are read-only.
 | `get_section` | One part of a page, like prices or a footer, as a single file. |
 | `get_screen` | One working app screen, like a budget or a timetable, as a single file. |
 | `get_template` | A whole site: the file list, then each file with `file`. |
-| `get_theme` | Colour tokens and the built-in palettes. |
+| `get_theme` | Colour tokens, the built-in palettes and the eight complete styles. |
 | `check_usage` | Spots unknown names and missing labels/titles in code that uses YaYKit. |
 | `get_setup` | Install steps and CSS imports. |
 

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon } from "../lib/icons";
 import { isCalm, motionScale, useInView } from "./motion/hooks";
@@ -12,7 +12,7 @@ import { isCalm, motionScale, useInView } from "./motion/hooks";
  *   <CodeBlock filename="button.tsx" language="tsx" highlight={[2]} code={source} />
  */
 
-export interface CodeBlockProps extends Omit<React.ComponentProps<"figure">, "children"> {
+export interface CodeBlockProps extends Omit<ComponentProps<"figure">, "children"> {
   code: string;
   filename?: string;
   language?: string;
@@ -27,7 +27,7 @@ export interface CodeBlockProps extends Omit<React.ComponentProps<"figure">, "ch
   typing?: boolean;
 }
 
-export function CodeBlock({
+export const CodeBlock = ({
   code,
   filename,
   language,
@@ -40,16 +40,16 @@ export function CodeBlock({
   typing = false,
   className,
   ...props
-}: CodeBlockProps) {
-  const [copied, setCopied] = React.useState(false);
+}: CodeBlockProps) => {
+  const [copied, setCopied] = useState(false);
   const lines = code.replace(/\n$/, "").split("\n");
-  const titleId = React.useId();
-  const codeRef = React.useRef<HTMLElement>(null);
+  const titleId = useId();
+  const codeRef = useRef<HTMLElement>(null);
   const inView = useInView(codeRef);
-  const [typed, setTyped] = React.useState(typing ? 0 : Infinity);
+  const [typed, setTyped] = useState(typing ? 0 : Infinity);
   const total = code.length;
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!typing || isCalm(codeRef.current)) return setTyped(Infinity);
     if (!inView) return;
     setTyped(0);
@@ -67,7 +67,7 @@ export function CodeBlock({
   }, [typing, inView, total]);
   let passed = 0;
 
-  async function handleCopy() {
+  const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
@@ -76,7 +76,7 @@ export function CodeBlock({
     } catch {
       setCopied(false);
     }
-  }
+  };
 
   return (
     <figure
@@ -157,4 +157,4 @@ export function CodeBlock({
       </div>
     </figure>
   );
-}
+};

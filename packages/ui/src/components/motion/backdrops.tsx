@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { jitter, motionScale, useCalm } from "./hooks";
 
@@ -33,18 +33,18 @@ export interface Scene {
   press?: (s: Stage, x: number, y: number) => void;
 }
 
-export interface BackdropProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface BackdropProps extends Omit<ComponentProps<"div">, "children"> {
   /** React to the pointer and to clicks. */
   interactive?: boolean;
 }
 
 /** The shared engine (not exported from the kit). */
-export function Backdrop({ scene, interactive = true, slot, under, className, ...props }: BackdropProps & { scene: () => Scene; slot: string; under?: React.ReactNode }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+export const Backdrop = ({ scene, interactive = true, slot, under, className, ...props }: BackdropProps & { scene: () => Scene; slot: string; under?: ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const calm = useCalm(ref);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const box = ref.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext?.("2d");
@@ -157,7 +157,7 @@ export function Backdrop({ scene, interactive = true, slot, under, className, ..
       <canvas ref={canvasRef} className="relative block size-full" />
     </div>
   );
-}
+};
 
 /* ---- Topography -------------------------------------------------------------- */
 
@@ -169,8 +169,8 @@ export interface TopographyProps extends BackdropProps {
 }
 
 /** Topography — map contour lines that slowly breathe; a hill rises under the pointer. */
-export function Topography({ levels = 11, speed = 1, className, ...props }: TopographyProps) {
-  const scene = React.useCallback((): Scene => {
+export const Topography = ({ levels = 11, speed = 1, className, ...props }: TopographyProps) => {
+  const scene = useCallback((): Scene => {
     const cell = 12;
     let cols = 0, rows = 0, z = new Float32Array(0);
     let hill = 0, hx = 0, hy = 0;
@@ -234,7 +234,7 @@ export function Topography({ levels = 11, speed = 1, className, ...props }: Topo
     };
   }, [levels, speed]);
   return <Backdrop slot="topography" scene={scene} className={cn("text-fg/30", className)} {...props} />;
-}
+};
 
 /* ---- Starfield --------------------------------------------------------------- */
 
@@ -248,8 +248,8 @@ export interface StarfieldProps extends BackdropProps {
 }
 
 /** Starfield — stars drifting up at three depths; the pointer pulls them in, pushes them away or shifts the sky. */
-export function Starfield({ count = 140, pointer = "pull", glow = false, speed = 1, className, ...props }: StarfieldProps) {
-  const scene = React.useCallback((): Scene => {
+export const Starfield = ({ count = 140, pointer = "pull", glow = false, speed = 1, className, ...props }: StarfieldProps) => {
+  const scene = useCallback((): Scene => {
     const stars = Array.from({ length: count }, (_, i) => ({ u: jitter(i, 3), v: jitter(i, 5), depth: 1 + Math.floor(jitter(i, 7) * 3), phase: jitter(i, 11) * 6.28, dx: 0, dy: 0 }));
     return {
       frame: (s, t, dt) => {
@@ -295,7 +295,7 @@ export function Starfield({ count = 140, pointer = "pull", glow = false, speed =
     };
   }, [count, pointer, glow, speed]);
   return <Backdrop slot="starfield" scene={scene} className={cn("text-fg", className)} {...props} />;
-}
+};
 
 /* ---- GlyphField -------------------------------------------------------------- */
 
@@ -307,8 +307,8 @@ export interface GlyphFieldProps extends BackdropProps {
 }
 
 /** GlyphField — a sheet of characters that only shows where light passes; the pointer is a torch and a click sends a ring out. */
-export function GlyphField({ glyphs = "YAY★✦●+×/0123456789", cell = 18, className, ...props }: GlyphFieldProps) {
-  const scene = React.useCallback((): Scene => {
+export const GlyphField = ({ glyphs = "YAY★✦●+×/0123456789", cell = 18, className, ...props }: GlyphFieldProps) => {
+  const scene = useCallback((): Scene => {
     const set = [...glyphs];
     let cols = 0, rows = 0, light = new Float32Array(0);
     const rings: { x: number; y: number; age: number }[] = [];
@@ -354,7 +354,7 @@ export function GlyphField({ glyphs = "YAY★✦●+×/0123456789", cell = 18, c
     };
   }, [glyphs, cell]);
   return <Backdrop slot="glyph-field" scene={scene} className={cn("text-fg", className)} {...props} />;
-}
+};
 
 /* ---- HexGrid ----------------------------------------------------------------- */
 
@@ -364,8 +364,8 @@ export interface HexGridProps extends BackdropProps {
 }
 
 /** HexGrid — a honeycomb that lights up under the pointer and fades behind it. Still until touched. */
-export function HexGrid({ size = 26, className, ...props }: HexGridProps) {
-  const scene = React.useCallback((): Scene => {
+export const HexGrid = ({ size = 26, className, ...props }: HexGridProps) => {
+  const scene = useCallback((): Scene => {
     const wide = Math.sqrt(3) * size, tall = size * 1.5;
     const glow = new Map<string, { c: number; r: number; v: number; tint: number }>();
     const centre = (c: number, r: number): [number, number] => [c * wide + (r % 2 ? wide / 2 : 0), r * tall];
@@ -427,7 +427,7 @@ export function HexGrid({ size = 26, className, ...props }: HexGridProps) {
     };
   }, [size]);
   return <Backdrop slot="hex-grid" scene={scene} className={cn("text-fg/15", className)} {...props} />;
-}
+};
 
 /* ---- Fireworks --------------------------------------------------------------- */
 
@@ -439,9 +439,9 @@ export interface FireworksProps extends BackdropProps {
 }
 
 /** Fireworks — a quiet show that launches by itself; click to send one up where you point. */
-export function Fireworks({ rate = 0.9, colors, className, ...props }: FireworksProps) {
+export const Fireworks = ({ rate = 0.9, colors, className, ...props }: FireworksProps) => {
   const palette = colors?.join("|");
-  const scene = React.useCallback((): Scene => {
+  const scene = useCallback((): Scene => {
     const own = palette?.split("|");
     type Rocket = { x: number; y: number; to: number; tint: number };
     type Bit = { x: number; y: number; vx: number; vy: number; life: number; tint: number };
@@ -522,7 +522,7 @@ export function Fireworks({ rate = 0.9, colors, className, ...props }: Fireworks
     };
   }, [rate, palette]);
   return <Backdrop slot="fireworks" scene={scene} className={className} {...props} />;
-}
+};
 
 /* ---- Tunnel ------------------------------------------------------------------ */
 
@@ -535,8 +535,8 @@ export interface TunnelProps extends BackdropProps {
 }
 
 /** Tunnel — rings slide down a hole while bright specks float out of it. It leans a little toward the pointer. */
-export function Tunnel({ rings = 18, speed = 1, glow = true, className, ...props }: TunnelProps) {
-  const scene = React.useCallback((): Scene => {
+export const Tunnel = ({ rings = 18, speed = 1, glow = true, className, ...props }: TunnelProps) => {
+  const scene = useCallback((): Scene => {
     let lean = 0;
     return {
       frame: (s, t, dt) => {
@@ -583,7 +583,7 @@ export function Tunnel({ rings = 18, speed = 1, glow = true, className, ...props
     };
   }, [rings, speed]);
   return <Backdrop slot="tunnel" scene={scene} under={glow ? <span data-fx="" className="yay-tunnel-glow absolute inset-x-[22%] bottom-[14%] top-0" /> : null} className={cn("text-fg/40", className)} {...props} />;
-}
+};
 
 /* ---- PaintBlobs -------------------------------------------------------------- */
 
@@ -597,11 +597,11 @@ export interface PaintBlobsProps extends BackdropProps {
 const blobInks = ["var(--yay-color-primary)", "var(--yay-color-accent)", "var(--yay-color-success)", "var(--color-sky)", "var(--color-berry)"];
 
 /** PaintBlobs — soft pools of your theme's colours, mixing slowly. One of them follows the pointer. */
-export function PaintBlobs({ colors = blobInks, intensity = 0.8, interactive = true, className, style, ...props }: PaintBlobsProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const lead = React.useRef<HTMLSpanElement>(null);
+export const PaintBlobs = ({ colors = blobInks, intensity = 0.8, interactive = true, className, style, ...props }: PaintBlobsProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const lead = useRef<HTMLSpanElement>(null);
   const calm = useCalm(ref);
-  React.useEffect(() => {
+  useEffect(() => {
     const box = ref.current;
     if (!interactive || calm || !box) return;
     let raf = 0, x = 0.5, y = 0.5, cx = 0.5, cy = 0.5;
@@ -651,11 +651,11 @@ export function PaintBlobs({ colors = blobInks, intensity = 0.8, interactive = t
       </div>
     </div>
   );
-}
+};
 
 /* ---- GradientWash ------------------------------------------------------------ */
 
-export interface GradientWashProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface GradientWashProps extends Omit<ComponentProps<"div">, "children"> {
   /** Any CSS colours; the theme's by default. */
   colors?: string[];
   /** Seconds there and back. */
@@ -665,15 +665,13 @@ export interface GradientWashProps extends Omit<React.ComponentProps<"div">, "ch
 }
 
 /** GradientWash — one wide gradient sliding slowly back and forth. The calmest of the backgrounds. */
-export function GradientWash({ colors = blobInks, duration = 18, angle = 120, className, style, ...props }: GradientWashProps) {
-  return (
-    <div
-      aria-hidden="true"
-      data-slot="gradient-wash"
-      data-fx=""
-      className={cn("yay-wash pointer-events-none", className)}
-      style={{ backgroundImage: `linear-gradient(${angle}deg in oklab, ${colors.join(", ")})`, ["--dur" as string]: `${duration}s`, ...style }}
-      {...props}
-    />
-  );
-}
+export const GradientWash = ({ colors = blobInks, duration = 18, angle = 120, className, style, ...props }: GradientWashProps) => (
+  <div
+    aria-hidden="true"
+    data-slot="gradient-wash"
+    data-fx=""
+    className={cn("yay-wash pointer-events-none", className)}
+    style={{ backgroundImage: `linear-gradient(${angle}deg in oklab, ${colors.join(", ")})`, ["--dur" as string]: `${duration}s`, ...style }}
+    {...props}
+  />
+);

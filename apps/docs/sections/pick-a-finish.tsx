@@ -12,7 +12,7 @@ const finishes = {
 };
 type Finish = keyof typeof finishes;
 
-export default function PickAFinish() {
+const PickAFinish = () => {
   const [finish, setFinish] = useState<Finish>("foil");
   const { Look, note } = finishes[finish];
   return (
@@ -32,4 +32,6 @@ export default function PickAFinish() {
       </div>
     </section>
   );
-}
+};
+
+export default PickAFinish;

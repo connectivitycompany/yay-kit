@@ -88,7 +88,7 @@ const Forum = () => {
               <h1 className="m-0 font-display text-3xl font-extrabold tracking-[-0.03em]">Threads</h1>
               <div role="group" aria-label="Category" className="flex flex-wrap gap-2">
                 {categories.map((c) => (
-                  <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className="rounded-pill border-2 border-line px-3 py-1 text-sm font-semibold outline-none aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-surface hover:border-fg focus-visible:outline-2 focus-visible:outline-focus">
+                  <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className="rounded-pill border-2 border-line px-3 py-1 text-sm font-semibold outline-none aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-surface hover:border-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors">
                     {c}
                   </button>
                 ))}
@@ -96,7 +96,7 @@ const Forum = () => {
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {list.map((t) => (
                   <li key={t.id}>
-                    <button type="button" onClick={() => setOpen(t.id)} className="flex w-full gap-3 rounded-card border-2 border-line bg-surface p-4 text-start outline-none hover:border-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+                    <button type="button" onClick={() => setOpen(t.id)} className="flex w-full gap-3 rounded-card border-2 border-line bg-surface p-4 text-start outline-none hover:border-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus transition-colors">
                       <Avatar size="sm" aria-hidden="true"><AvatarFallback tone={t.author.tone}>{t.author.initials}</AvatarFallback></Avatar>
                       <span className="flex min-w-0 flex-1 flex-col gap-1">
                         <span className="font-semibold">{t.pinned ? <><span aria-hidden="true">📌</span><span className="sr-only">Pinned:</span>{" "}</> : null}{t.title}</span>
@@ -135,6 +135,6 @@ const Forum = () => {
   );
 };
 
-export default function Page() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Forum /></ClientOnly>;
-}
+const Page = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-5xl rounded-card" />}><Forum /></ClientOnly>;
+
+export default Page;

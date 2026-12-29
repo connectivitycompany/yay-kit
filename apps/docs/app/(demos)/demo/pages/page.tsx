@@ -124,7 +124,7 @@ const Workspace = () => {
 
       <main className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-2 border-b border-line px-4 py-2">
-          <button type="button" aria-label="Open pages" onClick={() => setNavOpen(true)} className="grid size-9 place-items-center rounded-[10px] border border-line outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus md:hidden">☰</button>
+          <button type="button" aria-label="Open pages" onClick={() => setNavOpen(true)} className="grid size-9 place-items-center rounded-[10px] border border-line outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus md:hidden transition-colors">☰</button>
           <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
             <ol className="m-0 flex list-none items-center gap-1 overflow-hidden p-0 text-sm">
               {crumbs.map((c, i) => (
@@ -133,7 +133,7 @@ const Workspace = () => {
                   {i === crumbs.length - 1 ? (
                     <span aria-current="page" className="truncate font-semibold">{c.icon} {c.title || "Untitled"}</span>
                   ) : (
-                    <button type="button" onClick={() => setCurrent(c.id)} className="truncate rounded-[6px] px-1 text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus">{c.icon} {c.title}</button>
+                    <button type="button" onClick={() => setCurrent(c.id)} className="truncate rounded-[6px] px-1 text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors">{c.icon} {c.title}</button>
                   )}
                 </li>
               ))}
@@ -165,11 +165,11 @@ const Workspace = () => {
             <article aria-labelledby="page-title" className="mx-auto flex max-w-3xl flex-col gap-4 px-6 pb-32 pt-10 sm:px-12">
               <Popover>
                 <PopoverTrigger asChild>
-                  <button type="button" aria-label={`Page icon ${page.icon}. Change`} className="self-start rounded-[12px] text-5xl leading-none outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">{page.icon}</button>
+                  <button type="button" aria-label={`Page icon ${page.icon}. Change`} className="self-start rounded-[12px] text-5xl leading-none outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">{page.icon}</button>
                 </PopoverTrigger>
                 <PopoverContent align="start" className="w-64">
                   <div role="group" aria-label="Pick an icon" className="grid grid-cols-5 gap-1">
-                    {ICONS.map((ic) => <button key={ic} type="button" aria-label={ic} onClick={() => edit({ icon: ic })} className="grid size-10 place-items-center rounded-[8px] text-2xl outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">{ic}</button>)}
+                    {ICONS.map((ic) => <button key={ic} type="button" aria-label={ic} onClick={() => edit({ icon: ic })} className="grid size-10 place-items-center rounded-[8px] text-2xl outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">{ic}</button>)}
                   </div>
                 </PopoverContent>
               </Popover>
@@ -208,6 +208,6 @@ const Workspace = () => {
   );
 };
 
-export default function PagesPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Workspace /></ClientOnly>;
-}
+const PagesPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Workspace /></ClientOnly>;
+
+export default PagesPage;

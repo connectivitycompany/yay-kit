@@ -12,7 +12,7 @@ export const films: Film[] = [
 ];
 
 /** The same hall for every show; which seats are taken depends on the show. */
-export function hall(filmId: string, time: string) {
+export const hall = (filmId: string, time: string) => {
   const base = ["aaaa_aaaaaa_aaaa", "aaaa_aaaaaa_aaaa", "aaaa_aaaaaa_aaaa", "aaaa_aaaaaa_aaaa", "waaa_aaaaaa_aaaw", "vvvv_vvvvvv_vvvv"];
   let seed = [...(filmId + time)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const rows = base.map((r) =>
@@ -22,6 +22,6 @@ export function hall(filmId: string, time: string) {
     }).join(""),
   );
   return seatRows(rows);
-}
+};
 
 export const VIP_EXTRA = 4;

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback } from "react";
 import { cn } from "../../lib/cn";
 import { Backdrop, type BackdropProps, type Scene, type Stage } from "./backdrops";
 
@@ -55,7 +55,7 @@ interface Bench {
 
 let bench: Bench | null | undefined;
 
-function getBench(): Bench | null {
+const getBench = (): Bench | null => {
   if (bench !== undefined) return bench;
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false });
@@ -66,9 +66,9 @@ function getBench(): Bench | null {
     if (bench === made) bench = undefined;
   });
   return (bench = made);
-}
+};
 
-function getProgram(b: Bench, paint: string): Program | null {
+const getProgram = (b: Bench, paint: string): Program | null => {
   const known = b.programs.get(paint);
   if (known !== undefined) return known;
   const { gl } = b;
@@ -97,10 +97,10 @@ function getProgram(b: Bench, paint: string): Program | null {
   parts.forEach((p) => gl.deleteShader(p));
   b.programs.set(paint, made);
   return made;
-}
+};
 
 /** Any CSS colour, var() included, as three numbers from 0 to 1. */
-function readColours(near: Element, colours: string[]) {
+const readColours = (near: Element, colours: string[]) => {
   const probe = document.createElement("span");
   const dot = document.createElement("canvas");
   dot.width = dot.height = 1;
@@ -117,7 +117,7 @@ function readColours(near: Element, colours: string[]) {
   }
   probe.remove();
   return out;
-}
+};
 
 /** The most pixels one shader paints per frame; bigger areas are painted smaller and stretched. */
 const MAX_PIXELS = 1_400_000;
@@ -137,10 +137,10 @@ export interface ShaderProps extends ShaderLook {
 }
 
 /** Shader — paints a background with your own few lines of GLSL. Theme colours, pausing and calm mode are handled. */
-export function Shader({ paint, colors = themeInks, speed = 1, style, ...props }: ShaderProps) {
+export const Shader = ({ paint, colors = themeInks, speed = 1, style, ...props }: ShaderProps) => {
   const inks = colors.length ? colors : themeInks;
   const key = inks.join("|");
-  const scene = React.useCallback((): Scene => {
+  const scene = useCallback((): Scene => {
     let rgb = new Float32Array(15), look = -1, on = 0, x = -1, y = -1;
     const plain = (s: Stage) => {
       // no WebGL here: a soft wash of the same colours
@@ -189,7 +189,7 @@ export function Shader({ paint, colors = themeInks, speed = 1, style, ...props }
     };
   }, [paint, key, speed]);
   return <Backdrop slot="shader" scene={scene} style={{ backgroundColor: inks[0], ...style }} {...props} />;
-}
+};
 
 const make = (name: string, slot: string, paint: string) => {
   const Look = ({ className, ...props }: ShaderLook) => <Shader data-look={slot} paint={paint} className={cn(className)} {...props} />;

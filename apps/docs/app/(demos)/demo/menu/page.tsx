@@ -28,7 +28,7 @@ const ItemArt = ({ item, big }: { item: MenuItem; big?: boolean }) => (
   </span>
 );
 
-export default function Menu() {
+const Menu = () => {
   const cart = useCart();
   const router = useRouter();
   const [open, setOpen] = useState<MenuItem | null>(null);
@@ -52,7 +52,7 @@ export default function Menu() {
 
       <nav aria-label="Menu sections" className="sticky top-0 z-20 flex gap-2 overflow-x-auto border-b-2 border-dashed border-line bg-canvas/95 px-4 py-3 backdrop-blur sm:px-6">
         {categories.map((c) => (
-          <a key={c.id} href={`#${c.id}`} className="shrink-0 rounded-pill border-2 border-line bg-surface px-4 py-1.5 text-sm font-semibold outline-none hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus">
+          <a key={c.id} href={`#${c.id}`} className="shrink-0 rounded-pill border-2 border-line bg-surface px-4 py-1.5 text-sm font-semibold outline-none hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus transition-colors">
             {c.name}
           </a>
         ))}
@@ -133,9 +133,9 @@ export default function Menu() {
                   {l.summary || l.note ? <span className="block text-sm text-fg-muted">{[l.summary, l.note && `“${l.note}”`].filter(Boolean).join(" · ")}</span> : null}
                 </span>
                 <span role="group" aria-label={`${l.name} quantity`} className="inline-flex items-center rounded-pill border-2 border-line">
-                  <button type="button" aria-label={l.quantity === 1 ? `Remove ${l.name}` : `One fewer ${l.name}`} onClick={() => cart.setQty(l.key, l.quantity - 1)} className="grid size-8 place-items-center rounded-full font-bold hover:bg-sunken">−</button>
+                  <button type="button" aria-label={l.quantity === 1 ? `Remove ${l.name}` : `One fewer ${l.name}`} onClick={() => cart.setQty(l.key, l.quantity - 1)} className="grid size-8 place-items-center rounded-full font-bold hover:bg-sunken transition-colors">−</button>
                   <span className="w-6 text-center tabular-nums">{l.quantity}</span>
-                  <button type="button" aria-label={`One more ${l.name}`} onClick={() => cart.setQty(l.key, l.quantity + 1)} className="grid size-8 place-items-center rounded-full font-bold hover:bg-sunken">+</button>
+                  <button type="button" aria-label={`One more ${l.name}`} onClick={() => cart.setQty(l.key, l.quantity + 1)} className="grid size-8 place-items-center rounded-full font-bold hover:bg-sunken transition-colors">+</button>
                 </span>
                 <span className="w-16 text-end font-semibold tabular-nums">{money.format(l.unitPrice * l.quantity)}</span>
               </li>
@@ -159,4 +159,6 @@ export default function Menu() {
       </Drawer>
     </main>
   );
-}
+};
+
+export default Menu;

@@ -53,6 +53,6 @@ const Kitchen = () => {
   );
 };
 
-export default function KitchenPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Kitchen /></ClientOnly>;
-}
+const KitchenPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Kitchen /></ClientOnly>;
+
+export default KitchenPage;

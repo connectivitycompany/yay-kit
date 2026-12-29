@@ -45,10 +45,10 @@ describe("AI kit", () => {
   it("PromptInput sends on Enter, adds lines with Shift+Enter, and turns into Stop", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
-    function Demo({ busy = false }) {
+    const Demo = ({ busy = false }) => {
       const [v, setV] = useState("");
       return <PromptInput value={v} onValueChange={setV} onSubmit={onSubmit} busy={busy} />;
-    }
+    };
     const { rerender } = render(<Demo />);
     const box = screen.getByRole("textbox", { name: "Message" });
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
@@ -86,13 +86,13 @@ describe("AI kit", () => {
 describe("app pieces", () => {
   it("Kanban moves cards with the keyboard across columns and announces it", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [cols, setCols] = useState<KanbanColumn[]>([
         { id: "todo", title: "To do", cards: [{ id: "a", title: "Design" }, { id: "b", title: "Print" }] },
         { id: "done", title: "Done", cards: [] },
       ]);
       return <Kanban label="Board" columns={cols} onColumnsChange={setCols} />;
-    }
+    };
     const { container } = render(<Demo />);
     screen.getByRole("button", { name: "Move Design" }).focus();
     await user.keyboard(" {ArrowRight}");
@@ -104,13 +104,13 @@ describe("app pieces", () => {
 
   it("Kanban Escape puts the card back", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [cols, setCols] = useState<KanbanColumn[]>([
         { id: "todo", title: "To do", cards: [{ id: "a", title: "Design" }] },
         { id: "done", title: "Done", cards: [] },
       ]);
       return <Kanban label="Board" columns={cols} onColumnsChange={setCols} />;
-    }
+    };
     render(<Demo />);
     screen.getByRole("button", { name: "Move Design" }).focus();
     await user.keyboard(" {ArrowRight}{Escape}");

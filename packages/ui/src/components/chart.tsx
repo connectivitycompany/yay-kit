@@ -1,6 +1,15 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./table";
@@ -21,7 +30,7 @@ export interface ChartSeries {
   label: string;
 }
 
-export interface ChartProps extends Omit<React.ComponentProps<"figure">, "title"> {
+export interface ChartProps extends Omit<ComponentProps<"figure">, "title"> {
   type?: "bar" | "line" | "area";
   data: Record<string, string | number>[];
   /** Field used for the x-axis labels. */
@@ -30,7 +39,7 @@ export interface ChartProps extends Omit<React.ComponentProps<"figure">, "title"
   series: ChartSeries[];
   /** Required: what the chart shows. Used as the figure's name. */
   title: string;
-  description?: React.ReactNode;
+  description?: ReactNode;
   height?: number;
   valueFormat?: Intl.NumberFormatOptions;
   locale?: string;
@@ -43,16 +52,16 @@ export interface ChartProps extends Omit<React.ComponentProps<"figure">, "title"
 const MAX_SERIES = 5;
 const PAD = { top: 16, right: 16, bottom: 30, left: 48 };
 
-function niceMax(v: number) {
+const niceMax = (v: number) => {
   if (v <= 0) return 1;
   const exp = Math.floor(Math.log10(v));
   const base = 10 ** exp;
   const f = v / base;
   const nice = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
   return nice * base;
-}
+};
 
-export function Chart({
+export const Chart = ({
   type = "bar",
   data,
   xKey,
@@ -66,19 +75,19 @@ export function Chart({
   stacked = false,
   className,
   ...props
-}: ChartProps) {
+}: ChartProps) => {
   const series = seriesProp.slice(0, MAX_SERIES);
   const locale = useLocale(localeProp);
-  const fmt = React.useMemo(() => new Intl.NumberFormat(locale, valueFormat), [locale, valueFormat]);
-  const axisFmt = React.useMemo(() => new Intl.NumberFormat(locale, { ...valueFormat, notation: "compact" }), [locale, valueFormat]);
-  const wrapRef = React.useRef<HTMLDivElement>(null);
-  const [width, setWidth] = React.useState(640);
-  const [active, setActive] = React.useState<number | null>(null);
-  const [tableOpen, setTableOpen] = React.useState(false);
-  const titleId = React.useId();
-  const descId = React.useId();
+  const fmt = useMemo(() => new Intl.NumberFormat(locale, valueFormat), [locale, valueFormat]);
+  const axisFmt = useMemo(() => new Intl.NumberFormat(locale, { ...valueFormat, notation: "compact" }), [locale, valueFormat]);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(640);
+  const [active, setActive] = useState<number | null>(null);
+  const [tableOpen, setTableOpen] = useState(false);
+  const titleId = useId();
+  const descId = useId();
 
-  React.useEffect(() => {
+  useEffect(() => {
     const el = wrapRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(([e]) => setWidth(Math.max(240, Math.round(e!.contentRect.width))));
@@ -105,18 +114,18 @@ export function Chart({
   const xc = (i: number) => PAD.left + bandL * i + bandL / 2;
 
   // bars: grouped, 2px gap between neighbours, rounded 4px top, square base
-  function barPath(x: number, w: number, v: number) {
+  const barPath = (x: number, w: number, v: number) => {
     const top = y(v);
     const base = PAD.top + ih;
     const r = Math.min(4, w / 2, base - top);
     if (base - top < 0.5) return "";
     return `M${x},${base} V${top + r} Q${x},${top} ${x + r},${top} H${x + w - r} Q${x + w},${top} ${x + w},${top + r} V${base} Z`;
-  }
+  };
 
   const linePath = (k: string) => data.map((r, i) => `${i ? "L" : "M"}${xc(i)},${y(val(r, k))}`).join(" ");
   const areaPath = (k: string) => `${linePath(k)} L${xc(data.length - 1)},${PAD.top + ih} L${xc(0)},${PAD.top + ih} Z`;
 
-  function handleKey(e: React.KeyboardEvent) {
+  const handleKey = (e: ReactKeyboardEvent) => {
     if (!data.length) return;
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
     const fwd = rtl ? "ArrowLeft" : "ArrowRight";
@@ -128,7 +137,7 @@ export function Chart({
     else if (e.key === "Escape") setActive(null);
     else return;
     e.preventDefault();
-  }
+  };
 
   const activeRow = active !== null ? data[active] : undefined;
   const tipLeft = active !== null ? (type === "bar" ? xCenter(active) : xc(active)) : 0;
@@ -216,7 +225,7 @@ export function Chart({
                 const x0 = xCenter(i) - w / 2;
                 let cum = 0;
                 return (
-                  <g key={i} opacity={active === null || active === i ? 1 : 0.45} className="transition-opacity duration-150">
+                  <g key={i} opacity={active === null || active === i ? 1 : 0.45} className="transition-opacity duration-300">
                     {series.map((s, si) => {
                       const v = val(r, s.key);
                       const yTop = y(cum + v);
@@ -235,7 +244,7 @@ export function Chart({
                 const w = (groupW - 2 * (series.length - 1)) / series.length;
                 const x0 = xCenter(i) - groupW / 2;
                 return (
-                  <g key={i} opacity={active === null || active === i ? 1 : 0.45} className="transition-opacity duration-150">
+                  <g key={i} opacity={active === null || active === i ? 1 : 0.45} className="transition-opacity duration-300">
                     {series.map((s, si) => (
                       <path key={s.key} d={barPath(x0 + si * (w + 2), w, val(r, s.key))} fill={color(si)} />
                     ))}
@@ -275,7 +284,7 @@ export function Chart({
         {activeRow ? (
           <div
             role="status"
-            className="pointer-events-none absolute top-1 z-10 min-w-36 -translate-x-1/2 rounded-[12px] border-2 border-edge bg-surface p-2.5 text-sm shadow-sticker-lift"
+            className="yay-popup pointer-events-none absolute top-1 z-10 min-w-36 -translate-x-1/2 rounded-[12px] border-2 border-edge bg-surface p-2.5 text-sm shadow-sticker-lift"
             style={{ left: Math.min(Math.max(tipLeft, 80), width - 80) }}
           >
             <p className="mb-1 font-display font-extrabold">{String(activeRow[xKey])}</p>
@@ -306,4 +315,4 @@ export function Chart({
       )}
     </figure>
   );
-}
+};

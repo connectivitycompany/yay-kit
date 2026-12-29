@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ComponentProps } from "react";
 import { cn } from "@yaykit/ui";
 
 /* One observer for every card on the page. What starts below the screen waits there, out of sight,
@@ -21,7 +21,7 @@ const watch = () =>
  * Comes into focus: at once on the first screen (plain CSS, so it starts with the first paint), or when
  * it's scrolled to. Without JavaScript, or when printed, everything is simply visible.
  */
-export const BlurIn = ({ order = 0, off = false, className, ...props }: React.ComponentProps<"div"> & { order?: number; off?: boolean }) => {
+export const BlurIn = ({ order = 0, off = false, className, ...props }: ComponentProps<"div"> & { order?: number; off?: boolean }) => {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;

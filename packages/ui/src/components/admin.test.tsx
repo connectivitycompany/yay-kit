@@ -9,7 +9,7 @@ describe("CheckboxMatrix", () => {
   it("names each cell by row and column and keeps locked cells on", async () => {
     const user = userEvent.setup();
     let last: Record<string, string[]> = {};
-    function H() {
+    const H = () => {
       const [v, setV] = useState<Record<string, string[]>>({ edit: ["editor"] });
       return (
         <CheckboxMatrix
@@ -22,7 +22,7 @@ describe("CheckboxMatrix", () => {
           isLocked={(_, c) => c === "owner"}
         />
       );
-    }
+    };
     const { container } = render(<H />);
     expect(screen.getByRole("table", { name: "What each role can do" })).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "Edit projects: Owner (always on)" })).toBeDisabled();
@@ -40,11 +40,11 @@ describe("PlanPicker", () => {
   it("switches billing and picks a plan", async () => {
     const user = userEvent.setup();
     const pick = vi.fn();
-    function H() {
+    const H = () => {
       const [i, setI] = useState<"monthly" | "yearly">("monthly");
       const [v, setV] = useState("free");
       return <PlanPicker locale="en-US" plans={plans} value={v} onValueChange={(x) => { setV(x); pick(x); }} interval={i} onIntervalChange={setI} current="free" />;
-    }
+    };
     const { container } = render(<H />);
     expect(screen.getByRole("radio", { name: /Yearly Save 17%/ })).toBeInTheDocument();
     await user.click(screen.getByRole("radio", { name: /Yearly/ }));
@@ -59,7 +59,7 @@ describe("Tour", () => {
   it("walks through steps and gives focus back", async () => {
     const user = userEvent.setup();
     const done = vi.fn();
-    function H() {
+    const H = () => {
       const [open, setOpen] = useState(false);
       return (
         <>
@@ -69,7 +69,7 @@ describe("Tour", () => {
           <Tour open={open} onOpenChange={setOpen} onFinish={done} steps={[{ target: "#nav", title: "Your menu", body: "Everything lives here." }, { target: "#main", title: "Your work", body: "Projects show up here." }]} />
         </>
       );
-    }
+    };
     render(<H />);
     const start = screen.getByRole("button", { name: "Take the tour" });
     await user.click(start);

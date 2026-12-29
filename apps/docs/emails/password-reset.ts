@@ -5,7 +5,7 @@ export type PasswordReset = { url: string; minutes: number; device: string };
 
 export const sample: PasswordReset = { url: "https://example.com/reset?code=k7Qm2xR9", minutes: 30, device: "Firefox on Windows" };
 
-export default function passwordReset(data: PasswordReset, t: Theme = theme): Email {
+const passwordReset = (data: PasswordReset, t: Theme = theme): Email => {
   const subject = "Choose a new password";
   const body = table(
     `<tr><td style="padding:34px 28px 32px;background:${t.surface};border-radius:18px">
@@ -33,4 +33,6 @@ ${line(`<strong>Wasn't you?</strong> Ignore this email. Your password stays the 
   ].join("\n\n");
 
   return { subject, html: page({ subject, peek: `The link works for ${data.minutes} minutes.`, body, theme: t }), text };
-}
+};
+
+export default passwordReset;

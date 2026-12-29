@@ -6,6 +6,8 @@ const pictures: Record<Name, ReactNode> = {
   screens: <><rect x="6.5" y="2.5" width="11" height="19" rx="3" /><path d="M10.5 18h3" /></>,
   templates: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M9 9v11" /></>,
   emails: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7.5 8.5 6 8.5-6" /></>,
+  ai: <><path d="M4 11a7 7 0 0 1 7-7h2a7 7 0 0 1 0 14h-1l-5 3v-4.2A7 7 0 0 1 4 11z" /><path d="M9 9.5v3M12 8v6M15 9.5v3" /></>,
+  charts: <><path d="M4 20V4M4 20h16M8.5 16v-4M13 16V8M17.5 16v-6" /></>,
   backgrounds: <><path d="M2.5 9c3-3.5 6-3.5 9.5 0s6.5 3.5 9.5 0M2.5 16c3-3.5 6-3.5 9.5 0s6.5 3.5 9.5 0" /></>,
   shaders: <><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" /></>,
   icons: <><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.5h4" /></>,

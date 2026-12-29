@@ -1,6 +1,17 @@
 "use client";
 
-import * as React from "react";
+import {
+  Children,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { Slot } from "radix-ui";
 import { cn } from "../lib/cn";
 import { useCalm } from "./motion/hooks";
@@ -10,11 +21,11 @@ import { Avatar, AvatarFallback, AvatarImage, type AvatarTone } from "./avatar";
 // Bundlers (Next.js, Vite, …) replace this at build time; declared here so the kit needs no Node types.
 declare const process: { env: { NODE_ENV?: string } };
 
-const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /* ---- DynamicIsland ------------------------------------------------------------- */
 
-export interface DynamicIslandProps extends React.ComponentProps<"div"> {
+export interface DynamicIslandProps extends ComponentProps<"div"> {
   /** Names the island for screen readers ("Activity"). */
   label?: string;
 }
@@ -23,12 +34,12 @@ export interface DynamicIslandProps extends React.ComponentProps<"div"> {
  * DynamicIsland — a dark pill that smoothly grows and shrinks around whatever
  * you put in it: an upload, a timer, a call. Changes are announced politely.
  */
-export function DynamicIsland({ label = "Activity", className, children, style, ...props }: DynamicIslandProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const inner = React.useRef<HTMLDivElement>(null);
+export const DynamicIsland = ({ label = "Activity", className, children, style, ...props }: DynamicIslandProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const [size, setSize] = React.useState<{ w: number; h: number } | null>(null);
-  const [max, setMax] = React.useState<number | undefined>(undefined);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const [max, setMax] = useState<number | undefined>(undefined);
 
   useIsoLayoutEffect(() => {
     const el = inner.current;
@@ -62,17 +73,17 @@ export function DynamicIsland({ label = "Activity", className, children, style, 
       {...props}
     >
       <div ref={inner} aria-live="polite" className="w-max" style={{ maxWidth: max }}>
-        <div key={calm ? undefined : React.Children.count(children)} className={cn(!calm && "animate-yay-fade-in")}>
+        <div key={calm ? undefined : Children.count(children)} className={cn(!calm && "animate-yay-fade-in")}>
           {children}
         </div>
       </div>
     </div>
   );
-}
+};
 
 /* ---- SmoothCaretInput ---------------------------------------------------------- */
 
-export interface SmoothCaretInputProps extends Omit<React.ComponentProps<"input">, "type"> {
+export interface SmoothCaretInputProps extends Omit<ComponentProps<"input">, "type"> {
   type?: "text" | "search" | "email" | "url" | "tel";
 }
 
@@ -80,15 +91,15 @@ export interface SmoothCaretInputProps extends Omit<React.ComponentProps<"input"
  * SmoothCaretInput — a text box whose cursor glides to its new spot instead of
  * jumping. Selections and calm mode fall back to the normal blinking caret.
  */
-export function SmoothCaretInput({ className, type = "text", onFocus, onBlur, ...props }: SmoothCaretInputProps) {
+export const SmoothCaretInput = ({ className, type = "text", onFocus, onBlur, ...props }: SmoothCaretInputProps) => {
   const controlProps = useFieldControl(props);
-  const ref = React.useRef<HTMLInputElement>(null);
-  const mirror = React.useRef<HTMLSpanElement>(null);
-  const wrap = React.useRef<HTMLSpanElement>(null);
+  const ref = useRef<HTMLInputElement>(null);
+  const mirror = useRef<HTMLSpanElement>(null);
+  const wrap = useRef<HTMLSpanElement>(null);
   const calm = useCalm(wrap);
-  const [caret, setCaret] = React.useState<{ x: number; show: boolean }>({ x: 0, show: false });
+  const [caret, setCaret] = useState<{ x: number; show: boolean }>({ x: 0, show: false });
 
-  const update = React.useCallback(() => {
+  const update = useCallback(() => {
     const el = ref.current, m = mirror.current;
     if (!el || !m) return;
     const focused = document.activeElement === el;
@@ -101,7 +112,7 @@ export function SmoothCaretInput({ className, type = "text", onFocus, onBlur, ..
     setCaret({ x: Math.min(x, el.clientWidth), show: focused && collapsed });
   }, []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const onSel = () => {
       if (document.activeElement === ref.current) update();
     };
@@ -145,11 +156,11 @@ export function SmoothCaretInput({ className, type = "text", onFocus, onBlur, ..
       ) : null}
     </span>
   );
-}
+};
 
 /* ---- AutoFitInput -------------------------------------------------------------- */
 
-export interface AutoFitInputProps extends React.ComponentProps<"input"> {
+export interface AutoFitInputProps extends ComponentProps<"input"> {
   /** Largest font size in px. */
   maxSize?: number;
   /** Smallest font size in px; it scrolls after that. */
@@ -160,13 +171,13 @@ export interface AutoFitInputProps extends React.ComponentProps<"input"> {
  * AutoFitInput — big, bold text (a title, an amount) that shrinks to fit the
  * box as you type, so nothing gets cut off.
  */
-export function AutoFitInput({ maxSize = 56, minSize = 18, className, style, onChange, ...props }: AutoFitInputProps) {
+export const AutoFitInput = ({ maxSize = 56, minSize = 18, className, style, onChange, ...props }: AutoFitInputProps) => {
   const controlProps = useFieldControl(props);
-  const ref = React.useRef<HTMLInputElement>(null);
-  const mirror = React.useRef<HTMLSpanElement>(null);
-  const [size, setSize] = React.useState(maxSize);
+  const ref = useRef<HTMLInputElement>(null);
+  const mirror = useRef<HTMLSpanElement>(null);
+  const [size, setSize] = useState(maxSize);
 
-  const fit = React.useCallback(() => {
+  const fit = useCallback(() => {
     const el = ref.current, m = mirror.current;
     if (!el || !m) return;
     const cs = getComputedStyle(el);
@@ -209,17 +220,17 @@ export function AutoFitInput({ maxSize = 56, minSize = 18, className, style, onC
       <span aria-hidden="true" className="pointer-events-none absolute start-0 top-0 size-0 overflow-hidden"><span ref={mirror} className="invisible absolute start-0 top-0 whitespace-pre" /></span>
     </span>
   );
-}
+};
 
 /* ---- ExpandableTabs ------------------------------------------------------------ */
 
 export interface ExpandableTabItem {
   value: string;
   label: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
 }
 
-export interface ExpandableTabsProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
+export interface ExpandableTabsProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   items: ExpandableTabItem[];
   value?: string;
   defaultValue?: string;
@@ -232,22 +243,22 @@ export interface ExpandableTabsProps extends Omit<React.ComponentProps<"div">, "
  * ExpandableTabs — a row of icon buttons; the chosen one slides its label out.
  * Every button is named by its label even when it's collapsed. Arrow keys move.
  */
-export function ExpandableTabs({ items, value: valueProp, defaultValue, onValueChange, label, className, ...props }: ExpandableTabsProps) {
-  const [inner, setInner] = React.useState(defaultValue ?? items[0]?.value);
+export const ExpandableTabs = ({ items, value: valueProp, defaultValue, onValueChange, label, className, ...props }: ExpandableTabsProps) => {
+  const [inner, setInner] = useState(defaultValue ?? items[0]?.value);
   const value = valueProp ?? inner;
-  const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const choose = (v: string) => {
     if (valueProp === undefined) setInner(v);
     onValueChange?.(v);
   };
-  function onKeyDown(e: React.KeyboardEvent, i: number) {
+  const onKeyDown = (e: ReactKeyboardEvent, i: number) => {
     const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     const to = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : dir ? (i + dir + items.length) % items.length : -1;
     if (to < 0) return;
     e.preventDefault();
     refs.current[to]?.focus();
     choose(items[to]!.value);
-  }
+  };
   return (
     <div role="radiogroup" aria-label={label} data-slot="expandable-tabs" className={cn("inline-flex items-center gap-1 rounded-[18px] border-[3px] border-edge bg-surface p-1 shadow-sticker", className)} {...props}>
       {items.map((it, i) => {
@@ -266,7 +277,7 @@ export function ExpandableTabs({ items, value: valueProp, defaultValue, onValueC
             onClick={() => choose(it.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              "inline-flex h-10 items-center rounded-[13px] px-2.5 font-semibold outline-none transition-colors duration-200",
+              "inline-flex h-10 items-center rounded-[13px] px-2.5 font-semibold outline-none transition-colors duration-300",
               on ? "bg-primary text-on-primary" : "text-fg-muted hover:bg-sunken hover:text-fg",
               "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
               "[&_svg]:size-5 [&_svg]:shrink-0",
@@ -287,11 +298,11 @@ export function ExpandableTabs({ items, value: valueProp, defaultValue, onValueC
       })}
     </div>
   );
-}
+};
 
 /* ---- RollLink ------------------------------------------------------------------ */
 
-export interface RollLinkProps extends React.ComponentProps<"a"> {
+export interface RollLinkProps extends ComponentProps<"a"> {
   /** Merge onto your router's Link. */
   asChild?: boolean;
   /** Roll letter by letter, or the whole line at once. */
@@ -301,7 +312,7 @@ export interface RollLinkProps extends React.ComponentProps<"a"> {
 }
 
 /** RollLink — nav text that rolls up letter by letter on hover or focus. */
-export function RollLink({ asChild, by = "letter", className, children, ...props }: RollLinkProps) {
+export const RollLink = ({ asChild, by = "letter", className, children, ...props }: RollLinkProps) => {
   const Comp = asChild ? Slot.Root : "a";
   const letters = Array.from(children);
   const row = () =>
@@ -337,13 +348,13 @@ export function RollLink({ asChild, by = "letter", className, children, ...props
       )}
     </Comp>
   );
-}
+};
 
 /* ---- MorphIcon ----------------------------------------------------------------- */
 
 export type MorphIconName = "menu" | "play" | "check" | "heart" | "bell" | "copy" | "theme";
 
-export interface MorphIconProps extends React.ComponentProps<"svg"> {
+export interface MorphIconProps extends ComponentProps<"svg"> {
   icon: MorphIconName;
   /** menu→close, play→pause, check draws, heart fills, bell rings, copy→done, sun→moon. */
   active?: boolean;
@@ -353,8 +364,8 @@ export interface MorphIconProps extends React.ComponentProps<"svg"> {
  * MorphIcon — small icons that change shape with their state. Always
  * decorative: put them in a button that has a name.
  */
-export function MorphIcon({ icon, active = false, className, ...props }: MorphIconProps) {
-  const maskId = `yay-moon-${React.useId().replace(/:/g, "")}`;
+export const MorphIcon = ({ icon, active = false, className, ...props }: MorphIconProps) => {
+  const maskId = `yay-moon-${useId().replace(/:/g, "")}`;
   const t = "transition-all duration-300 ease-pop motion-reduce:transition-none";
   const o = { transformBox: "fill-box", transformOrigin: "center" } as const;
   const common = {
@@ -440,11 +451,11 @@ export function MorphIcon({ icon, active = false, className, ...props }: MorphIc
         </svg>
       );
   }
-}
+};
 
 /* ---- ThemeSwitch --------------------------------------------------------------- */
 
-export interface ThemeSwitchProps extends Omit<React.ComponentProps<"button">, "onChange"> {
+export interface ThemeSwitchProps extends Omit<ComponentProps<"button">, "onChange"> {
   dark?: boolean;
   defaultDark?: boolean;
   onDarkChange?: (dark: boolean) => void;
@@ -453,8 +464,8 @@ export interface ThemeSwitchProps extends Omit<React.ComponentProps<"button">, "
 }
 
 /** ThemeSwitch — a sticker button whose sun turns into a moon. */
-export function ThemeSwitch({ dark: darkProp, defaultDark = false, onDarkChange, label = "Dark mode", className, onClick, ...props }: ThemeSwitchProps) {
-  const [inner, setInner] = React.useState(defaultDark);
+export const ThemeSwitch = ({ dark: darkProp, defaultDark = false, onDarkChange, label = "Dark mode", className, onClick, ...props }: ThemeSwitchProps) => {
+  const [inner, setInner] = useState(defaultDark);
   const dark = darkProp ?? inner;
   return (
     <button
@@ -468,7 +479,7 @@ export function ThemeSwitch({ dark: darkProp, defaultDark = false, onDarkChange,
         onClick?.(e);
       }}
       className={cn(
-        "grid size-11 place-items-center rounded-sticker border-[3px] border-edge bg-surface text-fg shadow-sticker outline-none transition-[transform,background-color] duration-200 ease-pop",
+        "grid size-11 place-items-center rounded-sticker border-[3px] border-edge bg-surface text-fg shadow-sticker outline-none transition-[transform,background-color] duration-300 ease-pop",
         "hover:bg-sunken aria-pressed:bg-[#1d1a2b] aria-pressed:text-accent",
         "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
@@ -478,11 +489,11 @@ export function ThemeSwitch({ dark: darkProp, defaultDark = false, onDarkChange,
       <MorphIcon icon="theme" active={dark} className="size-[22px]" />
     </button>
   );
-}
+};
 
 /* ---- ProgressiveBlur ----------------------------------------------------------- */
 
-export interface ProgressiveBlurProps extends React.ComponentProps<"div"> {
+export interface ProgressiveBlurProps extends ComponentProps<"div"> {
   side?: "top" | "bottom" | "left" | "right";
   /** How deep the fade is, in px. */
   size?: number;
@@ -494,7 +505,7 @@ const blurSteps = [1, 2, 4, 8];
  * ProgressiveBlur — a soft fade-and-blur at the edge of a scrolling area, so
  * content melts away instead of being chopped. Put it inside a relative box.
  */
-export function ProgressiveBlur({ side = "bottom", size = 64, className, style, ...props }: ProgressiveBlurProps) {
+export const ProgressiveBlur = ({ side = "bottom", size = 64, className, style, ...props }: ProgressiveBlurProps) => {
   const dir = { top: "to top", bottom: "to bottom", left: "to left", right: "to right" }[side];
   const pos = {
     top: "inset-x-0 top-0",
@@ -519,11 +530,11 @@ export function ProgressiveBlur({ side = "bottom", size = 64, className, style, 
       <div className="absolute inset-0" style={{ background: `linear-gradient(${dir}, transparent, var(--yay-color-surface))` }} />
     </div>
   );
-}
+};
 
 /* ---- StickerPreloader ---------------------------------------------------------- */
 
-export interface StickerPreloaderProps extends React.ComponentProps<"div"> {
+export interface StickerPreloaderProps extends ComponentProps<"div"> {
   /** How long the count-up takes, in ms. */
   duration?: number;
   onDone?: () => void;
@@ -534,13 +545,13 @@ export interface StickerPreloaderProps extends React.ComponentProps<"div"> {
  * like a sticker to reveal the page. It hides itself with CSS even if
  * JavaScript never runs, and is skipped in calm mode.
  */
-export function StickerPreloader({ duration = 1600, onDone, className, children, style, ...props }: StickerPreloaderProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const StickerPreloader = ({ duration = 1600, onDone, className, children, style, ...props }: StickerPreloaderProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const [n, setN] = React.useState(0);
-  const [gone, setGone] = React.useState(false);
+  const [n, setN] = useState(0);
+  const [gone, setGone] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (calm) {
       setGone(true);
       onDone?.();
@@ -589,13 +600,13 @@ export function StickerPreloader({ duration = 1600, onDone, className, children,
       <span className="absolute bottom-0 end-0 size-24 rounded-ss-[32px] bg-surface shadow-[-6px_-6px_0_0_rgb(var(--yay-shadow-ink)/0.15)]" />
     </div>
   );
-}
+};
 
 /* ---- CursorTrail --------------------------------------------------------------- */
 
-export interface CursorTrailProps extends React.ComponentProps<"div"> {
+export interface CursorTrailProps extends ComponentProps<"div"> {
   /** What drops off the pointer, in turn. */
-  stickers?: React.ReactNode[];
+  stickers?: ReactNode[];
   /** Pixels the pointer travels between stickers. */
   spacing?: number;
 }
@@ -604,12 +615,12 @@ export interface CursorTrailProps extends React.ComponentProps<"div"> {
  * CursorTrail — tiny stickers fall off the pointer as it moves over the area.
  * Pure decoration: mouse and pen only, and off in calm mode.
  */
-export function CursorTrail({ stickers = ["★", "♥", "✦", "●", "☺"], spacing = 48, className, children, onPointerMove, ...props }: CursorTrailProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const CursorTrail = ({ stickers = ["★", "♥", "✦", "●", "☺"], spacing = 48, className, children, onPointerMove, ...props }: CursorTrailProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const last = React.useRef<{ x: number; y: number } | null>(null);
-  const count = React.useRef(0);
-  const [drops, setDrops] = React.useState<{ id: number; x: number; y: number; r: number; i: number }[]>([]);
+  const last = useRef<{ x: number; y: number } | null>(null);
+  const count = useRef(0);
+  const [drops, setDrops] = useState<{ id: number; x: number; y: number; r: number; i: number }[]>([]);
 
   return (
     <div
@@ -643,7 +654,7 @@ export function CursorTrail({ stickers = ["★", "♥", "✦", "●", "☺"], sp
       </div>
     </div>
   );
-}
+};
 
 /* ---- HoverMembers -------------------------------------------------------------- */
 
@@ -654,7 +665,7 @@ export interface Member {
   tone?: AvatarTone;
 }
 
-export interface HoverMembersProps extends React.ComponentProps<"ul"> {
+export interface HoverMembersProps extends ComponentProps<"ul"> {
   members: Member[];
   /** Names the list ("Project team"). */
   label: string;
@@ -665,9 +676,9 @@ export interface HoverMembersProps extends React.ComponentProps<"ul"> {
  * with each person's name popping up above them. Names are always in the
  * accessibility tree, not only on hover.
  */
-export function HoverMembers({ members, label, className, onKeyDown, onFocus, onBlur, ...props }: HoverMembersProps) {
+export const HoverMembers = ({ members, label, className, onKeyDown, onFocus, onBlur, ...props }: HoverMembersProps) => {
   // keyboard: focusing the stack fans it out; ←/→ walk through the names one at a time
-  const [active, setActive] = React.useState<number | null>(null);
+  const [active, setActive] = useState<number | null>(null);
   return (
     <ul
       aria-label={label}
@@ -718,7 +729,7 @@ export function HoverMembers({ members, label, className, onKeyDown, onFocus, on
           <span
             className={cn(
               "pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-[8px] border-2 border-edge bg-[#1d1a2b] px-2 py-0.5 text-xs font-bold text-[#fff6e9] opacity-0 shadow-sticker",
-              "transition-[opacity,translate] duration-200 group-hover/member:translate-y-0 group-hover/member:opacity-100",
+              "transition-[opacity,translate] duration-300 group-hover/member:translate-y-0 group-hover/member:opacity-100",
               "group-data-active/member:translate-y-0 group-data-active/member:opacity-100",
             )}
           >
@@ -728,13 +739,13 @@ export function HoverMembers({ members, label, className, onKeyDown, onFocus, on
       ))}
     </ul>
   );
-}
+};
 
 /* ---- FloatingHelpButton -------------------------------------------------------- */
 
 type Corner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
 
-export interface FloatingHelpButtonProps extends React.ComponentProps<"button"> {
+export interface FloatingHelpButtonProps extends ComponentProps<"button"> {
   defaultCorner?: Corner;
   /** Stay inside the nearest positioned parent instead of the window. */
   inline?: boolean;
@@ -748,16 +759,25 @@ export interface FloatingHelpButtonProps extends React.ComponentProps<"button"> 
  * anywhere and it snaps to the nearest corner; with the keyboard, focus it
  * and press Shift + arrow keys. A click still just clicks.
  */
-export const FloatingHelpButton = React.forwardRef<HTMLButtonElement, FloatingHelpButtonProps>(function FloatingHelpButton(
-  { defaultCorner = "bottom-right", inline = false, storageKey, label = "Help", className, children, onClick, onKeyDown, style, ...props },
-  forwarded,
-) {
-  const [corner, setCorner] = React.useState<Corner>(defaultCorner);
-  const [drag, setDrag] = React.useState<{ dx: number; dy: number } | null>(null);
-  const start = React.useRef({ x: 0, y: 0, moved: false });
-  const ref = React.useRef<HTMLButtonElement | null>(null);
+export const FloatingHelpButton = ({
+  defaultCorner = "bottom-right",
+  inline = false,
+  storageKey,
+  label = "Help",
+  className,
+  children,
+  onClick,
+  onKeyDown,
+  style,
+  ref: forwarded,
+  ...props
+}: FloatingHelpButtonProps) => {
+  const [corner, setCorner] = useState<Corner>(defaultCorner);
+  const [drag, setDrag] = useState<{ dx: number; dy: number } | null>(null);
+  const start = useRef({ x: 0, y: 0, moved: false });
+  const ref = useRef<HTMLButtonElement | null>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!storageKey) return;
     try {
       const c = localStorage.getItem(storageKey) as Corner | null;
@@ -855,11 +875,11 @@ export const FloatingHelpButton = React.forwardRef<HTMLButtonElement, FloatingHe
       )}
     </button>
   );
-});
+};
 
 /* ---- BreakpointIndicator ------------------------------------------------------- */
 
-export interface BreakpointIndicatorProps extends React.ComponentProps<"div"> {
+export interface BreakpointIndicatorProps extends ComponentProps<"div"> {
   /** Min widths in px; defaults to Tailwind's. */
   breakpoints?: Record<string, number>;
   /** Show even in production builds. Default false. */
@@ -873,9 +893,9 @@ const twBreakpoints = { sm: 640, md: 768, lg: 1024, xl: 1280, "2xl": 1536 };
  * BreakpointIndicator — a tiny developer badge in the corner: which
  * breakpoint is active and how wide the window is. Hidden in production.
  */
-export function BreakpointIndicator({ breakpoints = twBreakpoints, showInProduction = false, inline = false, className, ...props }: BreakpointIndicatorProps) {
-  const [w, setW] = React.useState<number | null>(null);
-  React.useEffect(() => {
+export const BreakpointIndicator = ({ breakpoints = twBreakpoints, showInProduction = false, inline = false, className, ...props }: BreakpointIndicatorProps) => {
+  const [w, setW] = useState<number | null>(null);
+  useEffect(() => {
     const on = () => setW(window.innerWidth);
     on();
     window.addEventListener("resize", on);
@@ -900,4 +920,4 @@ export function BreakpointIndicator({ breakpoints = twBreakpoints, showInProduct
       <span className="tabular-nums">{w}px</span>
     </div>
   );
-}
+};

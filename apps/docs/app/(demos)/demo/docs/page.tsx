@@ -6,6 +6,6 @@ import { findPage } from "./_lib/pages";
 const page = findPage("")!;
 export const metadata: Metadata = { title: { absolute: `${page.title} · ${product.name}` }, description: page.description };
 
-export default function DocsHome() {
-  return <DocView page={page} />;
-}
+const DocsHome = () => <DocView page={page} />;
+
+export default DocsHome;

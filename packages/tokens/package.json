@@ -1,7 +1,7 @@
 {
   "name": "@yaykit/tokens",
-  "version": "0.3.0",
-  "description": "YaYKit design tokens — raw, semantic and detail layers as CSS variables + Tailwind v4 theme.",
+  "version": "0.4.0",
+  "description": "YaYKit design tokens: eight ready-made styles, palettes in light and dark, seasons and shapes, as CSS variables and a Tailwind CSS 4 theme.",
   "keywords": [
     "design-tokens",
     "css-variables",
@@ -35,6 +35,10 @@
     "./themes.css": {
       "style": "./src/themes.css",
       "default": "./src/themes.css"
+    },
+    "./looks.css": {
+      "style": "./src/looks.css",
+      "default": "./src/looks.css"
     },
     "./colors.css": {
       "style": "./src/colors.css",

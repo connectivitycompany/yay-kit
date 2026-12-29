@@ -147,10 +147,10 @@ describe("swipe", () => {
 
   it("TodoTower adds and completes items", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [items, setItems] = useState<TodoItem[]>([{ id: "1", text: "Print" }]);
       return <TodoTower items={items} onItemsChange={setItems} />;
-    }
+    };
     render(<Demo />);
     await user.type(screen.getByRole("textbox", { name: "New to-do" }), "Ship{Enter}");
     expect(within(screen.getByRole("list", { name: "To-do" })).getAllByRole("checkbox")).toHaveLength(2);

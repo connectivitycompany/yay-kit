@@ -12,7 +12,7 @@ export const sample: PlanCancelled = {
   url: "https://example.com/plans/resume",
 };
 
-export default function planCancelled(data: PlanCancelled, t: Theme = theme): Email {
+const planCancelled = (data: PlanCancelled, t: Theme = theme): Email => {
   const subject = `Your ${data.plan} plan is cancelled`;
   const list = (title: string, items: string[], mark: string, color: string) =>
     `<td width="50%" valign="top" style="padding:18px 12px 4px 0"><p style="margin:0 0 6px;font:700 16px/1.3 ${font};color:${t.text}">${title}</p>${items.map((i) => `<p style="margin:0;padding:5px 0;font:400 16px/1.35 ${font};color:${t.text}"><span style="font-weight:800;color:${color}">${mark}</span>&nbsp; ${safe(i)}</p>`).join("")}</td>`;
@@ -28,4 +28,6 @@ ${button("Keep my plan after all", data.url, t.text, t.surface)}`,
   );
   const text = plain(`That's done, ${data.name}. You won't be charged again.`, `The ${data.plan} plan keeps working until ${data.ends}. After that you're on the free one.`, `You keep:\n${data.keeps.map((i) => `- ${i}`).join("\n")}`, `This stops:\n${data.stops.map((i) => `- ${i}`).join("\n")}`, `Changed your mind? Resume: ${data.url}`);
   return { subject, html: page({ subject, peek: `It works until ${data.ends}. No more charges.`, body, theme: t, foot: "Want to tell us why? Just reply, a person reads it.<br>" }), text };
-}
+};
+
+export default planCancelled;

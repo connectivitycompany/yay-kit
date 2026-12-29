@@ -30,7 +30,7 @@ export const sample: Invoice = {
   url: "https://example.com/invoices/2026-0148",
 };
 
-export default function invoice(data: Invoice, t: Theme = theme): Email {
+const invoice = (data: Invoice, t: Theme = theme): Email => {
   const cash = (cents: number) => money(cents, data.currency);
   const net = data.items.reduce((sum, i) => sum + i.count * i.price, 0), tax = Math.round((net * data.tax) / 100), total = net + tax;
   const subject = `Invoice ${data.number} from ${brand.name}, due ${data.due}`;
@@ -61,4 +61,6 @@ ${line(`Or by bank transfer to<br><strong style="color:${t.text}">${safe(data.ba
     `Or by bank transfer to ${data.bank.account} with reference ${data.bank.reference}`,
   );
   return { subject, html: page({ subject, peek: `${cash(total)}, due ${data.due}.`, body, theme: t }), text };
-}
+};
+
+export default invoice;

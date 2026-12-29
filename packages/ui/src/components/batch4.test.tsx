@@ -91,7 +91,7 @@ describe("ButtonGroup & CloseButton", () => {
 });
 
 describe("AlertDialog", () => {
-  function renderAlert(onConfirm = vi.fn()) {
+  const renderAlert = (onConfirm = vi.fn()) => {
     render(
       <AlertDialog>
         <AlertDialogTrigger asChild>
@@ -108,7 +108,7 @@ describe("AlertDialog", () => {
       </AlertDialog>,
     );
     return onConfirm;
-  }
+  };
 
   it("is an alertdialog that starts focus on Cancel", async () => {
     const user = userEvent.setup();
@@ -211,7 +211,7 @@ describe("NumberInput", () => {
 
   it("parses typed text on blur, snapping to the step", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [v, setV] = useState<number | null>(0);
       return (
         <>
@@ -219,7 +219,7 @@ describe("NumberInput", () => {
           <output>{String(v)}</output>
         </>
       );
-    }
+    };
     render(<Demo />);
     const input = screen.getByRole("spinbutton", { name: "Price" });
     await user.clear(input);

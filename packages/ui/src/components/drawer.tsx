@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -20,7 +20,7 @@ export const DrawerClose = DialogPrimitive.Close;
 
 const drawerVariants = cva(
   [
-    "fixed z-50 flex flex-col gap-5 overflow-y-auto bg-surface p-7 text-fg shadow-sticker-lift",
+    "yay-popup fixed z-50 flex flex-col gap-5 overflow-y-auto bg-surface p-7 text-fg shadow-sticker-lift",
     "border-edge outline-none",
     "data-[state=open]:animate-yay-drawer-in data-[state=closed]:animate-yay-drawer-out motion-reduce:animate-none!",
   ],
@@ -41,20 +41,20 @@ const drawerVariants = cva(
 );
 
 export interface DrawerContentProps
-  extends React.ComponentProps<typeof DialogPrimitive.Content>,
+  extends ComponentProps<typeof DialogPrimitive.Content>,
     VariantProps<typeof drawerVariants> {
   hideClose?: boolean;
   closeLabel?: string;
 }
 
-export function DrawerContent({
+export const DrawerContent = ({
   className,
   children,
   side = "right",
   hideClose = false,
   closeLabel = "Close",
   ...props
-}: DrawerContentProps) {
+}: DrawerContentProps) => {
   const focus = useReturnFocus(props.onOpenAutoFocus, props.onCloseAutoFocus);
   return (
     <DialogPrimitive.Portal container={usePortalContainer()}>
@@ -82,38 +82,30 @@ export function DrawerContent({
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   );
-}
+};
 
-export function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="drawer-header" className={cn("flex flex-col gap-2 pe-12", className)} {...props} />;
-}
+export const DrawerHeader = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="drawer-header" className={cn("flex flex-col gap-2 pe-12", className)} {...props} />;
 
-export function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="drawer-footer"
-      className={cn("mt-auto flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end", className)}
-      {...props}
-    />
-  );
-}
+export const DrawerFooter = ({ className, ...props }: ComponentProps<"div">) => (
+  <div
+    data-slot="drawer-footer"
+    className={cn("mt-auto flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end", className)}
+    {...props}
+  />
+);
 
-export function DrawerTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return (
-    <DialogPrimitive.Title
-      data-slot="drawer-title"
-      className={cn("font-display text-2xl font-extrabold leading-tight tracking-[-0.025em]", className)}
-      {...props}
-    />
-  );
-}
+export const DrawerTitle = ({ className, ...props }: ComponentProps<typeof DialogPrimitive.Title>) => (
+  <DialogPrimitive.Title
+    data-slot="drawer-title"
+    className={cn("font-display text-2xl font-extrabold leading-tight tracking-[-0.025em]", className)}
+    {...props}
+  />
+);
 
-export function DrawerDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return (
-    <DialogPrimitive.Description
-      data-slot="drawer-description"
-      className={cn("leading-relaxed text-fg-muted", className)}
-      {...props}
-    />
-  );
-}
+export const DrawerDescription = ({ className, ...props }: ComponentProps<typeof DialogPrimitive.Description>) => (
+  <DialogPrimitive.Description
+    data-slot="drawer-description"
+    className={cn("leading-relaxed text-fg-muted", className)}
+    {...props}
+  />
+);

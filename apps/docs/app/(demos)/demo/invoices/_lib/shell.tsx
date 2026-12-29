@@ -4,11 +4,11 @@ import { switchLook } from "@/lib/switch-look";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar, AvatarFallback, ThemeSwitch, cn } from "@yaykit/ui";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { BASE, appName, logo, nav, user } from "./config";
 
 /** A top bar with the app name, page links and the account. Links scroll sideways on phones. */
-export const Shell = ({ children }: { children: React.ReactNode }) => {
+export const Shell = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
   const is = (href: string) => pathname === `${BASE}${href}`;
   const [dark, setDark] = useState(false);
@@ -24,7 +24,7 @@ export const Shell = ({ children }: { children: React.ReactNode }) => {
           </Link>
           <nav aria-label="Pages" className="ms-4 hidden items-center gap-1 md:flex">
             {nav.map((n) => (
-              <Link key={n.href} href={`${BASE}${n.href}`} aria-current={is(n.href) ? "page" : undefined} className="rounded-pill px-3.5 py-1.5 text-sm font-semibold text-fg-muted outline-none hover:bg-sunken hover:text-fg aria-[current=page]:bg-fg aria-[current=page]:text-surface focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus">
+              <Link key={n.href} href={`${BASE}${n.href}`} aria-current={is(n.href) ? "page" : undefined} className="rounded-pill px-3.5 py-1.5 text-sm font-semibold text-fg-muted outline-none hover:bg-sunken hover:text-fg aria-[current=page]:bg-fg aria-[current=page]:text-surface focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus transition-colors">
                 {n.label}
               </Link>
             ))}
@@ -58,7 +58,7 @@ export const Shell = ({ children }: { children: React.ReactNode }) => {
 };
 
 /** Page heading row: title, a line under it, and actions on the right. */
-export const PageHead = ({ title, lead, children }: { title: string; lead?: React.ReactNode; children?: React.ReactNode }) => (
+export const PageHead = ({ title, lead, children }: { title: string; lead?: ReactNode; children?: ReactNode }) => (
   <div className="flex flex-wrap items-end justify-between gap-4">
     <div>
       <h1 className="m-0 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">{title}</h1>

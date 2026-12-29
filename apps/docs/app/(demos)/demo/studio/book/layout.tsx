@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: { absolute: "Book a class · Forma Pilates" } };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
-}
+const Layout = ({ children }: { children: ReactNode }) => children;
+
+export default Layout;

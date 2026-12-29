@@ -22,67 +22,67 @@ const Store = ({ label, sub }: { label: string; sub: string }) => (
   </a>
 );
 
-export default function AppLanding() {
-  return (
-    <div className="min-h-dvh bg-canvas text-fg">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <span className="font-display text-xl font-extrabold">{app.name}</span>
-        <Button size="sm" asChild><a href="#get">Get the app</a></Button>
-      </header>
-      <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 sm:px-8 md:grid-cols-[1.1fr_1fr]">
-          <div className="flex flex-col items-start gap-5">
-            <Badge variant="sunny" tilt="left">New · iOS & Android</Badge>
-            <h1 className="m-0 font-display text-[clamp(2.75rem,7vw,5rem)] font-extrabold leading-[0.9] tracking-[-0.05em]">{app.line}</h1>
-            <div id="get" className="flex flex-wrap gap-3">
-              <Store label="App Store" sub="Download on the" />
-              <Store label="Google Play" sub="Get it on" />
-            </div>
-            <p className="m-0 text-sm text-fg-muted">★ 4.9 from 3,200 ratings</p>
+const AppLanding = () => (
+  <div className="min-h-dvh bg-canvas text-fg">
+    <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <span className="font-display text-xl font-extrabold">{app.name}</span>
+      <Button size="sm" asChild><a href="#get">Get the app</a></Button>
+    </header>
+    <main>
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 sm:px-8 md:grid-cols-[1.1fr_1fr]">
+        <div className="flex flex-col items-start gap-5">
+          <Badge variant="sunny" tilt="left">New · iOS & Android</Badge>
+          <h1 className="m-0 font-display text-[clamp(2.75rem,7vw,5rem)] font-extrabold leading-[0.9] tracking-[-0.05em]">{app.line}</h1>
+          <div id="get" className="flex flex-wrap gap-3">
+            <Store label="App Store" sub="Download on the" />
+            <Store label="Google Play" sub="Get it on" />
           </div>
-          <div className="relative flex justify-center">
-            <DeviceFrame device="phone" className="w-56 -rotate-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={screen("#ffc531", "#1d1a2b", "🐱", "Your design")} alt="Peely's design screen with a cat drawing" />
-            </DeviceFrame>
-            <DeviceFrame device="phone" className="absolute right-0 top-10 hidden w-48 rotate-6 lg:block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={screen("#3fc1a0", "#1d1a2b", "📦", "On its way!")} alt="Order tracking screen" />
-            </DeviceFrame>
-          </div>
-        </section>
+          <p className="m-0 text-sm text-fg-muted">★ 4.9 from 3,200 ratings</p>
+        </div>
+        <div className="relative flex justify-center">
+          <DeviceFrame device="phone" className="w-56 -rotate-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={screen("#ffc531", "#1d1a2b", "🐱", "Your design")} alt="Peely's design screen with a cat drawing" />
+          </DeviceFrame>
+          <DeviceFrame device="phone" className="absolute right-0 top-10 hidden w-48 rotate-6 lg:block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={screen("#3fc1a0", "#1d1a2b", "📦", "On its way!")} alt="Order tracking screen" />
+          </DeviceFrame>
+        </div>
+      </section>
 
-        <section aria-labelledby="how" className="bg-sunken py-16">
-          <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 sm:px-8">
-            <h2 id="how" className="m-0 text-center font-display text-4xl font-extrabold tracking-[-0.04em]">How it works</h2>
-            <RevealGroup effect="rise" stagger={120} className="grid gap-10 md:grid-cols-3">
-              {features.map((f, i) => (
-                <div key={f.title} className="flex flex-col items-center gap-4 text-center">
-                  <DeviceFrame device="phone" className="w-44">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={screen(["#d7381b", "#5aa9ff", "#e2569c"][i]!, "#fff", ["✏️", "✨", "🛒"][i]!, f.title.split(" ").slice(0, 2).join(" "))} alt="" />
-                  </DeviceFrame>
-                  <h3 className="m-0 font-display text-xl font-extrabold">{f.title}</h3>
-                  <p className="m-0 max-w-[28ch] text-fg-muted">{f.body}</p>
-                </div>
-              ))}
-            </RevealGroup>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
-          <Reveal effect="peel"><h2 className="m-0 mb-6 font-display text-3xl font-extrabold tracking-[-0.03em]">Questions</h2></Reveal>
-          <Accordion type="single" collapsible>
-            {[["Is it free?", "Designing is free. You pay for the stickers you order."], ["What phones does it work on?", "iOS 16+ and Android 10+."], ["Can I use my own photos?", "Yes — any photo or drawing."]].map(([q, a], i) => (
-              <AccordionItem key={q} value={`q${i}`}>
-                <AccordionTrigger>{q}</AccordionTrigger>
-                <AccordionContent>{a}</AccordionContent>
-              </AccordionItem>
+      <section aria-labelledby="how" className="bg-sunken py-16">
+        <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 sm:px-8">
+          <h2 id="how" className="m-0 text-center font-display text-4xl font-extrabold tracking-[-0.04em]">How it works</h2>
+          <RevealGroup effect="rise" stagger={120} className="grid gap-10 md:grid-cols-3">
+            {features.map((f, i) => (
+              <div key={f.title} className="flex flex-col items-center gap-4 text-center">
+                <DeviceFrame device="phone" className="w-44">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={screen(["#d7381b", "#5aa9ff", "#e2569c"][i]!, "#fff", ["✏️", "✨", "🛒"][i]!, f.title.split(" ").slice(0, 2).join(" "))} alt="" />
+                </DeviceFrame>
+                <h3 className="m-0 font-display text-xl font-extrabold">{f.title}</h3>
+                <p className="m-0 max-w-[28ch] text-fg-muted">{f.body}</p>
+              </div>
             ))}
-          </Accordion>
-        </section>
-      </main>
-      <footer className="border-t-2 border-dashed border-line px-5 py-8 pb-20 text-center text-sm text-fg-muted">© 2026 {app.name}</footer>
-    </div>
-  );
-}
+          </RevealGroup>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
+        <Reveal effect="peel"><h2 className="m-0 mb-6 font-display text-3xl font-extrabold tracking-[-0.03em]">Questions</h2></Reveal>
+        <Accordion type="single" collapsible>
+          {[["Is it free?", "Designing is free. You pay for the stickers you order."], ["What phones does it work on?", "iOS 16+ and Android 10+."], ["Can I use my own photos?", "Yes — any photo or drawing."]].map(([q, a], i) => (
+            <AccordionItem key={q} value={`q${i}`}>
+              <AccordionTrigger>{q}</AccordionTrigger>
+              <AccordionContent>{a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+    </main>
+    <footer className="border-t-2 border-dashed border-line px-5 py-8 pb-20 text-center text-sm text-fg-muted">© 2026 {app.name}</footer>
+  </div>
+);
+
+export default AppLanding;

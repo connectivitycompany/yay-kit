@@ -22,7 +22,7 @@ export const sample: WeeklyReport = {
   settingsUrl: "https://example.com/settings/reports",
 };
 
-export default function weeklyReport(data: WeeklyReport, t: Theme = theme): Email {
+const weeklyReport = (data: WeeklyReport, t: Theme = theme): Email => {
   const subject = `${data.team}, ${data.week}`;
   const most = Math.max(1, ...data.chart.days.map((d) => d.value));
   const bars = data.chart.days
@@ -53,4 +53,6 @@ ${textLink("Change how often this comes", data.settingsUrl, t.text)}`,
   );
   const text = plain(`${data.team}, ${data.week}`, data.summary, `${data.chart.title}\n${data.chart.days.map((d) => `${d.day}: ${d.value}`).join("\n")}`, data.figures.map((f) => `${f.name}: ${f.value} (${f.change})`).join("\n"), `Open the full report: ${data.url}`, `Change how often this comes: ${data.settingsUrl}`);
   return { subject, html: page({ subject, peek: data.summary, body, theme: t }), text };
-}
+};
+
+export default weeklyReport;

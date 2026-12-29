@@ -41,7 +41,7 @@ const Till = () => {
       <main className="flex min-w-0 flex-1 flex-col gap-4 p-4 lg:overflow-y-auto">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <p className="m-0 flex items-center gap-2 font-display text-xl font-extrabold"><span aria-hidden="true">🍋</span>Lemon Café · Till</p>
-          <a href="/demo/pos/kitchen" target="_blank" rel="noreferrer" className="rounded-pill border-2 border-line px-3 py-1.5 text-sm font-semibold no-underline hover:border-fg">Open kitchen screen ↗</a>
+          <a href="/demo/pos/kitchen" target="_blank" rel="noreferrer" className="rounded-pill border-2 border-line px-3 py-1.5 text-sm font-semibold no-underline hover:border-fg transition-colors">Open kitchen screen ↗</a>
         </header>
         <div role="tablist" aria-label="Menu" className="flex gap-2">
           {cats.map((c) => (
@@ -52,12 +52,12 @@ const Till = () => {
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3 p-0">
           {products.filter((p) => p.cat === cat).map((p) => (
             <li key={p.id} className="flex flex-col rounded-card border-2 border-line bg-surface">
-              <button type="button" onClick={() => add(p)} className="flex flex-1 flex-col items-center gap-1 rounded-t-[inherit] p-4 outline-none hover:bg-sunken focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-focus">
+              <button type="button" onClick={() => add(p)} className="flex flex-1 flex-col items-center gap-1 rounded-t-[inherit] p-4 outline-none hover:bg-sunken focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-focus transition-colors">
                 <span aria-hidden="true" className="text-4xl">{p.emoji}</span>
                 <span className="font-semibold">{p.name}</span>
                 <span className="text-sm text-fg-muted tabular-nums">{money(p.price)}</span>
               </button>
-              {p.mods ? <button type="button" onClick={() => { setModsFor(p); setPicked([]); }} className="border-t border-line py-1.5 text-xs font-semibold text-fg-muted outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">Options…<span className="sr-only"> for {p.name}</span></button> : null}
+              {p.mods ? <button type="button" onClick={() => { setModsFor(p); setPicked([]); }} className="border-t border-line py-1.5 text-xs font-semibold text-fg-muted outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">Options…<span className="sr-only"> for {p.name}</span></button> : null}
             </li>
           ))}
         </ul>
@@ -79,14 +79,14 @@ const Till = () => {
         <ul className="m-0 flex min-h-24 flex-1 list-none flex-col gap-1 overflow-y-auto p-0">
           {lines.length === 0 ? <li className="py-6 text-center text-fg-muted">Tap items to add them.</li> : null}
           {lines.map((l) => (
-            <li key={l.key} className="flex items-center gap-2 rounded-[12px] px-2 py-2 hover:bg-sunken/60">
+            <li key={l.key} className="flex items-center gap-2 rounded-[12px] px-2 py-2 hover:bg-sunken/60 transition-colors">
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">{l.product.name}</span>
                 {l.mods.length ? <span className="block text-xs text-fg-muted">{l.mods.join(", ")}</span> : null}
               </span>
-              <button type="button" aria-label={`One less ${l.product.name}`} onClick={() => change(l.key, -1)} className="grid size-8 place-items-center rounded-full border-2 border-line font-bold outline-none hover:border-fg focus-visible:outline-2 focus-visible:outline-focus">−</button>
+              <button type="button" aria-label={`One less ${l.product.name}`} onClick={() => change(l.key, -1)} className="grid size-8 place-items-center rounded-full border-2 border-line font-bold outline-none hover:border-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors">−</button>
               <span className="w-6 text-center font-semibold tabular-nums" aria-label={`${l.qty} ${l.product.name}`}>{l.qty}</span>
-              <button type="button" aria-label={`One more ${l.product.name}`} onClick={() => change(l.key, 1)} className="grid size-8 place-items-center rounded-full border-2 border-line font-bold outline-none hover:border-fg focus-visible:outline-2 focus-visible:outline-focus">+</button>
+              <button type="button" aria-label={`One more ${l.product.name}`} onClick={() => change(l.key, 1)} className="grid size-8 place-items-center rounded-full border-2 border-line font-bold outline-none hover:border-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors">+</button>
               <span className="w-16 text-end tabular-nums">{money(l.product.price * l.qty)}</span>
             </li>
           ))}
@@ -147,6 +147,6 @@ const Till = () => {
   );
 };
 
-export default function PosPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Till /></ClientOnly>;
-}
+const PosPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Till /></ClientOnly>;
+
+export default PosPage;

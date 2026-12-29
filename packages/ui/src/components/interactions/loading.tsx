@@ -1,12 +1,12 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, type ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { useCalm } from "../motion/hooks";
 
 /* ---- Particles --------------------------------------------------------------- */
 
-export interface ParticlesProps extends React.ComponentProps<"div"> {
+export interface ParticlesProps extends ComponentProps<"div"> {
   /** "drift": floating specks; "trail": a sprinkle that follows the pointer. */
   mode?: "drift" | "trail";
   density?: number;
@@ -14,11 +14,11 @@ export interface ParticlesProps extends React.ComponentProps<"div"> {
 }
 
 /** Particles — tiny sticker specks on a canvas. Decorative; still in calm mode. */
-export function Particles({ mode = "drift", density = 40, colors = ["#d7381b", "#ffc531", "#3fc1a0", "#5aa9ff", "#e2569c"], className, ...props }: ParticlesProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const canvas = React.useRef<HTMLCanvasElement>(null);
+export const Particles = ({ mode = "drift", density = 40, colors = ["#d7381b", "#ffc531", "#3fc1a0", "#5aa9ff", "#e2569c"], className, ...props }: ParticlesProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
   const calm = useCalm(ref);
-  React.useEffect(() => {
+  useEffect(() => {
     const wrap = ref.current, c = canvas.current;
     const ctx = c?.getContext?.("2d");
     if (!wrap || !c || !ctx) return;
@@ -91,11 +91,11 @@ export function Particles({ mode = "drift", density = 40, colors = ["#d7381b", "
       <canvas ref={canvas} className="block" />
     </div>
   );
-}
+};
 
 /* ---- AsciiWave --------------------------------------------------------------- */
 
-export interface AsciiWaveProps extends React.ComponentProps<"div"> {
+export interface AsciiWaveProps extends ComponentProps<"div"> {
   cols?: number;
   rows?: number;
   label?: string;
@@ -106,11 +106,11 @@ export interface AsciiWaveProps extends React.ComponentProps<"div"> {
 const RAMP = " .:-=+*#%@";
 
 /** AsciiWave — a ripple of text characters; a retro "working on it" or a background texture. */
-export function AsciiWave({ cols = 36, rows = 8, label = "Loading", status = true, className, ...props }: AsciiWaveProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const pre = React.useRef<HTMLPreElement>(null);
+export const AsciiWave = ({ cols = 36, rows = 8, label = "Loading", status = true, className, ...props }: AsciiWaveProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const pre = useRef<HTMLPreElement>(null);
   const calm = useCalm(ref);
-  React.useEffect(() => {
+  useEffect(() => {
     let raf = 0;
     const frame = (t: number) => {
       const s = t / 600;
@@ -134,4 +134,4 @@ export function AsciiWave({ cols = 36, rows = 8, label = "Loading", status = tru
       <pre ref={pre} aria-hidden="true" className="m-0 font-mono text-xs leading-[1.1] text-primary" />
     </div>
   );
-}
+};

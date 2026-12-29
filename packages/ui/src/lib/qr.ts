@@ -27,16 +27,16 @@ const FORMAT_BITS: Record<QrLevel, number> = { L: 1, M: 0, Q: 3, H: 2 };
 
 export const QR_MAX_VERSION = 10;
 
-function gfMul(x: number, y: number) {
+const gfMul = (x: number, y: number) => {
   let z = 0;
   for (let i = 7; i >= 0; i--) {
     z = (z << 1) ^ ((z >>> 7) * 0x11d);
     z ^= ((y >>> i) & 1) * x;
   }
   return z & 0xff;
-}
+};
 
-function rsDivisor(degree: number) {
+const rsDivisor = (degree: number) => {
   const result = new Array<number>(degree).fill(0);
   result[degree - 1] = 1;
   let root = 1;
@@ -48,9 +48,9 @@ function rsDivisor(degree: number) {
     root = gfMul(root, 0x02);
   }
   return result;
-}
+};
 
-function rsRemainder(data: number[], divisor: number[]) {
+const rsRemainder = (data: number[], divisor: number[]) => {
   const result = new Array<number>(divisor.length).fill(0);
   for (const b of data) {
     const factor = b ^ result.shift()!;
@@ -58,7 +58,7 @@ function rsRemainder(data: number[], divisor: number[]) {
     divisor.forEach((coef, i) => (result[i]! ^= gfMul(coef, factor)));
   }
   return result;
-}
+};
 
 const capacityBytes = (v: number, l: QrLevel) => {
   const [, b1, d1, b2 = 0, d2 = 0] = TABLE[v]![l];
@@ -66,7 +66,7 @@ const capacityBytes = (v: number, l: QrLevel) => {
 };
 
 /** Encode text into a QR matrix. Throws if it doesn't fit in version 10. */
-export function encodeQr(text: string, level: QrLevel = "M"): boolean[][] {
+export const encodeQr = (text: string, level: QrLevel = "M"): boolean[][] => {
   const bytes = Array.from(new TextEncoder().encode(text));
 
   // 1. smallest version that fits
@@ -214,10 +214,10 @@ export function encodeQr(text: string, level: QrLevel = "M"): boolean[][] {
   applyMask(best);
   drawFormat(best);
   return mod;
-}
+};
 
 /** Standard penalty rules N1–N4 (lower is better). */
-function penalty(m: boolean[][]) {
+const penalty = (m: boolean[][]) => {
   const n = m.length;
   let score = 0;
   const lines = (get: (a: number, b: number) => boolean) => {
@@ -250,4 +250,4 @@ function penalty(m: boolean[][]) {
   const dark = m.flat().filter(Boolean).length;
   score += Math.floor(Math.abs((dark * 20) / (n * n) - 10)) * 10;
   return score;
-}
+};

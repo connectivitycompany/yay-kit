@@ -1,6 +1,16 @@
 "use client";
 
-import * as React from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { flushSync } from "react-dom";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
@@ -19,32 +29,30 @@ import { usePortalContainer } from "./utilities";
 const DELAY = 250;
 /** Moving on to another tooltip this soon after the last one skips the wait. */
 const WARM_FOR = 300;
-const SharedDelay = React.createContext<number | null>(null);
+const SharedDelay = createContext<number | null>(null);
 let openNow = 0;
 let lastClosed = -Infinity;
 const isWarm = () => openNow > 0 || performance.now() - lastClosed < WARM_FOR;
 
-export function TooltipProvider({
+export const TooltipProvider = ({
   delayDuration = DELAY,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
-  return (
-    <SharedDelay.Provider value={delayDuration}>
-      <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />
-    </SharedDelay.Provider>
-  );
-}
+}: ComponentProps<typeof TooltipPrimitive.Provider>) => (
+  <SharedDelay value={delayDuration}>
+    <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />
+  </SharedDelay>
+);
 
 export interface TooltipProps
-  extends Omit<React.ComponentProps<typeof TooltipPrimitive.Root>, "children"> {
-  content: React.ReactNode;
-  children: React.ReactElement;
-  side?: React.ComponentProps<typeof TooltipPrimitive.Content>["side"];
-  align?: React.ComponentProps<typeof TooltipPrimitive.Content>["align"];
+  extends Omit<ComponentProps<typeof TooltipPrimitive.Root>, "children"> {
+  content: ReactNode;
+  children: ReactElement;
+  side?: ComponentProps<typeof TooltipPrimitive.Content>["side"];
+  align?: ComponentProps<typeof TooltipPrimitive.Content>["align"];
   contentClassName?: string;
 }
 
-export function Tooltip({
+export const Tooltip = ({
   content,
   children,
   side = "top",
@@ -53,18 +61,18 @@ export function Tooltip({
   delayDuration,
   onOpenChange,
   ...rootProps
-}: TooltipProps) {
-  const shared = React.useContext(SharedDelay);
-  const [warm, setWarm] = React.useState(false);
-  const isOpen = React.useRef(false);
-  const track = React.useCallback((open: boolean) => {
+}: TooltipProps) => {
+  const shared = use(SharedDelay);
+  const [warm, setWarm] = useState(false);
+  const isOpen = useRef(false);
+  const track = useCallback((open: boolean) => {
     if (open === isOpen.current) return;
     isOpen.current = open;
     openNow += open ? 1 : -1;
     if (!open) lastClosed = performance.now();
   }, []);
   // a tooltip that disappears while open still counts as closed
-  React.useEffect(() => () => track(false), [track]);
+  useEffect(() => () => track(false), [track]);
   return (
     <TooltipPrimitive.Provider delayDuration={shared ?? DELAY}>
       <TooltipPrimitive.Root
@@ -104,4 +112,4 @@ export function Tooltip({
       </TooltipPrimitive.Root>
     </TooltipPrimitive.Provider>
   );
-}
+};

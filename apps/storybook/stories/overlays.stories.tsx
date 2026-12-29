@@ -76,7 +76,7 @@ export const PopoverStory: Story = {
   ),
 };
 
-function MenuDemo() {
+const MenuDemo = () => {
   const [grid, setGrid] = useState(true);
   const [size, setSize] = useState("md");
   return (
@@ -110,7 +110,7 @@ function MenuDemo() {
       </DropdownMenuContent>
     </DropdownMenu>
   );
-}
+};
 
 export const DropdownMenuStory: Story = {
   name: "Dropdown Menu",

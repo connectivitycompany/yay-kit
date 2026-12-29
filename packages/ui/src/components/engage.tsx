@@ -1,10 +1,20 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type FormEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { CheckIcon, CloseIcon } from "../lib/icons";
 import { selectFocusedRadioOnArrow } from "../lib/radio-arrow-fix";
+import { Problem, useSave } from "../lib/use-save";
 import { Button } from "./button";
 import { Field } from "./field";
 import { useLocale } from "./i18n";
@@ -15,40 +25,13 @@ const card = "rounded-card border-(length:--yay-edge-width) border-edge bg-surfa
 const titleClass = "m-0 font-display text-2xl font-extrabold leading-tight tracking-[-0.02em] text-balance";
 const ring = "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
 
-/** Runs a save, keeps one going at a time, and turns a returned message or a throw into an error. */
-function useSave(failed: string) {
-  const [busy, setBusy] = React.useState(false);
-  const [error, setError] = React.useState("");
-  const running = React.useRef(false);
-  const save = async (work: () => Promise<string | void> | string | void) => {
-    if (running.current) return false;
-    running.current = true;
-    setBusy(true);
-    setError("");
-    try {
-      const problem = await work();
-      if (problem) setError(problem);
-      return !problem;
-    } catch {
-      setError(failed);
-      return false;
-    } finally {
-      running.current = false;
-      setBusy(false);
-    }
-  };
-  return { busy, error, setError, save };
-}
-
-const Problem = ({ children }: { children: string }) => (children ? <p role="alert" className="m-0 text-sm font-semibold text-danger">{children}</p> : null);
-
 /* ---- WhatsNew ---------------------------------------------------------------- */
 
 export interface WhatsNewItem {
   id: string;
   title: string;
   date: Date | string | number;
-  description?: React.ReactNode;
+  description?: ReactNode;
   /** A word like "New" or "Fixed". */
   tag?: string;
   href?: string;
@@ -73,7 +56,7 @@ const newsEnglish: WhatsNewLabels = {
   newTab: "opens in a new tab",
 };
 
-export interface WhatsNewProps extends Omit<React.ComponentProps<"button">, "children"> {
+export interface WhatsNewProps extends Omit<ComponentProps<"button">, "children"> {
   /** Newest first. */
   items: WhatsNewItem[];
   /** Remembers the last one seen on this device, under this key. */
@@ -87,7 +70,7 @@ export interface WhatsNewProps extends Omit<React.ComponentProps<"button">, "chi
   locale?: string;
 }
 
-const NewsLink = ({ href, newTab, className, children }: { href: string; newTab: string; className?: string; children: React.ReactNode }) => {
+const NewsLink = ({ href, newTab, className, children }: { href: string; newTab: string; className?: string; children: ReactNode }) => {
   const away = /^https?:/.test(href);
   return (
     <a href={href} {...(away ? { target: "_blank", rel: "noreferrer" } : {})} className={cn("rounded-[6px] underline decoration-line decoration-2 underline-offset-4 hover:decoration-primary", ring, className)}>
@@ -97,12 +80,12 @@ const NewsLink = ({ href, newTab, className, children }: { href: string; newTab:
 };
 
 /** WhatsNew — a button with an unread dot that opens your latest updates. */
-export function WhatsNew({ items, storageKey, seenId, onSeen, allHref, labels, locale: localeProp, className, ...props }: WhatsNewProps) {
+export const WhatsNew = ({ items, storageKey, seenId, onSeen, allHref, labels, locale: localeProp, className, ...props }: WhatsNewProps) => {
   const l = { ...newsEnglish, ...labels };
   const locale = useLocale(localeProp);
   // undefined: not known yet, so no dot flashes up before the browser has looked
-  const [stored, setStored] = React.useState<string | null | undefined>(storageKey ? undefined : null);
-  React.useEffect(() => {
+  const [stored, setStored] = useState<string | null | undefined>(storageKey ? undefined : null);
+  useEffect(() => {
     if (!storageKey) return;
     try {
       setStored(localStorage.getItem(storageKey));
@@ -114,7 +97,7 @@ export function WhatsNew({ items, storageKey, seenId, onSeen, allHref, labels, l
   const at = items.findIndex((i) => i.id === seen);
   const unread = seen === undefined ? 0 : at < 0 ? items.length : at;
   // what was unread when it opened stays marked until it closes
-  const [marked, setMarked] = React.useState(0);
+  const [marked, setMarked] = useState(0);
 
   const change = (open: boolean) => {
     if (!open) return;
@@ -166,7 +149,7 @@ export function WhatsNew({ items, storageKey, seenId, onSeen, allHref, labels, l
       </PopoverContent>
     </Popover>
   );
-}
+};
 
 /* ---- FeedbackButton ----------------------------------------------------------- */
 
@@ -223,7 +206,7 @@ const feedbackKinds: FeedbackKind[] = [
   { id: "other", label: "Other", placeholder: "Anything at all" },
 ];
 
-export interface FeedbackButtonProps extends Omit<React.ComponentProps<"button">, "children"> {
+export interface FeedbackButtonProps extends Omit<ComponentProps<"button">, "children"> {
   /** Save or send it. Return a message if it didn't work. */
   onSend: (feedback: Feedback) => Promise<string | void> | string | void;
   kinds?: FeedbackKind[];
@@ -237,22 +220,22 @@ export interface FeedbackButtonProps extends Omit<React.ComponentProps<"button">
 }
 
 /** FeedbackButton — an idea or a bug in two clicks, without leaving the page. A half-written message is kept if it's closed. */
-export function FeedbackButton({ onSend, kinds = feedbackKinds, floating = false, screenshot = true, maxImageSize = 5 * 1024 * 1024, labels, className, ...props }: FeedbackButtonProps) {
+export const FeedbackButton = ({ onSend, kinds = feedbackKinds, floating = false, screenshot = true, maxImageSize = 5 * 1024 * 1024, labels, className, ...props }: FeedbackButtonProps) => {
   const l = { ...feedbackEnglish, ...labels };
-  const id = React.useId();
-  const [kind, setKind] = React.useState(kinds[0]?.id ?? "");
-  const [message, setMessage] = React.useState("");
-  const [image, setImage] = React.useState<File | null>(null);
-  const [sent, setSent] = React.useState(false);
+  const id = useId();
+  const [kind, setKind] = useState(kinds[0]?.id ?? "");
+  const [message, setMessage] = useState("");
+  const [image, setImage] = useState<File | null>(null);
+  const [sent, setSent] = useState(false);
   const { busy, error, setError, save } = useSave(l.failed);
-  const text = React.useRef<HTMLTextAreaElement>(null);
-  const file = React.useRef<HTMLInputElement>(null);
-  const thanks = React.useRef<HTMLParagraphElement>(null);
-  React.useEffect(() => {
+  const text = useRef<HTMLTextAreaElement>(null);
+  const file = useRef<HTMLInputElement>(null);
+  const thanks = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
     if (sent) thanks.current?.focus();
   }, [sent]);
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!message.trim()) {
       setError(l.empty);
@@ -321,7 +304,7 @@ export function FeedbackButton({ onSend, kinds = feedbackKinds, floating = false
       </PopoverContent>
     </Popover>
   );
-}
+};
 
 /* ---- ScoreSurvey --------------------------------------------------------------- */
 
@@ -348,7 +331,7 @@ const scoreEnglish: ScoreSurveyLabels = {
   close: "Close",
 };
 
-export interface ScoreSurveyProps extends Omit<React.ComponentProps<"section">, "onSubmit"> {
+export interface ScoreSurveyProps extends Omit<ComponentProps<"section">, "onSubmit"> {
   question: string;
   /** Called as soon as a number is picked, because many people stop there. */
   onScore?: (score: number) => void;
@@ -360,15 +343,15 @@ export interface ScoreSurveyProps extends Omit<React.ComponentProps<"section">, 
 }
 
 /** ScoreSurvey — one question from 0 to 10, then a follow-up that fits the answer. */
-export function ScoreSurvey({ question, onScore, onSubmit, onClose, labels, className, ...props }: ScoreSurveyProps) {
+export const ScoreSurvey = ({ question, onScore, onSubmit, onClose, labels, className, ...props }: ScoreSurveyProps) => {
   const l = { ...scoreEnglish, ...labels };
-  const id = React.useId();
-  const [score, setScore] = React.useState<number | null>(null);
-  const [comment, setComment] = React.useState("");
-  const [done, setDone] = React.useState(false);
+  const id = useId();
+  const [score, setScore] = useState<number | null>(null);
+  const [comment, setComment] = useState("");
+  const [done, setDone] = useState(false);
   const { busy, error, save } = useSave(l.failed);
-  const thanks = React.useRef<HTMLParagraphElement>(null);
-  React.useEffect(() => {
+  const thanks = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
     if (done) thanks.current?.focus();
   }, [done]);
 
@@ -411,13 +394,13 @@ export function ScoreSurvey({ question, onScore, onSubmit, onClose, labels, clas
       )}
     </section>
   );
-}
+};
 
 /* ---- ScratchCard ---------------------------------------------------------------- */
 
-export interface ScratchCardProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface ScratchCardProps extends Omit<ComponentProps<"div">, "children"> {
   /** The prize underneath. It's in the page's code from the start, so check codes on your server. */
-  children: React.ReactNode;
+  children: ReactNode;
   /** Printed on the foil. */
   cover?: string;
   /** For keyboards, screen readers and anyone who'd rather not scratch. */
@@ -432,15 +415,15 @@ export interface ScratchCardProps extends Omit<React.ComponentProps<"div">, "chi
 }
 
 /** ScratchCard — rub the foil off with a finger or the mouse to see what's underneath. */
-export function ScratchCard({ children, cover = "Scratch here", revealLabel = "Show it without scratching", revealedLabel = "Revealed", threshold = 0.45, defaultRevealed = false, onReveal, className, ...props }: ScratchCardProps) {
-  const canvas = React.useRef<HTMLCanvasElement>(null);
-  const prize = React.useRef<HTMLDivElement>(null);
-  const last = React.useRef<{ x: number; y: number } | null>(null);
-  const touched = React.useRef(false);
-  const [open, setOpen] = React.useState(defaultRevealed);
-  const byButton = React.useRef(false);
+export const ScratchCard = ({ children, cover = "Scratch here", revealLabel = "Show it without scratching", revealedLabel = "Revealed", threshold = 0.45, defaultRevealed = false, onReveal, className, ...props }: ScratchCardProps) => {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const prize = useRef<HTMLDivElement>(null);
+  const last = useRef<{ x: number; y: number } | null>(null);
+  const touched = useRef(false);
+  const [open, setOpen] = useState(defaultRevealed);
+  const byButton = useRef(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const el = canvas.current;
     if (!el || open) return;
     const paint = () => {
@@ -490,7 +473,7 @@ export function ScratchCard({ children, cover = "Scratch here", revealLabel = "S
   }, [cover, open]);
 
   // the button that was pressed is gone, so focus moves to the prize
-  React.useEffect(() => {
+  useEffect(() => {
     if (open && byButton.current) prize.current?.focus();
   }, [open]);
 
@@ -499,7 +482,7 @@ export function ScratchCard({ children, cover = "Scratch here", revealLabel = "S
     onReveal?.();
   };
 
-  const scratch = (e: React.PointerEvent<HTMLCanvasElement>) => {
+  const scratch = (e: ReactPointerEvent<HTMLCanvasElement>) => {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx || !last.current) return;
     const box = e.currentTarget.getBoundingClientRect();
@@ -557,7 +540,7 @@ export function ScratchCard({ children, cover = "Scratch here", revealLabel = "S
       <span role="status" className="sr-only">{open && !defaultRevealed ? revealedLabel : ""}</span>
     </div>
   );
-}
+};
 
 /* ---- GiftCard ------------------------------------------------------------------- */
 
@@ -567,10 +550,10 @@ export interface GiftCardDesign {
   /** Classes for the card face. Set a background and a text colour that read well together. */
   className: string;
   /** Drawn behind the words. */
-  art?: React.ReactNode;
+  art?: ReactNode;
 }
 
-const Art = ({ children }: { children: React.ReactNode }) => (
+const Art = ({ children }: { children: ReactNode }) => (
   <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 size-full opacity-20" fill="none" stroke="currentColor" strokeWidth="2">{children}</svg>
 );
 
@@ -581,7 +564,7 @@ export const giftCardDesigns: GiftCardDesign[] = [
   { id: "plain", label: "Plain", className: "bg-fg text-canvas" },
 ];
 
-export interface GiftCardProps extends React.ComponentProps<"div"> {
+export interface GiftCardProps extends ComponentProps<"div"> {
   /** Already written out, e.g. "$50". */
   amount: string;
   /** Your shop. */
@@ -594,7 +577,7 @@ export interface GiftCardProps extends React.ComponentProps<"div"> {
 }
 
 /** GiftCard — the card itself, for a preview, an email or an order page. */
-export function GiftCard({ amount, brand, design = giftCardDesigns[0]!, to, from, message, labels, className, ...props }: GiftCardProps) {
+export const GiftCard = ({ amount, brand, design = giftCardDesigns[0]!, to, from, message, labels, className, ...props }: GiftCardProps) => {
   const l = { ...giftEnglish, ...labels };
   return (
     <div data-slot="gift-card" className={cn("@container relative isolate flex aspect-[8/5] w-full max-w-md flex-col justify-between gap-3 overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge p-4 shadow-sticker-lift", design.className, className)} {...props}>
@@ -614,7 +597,7 @@ export function GiftCard({ amount, brand, design = giftCardDesigns[0]!, to, from
       </div>
     </div>
   );
-}
+};
 
 export interface GiftCardValue {
   amount: number;
@@ -654,7 +637,7 @@ const giftEnglish: GiftCardLabels = {
   preview: "Preview",
 };
 
-export interface GiftCardFormProps extends Omit<React.ComponentProps<"form">, "onSubmit"> {
+export interface GiftCardFormProps extends Omit<ComponentProps<"form">, "onSubmit"> {
   brand: string;
   amounts?: number[];
   /** Limits for "Other amount". Set `max` to 0 to offer only the fixed amounts. */
@@ -670,17 +653,17 @@ export interface GiftCardFormProps extends Omit<React.ComponentProps<"form">, "o
 }
 
 /** GiftCardForm — choose an amount, a design and a message, and watch the card change. */
-export function GiftCardForm({ brand, amounts = [25, 50, 100], min = 10, max = 500, currency = "USD", designs = giftCardDesigns, maxMessage = 120, onAdd, labels, locale: localeProp, className, ...props }: GiftCardFormProps) {
+export const GiftCardForm = ({ brand, amounts = [25, 50, 100], min = 10, max = 500, currency = "USD", designs = giftCardDesigns, maxMessage = 120, onAdd, labels, locale: localeProp, className, ...props }: GiftCardFormProps) => {
   const l = { ...giftEnglish, ...labels };
   const locale = useLocale(localeProp);
-  const id = React.useId();
-  const [pick, setPick] = React.useState(String(amounts[0] ?? "other"));
-  const [other, setOther] = React.useState("");
-  const [designId, setDesign] = React.useState(designs[0]?.id ?? "");
-  const [words, setWords] = React.useState({ to: "", from: "", message: "" });
-  const [wrong, setWrong] = React.useState(false);
+  const id = useId();
+  const [pick, setPick] = useState(String(amounts[0] ?? "other"));
+  const [other, setOther] = useState("");
+  const [designId, setDesign] = useState(designs[0]?.id ?? "");
+  const [words, setWords] = useState({ to: "", from: "", message: "" });
+  const [wrong, setWrong] = useState(false);
   const { busy, error, save } = useSave(l.failed);
-  const field = React.useRef<HTMLInputElement>(null);
+  const field = useRef<HTMLInputElement>(null);
   const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 
   const typed = Number(other.trim().replace(",", "."));
@@ -748,4 +731,4 @@ export function GiftCardForm({ brand, amounts = [25, 50, 100], min = 10, max = 5
       </div>
     </form>
   );
-}
+};

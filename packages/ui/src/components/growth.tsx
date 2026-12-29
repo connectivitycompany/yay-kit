@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon, CloseIcon } from "../lib/icons";
 import { Button } from "./button";
@@ -19,26 +19,26 @@ const quiet = "bg-sunken hover:bg-fg/12";
 
 /* ---- UpgradePrompt ----------------------------------------------------------- */
 
-export interface UpgradePromptProps extends Omit<React.ComponentProps<"section">, "title"> {
-  title: React.ReactNode;
-  description?: React.ReactNode;
+export interface UpgradePromptProps extends Omit<ComponentProps<"section">, "title"> {
+  title: ReactNode;
+  description?: ReactNode;
   /** What the better plan adds. Three or four short lines work best. */
   features?: string[];
   /** The button or link to your checkout. */
-  action: React.ReactNode;
+  action: ReactNode;
   /** A quiet second choice, e.g. "Not now" or a link to compare plans. */
-  secondary?: React.ReactNode;
+  secondary?: ReactNode;
   /** Small print under the buttons: the price, or how to cancel. */
-  note?: React.ReactNode;
+  note?: ReactNode;
   /** Set to false once they've upgraded, and only `children` is left. */
   locked?: boolean;
   /** The locked feature, shown faded behind. It's still in the page, so use sample data, never the real thing. */
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
 /** UpgradePrompt — says what a locked feature does and what it takes to get it. */
-export function UpgradePrompt({ title, description, features = [], action, secondary, note, locked = true, className, children, ...props }: UpgradePromptProps) {
-  const id = React.useId();
+export const UpgradePrompt = ({ title, description, features = [], action, secondary, note, locked = true, className, children, ...props }: UpgradePromptProps) => {
+  const id = useId();
   if (!locked) return <>{children}</>;
   return (
     <section data-slot="upgrade-prompt" aria-labelledby={id} className={cn("@container grid w-full items-center justify-items-center", !children && "max-w-md", className)} {...props}>
@@ -67,7 +67,7 @@ export function UpgradePrompt({ title, description, features = [], action, secon
       </div>
     </section>
   );
-}
+};
 
 /* ---- TrialBanner ------------------------------------------------------------- */
 
@@ -93,16 +93,16 @@ const trialEnglish: TrialBannerLabels = {
   dismiss: "Hide until it's nearly over",
 };
 
-export interface TrialBannerProps extends React.ComponentProps<"section"> {
+export interface TrialBannerProps extends ComponentProps<"section"> {
   endsAt: Date | string | number;
   /** Draws one tick for each day of the trial, up to 31. */
   startedAt?: Date | string | number;
   /** From this many days left, it stands out more and can't be hidden. */
   soon?: number;
   /** The button or link to your plans. */
-  action?: React.ReactNode;
+  action?: ReactNode;
   /** Shown once it's over, e.g. "Your work is safe. Pick a plan to keep editing." */
-  endedMessage?: React.ReactNode;
+  endedMessage?: ReactNode;
   /** Can be hidden while there's plenty of time. It comes back near the end. */
   dismissible?: boolean;
   labels?: Partial<TrialBannerLabels>;
@@ -110,13 +110,13 @@ export interface TrialBannerProps extends React.ComponentProps<"section"> {
 }
 
 /** TrialBanner — how long the trial has left: quiet at first, clearer near the end. */
-export function TrialBanner({ endsAt, startedAt, soon = 3, action, endedMessage, dismissible = false, labels, locale: localeProp, className, ...props }: TrialBannerProps) {
+export const TrialBanner = ({ endsAt, startedAt, soon = 3, action, endedMessage, dismissible = false, labels, locale: localeProp, className, ...props }: TrialBannerProps) => {
   const l = { ...trialEnglish, ...labels };
   const locale = useLocale(localeProp);
   // the server's clock and time zone aren't the visitor's, so the words wait for the browser
-  const [now, setNow] = React.useState<number | null>(null);
-  const [hidden, setHidden] = React.useState(false);
-  React.useEffect(() => {
+  const [now, setNow] = useState<number | null>(null);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
     setNow(Date.now());
     const t = setInterval(() => setNow(Date.now()), 60_000);
     return () => clearInterval(t);
@@ -171,7 +171,7 @@ export function TrialBanner({ endsAt, startedAt, soon = 3, action, endedMessage,
       </div>
     </section>
   );
-}
+};
 
 /* ---- ReferralCard ------------------------------------------------------------ */
 
@@ -207,9 +207,9 @@ const referralEnglish: ReferralCardLabels = {
   status: { invited: "Invited", joined: "Joined", earned: "Reward earned" },
 };
 
-export interface ReferralCardProps extends Omit<React.ComponentProps<"section">, "title"> {
-  title: React.ReactNode;
-  description?: React.ReactNode;
+export interface ReferralCardProps extends Omit<ComponentProps<"section">, "title"> {
+  title: ReactNode;
+  description?: ReactNode;
   url: string;
   /** Short, e.g. "$10" or "1 month free". */
   youGet: string;
@@ -223,12 +223,12 @@ export interface ReferralCardProps extends Omit<React.ComponentProps<"section">,
 }
 
 /** ReferralCard — what both friends get, the link to send, and who has joined so far. */
-export function ReferralCard({ title, description, url, youGet, theyGet, friends = [], currency = "USD", shareText, labels, locale: localeProp, className, ...props }: ReferralCardProps) {
+export const ReferralCard = ({ title, description, url, youGet, theyGet, friends = [], currency = "USD", shareText, labels, locale: localeProp, className, ...props }: ReferralCardProps) => {
   const l = { ...referralEnglish, ...labels, status: { ...referralEnglish.status, ...labels?.status } };
   const locale = useLocale(localeProp);
-  const id = React.useId();
-  const [canShare, setCanShare] = React.useState(false);
-  React.useEffect(() => setCanShare(typeof navigator.share === "function"), []);
+  const id = useId();
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => setCanShare(typeof navigator.share === "function"), []);
   const total = friends.reduce((sum, f) => sum + (f.amount ?? 0), 0);
   const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 
@@ -280,7 +280,7 @@ export function ReferralCard({ title, description, url, youGet, theyGet, friends
       </div>
     </section>
   );
-}
+};
 
 /* ---- CancelFlow -------------------------------------------------------------- */
 
@@ -332,10 +332,10 @@ const cancelEnglish: CancelFlowLabels = {
 
 type CancelStep = "why" | "offer" | "confirm" | "cancelled" | "saved";
 
-export interface CancelFlowProps extends React.ComponentProps<"section"> {
+export interface CancelFlowProps extends ComponentProps<"section"> {
   reasons: CancelReason[];
   /** What happens next, in plain words: when it ends and what they keep. Shown before and after cancelling. */
-  consequences: React.ReactNode;
+  consequences: ReactNode;
   /** Do the cancelling. Return a message if it didn't work. */
   onCancel: (answer: { reason: string | null; note: string }) => Promise<string | void> | string | void;
   /** Apply the offer. Return a message if it didn't work. */
@@ -343,20 +343,20 @@ export interface CancelFlowProps extends React.ComponentProps<"section"> {
   /** They changed their mind: close the dialog or go back. */
   onKeep?: () => void;
   /** Shown after taking an offer. */
-  savedMessage?: React.ReactNode;
+  savedMessage?: ReactNode;
   labels?: Partial<CancelFlowLabels>;
 }
 
 /** CancelFlow — asks why, makes one fair offer, then cancels. Leaving is never more than three clicks away. */
-export function CancelFlow({ reasons, consequences, onCancel, onAccept, onKeep, savedMessage, labels, className, ...props }: CancelFlowProps) {
+export const CancelFlow = ({ reasons, consequences, onCancel, onAccept, onKeep, savedMessage, labels, className, ...props }: CancelFlowProps) => {
   const l = { ...cancelEnglish, ...labels };
-  const id = React.useId();
-  const heading = React.useRef<HTMLHeadingElement>(null);
-  const [step, setStep] = React.useState<CancelStep>("why");
-  const [reason, setReason] = React.useState<string | null>(null);
-  const [note, setNote] = React.useState("");
-  const [busy, setBusy] = React.useState(false);
-  const [error, setError] = React.useState("");
+  const id = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [step, setStep] = useState<CancelStep>("why");
+  const [reason, setReason] = useState<string | null>(null);
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const picked = reasons.find((r) => r.id === reason);
   const offer = onAccept ? picked?.offer : undefined;
 
@@ -365,8 +365,8 @@ export function CancelFlow({ reasons, consequences, onCancel, onAccept, onKeep, 
     setStep(next);
   };
   // the button just pressed is gone, so each new step starts from its heading
-  const first = React.useRef(true);
-  React.useEffect(() => {
+  const first = useRef(true);
+  useEffect(() => {
     if (first.current) first.current = false;
     else heading.current?.focus();
   }, [step]);
@@ -438,9 +438,9 @@ export function CancelFlow({ reasons, consequences, onCancel, onAccept, onKeep, 
       </div>
     </section>
   );
-}
+};
 
-const Choices = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-2.5 @xs:flex-row @xs:*:flex-1">{children}</div>;
+const Choices = ({ children }: { children: ReactNode }) => <div className="flex flex-col gap-2.5 @xs:flex-row @xs:*:flex-1">{children}</div>;
 
 /* ---- SavingsCalculator ------------------------------------------------------- */
 
@@ -471,26 +471,26 @@ const savingsEnglish: SavingsCalculatorLabels = {
   none: "At this size you wouldn't save money yet.",
 };
 
-export interface SavingsCalculatorProps extends Omit<React.ComponentProps<"section">, "title"> {
-  title: React.ReactNode;
-  description?: React.ReactNode;
+export interface SavingsCalculatorProps extends Omit<ComponentProps<"section">, "title"> {
+  title: ReactNode;
+  description?: ReactNode;
   inputs: SavingsInput[];
   /** The two costs for these answers. The saving is the difference. */
   calculate: (values: Record<string, number>) => { before: number; after: number };
   currency?: string;
   /** How you worked it out. People trust a number they can check. */
-  note?: React.ReactNode;
-  action?: React.ReactNode;
+  note?: ReactNode;
+  action?: ReactNode;
   labels?: Partial<SavingsCalculatorLabels>;
   locale?: string;
 }
 
 /** SavingsCalculator — visitors move the sliders and see the two costs side by side. */
-export function SavingsCalculator({ title, description, inputs, calculate, currency = "USD", note, action, labels, locale: localeProp, className, ...props }: SavingsCalculatorProps) {
+export const SavingsCalculator = ({ title, description, inputs, calculate, currency = "USD", note, action, labels, locale: localeProp, className, ...props }: SavingsCalculatorProps) => {
   const l = { ...savingsEnglish, ...labels };
   const locale = useLocale(localeProp);
-  const id = React.useId();
-  const [values, setValues] = React.useState<Record<string, number>>(() => Object.fromEntries(inputs.map((i) => [i.id, i.defaultValue])));
+  const id = useId();
+  const [values, setValues] = useState<Record<string, number>>(() => Object.fromEntries(inputs.map((i) => [i.id, i.defaultValue])));
   const { before, after } = calculate(values);
   const saving = Math.round(before - after);
   const format = { style: "currency", currency, maximumFractionDigits: 0 } as const;
@@ -499,9 +499,9 @@ export function SavingsCalculator({ title, description, inputs, calculate, curre
 
   // read the result out once the slider rests, not at every step
   const spoken = saving > 0 ? `${l.save}: ${money(saving)}` : l.none;
-  const [said, setSaid] = React.useState("");
-  const start = React.useRef(values);
-  React.useEffect(() => {
+  const [said, setSaid] = useState("");
+  const start = useRef(values);
+  useEffect(() => {
     if (start.current === values) return;
     const t = setTimeout(() => setSaid(spoken), 600);
     return () => clearTimeout(t);
@@ -556,4 +556,4 @@ export function SavingsCalculator({ title, description, inputs, calculate, curre
       </div>
     </section>
   );
-}
+};

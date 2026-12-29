@@ -11,7 +11,7 @@ const stops = [
   { title: "The parcel leaves", body: "Two days later it's on the van, flat packed, with a spare sheet in case one goes missing." },
 ];
 
-export default function ParcelRoute() {
+const ParcelRoute = () => {
   const ref = useRef<HTMLOListElement>(null);
   const seen = useScrollProgress(ref);
   const calm = useCalm(ref);
@@ -38,4 +38,6 @@ export default function ParcelRoute() {
       </div>
     </section>
   );
-}
+};
+
+export default ParcelRoute;

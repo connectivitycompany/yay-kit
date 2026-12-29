@@ -106,6 +106,6 @@ const Pulse = () => {
   );
 };
 
-export default function FitnessPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><Pulse /></ClientOnly>;
-}
+const FitnessPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><Pulse /></ClientOnly>;
+
+export default FitnessPage;

@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -35,12 +35,12 @@ export const closeButtonVariants = cva(
 );
 
 export interface CloseButtonProps
-  extends React.ComponentProps<"button">,
+  extends ComponentProps<"button">,
     VariantProps<typeof closeButtonVariants> {
   asChild?: boolean;
 }
 
-export function CloseButton({
+export const CloseButton = ({
   className,
   variant,
   size,
@@ -49,7 +49,7 @@ export function CloseButton({
   children,
   "aria-label": ariaLabel = "Close",
   ...props
-}: CloseButtonProps) {
+}: CloseButtonProps) => {
   const Comp = asChild ? Slot.Root : "button";
   return (
     <Comp
@@ -62,4 +62,4 @@ export function CloseButton({
       {children ?? <CloseIcon />}
     </Comp>
   );
-}
+};

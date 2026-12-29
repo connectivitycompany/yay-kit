@@ -10,10 +10,10 @@ const start: WbItem[] = [
   { id: "b", kind: "rect", x: 300, y: 0, w: 200, h: 120, text: "Next steps", color: "#ffffff" },
 ];
 
-function Board({ spy }: { spy?: (i: WbItem[]) => void }) {
+const Board = ({ spy }: { spy?: (i: WbItem[]) => void }) => {
   const [items, setItems] = useState(start);
   return <Whiteboard label="Retro board" items={items} onItemsChange={(i) => { setItems(i); spy?.(i); }} cursors={[{ id: "s", name: "Sam", x: 10, y: 10, color: "#1f6f6c" }]} />;
-}
+};
 
 describe("Whiteboard", () => {
   it("moves the selected item with arrow keys and undoes it", async () => {

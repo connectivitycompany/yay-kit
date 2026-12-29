@@ -1,6 +1,14 @@
 "use client";
 
-import * as React from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import { cn } from "../lib/cn";
 import { calendarNames } from "../lib/date-names";
 import { useLocale } from "./i18n";
@@ -33,7 +41,7 @@ export interface DateRange {
   to: Date | null;
 }
 
-interface BaseProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
+interface BaseProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   locale?: string;
   /** Override the locale's first weekday (0 = Sunday). */
   weekStartsOn?: number;
@@ -65,7 +73,7 @@ export interface CalendarRangeProps extends BaseProps {
 
 export type CalendarProps = CalendarSingleProps | CalendarRangeProps;
 
-export function Calendar(props: CalendarProps) {
+export const Calendar = (props: CalendarProps) => {
   const {
     locale: localeProp,
     weekStartsOn: weekStartProp,
@@ -93,46 +101,46 @@ export function Calendar(props: CalendarProps) {
   const locale = useLocale(localeProp);
   const weekStartsOn = weekStartProp ?? weekStartFor(locale);
 
-  const [innerValue, setInnerValue] = React.useState(defaultValue ?? (mode === "range" ? { from: null, to: null } : null));
+  const [innerValue, setInnerValue] = useState(defaultValue ?? (mode === "range" ? { from: null, to: null } : null));
   const value = valueProp !== undefined ? valueProp : innerValue;
   const single = mode === "single" ? (value as Date | null) : null;
   const range = mode === "range" ? ((value as DateRange) ?? { from: null, to: null }) : null;
 
   const anchor = single ?? range?.from ?? null;
-  const [innerMonth, setInnerMonth] = React.useState(() => startOfMonth(monthProp ?? defaultMonth ?? anchor ?? new Date()));
+  const [innerMonth, setInnerMonth] = useState(() => startOfMonth(monthProp ?? defaultMonth ?? anchor ?? new Date()));
   const month = monthProp ? startOfMonth(monthProp) : innerMonth;
-  const [focused, setFocused] = React.useState<Date>(() => clampDay(anchor ?? (isSameMonth(new Date(), month) ? new Date() : month), min, max));
-  const [hovered, setHovered] = React.useState<Date | null>(null);
-  const gridRef = React.useRef<HTMLTableElement>(null);
-  const shouldFocus = React.useRef(Boolean(autoFocus));
+  const [focused, setFocused] = useState<Date>(() => clampDay(anchor ?? (isSameMonth(new Date(), month) ? new Date() : month), min, max));
+  const [hovered, setHovered] = useState<Date | null>(null);
+  const gridRef = useRef<HTMLTableElement>(null);
+  const shouldFocus = useRef(Boolean(autoFocus));
   const today = startOfDay(new Date());
-  const headingId = React.useId();
+  const headingId = useId();
 
-  function setMonth(m: Date) {
+  const setMonth = (m: Date) => {
     const s = startOfMonth(m);
     if (!monthProp) setInnerMonth(s);
     onMonthChange?.(s);
-  }
+  };
 
-  const disabled = React.useCallback(
+  const disabled = useCallback(
     (d: Date) => (min ? compareDay(d, min) < 0 : false) || (max ? compareDay(d, max) > 0 : false) || !!isDateDisabled?.(d),
     [min, max, isDateDisabled],
   );
 
-  function moveFocus(next: Date) {
+  const moveFocus = (next: Date) => {
     const d = clampDay(next, min, max);
     setFocused(d);
     if (!isSameMonth(d, month)) setMonth(d);
     shouldFocus.current = true;
-  }
+  };
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!shouldFocus.current) return;
     shouldFocus.current = false;
     gridRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')?.focus();
   });
 
-  function pick(d: Date) {
+  const pick = (d: Date) => {
     if (disabled(d)) return;
     setFocused(d);
     if (mode === "single") {
@@ -148,9 +156,9 @@ export function Calendar(props: CalendarProps) {
       if (valueProp === undefined) setInnerValue(next);
       (onValueChange as ((v: DateRange) => void) | undefined)?.(next);
     }
-  }
+  };
 
-  function handleKeyDown(e: React.KeyboardEvent) {
+  const handleKeyDown = (e: ReactKeyboardEvent) => {
     const dow = (focused.getDay() - weekStartsOn + 7) % 7;
     const map: Record<string, () => Date> = {
       ArrowLeft: () => addDays(focused, e.currentTarget.closest("[dir=rtl]") ? 1 : -1),
@@ -170,7 +178,7 @@ export function Calendar(props: CalendarProps) {
       e.preventDefault();
       pick(focused);
     }
-  }
+  };
 
   const weeks = monthGrid(month, weekStartsOn);
   const names = calendarNames(locale);
@@ -187,7 +195,7 @@ export function Calendar(props: CalendarProps) {
 
   const navBtn = cn(
     "grid size-9 place-items-center rounded-full border-2 border-edge bg-surface shadow-sticker",
-    "transition-[scale,background-color] duration-(--yay-duration-quick) ease-pop hover:bg-sunken active:scale-90",
+    "transition-[scale,background-color] duration-(--yay-duration-base) ease-pop hover:bg-sunken active:scale-90",
     "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
     "disabled:pointer-events-none disabled:opacity-35 motion-reduce:active:scale-100",
   );
@@ -264,7 +272,7 @@ export function Calendar(props: CalendarProps) {
                       onFocus={() => setFocused(d)}
                       className={cn(
                         "relative mx-auto grid size-10 place-items-center rounded-[11px] text-sm font-semibold tabular-nums",
-                        "transition-[background-color,rotate,scale,box-shadow] duration-(--yay-duration-quick) ease-pop",
+                        "transition-[background-color,rotate,scale,box-shadow] duration-(--yay-duration-base) ease-pop",
                         "hover:bg-fg/8",
                         outside && "text-fg-muted",
                         isToday && !selected && "outline-2 outline-dashed -outline-offset-4 outline-fg-muted/70",
@@ -287,4 +295,4 @@ export function Calendar(props: CalendarProps) {
       </table>
     </div>
   );
-}
+};

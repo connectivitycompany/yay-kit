@@ -13,7 +13,7 @@ export const sample: HowDidItGo = {
   unsubscribeUrl: "https://example.com/emails/stop",
 };
 
-export default function howDidItGo(data: HowDidItGo, t: Theme = theme): Email {
+const howDidItGo = (data: HowDidItGo, t: Theme = theme): Email => {
   const subject = `How was ${data.about}?`, scores = [1, 2, 3, 4, 5];
   const boxes = scores
     .map((n) => `<td width="20%" style="padding:0 3px"><a href="${link(data.url + n)}" target="_blank" aria-label="${n} out of 5" style="display:block;padding:20px 0;border:2px solid ${t.primary};border-radius:12px;background:${n === 5 ? t.primary : t.surface};text-align:center;text-decoration:none;font:800 26px/1 ${font};color:${n === 5 ? t.onPrimary : t.primary}">${n}</a></td>`)
@@ -33,4 +33,6 @@ ${line(`<strong>${safe(data.from)}</strong>`, t.text)}`,
   );
   const text = plain(`Hello ${data.name}, how was ${data.about}?`, scores.map((n) => `${n}${n === 1 ? ` (${data.low})` : n === 5 ? ` (${data.high})` : ""}: ${data.url}${n}`).join("\n"), "Or just reply. I read them all.", data.from, `No more questions like this: ${data.unsubscribeUrl}`);
   return { subject, html: page({ subject, peek: "One tap is enough.", body, theme: t, foot: `<a href="${link(data.unsubscribeUrl)}" target="_blank" style="color:${t.muted}">No more questions like this</a>.<br>` }), text };
-}
+};
+
+export default howDidItGo;

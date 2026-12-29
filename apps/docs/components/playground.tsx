@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Input, NativeSelect, Slider, Switch } from "@yaykit/ui";
 import { CodeView } from "./demo-block";
 
@@ -14,7 +14,7 @@ export type Values = Record<string, string | number | boolean>;
 
 export interface PlaygroundSpec {
   controls: Control[];
-  render: (v: Values) => React.ReactNode;
+  render: (v: Values) => ReactNode;
   code: (v: Values) => string;
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import type { FormEvent } from "react";
 import {
   Avatar,
   AvatarFallback,
@@ -29,8 +30,8 @@ const Toggle = ({ id, label, hint, on }: { id: string; label: string; hint: stri
   </div>
 );
 
-export default function SettingsPage() {
-  const save = (e: React.FormEvent) => {
+const SettingsPage = () => {
+  const save = (e: FormEvent) => {
     e.preventDefault();
     toast.success("Saved! Yay.");
   };
@@ -106,4 +107,6 @@ export default function SettingsPage() {
       </TabsContent>
     </Tabs>
   );
-}
+};
+
+export default SettingsPage;

@@ -57,7 +57,7 @@ export const BackPill = () => {
             /* fine — hidden for this page only */
           }
         }}
-        className="me-1 grid size-6 place-items-center rounded-full text-xs opacity-70 outline-none hover:bg-canvas/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus"
+        className="me-1 grid size-6 place-items-center rounded-full text-xs opacity-70 outline-none hover:bg-canvas/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus transition"
       >
         <span aria-hidden="true">✕</span>
       </button>

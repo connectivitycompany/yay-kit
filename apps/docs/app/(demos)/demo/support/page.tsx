@@ -82,7 +82,7 @@ const Helpdesk = () => {
                   setOpenId(x.id);
                   setTickets((all) => all.map((y) => (y.id === x.id ? { ...y, unread: false } : y)));
                 }}
-                className="flex w-full gap-3 rounded-[calc(14px*var(--yay-radius-scale,1))] px-3 py-3 text-start outline-none hover:bg-sunken aria-[current=true]:bg-sunken focus-visible:outline-2 focus-visible:outline-focus"
+                className="flex w-full gap-3 rounded-[calc(14px*var(--yay-radius-scale,1))] px-3 py-3 text-start outline-none hover:bg-sunken aria-[current=true]:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors"
               >
                 <Avatar size="sm"><AvatarFallback tone={c.tone}>{initials(c.name)}</AvatarFallback></Avatar>
                 <span className="min-w-0 flex-1">
@@ -223,6 +223,6 @@ const Helpdesk = () => {
   );
 };
 
-export default function SupportPage() {
-  return <ClientOnly fallback={<Skeleton className="m-6 h-[80dvh] rounded-card" />}><Helpdesk /></ClientOnly>;
-}
+const SupportPage = () => <ClientOnly fallback={<Skeleton className="m-6 h-[80dvh] rounded-card" />}><Helpdesk /></ClientOnly>;
+
+export default SupportPage;

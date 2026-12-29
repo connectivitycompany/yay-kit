@@ -23,12 +23,12 @@ YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 ap
   <tr>
     <td width="50%" valign="top">
       <a href="https://yay-kit.vercel.app/primitives"><img src=".github/assets/primitives.jpg" alt="Buttons, badges, fields, avatars and tabs from the kit"></a>
-      <h3><a href="https://yay-kit.vercel.app/primitives">380+ primitives</a></h3>
-      Buttons to calendars, charts and AI chat, each with live demos, props and accessibility notes.
+      <h3><a href="https://yay-kit.vercel.app/primitives">500 primitives</a></h3>
+      Buttons to calendars, charts, payments and AI, each with live demos, props and accessibility notes.
     </td>
     <td width="50%" valign="top">
       <a href="https://yay-kit.vercel.app/sections"><img src=".github/assets/sections.jpg" alt="A pricing section that prints a live receipt"></a>
-      <h3><a href="https://yay-kit.vercel.app/sections">16 sections</a></h3>
+      <h3><a href="https://yay-kit.vercel.app/sections">76 sections</a></h3>
       Parts of a page: openings, prices, questions, contact and footers. One file each.
     </td>
   </tr>
@@ -59,8 +59,9 @@ YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 ap
 </table>
 
 - **Accessible:** built for keyboards and screen readers, and still for people who ask for less motion.
+- **For AI apps too:** [24 primitives](https://yay-kit.vercel.app/ai) for voice, prompts, agents and answers with sources. They work with any model.
 - **Every language:** right-to-left layouts are built in.
-- **Your look:** light and dark, 11 palettes, five seasons, four shapes, or [build your own theme](https://yay-kit.vercel.app/themes).
+- **Your look:** light and dark, [eight complete styles](https://yay-kit.vercel.app/themes), eight palettes, five seasons, four shapes, or [build your own theme](https://yay-kit.vercel.app/themes).
 - **Emails too:** [20 of them, from invoices to weekly reports](https://yay-kit.vercel.app/emails) in your theme's colours.
 - **Try before you install:** change any demo's code right on its page, or open it in StackBlitz.
 - **Ready for AI assistants:** every primitive, section and screen has a **Copy for AI** button, and Claude, Cursor, VS Code and Codex can find, add and check YaYKit code.
@@ -91,20 +92,30 @@ npm install @yaykit/ui @yaykit/tokens
 ```tsx
 import { AnimatedIcon, Badge, Button } from "@yaykit/ui";
 
-export default function Page() {
-  return (
-    <main className="flex items-center gap-3 p-10">
-      <Button>
-        <AnimatedIcon name="heart" filled /> Say yay
-      </Button>
-      <Badge>New</Badge>
-    </main>
-  );
-}
+const Page = () => (
+  <main className="flex items-center gap-3 p-10">
+    <Button>
+      <AnimatedIcon name="heart" filled /> Say yay
+    </Button>
+    <Badge>New</Badge>
+  </main>
+);
+
+export default Page;
 ```
 
 Steps for pnpm, yarn, bun, Next.js and Vite are on the
 [Get started](https://yay-kit.vercel.app/getting-started) page.
+
+## With shadcn/ui
+
+In a shadcn/ui project, copy any primitive's source in and it takes on your theme:
+
+```bash
+npx shadcn@latest add https://yay-kit.vercel.app/r/date-picker.json
+```
+
+Your own `components/ui` files stay as they are. More on the [Command line](https://yay-kit.vercel.app/cli#shadcn) page.
 
 ## Make it yours
 
@@ -131,8 +142,12 @@ the palettes and set both on `<html>`:
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 ```
 
-**Palettes:** set `data-palette` to `sage`, `rosewood`, `spring`, `vivid`, `earth`, `riso`,
-`pastel`, `night-market`, `mono` or `black-white`. Leave it out for the default.
+**Styles:** a whole look in one setting. Import `@yaykit/tokens/looks.css` and set `data-look` to
+`minimal`, `swiss`, `editorial`, `retro`, `pop-art`, `y2k`, `clay` or `cyberpunk`.
+Each sets the colours, fonts, corners, shadows and background, so leave `data-palette` and `data-style`
+off. The [Themes](https://yay-kit.vercel.app/themes) page lets you try each one and lists the fonts to install.
+
+**Palettes:** set `data-palette` to `sage`, `rosewood`, `mono`, `black-white`, `cobalt`, `midnight`, `clinic` or `high-contrast`. Leave it out for the default.
 
 **Shapes:** set `data-style` to `calm` (flat and straight), `block` (square corners, an ink outline and
 a hard shadow) or `pebble` (very round and soft). Leave it out for Sticker Pop.
@@ -175,6 +190,12 @@ claude mcp add --transport http yaykit https://yay-kit.vercel.app/api/mcp
 
 Setup for the Claude app, Cursor, VS Code and Codex is on the
 [For AI agents](https://yay-kit.vercel.app/mcp) page.
+
+## Browsers
+
+Every page of the site is tested in Chrome 159 and in the engine of Safari 27, on a Mac. Edge, Brave and
+Opera run on Chrome's engine. Firefox and real phones haven't had a full test yet, so if something
+looks off there, [tell us](https://github.com/connectivitycompany/yay-kit/issues).
 
 ## Packages
 

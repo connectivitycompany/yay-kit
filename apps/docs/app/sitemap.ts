@@ -7,7 +7,7 @@ import { emailCatalog } from "@/lib/email-catalog";
 import { guides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const sitemap = (): MetadataRoute.Sitemap => {
   const now = new Date();
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
@@ -35,4 +35,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: e.status === "ready" ? 0.7 : 0.3,
     })),
   ];
-}
+};
+
+export default sitemap;

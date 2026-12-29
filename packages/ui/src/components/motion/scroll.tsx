@@ -1,14 +1,14 @@
 "use client";
 
-import * as React from "react";
+import { Children, useEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { cn } from "../../lib/cn";
-import { jitter, motionScale, useArmed, useCalm, useInView, useScrollProgress } from "./hooks";
+import { jitter, useArmed, useCalm, useInView, useScrollProgress } from "./hooks";
 
 /* ---- Reveal ------------------------------------------------------------------ */
 
 export type RevealEffect = "slap" | "peel" | "stamp" | "toss" | "rise" | "fade" | "blur" | "zoom" | "slide-left" | "slide-right" | "drop";
 
-export interface RevealProps extends React.ComponentProps<"div"> {
+export interface RevealProps extends ComponentProps<"div"> {
   effect?: RevealEffect;
   /** ms before it plays. */
   delay?: number;
@@ -20,8 +20,8 @@ export interface RevealProps extends React.ComponentProps<"div"> {
  * Reveal — content sticks itself on when it scrolls into view.
  * Visible from the start without JavaScript; in calm mode it's simply there.
  */
-export function Reveal({ effect = "slap", delay = 0, repeat = false, className, style, ...props }: RevealProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const Reveal = ({ effect = "slap", delay = 0, repeat = false, className, style, ...props }: RevealProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const armed = useArmed();
   const inView = useInView(ref, { once: !repeat });
   return (
@@ -36,7 +36,7 @@ export function Reveal({ effect = "slap", delay = 0, repeat = false, className, 
       {...props}
     />
   );
-}
+};
 
 export interface RevealGroupProps extends Omit<RevealProps, "delay"> {
   /** ms between each child. */
@@ -46,21 +46,19 @@ export interface RevealGroupProps extends Omit<RevealProps, "delay"> {
 }
 
 /** Each child is revealed in turn. */
-export function RevealGroup({ stagger = 90, effect = "slap", repeat, itemClassName, children, ...props }: RevealGroupProps) {
-  return (
-    <div data-slot="reveal-group" {...props}>
-      {React.Children.toArray(children).map((child, i) => (
-        <Reveal key={i} effect={effect} delay={i * stagger} repeat={repeat} className={itemClassName}>
-          {child}
-        </Reveal>
-      ))}
-    </div>
-  );
-}
+export const RevealGroup = ({ stagger = 90, effect = "slap", repeat, itemClassName, children, ...props }: RevealGroupProps) => (
+  <div data-slot="reveal-group" {...props}>
+    {Children.toArray(children).map((child, i) => (
+      <Reveal key={i} effect={effect} delay={i * stagger} repeat={repeat} className={itemClassName}>
+        {child}
+      </Reveal>
+    ))}
+  </div>
+);
 
 /* ---- Parallax ---------------------------------------------------------------- */
 
-export interface ParallaxProps extends React.ComponentProps<"div"> {
+export interface ParallaxProps extends ComponentProps<"div"> {
   /** −1 … 1. Positive drifts up as you scroll down; 0.2 is gentle. */
   speed?: number;
   /** Also tilt a little while moving. */
@@ -68,8 +66,8 @@ export interface ParallaxProps extends React.ComponentProps<"div"> {
 }
 
 /** Parallax — a layer that moves at its own speed while the page scrolls. */
-export function Parallax({ speed = 0.2, tilt = 0, className, style, children, ...props }: ParallaxProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const Parallax = ({ speed = 0.2, tilt = 0, className, style, children, ...props }: ParallaxProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
   const p = useScrollProgress(ref);
   const offset = calm ? 0 : (0.5 - p) * speed * 240;
@@ -80,15 +78,15 @@ export function Parallax({ speed = 0.2, tilt = 0, className, style, children, ..
       </div>
     </div>
   );
-}
+};
 
 /* ---- ScrollProgress ---------------------------------------------------------- */
 
-export interface ScrollProgressProps extends React.ComponentProps<"div"> {
+export interface ScrollProgressProps extends ComponentProps<"div"> {
   /** Track one element instead of the whole page. */
-  target?: React.RefObject<HTMLElement | null>;
+  target?: RefObject<HTMLElement | null>;
   /** The little sticker riding the line. */
-  marker?: React.ReactNode;
+  marker?: ReactNode;
   fixed?: boolean;
 }
 
@@ -96,9 +94,9 @@ export interface ScrollProgressProps extends React.ComponentProps<"div"> {
  * ScrollProgress — a dashed cut line along the top; a sticker slides along it
  * as you read. Decorative (hidden from screen readers, which track position themselves).
  */
-export function ScrollProgress({ target, marker = "★", fixed = true, className, ...props }: ScrollProgressProps) {
-  const [p, setP] = React.useState(0);
-  React.useEffect(() => {
+export const ScrollProgress = ({ target, marker = "★", fixed = true, className, ...props }: ScrollProgressProps) => {
+  const [p, setP] = useState(0);
+  useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -134,19 +132,19 @@ export function ScrollProgress({ target, marker = "★", fixed = true, className
       </span>
     </div>
   );
-}
+};
 
 /* ---- ScrollStory ------------------------------------------------------------- */
 
 export interface ScrollStoryStep {
-  title: React.ReactNode;
-  body?: React.ReactNode;
+  title: ReactNode;
+  body?: ReactNode;
 }
 
-export interface ScrollStoryProps extends Omit<React.ComponentProps<"section">, "children"> {
+export interface ScrollStoryProps extends Omit<ComponentProps<"section">, "children"> {
   steps: ScrollStoryStep[];
   /** What sits in the pinned panel; gets the current step index. */
-  renderVisual: (active: number) => React.ReactNode;
+  renderVisual: (active: number) => ReactNode;
   label?: string;
 }
 
@@ -154,10 +152,10 @@ export interface ScrollStoryProps extends Omit<React.ComponentProps<"section">, 
  * ScrollStory — the visual stays pinned while steps scroll past; each step
  * changes it. All the words are in the page, so nothing hides behind animation.
  */
-export function ScrollStory({ steps, renderVisual, label, className, ...props }: ScrollStoryProps) {
-  const [active, setActive] = React.useState(0);
-  const refs = React.useRef<(HTMLLIElement | null)[]>([]);
-  React.useEffect(() => {
+export const ScrollStory = ({ steps, renderVisual, label, className, ...props }: ScrollStoryProps) => {
+  const [active, setActive] = useState(0);
+  const refs = useRef<(HTMLLIElement | null)[]>([]);
+  useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => {
@@ -195,11 +193,11 @@ export function ScrollStory({ steps, renderVisual, label, className, ...props }:
       </ol>
     </section>
   );
-}
+};
 
 /* ---- PageTransition ---------------------------------------------------------- */
 
-export interface PageTransitionProps extends React.ComponentProps<"div"> {
+export interface PageTransitionProps extends ComponentProps<"div"> {
   id: string;
   effect?: "slap" | "slide" | "fade" | "blur" | "zoom";
   /** Going back? Slides come from the other side. */
@@ -210,29 +208,27 @@ export interface PageTransitionProps extends React.ComponentProps<"div"> {
  * PageTransition — new pages get slapped on. Give it something that changes per
  * page (e.g. the pathname) as `id`. For same-page swaps, use `withViewTransition`.
  */
-export function PageTransition({ id, effect = "slap", back = false, className, ...props }: PageTransitionProps) {
-  return <div key={id} data-slot="page-transition" data-effect={effect} data-back={back ? "" : undefined} className={cn("yay-page-in", className)} {...props} />;
-}
+export const PageTransition = ({ id, effect = "slap", back = false, className, ...props }: PageTransitionProps) => <div key={id} data-slot="page-transition" data-effect={effect} data-back={back ? "" : undefined} className={cn("yay-page-in", className)} {...props} />;
 
 /** Runs a DOM update inside the browser's View Transition when supported. */
-export function withViewTransition(update: () => void) {
+export const withViewTransition = (update: () => void) => {
   const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
   const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (doc.startViewTransition && !calm) doc.startViewTransition(update);
   else update();
-}
+};
 
 /* ---- StickerBomb ------------------------------------------------------------- */
 
-export interface StickerBombProps extends Omit<React.ComponentProps<"section">, "children"> {
+export interface StickerBombProps extends Omit<ComponentProps<"section">, "children"> {
   /** The stickers that pile up. 6–12 works best. */
-  stickers: React.ReactNode[];
+  stickers: ReactNode[];
   /** What's revealed when they peel away. */
-  children: React.ReactNode;
+  children: ReactNode;
   /** How long the scroll runs, in viewport heights. */
   length?: number;
   /** Small "keep scrolling" cue shown before you start. Null hides it. */
-  hint?: React.ReactNode;
+  hint?: ReactNode;
 }
 
 /**
@@ -240,8 +236,8 @@ export interface StickerBombProps extends Omit<React.ComponentProps<"section">, 
  * scroll, then peel away to reveal the headline. In calm mode the headline
  * shows straight away with the stickers resting around it.
  */
-export function StickerBomb({ stickers, children, length = 2.6, hint = "Scroll ↓", className, style, ...props }: StickerBombProps) {
-  const ref = React.useRef<HTMLElement>(null);
+export const StickerBomb = ({ stickers, children, length = 2.6, hint = "Scroll ↓", className, style, ...props }: StickerBombProps) => {
+  const ref = useRef<HTMLElement>(null);
   const calm = useCalm(ref);
   const p = useScrollProgress(ref, "pinned");
   const n = stickers.length;
@@ -303,4 +299,4 @@ export function StickerBomb({ stickers, children, length = 2.6, hint = "Scroll �
       </div>
     </section>
   );
-}
+};

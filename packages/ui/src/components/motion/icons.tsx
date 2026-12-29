@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { Fragment, type ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 
 /** One stroke: its path, how it moves, the point it turns around, and its place in the queue. */
@@ -112,7 +112,7 @@ const fills: Partial<Record<keyof typeof icons, Record<number, true | string>>> 
 export type AnimatedIconName = keyof typeof icons;
 export const animatedIconNames = Object.keys(icons) as AnimatedIconName[];
 
-export interface AnimatedIconProps extends Omit<React.ComponentProps<"svg">, "name"> {
+export interface AnimatedIconProps extends Omit<ComponentProps<"svg">, "name"> {
   name: AnimatedIconName;
   /** Keep playing, e.g. while something is happening. Otherwise it plays once on hover. */
   playing?: boolean;
@@ -126,38 +126,36 @@ export interface AnimatedIconProps extends Omit<React.ComponentProps<"svg">, "na
  * AnimatedIcon — line icons that act out what they mean. Plays when the icon,
  * or the button or link around it, is hovered or focused from the keyboard.
  */
-export function AnimatedIcon({ name, playing = false, filled = false, label, className, ...props }: AnimatedIconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      data-slot="animated-icon"
-      data-playing={playing ? "" : undefined}
-      role={label ? "img" : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
-      className={cn("yay-icon size-6 overflow-visible", className)}
-      {...props}
-    >
-      {(icons[name] as Part[]).map(([d, move, origin, wait], i) => {
-        const tint = filled ? (fills[name]?.[i] ?? d.includes("z")) : false;
-        const act = {
-          "data-fx": "",
-          "data-move": move,
-          style: move ? { transformOrigin: origin ?? "12px 12px", ["--wait" as string]: wait ?? 0 } : undefined,
-        };
-        return (
-          <React.Fragment key={i}>
-            {/* its own path, so it moves with the lines but never covers them */}
-            {tint ? <path d={tint === true ? d : tint} data-slot="animated-icon-fill" fill="currentColor" fillOpacity={0.3} stroke="none" {...act} /> : null}
-            <path d={d} pathLength={move === "draw" ? 1 : undefined} {...act} />
-          </React.Fragment>
-        );
-      })}
-    </svg>
-  );
-}
+export const AnimatedIcon = ({ name, playing = false, filled = false, label, className, ...props }: AnimatedIconProps) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    data-slot="animated-icon"
+    data-playing={playing ? "" : undefined}
+    role={label ? "img" : undefined}
+    aria-label={label}
+    aria-hidden={label ? undefined : true}
+    className={cn("yay-icon size-6 overflow-visible", className)}
+    {...props}
+  >
+    {(icons[name] as Part[]).map(([d, move, origin, wait], i) => {
+      const tint = filled ? (fills[name]?.[i] ?? d.includes("z")) : false;
+      const act = {
+        "data-fx": "",
+        "data-move": move,
+        style: move ? { transformOrigin: origin ?? "12px 12px", ["--wait" as string]: wait ?? 0 } : undefined,
+      };
+      return (
+        <Fragment key={i}>
+          {/* its own path, so it moves with the lines but never covers them */}
+          {tint ? <path d={tint === true ? d : tint} data-slot="animated-icon-fill" fill="currentColor" fillOpacity={0.3} stroke="none" {...act} /> : null}
+          <path d={d} pathLength={move === "draw" ? 1 : undefined} {...act} />
+        </Fragment>
+      );
+    })}
+  </svg>
+);

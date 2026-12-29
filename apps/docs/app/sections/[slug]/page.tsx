@@ -9,7 +9,7 @@ export const dynamicParams = false;
 
 type Params = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export const generateMetadata = async ({ params }: Params): Promise<Metadata> => {
   const found = findSection((await params).slug);
   if (!found) return {};
   const { name, slug, description: blurb } = found.entry;
@@ -19,14 +19,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${name} section`,
     description,
     alternates: { canonical: url },
-    openGraph: { siteName: "YaYKit", type: "article", title: `${name} · YaYKit Sections`, description, url },
-    twitter: { card: "summary_large_image", title: `${name} · YaYKit Sections`, description },
+    openGraph: { siteName: "YaYKit", type: "article", title: `YaYKit | ${name} section`, description, url },
+    twitter: { card: "summary_large_image", title: `YaYKit | ${name} section`, description },
   };
-}
+};
 
-export default async function SectionPage({ params }: Params) {
+const SectionPage = async ({ params }: Params) => {
   const { slug } = await params;
   const found = findSection(slug);
   if (!found) notFound();
   return <PiecePage entry={found.entry} category={found.category} folder="sections" base="/sections" label="Sections" demo={sectionDemo(slug)} />;
-}
+};
+
+export default SectionPage;

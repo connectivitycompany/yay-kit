@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useRef, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { useScrolls } from "../lib/use-scrolls";
 
@@ -13,9 +13,9 @@ import { useScrolls } from "../lib/use-scrolls";
  * button and the right aria-sort.
  */
 
-export function Table({ className, containerClassName, ...props }: React.ComponentProps<"table"> & { containerClassName?: string }) {
+export const Table = ({ className, containerClassName, ...props }: ComponentProps<"table"> & { containerClassName?: string }) => {
   // A table wider than its box scrolls sideways; then the box joins the tab order so keyboard users can scroll it too.
-  const box = React.useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(box);
   return (
     <div
@@ -30,49 +30,41 @@ export function Table({ className, containerClassName, ...props }: React.Compone
       <table data-slot="table" className={cn("w-full caption-bottom border-collapse text-sm", className)} {...props} />
     </div>
   );
-}
+};
 
-export function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
-  return <thead data-slot="table-header" className={cn("bg-sunken", className)} {...props} />;
-}
+export const TableHeader = ({ className, ...props }: ComponentProps<"thead">) => <thead data-slot="table-header" className={cn("bg-sunken", className)} {...props} />;
 
-export function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
-  return <tbody data-slot="table-body" className={cn("[&_tr:last-child]:border-0", className)} {...props} />;
-}
+export const TableBody = ({ className, ...props }: ComponentProps<"tbody">) => <tbody data-slot="table-body" className={cn("[&_tr:last-child]:border-0", className)} {...props} />;
 
-export function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
-  return (
-    <tfoot
-      data-slot="table-footer"
-      className={cn("border-t-2 border-dashed border-line bg-sunken/60 font-display font-bold", className)}
-      {...props}
-    />
-  );
-}
+export const TableFooter = ({ className, ...props }: ComponentProps<"tfoot">) => (
+  <tfoot
+    data-slot="table-footer"
+    className={cn("border-t-2 border-dashed border-line bg-sunken/60 font-display font-bold", className)}
+    {...props}
+  />
+);
 
-export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
-  return (
-    <tr
-      data-slot="table-row"
-      className={cn(
-        "border-b-2 border-dashed border-line transition-colors",
-        "[tbody_&]:hover:bg-accent/15 data-[state=selected]:bg-accent/30",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export const TableRow = ({ className, ...props }: ComponentProps<"tr">) => (
+  <tr
+    data-slot="table-row"
+    className={cn(
+      "border-b-2 border-dashed border-line transition-colors",
+      "[tbody_&]:hover:bg-accent/15 data-[state=selected]:bg-accent/30",
+      className,
+    )}
+    {...props}
+  />
+);
 
 export type SortDirection = "ascending" | "descending" | "none";
 
-export interface TableHeadProps extends React.ComponentProps<"th"> {
+export interface TableHeadProps extends ComponentProps<"th"> {
   /** Makes the header a sort button. */
   sort?: SortDirection;
   onSort?: () => void;
 }
 
-export function TableHead({ className, sort, onSort, children, scope = "col", ...props }: TableHeadProps) {
+export const TableHead = ({ className, sort, onSort, children, scope = "col", ...props }: TableHeadProps) => {
   const sortable = sort !== undefined;
   return (
     <th
@@ -107,18 +99,14 @@ export function TableHead({ className, sort, onSort, children, scope = "col", ..
       )}
     </th>
   );
-}
+};
 
-export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
-  return (
-    <td
-      data-slot="table-cell"
-      className={cn("px-4 py-3 align-middle [&:has([role=checkbox])]:w-10 [&:has([role=checkbox])]:pe-0", className)}
-      {...props}
-    />
-  );
-}
+export const TableCell = ({ className, ...props }: ComponentProps<"td">) => (
+  <td
+    data-slot="table-cell"
+    className={cn("px-4 py-3 align-middle [&:has([role=checkbox])]:w-10 [&:has([role=checkbox])]:pe-0", className)}
+    {...props}
+  />
+);
 
-export function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
-  return <caption data-slot="table-caption" className={cn("px-4 py-3 text-sm text-fg-muted", className)} {...props} />;
-}
+export const TableCaption = ({ className, ...props }: ComponentProps<"caption">) => <caption data-slot="table-caption" className={cn("px-4 py-3 text-sm text-fg-muted", className)} {...props} />;

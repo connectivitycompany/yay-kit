@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Avatar, AvatarFallback, type AvatarTone } from "./avatar";
 
@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, type AvatarTone } from "./avatar";
    VideoTile — one person in a call
    ========================================================================== */
 
-export interface VideoTileProps extends React.ComponentProps<"figure"> {
+export interface VideoTileProps extends ComponentProps<"figure"> {
   name: string;
   initials: string;
   tone?: AvatarTone;
@@ -21,7 +21,7 @@ export interface VideoTileProps extends React.ComponentProps<"figure"> {
   /** Screen share or a pinned speaker: no avatar fallback needed. */
   label?: string;
   /** The video (a <video>, a canvas, or anything). Hidden when cameraOff. */
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
 /**
@@ -29,14 +29,14 @@ export interface VideoTileProps extends React.ComponentProps<"figure"> {
  * off), name, mic state, a ring while speaking and a raised hand. The state
  * is in the accessible name ("Sam Lee, muted, hand raised"), not only icons.
  */
-export function VideoTile({ name, initials, tone, muted, cameraOff, speaking, handRaised, you, label, className, children, ...props }: VideoTileProps) {
+export const VideoTile = ({ name, initials, tone, muted, cameraOff, speaking, handRaised, you, label, className, children, ...props }: VideoTileProps) => {
   const states = [you ? "you" : null, muted ? "muted" : null, cameraOff ? "camera off" : null, speaking ? "speaking" : null, handRaised ? "hand raised" : null].filter(Boolean).join(", ");
   return (
     <figure
       data-slot="video-tile"
       aria-label={`${label ?? name}${states ? `, ${states}` : ""}`}
       className={cn(
-        "relative m-0 grid aspect-video min-w-0 place-items-center overflow-hidden rounded-card bg-[#1d1f1e] text-white transition-shadow duration-200 motion-reduce:transition-none",
+        "relative m-0 grid aspect-video min-w-0 place-items-center overflow-hidden rounded-card bg-[#1d1f1e] text-white transition-shadow duration-300 motion-reduce:transition-none",
         speaking && "ring-4 ring-primary",
         className,
       )}
@@ -57,7 +57,7 @@ export function VideoTile({ name, initials, tone, muted, cameraOff, speaking, ha
       </figcaption>
     </figure>
   );
-}
+};
 
 /* ==========================================================================
    CallControls — the toolbar at the bottom of a call
@@ -65,7 +65,7 @@ export function VideoTile({ name, initials, tone, muted, cameraOff, speaking, ha
 
 export type CallControl = "mic" | "camera" | "screen" | "hand" | "captions" | "chat" | "people";
 
-export interface CallControlsProps extends Omit<React.ComponentProps<"div">, "onToggle"> {
+export interface CallControlsProps extends Omit<ComponentProps<"div">, "onToggle"> {
   /** Which toggles are on. Mic/camera "on" means live. */
   state: Partial<Record<CallControl, boolean>>;
   onToggle: (control: CallControl) => void;
@@ -76,7 +76,7 @@ export interface CallControlsProps extends Omit<React.ComponentProps<"div">, "on
   unread?: number;
 }
 
-const meta: Record<CallControl, { on: string; off: string; icon: (on: boolean) => React.ReactNode }> = {
+const meta: Record<CallControl, { on: string; off: string; icon: (on: boolean) => ReactNode }> = {
   mic: { on: "Mute microphone", off: "Unmute microphone", icon: (on) => (on ? "🎙️" : "🔇") },
   camera: { on: "Turn camera off", off: "Turn camera on", icon: (on) => (on ? "📷" : "🚫") },
   screen: { on: "Stop sharing screen", off: "Share screen", icon: () => "🖥️" },
@@ -91,16 +91,16 @@ const meta: Record<CallControl, { on: string; off: string; icon: (on: boolean) =
  * says what it will do ("Mute microphone") and is a toggle with aria-pressed.
  * Mic and camera turn red when off, with an icon change too.
  */
-export function CallControls({ state, onToggle, onLeave, controls = ["mic", "camera", "screen", "hand", "captions", "chat", "people"], unread = 0, className, ...props }: CallControlsProps) {
-  const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
-  const [focus, setFocus] = React.useState(0);
+export const CallControls = ({ state, onToggle, onLeave, controls = ["mic", "camera", "screen", "hand", "captions", "chat", "people"], unread = 0, className, ...props }: CallControlsProps) => {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [focus, setFocus] = useState(0);
   const all = controls.length + 1;
   const move = (d: number) => {
     const i = (focus + d + all) % all;
     setFocus(i);
     refs.current[i]?.focus();
   };
-  const btn = "relative grid h-12 min-w-12 place-items-center rounded-pill px-3 text-lg font-bold outline-none transition-colors focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
+  const btn = "relative grid h-12 min-w-12 place-items-center rounded-pill px-3 text-lg font-bold outline-none transition-[color,background-color,border-color,filter] focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus";
   return (
     <div
       role="toolbar"
@@ -153,4 +153,4 @@ export function CallControls({ state, onToggle, onLeave, controls = ["mic", "cam
       </button>
     </div>
   );
-}
+};

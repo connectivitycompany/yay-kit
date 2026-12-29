@@ -193,7 +193,7 @@ const Tasklane = () => {
               type="button"
               aria-current={project === p.id ? "page" : undefined}
               onClick={() => setProject(p.id)}
-              className="flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-start text-sm outline-none hover:bg-sunken aria-[current=page]:bg-sunken aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-focus"
+              className="flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-start text-sm outline-none hover:bg-sunken aria-[current=page]:bg-sunken aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-focus transition-colors"
             >
               <span aria-hidden="true" className={`size-2.5 rounded-[3px] ${p.color}`} />
               <span className="flex-1">{p.name}</span>
@@ -250,7 +250,7 @@ const Tasklane = () => {
                     <ul className="m-0 flex list-none flex-col overflow-hidden rounded-card border-2 border-line bg-surface p-0">
                       {rows.length === 0 ? <li className="px-4 py-3 text-sm text-fg-muted">Nothing here.</li> : null}
                       {rows.map((t) => (
-                        <li key={t.id} className="flex items-center gap-3 border-b border-line px-3 py-2.5 last:border-0 hover:bg-sunken/50">
+                        <li key={t.id} className="flex items-center gap-3 border-b border-line px-3 py-2.5 last:border-0 hover:bg-sunken/50 transition-colors">
                           <input
                             type="checkbox"
                             aria-label={`Mark "${t.title}" as done`}
@@ -289,7 +289,7 @@ const Tasklane = () => {
                 const t = tasks.find((x) => x.id === card.id)!;
                 return (
                   <div className="flex flex-col gap-2">
-                    <button type="button" onClick={() => setOpenId(t.id)} className="text-start text-sm font-semibold outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus">{t.title}</button>
+                    <button type="button" onClick={() => setOpenId(t.id)} className="text-start text-sm font-semibold outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus transition-colors">{t.title}</button>
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <Prio p={t.priority} />
                       <Due task={t} />
@@ -339,6 +339,6 @@ const Tasklane = () => {
   );
 };
 
-export default function WorkPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Tasklane /></ClientOnly>;
-}
+const WorkPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Tasklane /></ClientOnly>;
+
+export default WorkPage;

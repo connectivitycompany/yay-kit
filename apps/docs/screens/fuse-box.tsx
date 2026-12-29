@@ -16,7 +16,7 @@ const circuits = [
 ];
 const kw = (w: number) => (w >= 1000 ? `${(w / 1000).toFixed(1)} kW` : `${w} W`);
 
-export default function FuseBox() {
+const FuseBox = () => {
   const [on, setOn] = useState(["heat", "desk", "lights"]);
   const [tripped, setTripped] = useState<string | null>(null);
   const load = circuits.filter((c) => on.includes(c.id)).reduce((n, c) => n + c.watts, 0);
@@ -65,7 +65,7 @@ export default function FuseBox() {
                   className="flex flex-1 cursor-pointer flex-col items-center gap-3 rounded-[18px] bg-canvas px-3 py-4 text-fg outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-canvas"
                 >
                   <span aria-hidden="true" className="relative block h-24 w-14 rounded-[12px] bg-fg/14 p-1.5">
-                    <span className={`flex h-11 w-full items-center justify-center rounded-[8px] shadow-sticker transition-[translate,background-color] duration-200 ease-pop motion-reduce:transition-none ${live ? "bg-primary text-on-primary" : tripped === c.id ? "translate-y-5 bg-accent text-on-accent" : "translate-y-10 bg-surface text-fg"}`}>
+                    <span className={`flex h-11 w-full items-center justify-center rounded-[8px] shadow-sticker transition-[translate,background-color] duration-300 ease-pop motion-reduce:transition-none ${live ? "bg-primary text-on-primary" : tripped === c.id ? "translate-y-5 bg-accent text-on-accent" : "translate-y-10 bg-surface text-fg"}`}>
                       <span className={live ? "h-5 w-1 rounded-full bg-current" : "size-4 rounded-full border-3 border-current"} />
                     </span>
                   </span>
@@ -79,4 +79,6 @@ export default function FuseBox() {
       </div>
     </div>
   );
-}
+};
+
+export default FuseBox;

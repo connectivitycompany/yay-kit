@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useRef } from "react";
 import { focusPanelOnPointerOpen } from "./input-modality";
 
 type AutoFocusHandler = ((event: Event) => void) | undefined;
@@ -10,8 +10,8 @@ type AutoFocusHandler = ((event: Event) => void) | undefined;
  * focus there — unless the caller handled it (preventDefault) or that
  * element is gone, in which case Radix's own behaviour runs.
  */
-export function useReturnFocus(onOpenAutoFocus: AutoFocusHandler, onCloseAutoFocus: AutoFocusHandler) {
-  const opener = React.useRef<HTMLElement | null>(null);
+export const useReturnFocus = (onOpenAutoFocus: AutoFocusHandler, onCloseAutoFocus: AutoFocusHandler) => {
+  const opener = useRef<HTMLElement | null>(null);
   return {
     onOpenAutoFocus: (e: Event) => {
       // Runs before Radix moves focus in, so this is still the opener.
@@ -31,4 +31,4 @@ export function useReturnFocus(onOpenAutoFocus: AutoFocusHandler, onCloseAutoFoc
       }
     },
   };
-}
+};

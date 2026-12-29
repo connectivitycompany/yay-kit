@@ -1,6 +1,16 @@
 "use client";
 
-import * as React from "react";
+import {
+  Fragment,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -9,12 +19,12 @@ import { cn } from "../lib/cn";
  * or Escape to put it back. Every move is announced to screen readers.
  */
 
-export interface SortableListProps<T> extends Omit<React.ComponentProps<"ul">, "children" | "onChange"> {
+export interface SortableListProps<T> extends Omit<ComponentProps<"ul">, "children" | "onChange"> {
   items: T[];
   getKey: (item: T) => string;
   /** Plain-text name used in announcements and the grip's label. */
   getLabel: (item: T) => string;
-  renderItem: (item: T, state: { dragging: boolean; index: number }) => React.ReactNode;
+  renderItem: (item: T, state: { dragging: boolean; index: number }) => ReactNode;
   onReorder: (items: T[]) => void;
   label: string;
   labels?: {
@@ -34,7 +44,7 @@ const move = <T,>(arr: T[], from: number, to: number) => {
   return next;
 };
 
-export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder, label, labels: l, className, ...props }: SortableListProps<T>) {
+export const SortableList = <T,>({ items, getKey, getLabel, renderItem, onReorder, label, labels: l, className, ...props }: SortableListProps<T>) => {
   const labels = {
     grip: (n: string) => `Reorder ${n}`,
     picked: (n: string, p: number, t: number) => `Picked up ${n}. Position ${p} of ${t}. Use the arrow keys to move, Space to drop, Escape to cancel.`,
@@ -44,20 +54,20 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
     instructions: "Press Space to pick up an item, arrow keys to move it, Space again to drop.",
     ...l,
   };
-  const [grabbed, setGrabbed] = React.useState<string | null>(null);
-  const [announce, setAnnounce] = React.useState("");
-  const startOrder = React.useRef<T[] | null>(null);
-  const listRef = React.useRef<HTMLUListElement>(null);
-  const gripRefs = React.useRef(new Map<string, HTMLButtonElement>());
-  const hintId = React.useId();
+  const [grabbed, setGrabbed] = useState<string | null>(null);
+  const [announce, setAnnounce] = useState("");
+  const startOrder = useRef<T[] | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const gripRefs = useRef(new Map<string, HTMLButtonElement>());
+  const hintId = useId();
   const n = items.length;
 
   // keep focus on the moving item's grip after each reorder
-  React.useEffect(() => {
+  useEffect(() => {
     if (grabbed) gripRefs.current.get(grabbed)?.focus();
   }, [items, grabbed]);
 
-  function keyDown(e: React.KeyboardEvent, item: T, index: number) {
+  const keyDown = (e: ReactKeyboardEvent, item: T, index: number) => {
     const key = getKey(item);
     const name = getLabel(item);
     if (e.key === " " || e.key === "Enter") {
@@ -88,19 +98,19 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
     if (to < 0 || to >= n || to === index) return;
     onReorder(move(items, index, to));
     setAnnounce(labels.moved(name, to + 1, n));
-  }
+  };
 
   // pointer dragging: live reorder as the pointer crosses neighbours' midpoints
-  const drag = React.useRef<{ key: string; pointerId: number } | null>(null);
-  function pointerDown(e: React.PointerEvent<HTMLButtonElement>, item: T) {
+  const drag = useRef<{ key: string; pointerId: number } | null>(null);
+  const pointerDown = (e: ReactPointerEvent<HTMLButtonElement>, item: T) => {
     if (e.button !== 0) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { key: getKey(item), pointerId: e.pointerId };
     startOrder.current = items;
     setGrabbed(getKey(item));
-  }
-  function pointerMove(e: React.PointerEvent) {
+  };
+  const pointerMove = (e: ReactPointerEvent) => {
     const d = drag.current;
     if (!d || !listRef.current) return;
     const rows = Array.from(listRef.current.children) as HTMLElement[];
@@ -113,8 +123,8 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
       if (i > from && e.clientY > mid) to = Math.max(to, i);
     });
     if (to !== from) onReorder(move(items, from, to));
-  }
-  function pointerUp() {
+  };
+  const pointerUp = () => {
     const d = drag.current;
     if (!d) return;
     drag.current = null;
@@ -123,7 +133,7 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
     setGrabbed(null);
     startOrder.current = null;
     if (item) setAnnounce(labels.dropped(getLabel(item), index + 1, n));
-  }
+  };
 
   return (
     <>
@@ -147,7 +157,7 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
               data-dragging={dragging ? "" : undefined}
               className={cn(
                 "flex items-center gap-2 rounded-[16px] border-2 border-line bg-surface p-2 pe-3",
-                "transition-[rotate,box-shadow,border-color,scale] duration-(--yay-duration-quick) ease-pop",
+                "transition-[rotate,box-shadow,border-color,scale] duration-(--yay-duration-base) ease-pop",
                 "data-dragging:z-10 data-dragging:-rotate-1 data-dragging:scale-[1.02] data-dragging:border-[3px] data-dragging:border-edge data-dragging:shadow-sticker-lift motion-reduce:data-dragging:rotate-0 motion-reduce:data-dragging:scale-100",
               )}
             >
@@ -176,10 +186,10 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
               >
                 <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
                   {[6, 12, 18].map((y) => (
-                    <React.Fragment key={y}>
+                    <Fragment key={y}>
                       <circle cx="9" cy={y} r="1.8" />
                       <circle cx="15" cy={y} r="1.8" />
-                    </React.Fragment>
+                    </Fragment>
                   ))}
                 </svg>
               </button>
@@ -192,4 +202,4 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
       <p className="sr-only" aria-live="assertive">{announce}</p>
     </>
   );
-}
+};

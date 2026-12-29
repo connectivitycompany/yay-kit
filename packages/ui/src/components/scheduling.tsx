@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 
@@ -16,7 +16,7 @@ export interface TimeSlot {
   note?: string;
 }
 
-export interface TimeSlotPickerProps extends Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> {
+export interface TimeSlotPickerProps extends Omit<ComponentProps<"div">, "onChange" | "defaultValue"> {
   slots: TimeSlot[];
   value?: string | null;
   onValueChange?: (time: string) => void;
@@ -25,7 +25,7 @@ export interface TimeSlotPickerProps extends Omit<React.ComponentProps<"div">, "
 }
 
 /** TimeSlotPicker — pick an appointment time; times show in the reader's clock; full slots are crossed out. */
-export function TimeSlotPicker({ slots, value, onValueChange, label, locale: localeProp, className, ...props }: TimeSlotPickerProps) {
+export const TimeSlotPicker = ({ slots, value, onValueChange, label, locale: localeProp, className, ...props }: TimeSlotPickerProps) => {
   const locale = useLocale(localeProp);
   const fmt = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" });
   const show = (t: string) => {
@@ -58,7 +58,7 @@ export function TimeSlotPicker({ slots, value, onValueChange, label, locale: loc
             }}
             tabIndex={on || (!value && slots.find((x) => x.available !== false)?.time === s.time) ? 0 : -1}
             className={cn(
-              "flex flex-col items-center rounded-[14px] border-2 px-2 py-2.5 font-display font-bold tabular-nums transition-[rotate,background-color]",
+              "flex flex-col items-center rounded-[14px] border-2 px-2 py-2.5 font-display font-bold tabular-nums transition-[rotate,background-color,border-color,color]",
               off ? "cursor-not-allowed border-dashed border-line text-fg-muted/60 line-through" : "border-line bg-surface hover:border-edge",
               on && "-rotate-2 border-[3px] border-edge bg-primary text-on-primary shadow-sticker",
               focusRing,
@@ -71,7 +71,7 @@ export function TimeSlotPicker({ slots, value, onValueChange, label, locale: loc
       })}
     </div>
   );
-}
+};
 
 /* ---- WeekSchedule ------------------------------------------------------------ */
 
@@ -87,7 +87,7 @@ export interface ScheduleEvent {
   note?: string;
 }
 
-export interface WeekScheduleProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
+export interface WeekScheduleProps extends Omit<ComponentProps<"div">, "onSelect"> {
   /** First day shown. */
   start: Date;
   days?: number;
@@ -109,7 +109,7 @@ const mins = (t: string) => {
  * WeekSchedule — days side by side with events placed by time, like a class
  * timetable. Each day is also a list, so it reads in order for screen readers.
  */
-export function WeekSchedule({ start, days = 7, events, hours = [8, 20], onSelect, locale: localeProp, label, className, ...props }: WeekScheduleProps) {
+export const WeekSchedule = ({ start, days = 7, events, hours = [8, 20], onSelect, locale: localeProp, label, className, ...props }: WeekScheduleProps) => {
   const locale = useLocale(localeProp);
   const dayFmt = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric" });
   const longFmt = new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric" });
@@ -160,4 +160,4 @@ export function WeekSchedule({ start, days = 7, events, hours = [8, 20], onSelec
       </div>
     </div>
   );
-}
+};

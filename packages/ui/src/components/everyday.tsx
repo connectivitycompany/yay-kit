@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { Avatar, AvatarFallback, type AvatarTone } from "./avatar";
 import { Button } from "./button";
@@ -10,7 +10,7 @@ import { QrCode } from "./qr-code";
    ReviewSummary — average, star breakdown and filter by stars
    ========================================================================== */
 
-export interface ReviewSummaryProps extends React.ComponentProps<"section"> {
+export interface ReviewSummaryProps extends ComponentProps<"section"> {
   /** How many reviews have 5, 4, 3, 2 and 1 stars: { 5: 120, 4: 30, … }. */
   counts: Partial<Record<1 | 2 | 3 | 4 | 5, number>>;
   /** Clicking a row filters by that many stars; null clears. */
@@ -21,7 +21,7 @@ export interface ReviewSummaryProps extends React.ComponentProps<"section"> {
 }
 
 /** Average rating from star counts, to one decimal. */
-export function averageRating(counts: ReviewSummaryProps["counts"]): number {
+export const averageRating = (counts: ReviewSummaryProps["counts"]): number => {
   let n = 0;
   let sum = 0;
   for (const s of [1, 2, 3, 4, 5] as const) {
@@ -29,14 +29,14 @@ export function averageRating(counts: ReviewSummaryProps["counts"]): number {
     sum += s * (counts[s] ?? 0);
   }
   return n ? Math.round((sum / n) * 10) / 10 : 0;
-}
+};
 
 /**
  * ReviewSummary — the big average with stars, how many reviews, and a bar per
  * star level. With onValueChange each bar is a toggle that filters the list.
  */
-export function ReviewSummary({ counts, value = null, onValueChange, title = "Reviews", locale, className, ...props }: ReviewSummaryProps) {
-  const id = React.useId();
+export const ReviewSummary = ({ counts, value = null, onValueChange, title = "Reviews", locale, className, ...props }: ReviewSummaryProps) => {
+  const id = useId();
   const total = [1, 2, 3, 4, 5].reduce((a, s) => a + (counts[s as 1] ?? 0), 0);
   const avg = averageRating(counts);
   const n = new Intl.NumberFormat(locale);
@@ -85,7 +85,7 @@ export function ReviewSummary({ counts, value = null, onValueChange, title = "Re
       </ul>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    WeatherCard — now and the next days
@@ -105,7 +105,7 @@ export interface WeatherDay {
   rain?: number;
 }
 
-export interface WeatherCardProps extends React.ComponentProps<"section"> {
+export interface WeatherCardProps extends ComponentProps<"section"> {
   place: string;
   now: { temp: number; kind: WeatherKind; feelsLike?: number; wind?: number; humidity?: number };
   days?: WeatherDay[];
@@ -118,8 +118,8 @@ export interface WeatherCardProps extends React.ComponentProps<"section"> {
  * icon), plus a row of days with highs, lows and chance of rain. The day bars
  * show each day's range against the whole week.
  */
-export function WeatherCard({ place, now, days = [], unit = "C", locale, className, ...props }: WeatherCardProps) {
-  const id = React.useId();
+export const WeatherCard = ({ place, now, days = [], unit = "C", locale, className, ...props }: WeatherCardProps) => {
+  const id = useId();
   const deg = (t: number) => `${Math.round(t)}°`;
   const wd = new Intl.DateTimeFormat(locale, { weekday: "short" });
   const wdLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
@@ -167,7 +167,7 @@ export function WeatherCard({ place, now, days = [], unit = "C", locale, classNa
       ) : null}
     </section>
   );
-}
+};
 
 /* ==========================================================================
    ExpenseSplit — who paid, who owes, and the fewest payments to settle
@@ -187,7 +187,7 @@ export interface SplitExpense {
 export interface Settlement { from: string; to: string; amount: number }
 
 /** Each person's balance: positive = is owed money, negative = owes. */
-export function splitBalances(people: SplitPerson[], expenses: SplitExpense[]): Record<string, number> {
+export const splitBalances = (people: SplitPerson[], expenses: SplitExpense[]): Record<string, number> => {
   const bal: Record<string, number> = Object.fromEntries(people.map((p) => [p.id, 0]));
   for (const e of expenses) {
     const who = e.split?.length ? e.split : people.map((p) => p.id);
@@ -197,10 +197,10 @@ export function splitBalances(people: SplitPerson[], expenses: SplitExpense[]): 
   }
   for (const k of Object.keys(bal)) bal[k] = Math.round(bal[k]! * 100) / 100;
   return bal;
-}
+};
 
 /** The fewest payments that settle everyone (greedy: biggest debtor pays biggest creditor). */
-export function settleUp(balances: Record<string, number>): Settlement[] {
+export const settleUp = (balances: Record<string, number>): Settlement[] => {
   const debt = Object.entries(balances).filter(([, v]) => v < -0.005).map(([id, v]) => ({ id, v: -v }));
   const cred = Object.entries(balances).filter(([, v]) => v > 0.005).map(([id, v]) => ({ id, v }));
   const out: Settlement[] = [];
@@ -217,9 +217,9 @@ export function settleUp(balances: Record<string, number>): Settlement[] {
     if (cred[j]!.v < 0.005) j++;
   }
   return out;
-}
+};
 
-export interface ExpenseSplitProps extends React.ComponentProps<"section"> {
+export interface ExpenseSplitProps extends ComponentProps<"section"> {
   people: SplitPerson[];
   expenses: SplitExpense[];
   currency?: string;
@@ -234,8 +234,8 @@ export interface ExpenseSplitProps extends React.ComponentProps<"section"> {
  * never colour alone) and the fewest payments to settle up, each with a
  * "Mark as paid" button.
  */
-export function ExpenseSplit({ people, expenses, currency = "USD", locale, onSettle, title = "Balances", className, ...props }: ExpenseSplitProps) {
-  const id = React.useId();
+export const ExpenseSplit = ({ people, expenses, currency = "USD", locale, onSettle, title = "Balances", className, ...props }: ExpenseSplitProps) => {
+  const id = useId();
   const bal = splitBalances(people, expenses);
   const plan = settleUp(bal);
   const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(n);
@@ -284,7 +284,7 @@ export function ExpenseSplit({ people, expenses, currency = "USD", locale, onSet
       </div>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    LessonList — a course outline with progress
@@ -299,7 +299,7 @@ export interface Lesson {
 }
 export interface LessonModule { id: string; title: string; lessons: Lesson[] }
 
-export interface LessonListProps extends React.ComponentProps<"nav"> {
+export interface LessonListProps extends ComponentProps<"nav"> {
   modules: LessonModule[];
   /** Selected lesson id. */
   value?: string;
@@ -314,7 +314,7 @@ const kindIcon = { video: "▶", reading: "📄", quiz: "?" } as const;
  * module, and states said in words: done, now, locked. Locked lessons can't be
  * opened; the current one is aria-current.
  */
-export function LessonList({ modules, value, onValueChange, title = "Course", className, ...props }: LessonListProps) {
+export const LessonList = ({ modules, value, onValueChange, title = "Course", className, ...props }: LessonListProps) => {
   const all = modules.flatMap((m) => m.lessons);
   const done = all.filter((l) => l.state === "done").length;
   const pct = all.length ? Math.round((done / all.length) * 100) : 0;
@@ -368,7 +368,7 @@ export function LessonList({ modules, value, onValueChange, title = "Course", cl
       })}
     </nav>
   );
-}
+};
 
 /* ==========================================================================
    Quiz — one question at a time, right/wrong with an explanation
@@ -383,7 +383,7 @@ export interface QuizQuestion {
   explain?: string;
 }
 
-export interface QuizProps extends Omit<React.ComponentProps<"section">, "onSubmit"> {
+export interface QuizProps extends Omit<ComponentProps<"section">, "onSubmit"> {
   questions: QuizQuestion[];
   title?: string;
   /** Called at the end with the score. */
@@ -395,17 +395,17 @@ export interface QuizProps extends Omit<React.ComponentProps<"section">, "onSubm
  * not only green/red) with a short explanation; Next moves on and focus
  * follows. The end shows the score and lets you try again.
  */
-export function Quiz({ questions, title = "Quiz", onFinish, className, ...props }: QuizProps) {
-  const [i, setI] = React.useState(0);
-  const [pick, setPick] = React.useState<number | null>(null);
-  const [checked, setChecked] = React.useState(false);
-  const [score, setScore] = React.useState(0);
-  const [done, setDone] = React.useState(false);
-  const headRef = React.useRef<HTMLHeadingElement>(null);
-  const moved = React.useRef(false);
-  const id = React.useId();
+export const Quiz = ({ questions, title = "Quiz", onFinish, className, ...props }: QuizProps) => {
+  const [i, setI] = useState(0);
+  const [pick, setPick] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const headRef = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+  const id = useId();
   const q = questions[i]!;
-  React.useEffect(() => {
+  useEffect(() => {
     if (moved.current) headRef.current?.focus();
   }, [i, done]);
 
@@ -495,13 +495,13 @@ export function Quiz({ questions, title = "Quiz", onFinish, className, ...props 
       </div>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    ContactCard — a person's card with actions and a QR to save it
    ========================================================================== */
 
-export interface ContactCardProps extends React.ComponentProps<"article"> {
+export interface ContactCardProps extends ComponentProps<"article"> {
   name: string;
   initials: string;
   tone?: AvatarTone;
@@ -516,7 +516,7 @@ export interface ContactCardProps extends React.ComponentProps<"article"> {
 }
 
 /** A vCard 3.0 string phones can save. */
-export function toVCard(c: Pick<ContactCardProps, "name" | "role" | "company" | "phone" | "email" | "website" | "address">): string {
+export const toVCard = (c: Pick<ContactCardProps, "name" | "role" | "company" | "phone" | "email" | "website" | "address">): string => {
   const esc = (s: string) => s.replace(/([,;\\])/g, "\\$1");
   return [
     "BEGIN:VCARD",
@@ -530,17 +530,17 @@ export function toVCard(c: Pick<ContactCardProps, "name" | "role" | "company" | 
     c.address ? `ADR:;;${esc(c.address)};;;;` : "",
     "END:VCARD",
   ].filter(Boolean).join("\n");
-}
+};
 
 /**
  * ContactCard — name, role and the ways to reach someone as real links
  * (call, email, website, map), a "Save contact" download (.vcf) and an
  * optional QR code with the same card.
  */
-export function ContactCard({ name, initials, tone, role, company, phone, email, website, address, showQr = false, className, ...props }: ContactCardProps) {
+export const ContactCard = ({ name, initials, tone, role, company, phone, email, website, address, showQr = false, className, ...props }: ContactCardProps) => {
   const card = toVCard({ name, role, company, phone, email, website, address });
-  const [href, setHref] = React.useState<string | null>(null);
-  React.useEffect(() => {
+  const [href, setHref] = useState<string | null>(null);
+  useEffect(() => {
     if (typeof URL.createObjectURL !== "function") return;
     const url = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
     setHref(url);
@@ -573,4 +573,4 @@ export function ContactCard({ name, initials, tone, role, company, phone, email,
       </a>
     </article>
   );
-}
+};

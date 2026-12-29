@@ -1,0 +1,121 @@
+/* ==========================================================================
+   YaYKit inside a shadcn/ui project.
+     npx shadcn@latest add https://yay-kit.vercel.app/r/<name>.json
+   adds this line to your CSS for you:
+     @import "@yaykit/ui/shadcn.css";
+   Every colour and corner follows your shadcn theme, light and dark. To give
+   the pieces their own accent, set --yay-color-accent and --yay-color-on-accent.
+   Don't import @yaykit/tokens/tokens.css as well: that is YaYKit's own look.
+   ========================================================================== */
+@import "./styles.css";
+
+/* on every element that can carry a theme, so a nested .dark works too */
+:root,
+.dark,
+.light,
+[data-theme] {
+  --yay-color-canvas: var(--background);
+  --yay-color-surface: var(--card);
+  --yay-color-sunken: var(--muted);
+  --yay-color-fg: var(--foreground);
+  --yay-color-fg-muted: var(--muted-foreground);
+  --yay-color-line: var(--border);
+  --yay-color-edge: transparent;
+  --yay-color-cutline: transparent;
+
+  --yay-color-primary: var(--primary);
+  --yay-color-primary-hover: color-mix(in oklab, var(--primary) 86%, var(--background));
+  --yay-color-on-primary: var(--primary-foreground);
+  --yay-color-accent: var(--primary);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, var(--background));
+  --yay-color-on-accent: var(--primary-foreground);
+  --yay-color-danger: var(--destructive);
+  /* white or near-black, whichever reads better on your destructive colour */
+  --yay-color-on-danger: oklch(from var(--destructive) clamp(0.15, (0.63 - l) * 1000, 1) 0 0);
+  --yay-color-focus: var(--foreground);
+
+  --yay-chart-1: var(--chart-1);
+  --yay-chart-2: var(--chart-2);
+  --yay-chart-3: var(--chart-3);
+  --yay-chart-4: var(--chart-4);
+  --yay-chart-5: var(--chart-5);
+}
+
+:root {
+  --yay-ink-900: #1d1a2b;
+  --yay-sky-400: #5aa9ff;
+  --yay-berry-400: #e2569c;
+
+  --yay-color-success: #1f6f6c;
+  --yay-color-success-hover: #195b58;
+  --yay-color-on-success: #ffffff;
+  --yay-shadow-ink: 20 24 32;
+
+  --yay-edge-width: 1px;
+  --yay-radius-sticker: calc(var(--radius, 0.625rem) * 0.8);
+  --yay-radius-card: calc(var(--radius, 0.625rem) * 1.4);
+  --yay-radius-pill: 999px;
+  --yay-shadow-sticker: 0 0 0 1px var(--border), 0 1px 2px rgb(var(--yay-shadow-ink) / 0.06);
+  --yay-shadow-sticker-lift: 0 0 0 1px var(--border), 0 14px 30px -16px rgb(var(--yay-shadow-ink) / 0.35);
+  --yay-shadow-sticker-press: 0 0 0 1px var(--border);
+
+  --yay-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --yay-duration-quick: 140ms;
+  --yay-duration-base: 300ms;
+
+  --yay-font-display-stack: var(--font-heading, var(--font-sans, ui-sans-serif, system-ui, sans-serif));
+  --yay-font-body-stack: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.dark,
+[data-theme="dark"] {
+  --yay-color-success: #8fcfcb;
+  --yay-color-success-hover: #a9dcd9;
+  --yay-color-on-success: #141615;
+  --yay-shadow-ink: 0 0 0;
+}
+
+.yay-popup:not(.shadow-none) {
+  border-color: transparent;
+  box-shadow: 0 0 0 1px var(--border), 0 18px 40px -18px rgb(var(--yay-shadow-ink) / 0.38);
+}
+
+/* The names shadcn/ui doesn't have. --color-primary and --color-chart-* stay yours, and so does
+   --color-accent: copied YaYKit files say "highlight" where the package says "accent". */
+@theme inline {
+  --color-canvas: var(--yay-color-canvas);
+  --color-surface: var(--yay-color-surface);
+  --color-sunken: var(--yay-color-sunken);
+  --color-fg: var(--yay-color-fg);
+  --color-fg-muted: var(--yay-color-fg-muted);
+  --color-line: var(--yay-color-line);
+  --color-edge: var(--yay-color-edge);
+  --color-cutline: var(--yay-color-cutline);
+  --color-primary-hover: var(--yay-color-primary-hover);
+  --color-on-primary: var(--yay-color-on-primary);
+  --color-highlight: var(--yay-color-accent);
+  --color-highlight-hover: var(--yay-color-accent-hover);
+  --color-on-highlight: var(--yay-color-on-accent);
+  --color-success: var(--yay-color-success);
+  --color-success-hover: var(--yay-color-success-hover);
+  --color-on-success: var(--yay-color-on-success);
+  --color-danger: var(--yay-color-danger);
+  --color-on-danger: var(--yay-color-on-danger);
+  --color-focus: var(--yay-color-focus);
+  --color-ink: var(--yay-ink-900);
+  --color-sky: var(--yay-sky-400);
+  --color-berry: var(--yay-berry-400);
+
+  --radius-sticker: var(--yay-radius-sticker);
+  --radius-card: var(--yay-radius-card);
+  --radius-pill: var(--yay-radius-pill);
+  --shadow-sticker: var(--yay-shadow-sticker);
+  --shadow-sticker-lift: var(--yay-shadow-sticker-lift);
+  --shadow-sticker-press: var(--yay-shadow-sticker-press);
+  --ease-pop: var(--yay-ease-pop);
+  --ease-settle: var(--yay-ease-settle);
+  /* the font your page already has, or your heading font if there is one */
+  --font-display: var(--font-heading, inherit);
+  --font-body: inherit;
+}

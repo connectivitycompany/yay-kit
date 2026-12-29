@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { MAIN, loadSandbox, type Files } from "@/lib/sandbox";
 import { LiveEditor } from "./live-editor";
 import { FrameLoader } from "./live-frame";
@@ -21,7 +21,7 @@ export const DemoBlock = ({
   title: string;
   description?: string;
   code: string;
-  children: React.ReactNode;
+  children: ReactNode;
   align?: "center" | "start";
   motion?: boolean;
   slug: string;
@@ -60,7 +60,7 @@ export const DemoBlock = ({
         <TabsContent value="preview">
           {motion ? <MotionStage align={align}>{children}</MotionStage> : (
           <div
-            className={`flex min-h-48 flex-wrap items-center gap-5 *:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10 ${align === "center" ? "justify-center" : "justify-start"}`}
+            className={`flex min-h-48 flex-wrap items-center gap-5 [:where(&>*)]:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10 ${align === "center" ? "justify-center" : "justify-start"}`}
           >
             {children}
           </div>
@@ -82,9 +82,9 @@ export const CodeView = ({ code }: { code: string }) => {
 };
 
 const stageCls =
-  "flex min-h-48 flex-wrap items-center gap-5 *:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10";
+  "flex min-h-48 flex-wrap items-center gap-5 [:where(&>*)]:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10";
 
-const MotionStage = ({ children, align }: { children: React.ReactNode; align: "center" | "start" }) => {
+const MotionStage = ({ children, align }: { children: ReactNode; align: "center" | "start" }) => {
   const [run, setRun] = useState(0);
   const [slow, setSlow] = useState(false);
   const [calm, setCalm] = useState(false);

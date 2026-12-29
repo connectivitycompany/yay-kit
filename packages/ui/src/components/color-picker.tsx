@@ -1,8 +1,17 @@
 "use client";
 
-import * as React from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { Popover as PopoverPrimitive, Slider as SliderPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
+import { Popover, PopoverTrigger } from "./popover";
 import { usePortalContainer } from "./utilities";
 import { describeColor, hexToHsv, hsvToHex, normalizeHex, readableOn, type Hsv } from "../lib/color";
 import { CheckIcon } from "../lib/icons";
@@ -18,7 +27,7 @@ import { useFieldControl } from "./field";
  * works inside <Field>.
  */
 
-export interface ColorPickerPanelProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
+export interface ColorPickerPanelProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (hex: string) => void;
@@ -35,7 +44,7 @@ const DEFAULT_PRESETS = [
   { color: "#1d1a2b", name: "Ink" },
 ];
 
-export function ColorPickerPanel({
+export const ColorPickerPanel = ({
   value: valueProp,
   defaultValue = "#f0492b",
   onValueChange,
@@ -43,33 +52,33 @@ export function ColorPickerPanel({
   labels,
   className,
   ...props
-}: ColorPickerPanelProps) {
-  const [inner, setInner] = React.useState(normalizeHex(defaultValue) ?? "#f0492b");
+}: ColorPickerPanelProps) => {
+  const [inner, setInner] = useState(normalizeHex(defaultValue) ?? "#f0492b");
   const hex = normalizeHex(valueProp ?? "") ?? inner;
   // keep hue/saturation while brightness is 0 (hex alone would lose them)
-  const [hsv, setHsv] = React.useState<Hsv>(() => hexToHsv(hex));
-  React.useEffect(() => {
+  const [hsv, setHsv] = useState<Hsv>(() => hexToHsv(hex));
+  useEffect(() => {
     if (hsvToHex(hsv) !== hex) setHsv(hexToHsv(hex));
   }, [hex]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [draft, setDraft] = React.useState<string | null>(null);
-  const areaRef = React.useRef<HTMLDivElement>(null);
-  const hexId = React.useId();
+  const [draft, setDraft] = useState<string | null>(null);
+  const areaRef = useRef<HTMLDivElement>(null);
+  const hexId = useId();
 
-  function commit(next: Hsv) {
+  const commit = (next: Hsv) => {
     setHsv(next);
     const h = hsvToHex(next);
     if (valueProp === undefined) setInner(h);
     onValueChange?.(h);
-  }
+  };
 
-  function setFromPointer(e: React.PointerEvent) {
+  const setFromPointer = (e: ReactPointerEvent) => {
     const rect = areaRef.current!.getBoundingClientRect();
     const s = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     const v = 1 - Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
     commit({ ...hsv, s, v });
-  }
+  };
 
-  function handleAreaKey(e: React.KeyboardEvent) {
+  const handleAreaKey = (e: ReactKeyboardEvent) => {
     const step = e.shiftKey ? 0.1 : 0.01;
     const map: Record<string, Partial<Hsv>> = {
       ArrowRight: { s: Math.min(1, hsv.s + step) },
@@ -82,7 +91,7 @@ export function ColorPickerPanel({
       e.preventDefault();
       commit({ ...hsv, ...change });
     }
-  }
+  };
 
   const pureHue = hsvToHex({ h: hsv.h, s: 1, v: 1 });
 
@@ -190,31 +199,31 @@ export function ColorPickerPanel({
       ) : null}
     </div>
   );
-}
+};
 
 export interface ColorPickerProps
-  extends Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "onChange"> {
+  extends Omit<ComponentProps<"button">, "value" | "defaultValue" | "onChange"> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (hex: string) => void;
   presets?: ColorPickerPanelProps["presets"];
 }
 
-export function ColorPicker({
+export const ColorPicker = ({
   value: valueProp,
   defaultValue = "#f0492b",
   onValueChange,
   presets,
   className,
   ...props
-}: ColorPickerProps) {
-  const controlProps = useFieldControl(props) as React.ComponentProps<"button">;
-  const [inner, setInner] = React.useState(normalizeHex(defaultValue) ?? "#f0492b");
+}: ColorPickerProps) => {
+  const controlProps = useFieldControl(props) as ComponentProps<"button">;
+  const [inner, setInner] = useState(normalizeHex(defaultValue) ?? "#f0492b");
   const hex = normalizeHex(valueProp ?? "") ?? inner;
 
   return (
-    <PopoverPrimitive.Root>
-      <PopoverPrimitive.Trigger asChild>
+    <Popover>
+      <PopoverTrigger asChild>
         <button
           type="button"
           {...controlProps}
@@ -230,7 +239,7 @@ export function ColorPicker({
           <span className="font-mono text-sm uppercase">{hex}</span>
           <span className="sr-only">, {describeColor(hex)}</span>
         </button>
-      </PopoverPrimitive.Trigger>
+      </PopoverTrigger>
       <PopoverPrimitive.Portal container={usePortalContainer()}>
         <PopoverPrimitive.Content
           sideOffset={8}
@@ -248,6 +257,6 @@ export function ColorPicker({
           />
         </PopoverPrimitive.Content>
       </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+    </Popover>
   );
-}
+};

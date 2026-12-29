@@ -1,8 +1,23 @@
 "use client";
 
-import * as React from "react";
+import {
+  cloneElement,
+  createContext,
+  use,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type AnimationEvent as ReactAnimationEvent,
+  type AnimationEventHandler,
+  type ComponentProps,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { Portal as PortalPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
+import { watchInput } from "../lib/input-modality";
 
 /**
  * Utilities — EnvironmentProvider, Portal, Presence, Show, For, ClientOnly,
@@ -18,14 +33,14 @@ interface EnvironmentValue {
   getWindow: () => Window & typeof globalThis;
 }
 
-const EnvironmentContext = React.createContext<EnvironmentValue | null>(null);
+const EnvironmentContext = createContext<EnvironmentValue | null>(null);
 
 export interface EnvironmentProviderProps {
   /** Render overlays into this element (e.g. a node inside an iframe or a shadow root). */
   portalContainer?: HTMLElement | null;
   /** The document/window the components live in. Defaults to the portal container's. */
   ownerDocument?: Document;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 /**
@@ -33,8 +48,8 @@ export interface EnvironmentProviderProps {
  * micro-frontends: every overlay portals into `portalContainer`, and code that
  * needs `document`/`window` uses the right one.
  */
-export function EnvironmentProvider({ portalContainer = null, ownerDocument, children }: EnvironmentProviderProps) {
-  const value = React.useMemo<EnvironmentValue>(() => {
+export const EnvironmentProvider = ({ portalContainer = null, ownerDocument, children }: EnvironmentProviderProps) => {
+  const value = useMemo<EnvironmentValue>(() => {
     const doc = () => ownerDocument ?? portalContainer?.ownerDocument ?? document;
     return {
       portalContainer,
@@ -42,49 +57,48 @@ export function EnvironmentProvider({ portalContainer = null, ownerDocument, chi
       getWindow: () => (doc().defaultView ?? window) as Window & typeof globalThis,
     };
   }, [portalContainer, ownerDocument]);
-  return <EnvironmentContext.Provider value={value}>{children}</EnvironmentContext.Provider>;
-}
+  return <EnvironmentContext value={value}>{children}</EnvironmentContext>;
+};
 
-export function useEnvironment(): EnvironmentValue {
-  return (
-    React.useContext(EnvironmentContext) ?? {
-      portalContainer: null,
-      getDocument: () => document,
-      getWindow: () => window,
-    }
-  );
-}
+export const useEnvironment = (): EnvironmentValue => (
+  use(EnvironmentContext) ?? {
+    portalContainer: null,
+    getDocument: () => document,
+    getWindow: () => window,
+  }
+);
 
 /** The container overlays should portal into (undefined = document.body). */
-export function usePortalContainer() {
-  return React.useContext(EnvironmentContext)?.portalContainer ?? undefined;
-}
+export const usePortalContainer = () => {
+  watchInput(); // every overlay asks for its container, so every overlay gives focus back quietly
+  return use(EnvironmentContext)?.portalContainer ?? undefined;
+};
 
 /* ---- Portal -------------------------------------------------------------------- */
 
 /** Portal — renders children at the end of the page (or the Environment's container). */
-export function Portal({ container, ...props }: React.ComponentProps<typeof PortalPrimitive.Root>) {
+export const Portal = ({ container, ...props }: ComponentProps<typeof PortalPrimitive.Root>) => {
   const envContainer = usePortalContainer();
   return <PortalPrimitive.Root container={container ?? envContainer} {...props} />;
-}
+};
 
 /* ---- Presence ---------------------------------------------------------------- */
 
 export interface PresenceProps {
   present: boolean;
   /** One element. It gets data-state="open" | "closed" so CSS can animate it. */
-  children: React.ReactElement<{ "data-state"?: string; onAnimationEnd?: React.AnimationEventHandler }>;
+  children: ReactElement<{ "data-state"?: string; onAnimationEnd?: AnimationEventHandler }>;
 }
 
 /**
  * Presence — keeps an element on the page until its exit animation finishes.
  * Style `[data-state=closed]` with an animation; without one it unmounts at once.
  */
-export function Presence({ present, children }: PresenceProps) {
-  const [mounted, setMounted] = React.useState(present);
-  const ref = React.useRef<HTMLElement | null>(null);
+export const Presence = ({ present, children }: PresenceProps) => {
+  const [mounted, setMounted] = useState(present);
+  const ref = useRef<HTMLElement | null>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (present) {
       setMounted(true);
       return;
@@ -95,63 +109,63 @@ export function Presence({ present, children }: PresenceProps) {
   }, [present]);
 
   if (!mounted) return null;
-  return React.cloneElement(children, {
+  return cloneElement(children, {
     "data-state": present ? "open" : "closed",
     // @ts-expect-error ref passes through to the child element
     ref: (node: HTMLElement | null) => {
       ref.current = node;
     },
-    onAnimationEnd: (e: React.AnimationEvent) => {
+    onAnimationEnd: (e: ReactAnimationEvent) => {
       children.props.onAnimationEnd?.(e);
       if (!present && e.target === e.currentTarget) setMounted(false);
     },
   });
-}
+};
 
 /* ---- Show / For ---------------------------------------------------------------- */
 
 /** Show — renders children only when `when` is truthy (else the fallback). */
-export function Show<T>({
+export const Show = <T,>({
   when,
   fallback = null,
   children,
 }: {
   when: T | null | undefined | false;
-  fallback?: React.ReactNode;
-  children: React.ReactNode | ((value: NonNullable<T>) => React.ReactNode);
-}) {
+  fallback?: ReactNode;
+  children: ReactNode | ((value: NonNullable<T>) => ReactNode);
+}) => {
   if (!when) return <>{fallback}</>;
   return <>{typeof children === "function" ? children(when as NonNullable<T>) : children}</>;
-}
+};
 
 /** For — renders a list, with a fallback when it's empty. */
-export function For<T>({
+export const For = <T,>({
   each,
   fallback = null,
   children,
 }: {
   each: readonly T[] | null | undefined;
-  fallback?: React.ReactNode;
-  children: (item: T, index: number) => React.ReactNode;
-}) {
+  fallback?: ReactNode;
+  children: (item: T, index: number) => ReactNode;
+}) => {
   if (!each || each.length === 0) return <>{fallback}</>;
   return <>{each.map((item, i) => children(item, i))}</>;
-}
+};
 
 /* ---- ClientOnly ------------------------------------------------------------------ */
 
 const subscribe = () => () => {};
 
 /** ClientOnly — renders children only in the browser (never during server rendering). */
-export function ClientOnly({ children, fallback = null }: { children: React.ReactNode | (() => React.ReactNode); fallback?: React.ReactNode }) {
-  const isClient = React.useSyncExternalStore(subscribe, () => true, () => false);
+export const ClientOnly = ({ children, fallback = null }: { children: ReactNode | (() => ReactNode); fallback?: ReactNode }) => {
+  const isClient = useSyncExternalStore(subscribe, () => true, () => false);
   if (!isClient) return <>{fallback}</>;
   return <>{typeof children === "function" ? children() : children}</>;
-}
+};
 
 /* ---- Theme ------------------------------------------------------------------------ */
 
-export interface ThemeProps extends React.ComponentProps<"div"> {
+export interface ThemeProps extends ComponentProps<"div"> {
   /** Force light or dark for everything inside. */
   appearance: "light" | "dark";
   /** Paint the canvas colour behind the content (default true). */
@@ -159,9 +173,9 @@ export interface ThemeProps extends React.ComponentProps<"div"> {
 }
 
 /** Theme — switches part of the page to light or dark, including portalled overlays opened from inside. */
-export function Theme({ appearance, withBackground = true, className, style, children, ...props }: ThemeProps) {
+export const Theme = ({ appearance, withBackground = true, className, style, children, ...props }: ThemeProps) => {
   // overlays opened inside portal into this element, so they wear the same theme
-  const [node, setNode] = React.useState<HTMLDivElement | null>(null);
+  const [node, setNode] = useState<HTMLDivElement | null>(null);
   return (
     <div
       ref={setNode}
@@ -174,18 +188,18 @@ export function Theme({ appearance, withBackground = true, className, style, chi
       <EnvironmentProvider portalContainer={node}>{children}</EnvironmentProvider>
     </div>
   );
-}
+};
 
 /* ---- Checkmark / Radiomark ------------------------------------------------------------- */
 
-export interface MarkProps extends React.ComponentProps<"span"> {
+export interface MarkProps extends ComponentProps<"span"> {
   checked?: boolean;
   indeterminate?: boolean;
   size?: "sm" | "md";
 }
 
 /** Checkmark — just the checkbox mark, for custom controls (it's decorative). */
-export function Checkmark({ checked = false, indeterminate = false, size = "md", className, ...props }: MarkProps) {
+export const Checkmark = ({ checked = false, indeterminate = false, size = "md", className, ...props }: MarkProps) => {
   const on = checked || indeterminate;
   return (
     <span
@@ -208,24 +222,22 @@ export function Checkmark({ checked = false, indeterminate = false, size = "md",
       ) : null}
     </span>
   );
-}
+};
 
 /** Radiomark — just the radio dot, for custom controls (decorative). */
-export function Radiomark({ checked = false, size = "md", className, ...props }: Omit<MarkProps, "indeterminate">) {
-  return (
-    <span
-      aria-hidden="true"
-      data-slot="radiomark"
-      data-state={checked ? "checked" : "unchecked"}
-      className={cn(
-        "grid shrink-0 place-items-center rounded-full border-[2.5px] border-edge bg-surface",
-        size === "sm" ? "size-5" : "size-6",
-        checked ? "shadow-sticker" : "[box-shadow:inset_0_0_0_2px_var(--yay-color-line),var(--yay-shadow-sticker)]",
-        className,
-      )}
-      {...props}
-    >
-      {checked ? <span className={cn("rounded-full bg-primary animate-yay-stamp motion-reduce:animate-none", size === "sm" ? "size-2.5" : "size-3")} /> : null}
-    </span>
-  );
-}
+export const Radiomark = ({ checked = false, size = "md", className, ...props }: Omit<MarkProps, "indeterminate">) => (
+  <span
+    aria-hidden="true"
+    data-slot="radiomark"
+    data-state={checked ? "checked" : "unchecked"}
+    className={cn(
+      "grid shrink-0 place-items-center rounded-full border-[2.5px] border-edge bg-surface",
+      size === "sm" ? "size-5" : "size-6",
+      checked ? "shadow-sticker" : "[box-shadow:inset_0_0_0_2px_var(--yay-color-line),var(--yay-shadow-sticker)]",
+      className,
+    )}
+    {...props}
+  >
+    {checked ? <span className={cn("rounded-full bg-primary animate-yay-stamp motion-reduce:animate-none", size === "sm" ? "size-2.5" : "size-3")} /> : null}
+  </span>
+);

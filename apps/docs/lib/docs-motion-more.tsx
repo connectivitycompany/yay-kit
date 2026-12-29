@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   Badge,
   ParticleBurst,
@@ -44,7 +44,7 @@ const calmLine = "Calm mode (the OS “reduce motion” setting, or data-motion=
 const backdropLine = "Stops while it is off screen or the tab is hidden, and paints one still picture in calm mode.";
 const hiddenLine = "Decorative and hidden from screen readers; it never catches clicks meant for your content.";
 
-const Panel = ({ children, title, note, tone = "bg-surface" }: { children: React.ReactNode; title: string; note: string; tone?: string }) => (
+const Panel = ({ children, title, note, tone = "bg-surface" }: { children: ReactNode; title: string; note: string; tone?: string }) => (
   <div className={`relative isolate grid h-80 w-full place-items-center overflow-hidden rounded-card border-2 border-line ${tone}`}>
     {children}
     <div className="pointer-events-none relative z-10 flex flex-col items-center gap-2 rounded-card bg-surface/85 px-6 py-4 text-center">

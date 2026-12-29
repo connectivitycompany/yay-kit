@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -18,18 +18,18 @@ const sizes = {
   lg: { box: 112, stroke: 9, text: "text-xl" },
 } as const;
 
-export interface ProgressCircleProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface ProgressCircleProps extends Omit<ComponentProps<"div">, "children"> {
   value?: number | null;
   max?: number;
   size?: keyof typeof sizes;
   tone?: keyof typeof strokeTone;
   /** Replace the % in the middle. Pass null to show nothing. */
-  label?: React.ReactNode;
+  label?: ReactNode;
   /** How screen readers hear the value (defaults to "x%"). */
   valueText?: string;
 }
 
-export function ProgressCircle({
+export const ProgressCircle = ({
   value = null,
   max = 100,
   size = "md",
@@ -38,7 +38,7 @@ export function ProgressCircle({
   valueText,
   className,
   ...props
-}: ProgressCircleProps) {
+}: ProgressCircleProps) => {
   const { box, stroke, text } = sizes[size];
   const r = (box - stroke) / 2 - 4;
   const c = 2 * Math.PI * r;
@@ -83,4 +83,4 @@ export function ProgressCircle({
       ) : null}
     </div>
   );
-}
+};

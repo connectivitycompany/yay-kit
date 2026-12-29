@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, Input } from "@yaykit/ui";
 
 /* A chat, passed as folded notes. New ones arrive folded: tap to open. */
@@ -14,7 +14,7 @@ const replies = ["Volcanoes don't wear shoes", "Shh. He's looking at us", "Swap 
 
 type Note = { id: number; mine: boolean; text: string; open: boolean };
 
-export default function PassingNotes() {
+const PassingNotes = () => {
   const [notes, setNotes] = useState(first);
   const [draft, setDraft] = useState("");
   const [writing, setWriting] = useState(0);
@@ -34,7 +34,7 @@ export default function PassingNotes() {
     if (notes !== first) desk.current?.scrollTo({ top: desk.current.scrollHeight });
   }, [notes]);
 
-  const send = (e: React.FormEvent) => {
+  const send = (e: FormEvent) => {
     e.preventDefault();
     const text = draft.trim();
     if (!text) return;
@@ -77,4 +77,6 @@ export default function PassingNotes() {
       <style>{"@keyframes unfold{from{transform:scaleY(.15);opacity:.4}}"}</style>
     </div>
   );
-}
+};
+
+export default PassingNotes;

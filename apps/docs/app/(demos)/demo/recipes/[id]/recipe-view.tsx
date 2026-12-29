@@ -42,7 +42,7 @@ export const RecipeView = ({ id }: { id: string }) => {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setDone((d) => (on ? d.filter((x) => x !== i) : [...d, i]))}
-                    className="flex w-full gap-3 rounded-card border-2 border-line bg-surface p-4 text-start outline-none hover:border-fg aria-pressed:bg-sunken focus-visible:outline-2 focus-visible:outline-focus"
+                    className="flex w-full gap-3 rounded-card border-2 border-line bg-surface p-4 text-start outline-none hover:border-fg aria-pressed:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors"
                   >
                     <span aria-hidden="true" className={on ? "grid size-8 shrink-0 place-items-center rounded-full bg-success font-bold text-on-success" : "grid size-8 shrink-0 place-items-center rounded-full bg-primary font-display font-extrabold text-on-primary"}>{on ? "✓" : i + 1}</span>
                     <span className={on ? "text-fg-muted line-through" : ""}><span className="sr-only">Step {i + 1}:</span>{" "}{s}</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   AspectRatio,
   Avatar,
@@ -54,7 +54,7 @@ import {
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
-const Chip = ({ c = "bg-accent text-on-accent", children }: { c?: string; children: React.ReactNode }) => (
+const Chip = ({ c = "bg-accent text-on-accent", children }: { c?: string; children: ReactNode }) => (
   <span className={`grid min-h-10 place-items-center rounded-[12px] border-[3px] border-edge px-3 font-display font-extrabold shadow-sticker ${c}`}>{children}</span>
 );
 const tones = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-surface text-fg"];
@@ -161,7 +161,7 @@ const one = (
   importLine: string,
   title: string,
   code: string,
-  render: () => React.ReactNode,
+  render: () => ReactNode,
   a11y: string[],
   props: ComponentDoc["props"],
   opts: { description?: string; align?: "start" | "center"; propsFor?: string } = {},

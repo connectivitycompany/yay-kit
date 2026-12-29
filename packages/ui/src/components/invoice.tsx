@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { Fragment, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useScrolls } from "../lib/use-scrolls";
 import { useLocale } from "./i18n";
@@ -32,7 +32,7 @@ export interface InvoiceTotals {
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
 /** Subtotal, discount (applied before tax, spread over every line), tax per rate and total. */
-export function invoiceTotals(lines: InvoiceLine[], discountPercent = 0): InvoiceTotals {
+export const invoiceTotals = (lines: InvoiceLine[], discountPercent = 0): InvoiceTotals => {
   const subtotal = r2(lines.reduce((s, l) => s + l.quantity * l.unitPrice, 0));
   const k = 1 - Math.min(100, Math.max(0, discountPercent)) / 100;
   const byRate = new Map<number, number>();
@@ -45,7 +45,7 @@ export function invoiceTotals(lines: InvoiceLine[], discountPercent = 0): Invoic
   const tax = r2(taxByRate.reduce((s, t) => s + t.amount, 0));
   const discount = r2(subtotal * (1 - k));
   return { subtotal, discount, tax, total: r2(subtotal - discount + tax), taxByRate };
-}
+};
 
 /* ==========================================================================
    InvoiceView — the document people receive
@@ -65,7 +65,7 @@ const statusStyle: Record<InvoiceStatus, { label: string; cls: string }> = {
 };
 
 /** A small status chip with a shape as well as a colour. */
-export function InvoiceStatusBadge({ status, className }: { status: InvoiceStatus; className?: string }) {
+export const InvoiceStatusBadge = ({ status, className }: { status: InvoiceStatus; className?: string }) => {
   const s = statusStyle[status];
   const icon = { paid: "✓", overdue: "!", failed: "✕", refunded: "↺", void: "–", draft: "○", sent: "→", viewed: "◉" }[status];
   return (
@@ -74,14 +74,14 @@ export function InvoiceStatusBadge({ status, className }: { status: InvoiceStatu
       {s.label}
     </span>
   );
-}
+};
 
 export interface InvoiceParty {
   name: string;
   lines?: string[];
 }
 
-export interface InvoiceViewProps extends React.ComponentProps<"article"> {
+export interface InvoiceViewProps extends ComponentProps<"article"> {
   number: string;
   status?: InvoiceStatus;
   issued: Date;
@@ -92,11 +92,11 @@ export interface InvoiceViewProps extends React.ComponentProps<"article"> {
   discountPercent?: number;
   currency?: string;
   locale?: string;
-  notes?: React.ReactNode;
+  notes?: ReactNode;
   /** e.g. bank details or a "Pay online" link. */
-  paymentInfo?: React.ReactNode;
+  paymentInfo?: ReactNode;
   /** Your logo or mark. */
-  logo?: React.ReactNode;
+  logo?: ReactNode;
 }
 
 /**
@@ -104,7 +104,7 @@ export interface InvoiceViewProps extends React.ComponentProps<"article"> {
  * Line items are a real table with a caption; totals are a description
  * list. Prints on white with no shadows.
  */
-export function InvoiceView({
+export const InvoiceView = ({
   number,
   status,
   issued,
@@ -120,8 +120,8 @@ export function InvoiceView({
   logo,
   className,
   ...props
-}: InvoiceViewProps) {
-  const box = React.useRef<HTMLDivElement>(null);
+}: InvoiceViewProps) => {
+  const box = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(box);
   const locale = useLocale(localeProp);
   const money = new Intl.NumberFormat(locale, { style: "currency", currency });
@@ -208,10 +208,10 @@ export function InvoiceView({
             </>
           ) : null}
           {t.taxByRate.map((x) => (
-            <React.Fragment key={x.rate}>
+            <Fragment key={x.rate}>
               <dt className="text-fg-muted">Tax {x.rate}%</dt>
               <dd className="m-0 text-end tabular-nums">{money.format(x.amount)}</dd>
-            </React.Fragment>
+            </Fragment>
           ))}
           <dt className="border-t-2 border-fg pt-2 font-display text-lg font-extrabold">Total due</dt>
           <dd className="m-0 border-t-2 border-fg pt-2 text-end font-display text-lg font-extrabold tabular-nums">{money.format(t.total)}</dd>
@@ -219,13 +219,13 @@ export function InvoiceView({
       </div>
     </article>
   );
-}
+};
 
 /* ==========================================================================
    LineItemsEditor — add, change and remove invoice lines
    ========================================================================== */
 
-export interface LineItemsEditorProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface LineItemsEditorProps extends Omit<ComponentProps<"div">, "onChange"> {
   lines: InvoiceLine[];
   onLinesChange: (lines: InvoiceLine[]) => void;
   currency?: string;
@@ -248,13 +248,13 @@ const newId = () => `line-${Date.now().toString(36)}-${(lineSeq++).toString(36)}
  * labelled input; adding a line moves focus to its description; removing
  * one is announced.
  */
-export function LineItemsEditor({ lines, onLinesChange, currency = "USD", locale: localeProp, taxRates = [0, 10, 20], presets = [], native = false, className, ...props }: LineItemsEditorProps) {
+export const LineItemsEditor = ({ lines, onLinesChange, currency = "USD", locale: localeProp, taxRates = [0, 10, 20], presets = [], native = false, className, ...props }: LineItemsEditorProps) => {
   const locale = useLocale(localeProp);
   const money = new Intl.NumberFormat(locale, { style: "currency", currency });
-  const [msg, setMsg] = React.useState("");
-  const focusId = React.useRef<string | null>(null);
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
+  const [msg, setMsg] = useState("");
+  const focusId = useRef<string | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
     if (!focusId.current) return;
     rootRef.current?.querySelector<HTMLInputElement>(`[data-line="${focusId.current}"]`)?.focus();
     focusId.current = null;
@@ -344,4 +344,4 @@ export function LineItemsEditor({ lines, onLinesChange, currency = "USD", locale
       <span role="status" className="sr-only">{msg}</span>
     </div>
   );
-}
+};

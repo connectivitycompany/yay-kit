@@ -6,7 +6,7 @@ import { Button, Field, Input, Textarea } from "@yaykit/ui";
 /* A contact form on the back of a postcard. Sending it stamps the postmark. */
 const address = ["Workshop", "12 Mill Lane", "Bristol BS1 4QR"];
 
-export default function Postcard() {
+const Postcard = () => {
   const [sent, setSent] = useState(false);
   return (
     <section className="grid place-items-center overflow-hidden bg-primary px-4 py-20 sm:px-10 lg:py-28">
@@ -34,7 +34,7 @@ export default function Postcard() {
               <div className="border-[5px] border-dotted border-surface bg-accent p-1 outline-2 outline-line">
                 <svg viewBox="0 0 60 72" className="w-16 text-on-accent" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><circle cx="30" cy="26" r="11" /><path d="M30 6v3M30 43v3M10 26h3M47 26h3M16 12l2 2M42 38l2 2M44 12l-2 2M18 38l-2 2M6 60q6-6 12 0t12 0 12 0 12 0" /></svg>
               </div>
-              <svg viewBox="0 0 100 100" data-sent={sent ? "" : undefined} className="absolute -bottom-6 -start-12 w-24 -rotate-12 scale-150 text-fg opacity-0 transition-[scale,opacity] duration-200 ease-settle data-sent:scale-100 data-sent:opacity-80 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="4"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="32" /><path d="M-10 40q15-9 30 0t30 0 30 0 30 0M-10 54q15-9 30 0t30 0 30 0 30 0" /></svg>
+              <svg viewBox="0 0 100 100" data-sent={sent ? "" : undefined} className="absolute -bottom-6 -start-12 w-24 -rotate-12 scale-150 text-fg opacity-0 transition-[scale,opacity] duration-300 ease-settle data-sent:scale-100 data-sent:opacity-80 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="4"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="32" /><path d="M-10 40q15-9 30 0t30 0 30 0 30 0M-10 54q15-9 30 0t30 0 30 0 30 0" /></svg>
             </div>
           </div>
           {sent ? (
@@ -50,4 +50,6 @@ export default function Postcard() {
       </form>
     </section>
   );
-}
+};
+
+export default Postcard;

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button, Checkbox, Field, Input, PasswordInput } from "@yaykit/ui";
 import { BASE, appName } from "../_lib/config";
 
-export default function SignInPage() {
+const SignInPage = () => {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   return (
@@ -33,4 +33,6 @@ export default function SignInPage() {
       </div>
     </main>
   );
-}
+};
+
+export default SignInPage;

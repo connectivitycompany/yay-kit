@@ -147,10 +147,10 @@ const Admin = () => {
   );
 };
 
-export default function AdminPage() {
-  return (
-    <ClientOnly fallback={<div className="mx-auto max-w-6xl p-8"><Skeleton className="h-[640px] w-full rounded-card" /></div>}>
-      <Admin />
-    </ClientOnly>
-  );
-}
+const AdminPage = () => (
+  <ClientOnly fallback={<div className="mx-auto max-w-6xl p-8"><Skeleton className="h-[640px] w-full rounded-card" /></div>}>
+    <Admin />
+  </ClientOnly>
+);
+
+export default AdminPage;

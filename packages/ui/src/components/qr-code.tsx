@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useMemo, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { encodeQr, type QrLevel } from "../lib/qr";
 
@@ -11,19 +11,19 @@ import { encodeQr, type QrLevel } from "../lib/qr";
  * correction to H so the code still scans with the centre covered.
  */
 
-export interface QrCodeProps extends Omit<React.ComponentProps<"figure">, "children"> {
+export interface QrCodeProps extends Omit<ComponentProps<"figure">, "children"> {
   value: string;
   /** Accessible name. Defaults to "QR code for <value>". */
   label?: string;
   size?: number;
   level?: QrLevel;
-  logo?: React.ReactNode;
-  caption?: React.ReactNode;
+  logo?: ReactNode;
+  caption?: ReactNode;
 }
 
-export function QrCode({ value, label, size = 176, level, logo, caption, className, ...props }: QrCodeProps) {
+export const QrCode = ({ value, label, size = 176, level, logo, caption, className, ...props }: QrCodeProps) => {
   const ecl: QrLevel = logo ? "H" : (level ?? "M");
-  const result = React.useMemo(() => {
+  const result = useMemo(() => {
     try {
       return { matrix: encodeQr(value, ecl), error: null as string | null };
     } catch (e) {
@@ -33,7 +33,7 @@ export function QrCode({ value, label, size = 176, level, logo, caption, classNa
 
   const quiet = 4;
   const n = result.matrix ? result.matrix.length + quiet * 2 : 21;
-  const path = React.useMemo(() => {
+  const path = useMemo(() => {
     if (!result.matrix) return "";
     let d = "";
     result.matrix.forEach((row, y) =>
@@ -77,4 +77,4 @@ export function QrCode({ value, label, size = 176, level, logo, caption, classNa
       {caption ? <figcaption className="max-w-[16rem] break-all text-center text-xs text-fg-muted">{caption}</figcaption> : null}
     </figure>
   );
-}
+};

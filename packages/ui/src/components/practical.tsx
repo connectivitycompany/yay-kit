@@ -1,6 +1,18 @@
 "use client";
 
-import * as React from "react";
+import {
+  Children,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { ScrollPre } from "../lib/scroll-pre";
@@ -13,7 +25,7 @@ import { DateInput } from "./date-input";
 import { TimePicker } from "./time-picker";
 import { useFieldControl, useFieldLabelId } from "./field";
 
-const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /* ---- BottomSheet --------------------------------------------------------------- */
 
@@ -21,9 +33,9 @@ export const BottomSheet = DialogPrimitive.Root;
 export const BottomSheetTrigger = DialogPrimitive.Trigger;
 export const BottomSheetClose = DialogPrimitive.Close;
 
-export interface BottomSheetContentProps extends Omit<React.ComponentProps<typeof DialogPrimitive.Content>, "title"> {
-  title: React.ReactNode;
-  description?: React.ReactNode;
+export interface BottomSheetContentProps extends Omit<ComponentProps<typeof DialogPrimitive.Content>, "title"> {
+  title: ReactNode;
+  description?: ReactNode;
   /** Heights the sheet rests at, as a share of the screen (0–1), low to high. */
   snapPoints?: number[];
   /** Which snap point it opens at. */
@@ -38,7 +50,7 @@ export interface BottomSheetContentProps extends Omit<React.ComponentProps<typeo
  * Drag the tab to resize or flick it down to close. Keyboard: focus the tab,
  * ArrowUp/ArrowDown change height, Escape closes. Focus stays inside while open.
  */
-export function BottomSheetContent({
+export const BottomSheetContent = ({
   title,
   description,
   snapPoints = [0.5, 0.92],
@@ -49,27 +61,27 @@ export function BottomSheetContent({
   children,
   style,
   ...props
-}: BottomSheetContentProps) {
+}: BottomSheetContentProps) => {
   const points = snapPoints.length ? snapPoints : [0.5];
-  const [snap, setSnap] = React.useState(Math.min(defaultSnap, points.length - 1));
-  const [drag, setDrag] = React.useState<number | null>(null);
-  const startY = React.useRef(0);
-  const closeRef = React.useRef<HTMLButtonElement>(null);
+  const [snap, setSnap] = useState(Math.min(defaultSnap, points.length - 1));
+  const [drag, setDrag] = useState<number | null>(null);
+  const startY = useRef(0);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const current = points[snap] ?? points[0]!;
   const top = points[points.length - 1]!;
 
-  function onPointerDown(e: React.PointerEvent) {
+  const onPointerDown = (e: ReactPointerEvent) => {
     e.currentTarget.setPointerCapture?.(e.pointerId);
     startY.current = e.clientY;
     setDrag(0);
-  }
-  function onPointerMove(e: React.PointerEvent) {
+  };
+  const onPointerMove = (e: ReactPointerEvent) => {
     if (drag === null) return;
     const vh = window.innerHeight;
     // can't pull it taller than the highest snap point
     setDrag(Math.max(-(top - current) * vh, e.clientY - startY.current));
-  }
-  function onPointerUp() {
+  };
+  const onPointerUp = () => {
     if (drag === null) return;
     const vh = window.innerHeight;
     const h = current * vh - drag;
@@ -84,15 +96,15 @@ export function BottomSheetContent({
       if (Math.abs(p * vh - h) < Math.abs(points[best]! * vh - h)) best = i;
     });
     setSnap(best);
-  }
-  function onKeyDown(e: React.KeyboardEvent) {
+  };
+  const onKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === "ArrowUp") setSnap((s) => Math.min(points.length - 1, s + 1));
     else if (e.key === "ArrowDown") setSnap((s) => Math.max(0, s - 1));
     else if (e.key === "Home") setSnap(0);
     else if (e.key === "End") setSnap(points.length - 1);
     else return;
     e.preventDefault();
-  }
+  };
 
   return (
     <DialogPrimitive.Portal container={usePortalContainer()}>
@@ -104,7 +116,7 @@ export function BottomSheetContent({
         data-slot="bottom-sheet"
         data-dragging={drag !== null ? "" : undefined}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-2xl flex-col rounded-t-card border-x-4 border-t-4 border-edge bg-surface text-fg shadow-sticker-lift outline-none",
+          "yay-popup fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-2xl flex-col rounded-t-card border-x-4 border-t-4 border-edge bg-surface text-fg shadow-sticker-lift outline-none",
           "[--yay-drawer-from:0_100%] data-[state=open]:animate-yay-drawer-in data-[state=closed]:animate-yay-drawer-out motion-reduce:animate-none!",
           "transition-[height] duration-300 ease-pop data-dragging:transition-none motion-reduce:transition-none",
           className,
@@ -141,12 +153,12 @@ export function BottomSheetContent({
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   );
-}
+};
 
 /* ---- OverflowList -------------------------------------------------------------- */
 
-export interface OverflowListProps extends Omit<React.ComponentProps<"div">, "children"> {
-  children: React.ReactNode;
+export interface OverflowListProps extends Omit<ComponentProps<"div">, "children"> {
+  children: ReactNode;
   /** Never show more than this many, even if there is room. */
   max?: number;
   /** Text on the "more" button. */
@@ -159,12 +171,12 @@ export interface OverflowListProps extends Omit<React.ComponentProps<"div">, "ch
  * OverflowList — a single row that shows as many items as fit, then a
  * "+3 more" button that opens the rest in a popover. Re-measures on resize.
  */
-export function OverflowList({ children, max, moreLabel = (n) => `+${n} more`, gap = 8, className, ...props }: OverflowListProps) {
-  const items = React.Children.toArray(children);
+export const OverflowList = ({ children, max, moreLabel = (n) => `+${n} more`, gap = 8, className, ...props }: OverflowListProps) => {
+  const items = Children.toArray(children);
   const cap = Math.min(items.length, max ?? Infinity);
-  const ref = React.useRef<HTMLDivElement>(null);
-  const measure = React.useRef<HTMLDivElement>(null);
-  const [fit, setFit] = React.useState(items.length);
+  const ref = useRef<HTMLDivElement>(null);
+  const measure = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(items.length);
 
   useIsoLayoutEffect(() => {
     const el = ref.current, m = measure.current;
@@ -228,32 +240,29 @@ export function OverflowList({ children, max, moreLabel = (n) => `+${n} more`, g
       </ul>
     </div>
   );
-}
+};
 
-const MoreButton = React.forwardRef<HTMLButtonElement, React.ComponentProps<"button">>(function MoreButton({ className, ...props }, ref) {
-  return (
-    <button
-      ref={ref}
-      type="button"
-      className={cn(
-        "inline-flex h-8 items-center whitespace-nowrap rounded-pill border-2 border-dashed border-line bg-surface px-3 text-sm font-bold text-fg",
-        "outline-none hover:border-edge hover:bg-sunken focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
-        className,
-      )}
-      {...props}
-    />
-  );
-});
+const MoreButton = ({ className, ...props }: ComponentProps<"button">) => (
+  <button
+    type="button"
+    className={cn(
+      "inline-flex h-8 items-center whitespace-nowrap rounded-pill border-2 border-dashed border-line bg-surface px-3 text-sm font-bold text-fg",
+      "outline-none hover:border-edge hover:bg-sunken focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
+      className,
+    )}
+    {...props}
+  />
+);
 
 /* ---- Outline ------------------------------------------------------------------- */
 
 export interface OutlineItem {
   id: string;
-  label: React.ReactNode;
+  label: ReactNode;
   level?: 1 | 2 | 3;
 }
 
-export interface OutlineProps extends Omit<React.ComponentProps<"nav">, "title"> {
+export interface OutlineProps extends Omit<ComponentProps<"nav">, "title"> {
   items: OutlineItem[];
   title?: string;
   /** Pixels from the top where a heading counts as "current". */
@@ -264,11 +273,11 @@ export interface OutlineProps extends Omit<React.ComponentProps<"nav">, "title">
  * Outline — an "On this page" list that marks the section you're reading.
  * The current link gets aria-current="location".
  */
-export function Outline({ items, title = "On this page", offset = 120, className, ...props }: OutlineProps) {
-  const [active, setActive] = React.useState<string | null>(null);
+export const Outline = ({ items, title = "On this page", offset = 120, className, ...props }: OutlineProps) => {
+  const [active, setActive] = useState<string | null>(null);
   const key = items.map((i) => i.id).join("|");
 
-  React.useEffect(() => {
+  useEffect(() => {
     let frame = 0;
     const check = () => {
       frame = 0;
@@ -323,24 +332,22 @@ export function Outline({ items, title = "On this page", offset = 120, className
       </ul>
     </nav>
   );
-}
+};
 
 /* ---- Markdown ------------------------------------------------------------------ */
 
 /** Turn heading text into an id ("Getting started!" → "getting-started"). */
-export function slugify(text: string) {
-  return text
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "-")
-    .replace(/^-+|-+$/g, "");
-}
+export const slugify = (text: string) => text
+  .toLowerCase()
+  .normalize("NFKD")
+  .replace(/[̀-ͯ]/g, "")
+  .replace(/[^\p{L}\p{N}]+/gu, "-")
+  .replace(/^-+|-+$/g, "");
 
-const stripInline = (s: string) => s.replace(/[`*_~]|\[([^\]]+)\]\([^)]*\)/g, (m, t) => t ?? "");
+const stripInline = (s: string) => s.replace(/[`*_~]|\[([^\]]+)\]\([^)]*\)/g, (_, t) => t ?? "");
 
 /** The headings of a Markdown string, ready for <Outline items={…} />. */
-export function markdownHeadings(source: string, maxLevel = 3): OutlineItem[] {
+export const markdownHeadings = (source: string, maxLevel = 3): OutlineItem[] => {
   const out: OutlineItem[] = [];
   let fence = false;
   for (const line of source.split("\n")) {
@@ -352,16 +359,16 @@ export function markdownHeadings(source: string, maxLevel = 3): OutlineItem[] {
     }
   }
   return out;
-}
+};
 
-function safeHref(url: string) {
+const safeHref = (url: string) => {
   const u = url.trim();
   if (/^(https?:|mailto:|tel:)/i.test(u) || /^[/#?.]/.test(u)) return u;
   if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) return u; // relative like "docs/page"
   return undefined; // javascript:, data:, …
-}
+};
 
-const INLINE: [RegExp, (m: RegExpExecArray, k: string, ctx: InlineCtx) => React.ReactNode][] = [
+const INLINE: [RegExp, (m: RegExpExecArray, k: string, ctx: InlineCtx) => ReactNode][] = [
   [/`([^`]+)`/, (m, k) => <code key={k}>{m[1]}</code>],
   [
     /\[([^\]]+)\]\(([^)\s]+)\)/,
@@ -387,8 +394,8 @@ interface InlineCtx {
   externalNewTab: boolean;
 }
 
-function inline(text: string, key: string, ctx: InlineCtx): React.ReactNode[] {
-  const out: React.ReactNode[] = [];
+const inline = (text: string, key: string, ctx: InlineCtx): ReactNode[] => {
+  const out: ReactNode[] = [];
   let rest = text;
   let n = 0;
   while (rest) {
@@ -406,11 +413,11 @@ function inline(text: string, key: string, ctx: InlineCtx): React.ReactNode[] {
     rest = rest.slice(best.m.index + best.m[0].length);
   }
   return out;
-}
+};
 
-function blocks(src: string, ctx: InlineCtx): React.ReactNode[] {
+const blocks = (src: string, ctx: InlineCtx): ReactNode[] => {
   const lines = src.replace(/\r\n?/g, "\n").split("\n");
-  const out: React.ReactNode[] = [];
+  const out: ReactNode[] = [];
   let i = 0;
   const k = () => `b${out.length}`;
   const isBlockStart = (l: string) => /^(#{1,6}\s|>\s?|```|\s*[-*+]\s|\s*\d+[.)]\s|(-{3,}|\*{3,}|_{3,})\s*$)/.test(l);
@@ -471,7 +478,7 @@ function blocks(src: string, ctx: InlineCtx): React.ReactNode[] {
       const body: string[] = [];
       while (i < lines.length && lines[i]!.trim() && !(body.length && isBlockStart(lines[i]!))) body.push(lines[i++]!.trim());
       const key = k();
-      const parts: React.ReactNode[] = [];
+      const parts: ReactNode[] = [];
       body.forEach((l, j) => {
         if (j) parts.push(<br key={`br${j}`} />);
         parts.push(...inline(l, `${key}.${j}`, ctx));
@@ -480,9 +487,9 @@ function blocks(src: string, ctx: InlineCtx): React.ReactNode[] {
     }
   }
   return out;
-}
+};
 
-export interface MarkdownProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface MarkdownProps extends Omit<ComponentProps<"div">, "children"> {
   /** The Markdown text. */
   children: string;
   /** Open http(s) links in a new tab. Default true. */
@@ -495,14 +502,14 @@ export interface MarkdownProps extends Omit<React.ComponentProps<"div">, "childr
  * elements in the Prose style. No raw HTML is ever injected, and unsafe link
  * schemes (javascript:, data:) are dropped. Headings get ids for <Outline>.
  */
-export function Markdown({ children, externalLinksInNewTab = true, className, ...props }: MarkdownProps) {
-  const nodes = React.useMemo(() => blocks(children, { externalNewTab: externalLinksInNewTab }), [children, externalLinksInNewTab]);
+export const Markdown = ({ children, externalLinksInNewTab = true, className, ...props }: MarkdownProps) => {
+  const nodes = useMemo(() => blocks(children, { externalNewTab: externalLinksInNewTab }), [children, externalLinksInNewTab]);
   return (
     <Prose data-slot="markdown" className={className} {...props}>
       {nodes}
     </Prose>
   );
-}
+};
 
 /* ---- Citation ------------------------------------------------------------------ */
 
@@ -515,7 +522,7 @@ export interface CitationSource {
   snippet?: string;
 }
 
-export interface CitationProps extends Omit<React.ComponentProps<"button">, "children"> {
+export interface CitationProps extends Omit<ComponentProps<"button">, "children"> {
   index: number;
   source: CitationSource;
 }
@@ -532,7 +539,7 @@ const hostOf = (url?: string) => {
  * Citation — a small numbered sticker after a sentence. Tap or press it to see
  * where the claim came from. Its name reads "Source 2: <title>".
  */
-export function Citation({ index, source, className, ...props }: CitationProps) {
+export const Citation = ({ index, source, className, ...props }: CitationProps) => {
   const site = source.site ?? hostOf(source.url);
   return (
     <Popover>
@@ -567,42 +574,40 @@ export function Citation({ index, source, className, ...props }: CitationProps) 
       </PopoverContent>
     </Popover>
   );
-}
+};
 
-export interface CitationListProps extends React.ComponentProps<"ol"> {
+export interface CitationListProps extends ComponentProps<"ol"> {
   sources: CitationSource[];
 }
 
 /** CitationList — the numbered sources under an answer or article. */
-export function CitationList({ sources, className, ...props }: CitationListProps) {
-  return (
-    <ol data-slot="citation-list" className={cn("m-0 flex list-none flex-col gap-2 p-0 text-sm", className)} {...props}>
-      {sources.map((s, i) => (
-        <li key={i} className="flex items-baseline gap-2.5">
-          <span aria-hidden="true" className="inline-grid size-6 shrink-0 place-items-center rounded-pill border-2 border-edge bg-accent font-display text-xs font-extrabold text-on-accent">
-            {i + 1}
-          </span>
-          <span className="sr-only">{i + 1}. </span>
-          <span className="min-w-0">
-            {s.url ? (
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-primary decoration-2 underline-offset-2">
-                {s.title}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ) : (
-              <span className="font-semibold">{s.title}</span>
-            )}
-            {s.site ?? hostOf(s.url) ? <span className="text-fg-muted"> · {s.site ?? hostOf(s.url)}</span> : null}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
+export const CitationList = ({ sources, className, ...props }: CitationListProps) => (
+  <ol data-slot="citation-list" className={cn("m-0 flex list-none flex-col gap-2 p-0 text-sm", className)} {...props}>
+    {sources.map((s, i) => (
+      <li key={i} className="flex items-baseline gap-2.5">
+        <span aria-hidden="true" className="inline-grid size-6 shrink-0 place-items-center rounded-pill border-2 border-edge bg-accent font-display text-xs font-extrabold text-on-accent">
+          {i + 1}
+        </span>
+        <span className="sr-only">{i + 1}. </span>
+        <span className="min-w-0">
+          {s.url ? (
+            <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-primary decoration-2 underline-offset-2">
+              {s.title}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            <span className="font-semibold">{s.title}</span>
+          )}
+          {s.site ?? hostOf(s.url) ? <span className="text-fg-muted"> · {s.site ?? hostOf(s.url)}</span> : null}
+        </span>
+      </li>
+    ))}
+  </ol>
+);
 
 /* ---- Timestamp ----------------------------------------------------------------- */
 
-export interface TimestampProps extends Omit<React.ComponentProps<"time">, "children"> {
+export interface TimestampProps extends Omit<ComponentProps<"time">, "children"> {
   date: Date | string | number;
   /** relative = "5 minutes ago"; the others are absolute. */
   format?: "relative" | "date" | "datetime" | "time";
@@ -622,7 +627,7 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 ];
 
 /** "3 minutes ago" / "in 2 days" — exported so you can use it outside JSX. */
-export function formatRelative(date: Date, now: Date, locale: string) {
+export const formatRelative = (date: Date, now: Date, locale: string) => {
   const diff = (date.getTime() - now.getTime()) / 1000;
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
   if (Math.abs(diff) < 45) return rtf.format(0, "second");
@@ -630,19 +635,19 @@ export function formatRelative(date: Date, now: Date, locale: string) {
     if (Math.abs(diff) >= sec || unit === "second") return rtf.format(Math.round(diff / sec), unit);
   }
   return rtf.format(0, "second");
-}
+};
 
 /**
  * Timestamp — a date in a real <time> element. Relative times ("5 minutes
  * ago") work it out in the browser after load, so server and browser never
  * disagree; hover shows the full date and time.
  */
-export function Timestamp({ date, format = "relative", locale: localeProp, live = true, className, ...props }: TimestampProps) {
+export const Timestamp = ({ date, format = "relative", locale: localeProp, live = true, className, ...props }: TimestampProps) => {
   const locale = useLocale(localeProp);
-  const d = React.useMemo(() => (date instanceof Date ? date : new Date(date)), [date]);
-  const [now, setNow] = React.useState<Date | null>(null);
+  const d = useMemo(() => (date instanceof Date ? date : new Date(date)), [date]);
+  const [now, setNow] = useState<Date | null>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setNow(new Date());
     if (format !== "relative" || !live) return;
     const t = setInterval(() => setNow(new Date()), 30_000);
@@ -673,7 +678,7 @@ export function Timestamp({ date, format = "relative", locale: localeProp, live 
       {text}
     </time>
   );
-}
+};
 
 /* ---- Token --------------------------------------------------------------------- */
 
@@ -684,7 +689,7 @@ const tokenKind = {
   plain: { prefix: "", cls: "bg-sunken text-fg" },
 } as const;
 
-export interface TokenProps extends React.ComponentProps<"span"> {
+export interface TokenProps extends ComponentProps<"span"> {
   kind?: keyof typeof tokenKind;
   /** Shows a remove button. */
   onRemove?: () => void;
@@ -695,7 +700,7 @@ export interface TokenProps extends React.ComponentProps<"span"> {
  * Token — an inline chip that lives inside a sentence: @mentions, #tags and
  * {variables} in templates. Sits on the text baseline so lines don't jump.
  */
-export function Token({ kind = "plain", onRemove, removeLabel, className, children, ...props }: TokenProps) {
+export const Token = ({ kind = "plain", onRemove, removeLabel, className, children, ...props }: TokenProps) => {
   const k = tokenKind[kind];
   return (
     <span
@@ -723,11 +728,11 @@ export function Token({ kind = "plain", onRemove, removeLabel, className, childr
       ) : null}
     </span>
   );
-}
+};
 
 /* ---- DateTimeInput ------------------------------------------------------------- */
 
-export interface DateTimeInputProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
+export interface DateTimeInputProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   /** Starting value (the control keeps its own state as people type). */
   defaultValue?: Date | null;
   /** Gets a Date once both the date and the time are filled, else null. */
@@ -750,7 +755,7 @@ const localIso = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pa
  * DateTimeInput — one control for "when": a typed date plus a typed time,
  * read together as a single group. Works inside <Field>.
  */
-export function DateTimeInput({
+export const DateTimeInput = ({
   defaultValue = null,
   onValueChange,
   locale,
@@ -763,21 +768,21 @@ export function DateTimeInput({
   id: idProp,
   className,
   ...props
-}: DateTimeInputProps) {
+}: DateTimeInputProps) => {
   const field = useFieldControl({ id: idProp, disabled: disabledProp, "aria-describedby": undefined as string | undefined }) as { id?: string; disabled?: boolean };
   const labelId = useFieldLabelId();
   const init = defaultValue;
-  const [day, setDay] = React.useState<Date | null>(init ? new Date(init.getFullYear(), init.getMonth(), init.getDate()) : null);
-  const [time, setTime] = React.useState<string | null>(init ? `${pad2(init.getHours())}:${pad2(init.getMinutes())}` : null);
+  const [day, setDay] = useState<Date | null>(init ? new Date(init.getFullYear(), init.getMonth(), init.getDate()) : null);
+  const [time, setTime] = useState<string | null>(init ? `${pad2(init.getHours())}:${pad2(init.getMinutes())}` : null);
 
-  const combined = React.useMemo(() => {
+  const combined = useMemo(() => {
     if (!day || !time) return null;
     const [h, m] = time.split(":").map(Number);
     return new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
   }, [day, time]);
 
-  const first = React.useRef(true);
-  React.useEffect(() => {
+  const first = useRef(true);
+  useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
@@ -808,26 +813,24 @@ export function DateTimeInput({
       {name ? <input type="hidden" name={name} value={combined ? localIso(combined) : ""} /> : null}
     </div>
   );
-}
+};
 
 /* ---- FormLayout ---------------------------------------------------------------- */
 
 /** FormLayout — stacks FormSections with dashed rules between them. */
-export function FormLayout({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="form-layout" className={cn("flex flex-col divide-y-2 divide-dashed divide-line", className)} {...props} />;
-}
+export const FormLayout = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="form-layout" className={cn("flex flex-col divide-y-2 divide-dashed divide-line", className)} {...props} />;
 
-export interface FormSectionProps extends Omit<React.ComponentProps<"section">, "title"> {
-  title: React.ReactNode;
-  description?: React.ReactNode;
+export interface FormSectionProps extends Omit<ComponentProps<"section">, "title"> {
+  title: ReactNode;
+  description?: ReactNode;
 }
 
 /**
  * FormSection — the title and a short "why we ask" on the left, the fields
  * on the right. Stacks on narrow screens.
  */
-export function FormSection({ title, description, className, children, ...props }: FormSectionProps) {
-  const id = React.useId();
+export const FormSection = ({ title, description, className, children, ...props }: FormSectionProps) => {
+  const id = useId();
   return (
     <section aria-labelledby={id} data-slot="form-section" className={cn("grid gap-x-10 gap-y-4 py-8 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]", className)} {...props}>
       <div>
@@ -837,37 +840,33 @@ export function FormSection({ title, description, className, children, ...props 
       <div className="flex min-w-0 flex-col gap-5">{children}</div>
     </section>
   );
-}
+};
 
 /** FormRow — fields side by side when there's room (city + postcode). */
-export function FormRow({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="form-row" className={cn("grid gap-5 sm:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]", className)} {...props} />;
-}
+export const FormRow = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="form-row" className={cn("grid gap-5 sm:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]", className)} {...props} />;
 
-export interface FormActionsProps extends React.ComponentProps<"div"> {
+export interface FormActionsProps extends ComponentProps<"div"> {
   /** A short line on the left ("Changes save to this device"). */
-  note?: React.ReactNode;
+  note?: ReactNode;
   /** Stick to the bottom of the screen while scrolling a long form. */
   sticky?: boolean;
 }
 
 /** FormActions — the buttons at the end of a form, with an optional note. */
-export function FormActions({ note, sticky = false, className, children, ...props }: FormActionsProps) {
-  return (
-    <div
-      data-slot="form-actions"
-      className={cn(
-        "flex flex-col-reverse gap-3 pt-6 sm:flex-row sm:items-center",
-        sticky && "sticky bottom-0 z-10 -mx-4 border-t-2 border-dashed border-line bg-surface/95 px-4 pb-4 backdrop-blur-sm",
-        className,
-      )}
-      {...props}
-    >
-      {note ? <p className="text-sm text-fg-muted sm:me-auto">{note}</p> : <span className="hidden sm:block sm:me-auto" />}
-      <div className="flex flex-col-reverse gap-3 sm:flex-row">{children}</div>
-    </div>
-  );
-}
+export const FormActions = ({ note, sticky = false, className, children, ...props }: FormActionsProps) => (
+  <div
+    data-slot="form-actions"
+    className={cn(
+      "flex flex-col-reverse gap-3 pt-6 sm:flex-row sm:items-center",
+      sticky && "sticky bottom-0 z-10 -mx-4 border-t-2 border-dashed border-line bg-surface/95 px-4 pb-4 backdrop-blur-sm",
+      className,
+    )}
+    {...props}
+  >
+    {note ? <p className="text-sm text-fg-muted sm:me-auto">{note}</p> : <span className="hidden sm:block sm:me-auto" />}
+    <div className="flex flex-col-reverse gap-3 sm:flex-row">{children}</div>
+  </div>
+);
 
 /* ---- PowerSearch --------------------------------------------------------------- */
 
@@ -885,7 +884,7 @@ export interface PowerSearchQuery {
   filters: { key: string; value: string }[];
 }
 
-export interface PowerSearchProps extends Omit<React.ComponentProps<"div">, "onChange" | "onSubmit"> {
+export interface PowerSearchProps extends Omit<ComponentProps<"div">, "onChange" | "onSubmit"> {
   filters: PowerSearchFilter[];
   defaultFilters?: { key: string; value: string }[];
   onQueryChange?: (query: PowerSearchQuery) => void;
@@ -901,7 +900,7 @@ export interface PowerSearchProps extends Omit<React.ComponentProps<"div">, "onC
  * Space or Enter to turn it into a chip; suggestions offer keys, then values.
  * Backspace in an empty box removes the last chip. It's an ARIA combobox.
  */
-export function PowerSearch({
+export const PowerSearch = ({
   filters,
   defaultFilters = [],
   onQueryChange,
@@ -910,14 +909,14 @@ export function PowerSearch({
   label = "Search",
   className,
   ...props
-}: PowerSearchProps) {
-  const [chips, setChips] = React.useState(defaultFilters);
-  const [text, setText] = React.useState("");
-  const [open, setOpen] = React.useState(false);
-  const [active, setActive] = React.useState(0);
-  const [msg, setMsg] = React.useState("");
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  const id = React.useId();
+}: PowerSearchProps) => {
+  const [chips, setChips] = useState(defaultFilters);
+  const [text, setText] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [msg, setMsg] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const id = useId();
   const listId = `${id}-list`;
 
   const words = text.split(/\s+/);
@@ -926,21 +925,21 @@ export function PowerSearch({
   const known = pair ? filters.find((f) => f.key.toLowerCase() === pair[1]!.toLowerCase()) : undefined;
   const rest = words.slice(0, -1).join(" ");
 
-  function addChip(key: string, value: string) {
+  const addChip = (key: string, value: string) => {
     setChips((c) => [...c.filter((x) => !(x.key === key && x.value === value)), { key, value }]);
     setText(rest ? `${rest} ` : "");
     setMsg(`Added filter ${key}: ${value}`);
     setActive(0);
-  }
-  function removeChip(i: number) {
+  };
+  const removeChip = (i: number) => {
     const c = chips[i];
     if (!c) return;
     setChips((cs) => cs.filter((_, j) => j !== i));
     setMsg(`Removed filter ${c.key}: ${c.value}`);
     inputRef.current?.focus();
-  }
+  };
 
-  const suggestions = React.useMemo(() => {
+  const suggestions = useMemo(() => {
     if (pair && known) {
       const q = pair[2]!.toLowerCase();
       return (known.values ?? [])
@@ -965,9 +964,9 @@ export function PowerSearch({
   }, [text, chips, filters]);
 
   const showList = open && suggestions.length > 0;
-  const query = React.useMemo(() => ({ text: text.trim(), filters: chips }), [text, chips]);
-  const first = React.useRef(true);
-  React.useEffect(() => {
+  const query = useMemo(() => ({ text: text.trim(), filters: chips }), [text, chips]);
+  const first = useRef(true);
+  useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
@@ -976,7 +975,7 @@ export function PowerSearch({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query]);
 
-  function commitTyped() {
+  const commitTyped = () => {
     if (pair && known && pair[2]) {
       const v = known.values?.find((x) => x.toLowerCase() === pair[2]!.toLowerCase()) ?? (known.values ? null : pair[2]!);
       if (v) {
@@ -985,9 +984,9 @@ export function PowerSearch({
       }
     }
     return false;
-  }
+  };
 
-  function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       setOpen(true);
@@ -1007,7 +1006,7 @@ export function PowerSearch({
       e.preventDefault();
       removeChip(chips.length - 1);
     }
-  }
+  };
 
   const optId = (i: number) => `${id}-opt-${i}`;
   return (
@@ -1073,7 +1072,7 @@ export function PowerSearch({
         role="listbox"
         aria-label="Suggestions"
         hidden={!showList}
-        className="absolute inset-x-0 top-full z-30 mt-2 max-h-64 list-none overflow-y-auto rounded-[16px] border-[3px] border-edge bg-surface p-1.5 shadow-sticker-lift"
+        className="yay-popup absolute inset-x-0 top-full z-30 mt-2 max-h-64 list-none overflow-y-auto rounded-[16px] border-[3px] border-edge bg-surface p-1.5 shadow-sticker-lift"
       >
         {suggestions.map((s, i) => (
           <li
@@ -1097,4 +1096,4 @@ export function PowerSearch({
       <span role="status" className="sr-only">{msg}</span>
     </div>
   );
-}
+};

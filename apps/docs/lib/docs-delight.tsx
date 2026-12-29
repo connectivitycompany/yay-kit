@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   AutoFitInput,
   BreakpointIndicator,
@@ -185,6 +185,10 @@ const BracketDemo = () => {
   );
 };
 
+const Sticker = ({ bg, children }: { bg: string; children: ReactNode }) => <span className={`grid size-24 place-items-center rounded-full border-[5px] border-edge text-4xl shadow-sticker-lift ${bg}`}>{children}</span>;
+
+const Note = ({ children }: { children: ReactNode }) => <span className="block w-36 rounded-[6px] bg-accent/80 p-3 font-display text-sm font-bold text-on-accent shadow-sticker">{children}</span>;
+
 const canvasItems = [
   { id: "a", x: 40, y: 40, rotate: -6, label: "Lemon sticker", content: <Sticker bg="bg-accent">🍋</Sticker> },
   { id: "b", x: 220, y: 90, rotate: 5, label: "Note: brighter yellow", content: <Note>brighter yellow?</Note> },
@@ -193,13 +197,6 @@ const canvasItems = [
   { id: "e", x: 420, y: 200, rotate: -8, label: "Kiwi sticker", content: <Sticker bg="bg-sky">🥝</Sticker> },
   { id: "f", x: 620, y: 110, rotate: 4, label: "Note: holo finish", content: <Note>holo finish ✦</Note> },
 ];
-function Sticker({ bg, children }: { bg: string; children: React.ReactNode }) {
-  return <span className={`grid size-24 place-items-center rounded-full border-[5px] border-edge text-4xl shadow-sticker-lift ${bg}`}>{children}</span>;
-}
-function Note({ children }: { children: React.ReactNode }) {
-  return <span className="block w-36 rounded-[6px] bg-accent/80 p-3 font-display text-sm font-bold text-on-accent shadow-sticker">{children}</span>;
-}
-
 export const delightDocs: Record<string, ComponentDoc> = {
   "power-search": {
     importLine: `import { PowerSearch } from "@yaykit/ui";`,
@@ -222,7 +219,7 @@ export const delightDocs: Record<string, ComponentDoc> = {
     importLine: `import { SmoothCaretInput } from "@yaykit/ui";`,
     sections: [{ id: "caret", title: "A gliding cursor", description: "Click around in the text or use the arrow keys.", code: `<Field label="Shop name"><SmoothCaretInput /></Field>`, render: () => <div className="w-full max-w-sm"><Field label="Shop name"><SmoothCaretInput defaultValue="The lemon sticker club" /></Field></div> }],
     a11y: ["A normal text input — the glide is drawn on top; selecting text shows the real caret.", calmNote],
-    props: [{ name: "…input props", type: "React.ComponentProps<'input'>", description: "Text-like types only." }],
+    props: [{ name: "…input props", type: "ComponentProps<'input'>", description: "Text-like types only." }],
   },
   "auto-fit-input": {
     importLine: `import { AutoFitInput } from "@yaykit/ui";`,

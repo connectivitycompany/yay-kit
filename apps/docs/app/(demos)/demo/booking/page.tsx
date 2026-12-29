@@ -43,10 +43,10 @@ const BookingPage = () => {
 };
 
 /** Free times depend on the reader's clock and time zone, so this renders in the browser. */
-export default function Page() {
-  return (
-    <ClientOnly fallback={<div className="mx-auto max-w-5xl p-8"><Skeleton className="h-[560px] w-full rounded-card" /></div>}>
-      <BookingPage />
-    </ClientOnly>
-  );
-}
+const Page = () => (
+  <ClientOnly fallback={<div className="mx-auto max-w-5xl p-8"><Skeleton className="h-[560px] w-full rounded-card" /></div>}>
+    <BookingPage />
+  </ClientOnly>
+);
+
+export default Page;

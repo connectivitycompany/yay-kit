@@ -1,6 +1,18 @@
 "use client";
 
-import * as React from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type Key,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { flushSync } from "react-dom";
 import { Slot } from "radix-ui";
 import { cn } from "../../lib/cn";
@@ -9,7 +21,7 @@ import { isCalm, motionScale, useCalm, useInView } from "./hooks";
 
 /* ---- GlideHighlight ---------------------------------------------------------- */
 
-export interface GlideHighlightProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
+export interface GlideHighlightProps extends Omit<ComponentProps<"div">, "onSelect"> {
   /** The item it rests on. Without it, the highlight only shows while you hover or focus. */
   value?: string;
   /** Follow the pointer and keyboard focus, not just `value`. */
@@ -19,14 +31,14 @@ export interface GlideHighlightProps extends Omit<React.ComponentProps<"div">, "
 }
 
 /** GlideHighlight — one background that slides between items, for menus, tabs and card grids. */
-export function GlideHighlight({ value, follow = true, highlightClassName, className, children, onPointerOver, onPointerLeave, onFocus, onBlur, ...props }: GlideHighlightProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [over, setOver] = React.useState<string | null>(null);
-  const [box, setBox] = React.useState<{ x: number; y: number; w: number; h: number; glide: boolean } | null>(null);
-  const shown = React.useRef(false);
+export const GlideHighlight = ({ value, follow = true, highlightClassName, className, children, onPointerOver, onPointerLeave, onFocus, onBlur, ...props }: GlideHighlightProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [over, setOver] = useState<string | null>(null);
+  const [box, setBox] = useState<{ x: number; y: number; w: number; h: number; glide: boolean } | null>(null);
+  const shown = useRef(false);
   const active = (follow ? over : null) ?? value ?? null;
 
-  const place = React.useCallback(() => {
+  const place = useCallback(() => {
     const root = ref.current;
     const el = active === null ? null : [...(root?.querySelectorAll<HTMLElement>("[data-glide-item]") ?? [])].find((n) => n.dataset.glideItem === active);
     if (!root || !el) {
@@ -44,8 +56,8 @@ export function GlideHighlight({ value, follow = true, highlightClassName, class
     setBox({ x: (b.left - a.left) / k - root.clientLeft + root.scrollLeft, y: (b.top - a.top) / k - root.clientTop + root.scrollTop, w: b.width / k, h: b.height / k, glide });
   }, [active]);
 
-  React.useLayoutEffect(place, [place]);
-  React.useEffect(() => {
+  useLayoutEffect(place, [place]);
+  useEffect(() => {
     if (typeof ResizeObserver === "undefined" || !ref.current) return;
     const ro = new ResizeObserver(place);
     ro.observe(ref.current);
@@ -85,37 +97,37 @@ export function GlideHighlight({ value, follow = true, highlightClassName, class
           style={{ width: box.w, height: box.h, translate: `${box.x}px ${box.y}px` }}
         />
       ) : null}
-      <GlideContext.Provider value={active}>{children}</GlideContext.Provider>
+      <GlideContext value={active}>{children}</GlideContext>
     </div>
   );
-}
+};
 
-const GlideContext = React.createContext<string | null>(null);
+const GlideContext = createContext<string | null>(null);
 
-export interface GlideItemProps extends React.ComponentProps<"div"> {
+export interface GlideItemProps extends ComponentProps<"div"> {
   value: string;
   asChild?: boolean;
 }
 
 /** One stop for the highlight. Gets data-active while the highlight is on it. */
-export function GlideItem({ value, asChild, ...props }: GlideItemProps) {
-  const active = React.useContext(GlideContext) === value;
+export const GlideItem = ({ value, asChild, ...props }: GlideItemProps) => {
+  const active = use(GlideContext) === value;
   const Comp = asChild ? Slot.Root : "div";
   return <Comp data-glide-item={value} data-active={active ? "" : undefined} {...props} />;
-}
+};
 
 /* ---- AutoHeight -------------------------------------------------------------- */
 
-export interface AutoHeightProps extends React.ComponentProps<"div"> {
+export interface AutoHeightProps extends ComponentProps<"div"> {
   /** ms. */
   duration?: number;
 }
 
 /** AutoHeight — the box grows and shrinks smoothly whenever its content changes size. */
-export function AutoHeight({ duration = 320, className, children, ...props }: AutoHeightProps) {
-  const outer = React.useRef<HTMLDivElement>(null);
-  const inner = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
+export const AutoHeight = ({ duration = 320, className, children, ...props }: AutoHeightProps) => {
+  const outer = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  useEffect(() => {
     const box = outer.current, content = inner.current;
     if (!box || !content || typeof ResizeObserver === "undefined") return;
     let last: number | undefined;
@@ -150,11 +162,11 @@ export function AutoHeight({ duration = 320, className, children, ...props }: Au
       <div ref={inner} className="flow-root">{children}</div>
     </div>
   );
-}
+};
 
 /* ---- Shine ------------------------------------------------------------------- */
 
-export interface ShineProps extends React.ComponentProps<"div"> {
+export interface ShineProps extends ComponentProps<"div"> {
   /** When the light passes: on hover, once when it mounts, or again and again. */
   play?: "hover" | "once" | "loop";
   /** 0–1. */
@@ -162,20 +174,18 @@ export interface ShineProps extends React.ComponentProps<"div"> {
 }
 
 /** Shine — a band of light sweeps across whatever is inside. Match its corners with a rounded class. */
-export function Shine({ play = "hover", intensity = 0.55, className, children, ...props }: ShineProps) {
-  return (
-    <div data-slot="shine" data-play={play} className={cn("yay-shine relative w-fit rounded-card", className)} {...props}>
-      {children}
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-        <span data-fx="" className="yay-shine-band" style={{ ["--shine" as string]: `rgb(255 255 255 / ${intensity})` }} />
-      </span>
-    </div>
-  );
-}
+export const Shine = ({ play = "hover", intensity = 0.55, className, children, ...props }: ShineProps) => (
+  <div data-slot="shine" data-play={play} className={cn("yay-shine relative w-fit rounded-card", className)} {...props}>
+    {children}
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+      <span data-fx="" className="yay-shine-band" style={{ ["--shine" as string]: `rgb(255 255 255 / ${intensity})` }} />
+    </span>
+  </div>
+);
 
 /* ---- ScrollFade -------------------------------------------------------------- */
 
-export interface ScrollFadeProps extends React.ComponentProps<"div"> {
+export interface ScrollFadeProps extends ComponentProps<"div"> {
   /** Names the scroll area. */
   label: string;
   orientation?: "vertical" | "horizontal" | "both";
@@ -184,12 +194,12 @@ export interface ScrollFadeProps extends React.ComponentProps<"div"> {
 }
 
 /** ScrollFade — a scroll area whose edges fade only on the sides that have more to see. */
-export function ScrollFade({ label, orientation = "vertical", size = 40, className, style, onScroll, children, ...props }: ScrollFadeProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [more, setMore] = React.useState({ top: false, bottom: false, start: false, end: false });
+export const ScrollFade = ({ label, orientation = "vertical", size = 40, className, style, onScroll, children, ...props }: ScrollFadeProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState({ top: false, bottom: false, start: false, end: false });
   const sideways = orientation !== "vertical";
   const upright = orientation !== "horizontal";
-  const check = React.useCallback(() => {
+  const check = useCallback(() => {
     const el = ref.current;
     if (!el) return;
     const x = Math.abs(el.scrollLeft);
@@ -201,7 +211,7 @@ export function ScrollFade({ label, orientation = "vertical", size = 40, classNa
     };
     setMore((m) => (m.top === next.top && m.bottom === next.bottom && m.start === next.start && m.end === next.end ? m : next));
   }, [sideways, upright]);
-  React.useEffect(() => {
+  useEffect(() => {
     check();
     if (typeof ResizeObserver === "undefined" || !ref.current) return;
     const ro = new ResizeObserver(check);
@@ -240,11 +250,11 @@ export function ScrollFade({ label, orientation = "vertical", size = 40, classNa
       <div className={sideways ? "w-max" : undefined}>{children}</div>
     </div>
   );
-}
+};
 
 /* ---- HoverZoom --------------------------------------------------------------- */
 
-export interface HoverZoomProps extends Omit<React.ComponentProps<"button">, "children"> {
+export interface HoverZoomProps extends Omit<ComponentProps<"button">, "children"> {
   src: string;
   alt: string;
   /** How far in it goes. */
@@ -253,10 +263,10 @@ export interface HoverZoomProps extends Omit<React.ComponentProps<"button">, "ch
 }
 
 /** HoverZoom — look closer at a picture: it zooms in under the pointer. Tap or Enter toggles it; arrow keys look around. */
-export function HoverZoom({ src, alt, zoom = 2.2, zoomLabel = "Zoom in", className, ...props }: HoverZoomProps) {
-  const [on, setOn] = React.useState(false);
-  const [at, setAt] = React.useState({ x: 50, y: 50 });
-  const track = (e: React.PointerEvent<HTMLElement>) => {
+export const HoverZoom = ({ src, alt, zoom = 2.2, zoomLabel = "Zoom in", className, ...props }: HoverZoomProps) => {
+  const [on, setOn] = useState(false);
+  const [at, setAt] = useState({ x: 50, y: 50 });
+  const track = (e: ReactPointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     setAt({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
   };
@@ -310,7 +320,7 @@ export function HoverZoom({ src, alt, zoom = 2.2, zoomLabel = "Zoom in", classNa
       />
     </button>
   );
-}
+};
 
 /* ---- ThemeWipe --------------------------------------------------------------- */
 
@@ -321,7 +331,7 @@ export type WipeFrom = Element | "left" | "right" | "top" | "bottom";
  * out of an element, or a curtain from one side. Swaps at once where the browser
  * has no View Transitions, or under reduced motion.
  */
-export function themeWipe(update: () => void, from: WipeFrom = "left") {
+export const themeWipe = (update: () => void, from: WipeFrom = "left") => {
   const root = document.documentElement;
   if (typeof document.startViewTransition !== "function" || isCalm(typeof from === "string" ? root : from)) {
     update();
@@ -343,7 +353,7 @@ export function themeWipe(update: () => void, from: WipeFrom = "left") {
     .then(() => root.animate({ clipPath: frames }, { duration: 620 * motionScale(root), easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }))
     .catch(() => {});
   run.finished.catch(() => {}).finally(() => root.classList.remove("yay-wiping"));
-}
+};
 
 export interface ThemeWipeButtonProps extends Omit<ThemeSwitchProps, "ref"> {
   /** Where the new theme comes from. */
@@ -351,8 +361,8 @@ export interface ThemeWipeButtonProps extends Omit<ThemeSwitchProps, "ref"> {
 }
 
 /** ThemeWipeButton — a theme switch whose new look spreads out over the page. */
-export function ThemeWipeButton({ from = "button", onDarkChange, ...props }: ThemeWipeButtonProps) {
-  const ref = React.useRef<HTMLButtonElement>(null);
+export const ThemeWipeButton = ({ from = "button", onDarkChange, ...props }: ThemeWipeButtonProps) => {
+  const ref = useRef<HTMLButtonElement>(null);
   return (
     <ThemeSwitch
       ref={ref}
@@ -360,11 +370,11 @@ export function ThemeWipeButton({ from = "button", onDarkChange, ...props }: The
       {...props}
     />
   );
-}
+};
 
 /* ---- ClickSpark -------------------------------------------------------------- */
 
-export interface ClickSparkProps extends React.ComponentProps<"div"> {
+export interface ClickSparkProps extends ComponentProps<"div"> {
   variant?: "burst" | "ring" | "ripple" | "cross" | "stars";
   /** Pieces per click (burst and stars). */
   count?: number;
@@ -373,9 +383,9 @@ export interface ClickSparkProps extends React.ComponentProps<"div"> {
 const sparkTint = ["text-primary", "text-accent", "text-success"];
 
 /** ClickSpark — every click inside leaves a little spark. Purely for show: it never blocks what you clicked. */
-export function ClickSpark({ variant = "burst", count = 8, className, children, onPointerDown, ...props }: ClickSparkProps) {
-  const [sparks, setSparks] = React.useState<{ id: number; x: number; y: number }[]>([]);
-  const id = React.useRef(0);
+export const ClickSpark = ({ variant = "burst", count = 8, className, children, onPointerDown, ...props }: ClickSparkProps) => {
+  const [sparks, setSparks] = useState<{ id: number; x: number; y: number }[]>([]);
+  const id = useRef(0);
   const drop = (gone: number) => setSparks((all) => all.filter((s) => s.id !== gone));
   return (
     <div
@@ -417,15 +427,15 @@ export function ClickSpark({ variant = "burst", count = 8, className, children, 
       </span>
     </div>
   );
-}
+};
 
 /* ---- ParticleBurst ------------------------------------------------------------ */
 
-export interface ParticleBurstProps extends React.ComponentProps<"span"> {
+export interface ParticleBurstProps extends ComponentProps<"span"> {
   /** What sets it off: a click inside, or scrolling into view (once). `none` leaves it to `play`. */
   on?: "click" | "view" | "none";
   /** Change this value to set off a burst yourself, e.g. after a save. */
-  play?: React.Key;
+  play?: Key;
   /** Where the specks come from. */
   side?: "center" | "top" | "bottom" | "left" | "right";
   count?: number;
@@ -444,18 +454,18 @@ const burstFrom = {
 };
 
 /** ParticleBurst — wrap a button or badge and a handful of specks pop out of it. Never moves the layout. */
-export function ParticleBurst({ on = "click", play, side = "center", count = 8, radius = 34, spread = 360, className, children, onClick, ...props }: ParticleBurstProps) {
-  const ref = React.useRef<HTMLSpanElement>(null);
-  const [shot, setShot] = React.useState(0);
+export const ParticleBurst = ({ on = "click", play, side = "center", count = 8, radius = 34, spread = 360, className, children, onClick, ...props }: ParticleBurstProps) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [shot, setShot] = useState(0);
   const seen = useInView(ref);
-  const last = React.useRef(play);
-  const fire = React.useCallback(() => {
+  const last = useRef(play);
+  const fire = useCallback(() => {
     if (ref.current && !isCalm(ref.current)) setShot((n) => n + 1);
   }, []);
-  React.useEffect(() => {
+  useEffect(() => {
     if (on === "view" && seen) fire();
   }, [on, seen, fire]);
-  React.useEffect(() => {
+  useEffect(() => {
     if (play === last.current) return;
     last.current = play;
     fire();
@@ -491,25 +501,25 @@ export function ParticleBurst({ on = "click", play, side = "center", count = 8, 
       ) : null}
     </span>
   );
-}
+};
 
 /* ---- CursorLabel ------------------------------------------------------------- */
 
-export interface CursorLabelProps extends React.ComponentProps<"div"> {
+export interface CursorLabelProps extends ComponentProps<"div"> {
   /** What rides along with the pointer. Decorative: say it in the content too. */
-  label: React.ReactNode;
+  label: ReactNode;
   /** Replace the arrow with a sticker pointer. */
   sticker?: boolean;
 }
 
 /** CursorLabel — a name tag that trails the pointer inside an area, like in a shared canvas. Mouse only. */
-export function CursorLabel({ label, sticker = true, className, children, ...props }: CursorLabelProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const tip = React.useRef<HTMLSpanElement>(null);
-  const tag = React.useRef<HTMLSpanElement>(null);
+export const CursorLabel = ({ label, sticker = true, className, children, ...props }: CursorLabelProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const tip = useRef<HTMLSpanElement>(null);
+  const tag = useRef<HTMLSpanElement>(null);
   const calm = useCalm(ref);
-  const [on, setOn] = React.useState(false);
-  React.useEffect(() => {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
     const area = ref.current;
     if (!area || calm) return;
     let raf = 0, x = 0, y = 0, tx = 0, ty = 0;
@@ -557,7 +567,7 @@ export function CursorLabel({ label, sticker = true, className, children, ...pro
       </span>
     </div>
   );
-}
+};
 
 /* ---- DotMatrix --------------------------------------------------------------- */
 
@@ -569,7 +579,7 @@ const patterns = {
   heart: [[1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 22], [6, 8, 11, 12, 13, 17], [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 22], [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 22]],
 };
 
-export interface DotMatrixProps extends React.ComponentProps<"span"> {
+export interface DotMatrixProps extends ComponentProps<"span"> {
   pattern?: keyof typeof patterns;
   /** Your own animation: lit cells (0–24) per frame. */
   frames?: number[][];
@@ -579,12 +589,12 @@ export interface DotMatrixProps extends React.ComponentProps<"span"> {
 }
 
 /** DotMatrix — a 5 × 5 light board that plays tiny animations while something works. */
-export function DotMatrix({ pattern = "snake", frames, speed = 110, label = "Loading", className, ...props }: DotMatrixProps) {
-  const ref = React.useRef<HTMLSpanElement>(null);
+export const DotMatrix = ({ pattern = "snake", frames, speed = 110, label = "Loading", className, ...props }: DotMatrixProps) => {
+  const ref = useRef<HTMLSpanElement>(null);
   const calm = useCalm(ref);
   const reel = frames?.length ? frames : patterns[pattern];
-  const [f, setF] = React.useState(0);
-  React.useEffect(() => {
+  const [f, setF] = useState(0);
+  useEffect(() => {
     if (calm) return setF(0);
     const t = setInterval(() => setF((v) => v + 1), speed * motionScale(ref.current));
     return () => clearInterval(t);
@@ -598,18 +608,18 @@ export function DotMatrix({ pattern = "snake", frames, speed = 110, label = "Loa
       ))}
     </span>
   );
-}
+};
 
 /* ---- PinnedList -------------------------------------------------------------- */
 
 export interface PinnedItem {
   id: string;
   label: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   pinned?: boolean;
 }
 
-export interface PinnedListProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface PinnedListProps extends Omit<ComponentProps<"div">, "onChange"> {
   items: PinnedItem[];
   onPinnedChange: (id: string, pinned: boolean) => void;
   pinnedTitle?: string;
@@ -618,13 +628,13 @@ export interface PinnedListProps extends Omit<React.ComponentProps<"div">, "onCh
 }
 
 /** PinnedList — pin a row and it glides up into the pinned group; unpin and it glides back. */
-export function PinnedList({ items, onPinnedChange, pinnedTitle = "Pinned", restTitle = "All", pinLabel = (n) => `Pin ${n}`, className, ...props }: PinnedListProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const tops = React.useRef(new Map<string, number>());
-  const refocus = React.useRef<string | null>(null);
+export const PinnedList = ({ items, onPinnedChange, pinnedTitle = "Pinned", restTitle = "All", pinLabel = (n) => `Pin ${n}`, className, ...props }: PinnedListProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const tops = useRef(new Map<string, number>());
+  const refocus = useRef<string | null>(null);
   const order = [...items.filter((i) => i.pinned), ...items.filter((i) => !i.pinned)].map((i) => `${i.id}${i.pinned ? "+" : ""}`).join("|");
 
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
     const next = new Map<string, number>();
@@ -658,7 +668,7 @@ export function PinnedList({ items, onPinnedChange, pinnedTitle = "Pinned", rest
                   refocus.current = it.id;
                   onPinnedChange(it.id, !it.pinned);
                 }}
-                className="grid size-9 place-items-center rounded-[10px] text-fg-muted outline-none transition-[background-color,color,rotate] duration-200 hover:bg-fg/8 hover:text-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus aria-pressed:-rotate-45 aria-pressed:text-primary"
+                className="grid size-9 place-items-center rounded-[10px] text-fg-muted outline-none transition-[background-color,color,rotate] duration-300 hover:bg-fg/8 hover:text-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus aria-pressed:-rotate-45 aria-pressed:text-primary"
               >
                 <svg viewBox="0 0 24 24" className="size-[18px]" fill={it.pinned ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M8 3h8l-1 6 3 4H6l3-4zM12 13v8" /></svg>
               </button>
@@ -673,11 +683,11 @@ export function PinnedList({ items, onPinnedChange, pinnedTitle = "Pinned", rest
       {group(restTitle, items.filter((i) => !i.pinned))}
     </div>
   );
-}
+};
 
 /* ---- SpringToy --------------------------------------------------------------- */
 
-export interface SpringToyProps extends React.ComponentProps<"div"> {
+export interface SpringToyProps extends ComponentProps<"div"> {
   /** Higher snaps back faster. */
   stiffness?: number;
   /** Higher stops wobbling sooner. */
@@ -701,11 +711,11 @@ const coil = (x: number, y: number) => {
 };
 
 /** SpringToy — drag the piece away and a coil pulls it home with a wobble. Just for fun. */
-export function SpringToy({ stiffness = 180, damping = 9, className, children, ...props }: SpringToyProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const piece = React.useRef<HTMLDivElement>(null);
-  const line = React.useRef<SVGPathElement>(null);
-  React.useEffect(() => {
+export const SpringToy = ({ stiffness = 180, damping = 9, className, children, ...props }: SpringToyProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const piece = useRef<HTMLDivElement>(null);
+  const line = useRef<SVGPathElement>(null);
+  useEffect(() => {
     const el = piece.current;
     if (!el) return;
     let x = 0, y = 0, vx = 0, vy = 0, sx = 0, sy = 0, raf = 0, last = 0;
@@ -777,4 +787,4 @@ export function SpringToy({ stiffness = 180, damping = 9, className, children, .
       <div ref={piece} className="relative cursor-grab touch-none select-none active:cursor-grabbing [&_img]:pointer-events-none">{children}</div>
     </div>
   );
-}
+};

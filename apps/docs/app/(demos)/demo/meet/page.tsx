@@ -197,6 +197,6 @@ const Meet = () => {
   );
 };
 
-export default function MeetPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Meet /></ClientOnly>;
-}
+const MeetPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Meet /></ClientOnly>;
+
+export default MeetPage;

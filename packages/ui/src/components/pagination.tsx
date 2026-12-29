@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { ChevronRightIcon } from "../lib/icons";
 import { buttonVariants } from "./button";
@@ -18,7 +18,7 @@ import { isCalm, motionScale } from "./motion/hooks";
 export type PageItem = number | "ellipsis-start" | "ellipsis-end";
 
 /** Works out which page numbers to show. Exported so you can build your own UI. */
-export function getPageItems(page: number, count: number, siblings = 1): PageItem[] {
+export const getPageItems = (page: number, count: number, siblings = 1): PageItem[] => {
   // Always the same number of slots (first, last, current ± siblings, two gaps),
   // so the bar doesn't change width while paging.
   const slots = siblings * 2 + 5;
@@ -35,9 +35,9 @@ export function getPageItems(page: number, count: number, siblings = 1): PageIte
   if (!gapLeft && gapRight) return [...range(1, edge), "ellipsis-end", count];
   if (gapLeft && !gapRight) return [1, "ellipsis-start", ...range(count - edge + 1, count)];
   return [1, "ellipsis-start", ...range(left, right), "ellipsis-end", count];
-}
+};
 
-export interface PaginationProps extends Omit<React.ComponentProps<"nav">, "onChange"> {
+export interface PaginationProps extends Omit<ComponentProps<"nav">, "onChange"> {
   /** Total number of pages. */
   count: number;
   /** Current page, 1-based. */
@@ -49,7 +49,7 @@ export interface PaginationProps extends Omit<React.ComponentProps<"nav">, "onCh
   labels?: { previous?: string; next?: string; page?: (p: number) => string };
 }
 
-export function Pagination({
+export const Pagination = ({
   count,
   page,
   onPageChange,
@@ -59,13 +59,13 @@ export function Pagination({
   className,
   "aria-label": ariaLabel = "Pagination",
   ...props
-}: PaginationProps) {
+}: PaginationProps) => {
   const items = getPageItems(page, count, siblingCount);
-  const list = React.useRef<HTMLUListElement>(null);
-  const seat = React.useRef<{ x: number; y: number } | null>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const seat = useRef<{ x: number; y: number } | null>(null);
 
   // the current page's sticker travels from the old number to the new one
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     const spot = list.current?.querySelector<HTMLElement>("[data-page-sticker]");
     const li = spot?.closest("li");
     if (!spot || !li) return;
@@ -79,7 +79,7 @@ export function Pagination({
   const pageLabel = labels?.page ?? ((p: number) => `Page ${p}`);
 
   // a render helper, not a component: keeps the same DOM nodes between renders so focus survives
-  function control({
+  const control = ({
     target,
     disabled,
     current,
@@ -91,9 +91,9 @@ export function Pagination({
     disabled?: boolean;
     current?: boolean;
     label: string;
-    children: React.ReactNode;
+    children: ReactNode;
     className?: string;
-  }) {
+  }) => {
     const inside = current ? (
       <>
         <span
@@ -131,7 +131,7 @@ export function Pagination({
         {inside}
       </button>
     );
-  }
+  };
 
   return (
     <nav data-slot="pagination" aria-label={ariaLabel} className={cn("flex justify-center", className)} {...props}>
@@ -178,4 +178,4 @@ export function Pagination({
       </ul>
     </nav>
   );
-}
+};

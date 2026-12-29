@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
-import { REPO_URL } from "@/lib/site";
+import { npmPackages, REPO_URL } from "@/lib/site";
 import type { NavGroup, NavItem } from "@/lib/nav";
 import { animatedIconNames, Button, cn, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@yaykit/ui";
 import { NavPicture } from "./nav-picture";
@@ -19,7 +19,7 @@ const hereMark =
 export const NavLink = ({ href, label }: PlainLink) => {
   const here = isUnder(usePathname(), href);
   return (
-    <Button variant="ghost" size="sm" className={cn(hereMark, "hidden md:inline-flex")} asChild>
+    <Button variant="ghost" size="sm" className={cn(hereMark, "hidden lg:inline-flex")} asChild>
       <Link href={href} aria-current={here ? "page" : undefined}>{label}</Link>
     </Button>
   );
@@ -60,7 +60,7 @@ export const NavMenu = ({ label, items, parts }: NavGroup) => {
   const row = ({ href, label: name, body, picture, count = href === "/icons" ? animatedIconNames.length : undefined }: NavItem) => (
     <DropdownMenuItem key={href} className="group/item relative items-center gap-3 p-2.5 data-highlighted:bg-transparent [&_svg]:size-5" asChild>
       <Link href={href} aria-current={isUnder(path, href) ? "page" : undefined}>
-        <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-fg/6 text-primary transition-[background-color,color] duration-200 group-data-highlighted/item:bg-primary group-data-highlighted/item:text-on-primary">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-fg/6 text-primary transition-[background-color,color] duration-300 group-data-highlighted/item:bg-primary group-data-highlighted/item:text-on-primary">
           <NavPicture name={picture} />
         </span>
         <span className="flex min-w-0 flex-col gap-0.5">
@@ -81,10 +81,10 @@ export const NavMenu = ({ label, items, parts }: NavGroup) => {
           variant="ghost"
           size="sm"
           aria-current={items.some(({ href }) => isUnder(path, href)) ? "true" : undefined}
-          className={cn(hereMark, "group hidden data-[state=open]:bg-fg/6 md:inline-flex")}
+          className={cn(hereMark, "group hidden data-[state=open]:bg-fg/6 lg:inline-flex")}
         >
           {label}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-[rotate] duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none"><path d="M6 9l6 6 6-6" /></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-[rotate] duration-300 group-data-[state=open]:rotate-180 motion-reduce:transition-none"><path d="M6 9l6 6 6-6" /></svg>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -96,7 +96,7 @@ export const NavMenu = ({ label, items, parts }: NavGroup) => {
         <span
           aria-hidden="true"
           data-slot="nav-spot"
-          className={cn("pointer-events-none absolute left-0 top-0 rounded-[12px] bg-fg/6 motion-reduce:transition-none", spot.glide ? "transition-[translate,width,height,opacity] duration-300 ease-settle" : "transition-opacity duration-150")}
+          className={cn("pointer-events-none absolute left-0 top-0 rounded-[12px] bg-fg/6 motion-reduce:transition-none", spot.glide ? "transition-[translate,width,height,opacity] duration-300 ease-settle" : "transition-opacity duration-300")}
           style={{ translate: `${spot.x}px ${spot.y}px`, width: spot.width, height: spot.height, opacity: spot.shown ? 1 : 0 }}
         />
         {parts
@@ -115,6 +115,35 @@ export const NavMenu = ({ label, items, parts }: NavGroup) => {
   );
 };
 
+/** The npm packages, beside the GitHub button. */
+export const NpmMenu = () => (
+  <DropdownMenu modal={false}>
+    <DropdownMenuTrigger asChild>
+      <button
+        type="button"
+        aria-label="npm packages"
+        title="npm"
+        className="hidden size-10 shrink-0 place-items-center rounded-sticker border-2 border-line bg-surface text-fg outline-none transition-colors hover:border-fg-muted/60 hover:bg-sunken focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus data-[state=open]:border-fg data-[state=open]:bg-sunken lg:grid"
+      >
+        <svg viewBox="0 0 16 16" className="size-[17px]" fill="currentColor" fillRule="evenodd" aria-hidden="true"><path d="M0 0h16v16H0zM3 3v10h5V5.5h2.5V13H13V3z" /></svg>
+      </button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="end" className="w-64">
+      <DropdownMenuLabel>On npm</DropdownMenuLabel>
+      {npmPackages.map(({ href, label, body }) => (
+        <DropdownMenuItem key={href} asChild>
+          <a href={href} target="_blank" rel="noreferrer">
+            <span className="flex flex-col gap-0.5">
+              <span className="font-bold">{label}<span className="sr-only"> (opens in a new tab)</span></span>
+              <span className="text-[0.82rem] leading-snug text-fg-muted">{body}</span>
+            </span>
+          </a>
+        </DropdownMenuItem>
+      ))}
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
 /** The same links in one menu on small screens. */
 export const SiteMenu = ({ first, groups }: { first: PlainLink; groups: { label: string; items: PlainLink[] }[] }) => {
   const path = usePathname();
@@ -130,7 +159,7 @@ export const SiteMenu = ({ first, groups }: { first: PlainLink; groups: { label:
           type="button"
           aria-label="Menu"
           className={cn(
-            "grid size-10 shrink-0 place-items-center rounded-sticker border-2 border-line bg-surface text-fg outline-none md:hidden",
+            "grid size-10 shrink-0 place-items-center rounded-sticker border-2 border-line bg-surface text-fg outline-none lg:hidden",
             "transition-colors hover:border-fg-muted/60 hover:bg-sunken data-[state=open]:border-fg data-[state=open]:bg-sunken",
             "focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
           )}
@@ -152,9 +181,14 @@ export const SiteMenu = ({ first, groups }: { first: PlainLink; groups: { label:
           </Fragment>
         ))}
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <a href={REPO_URL} target="_blank" rel="noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a>
-        </DropdownMenuItem>
+        <DropdownMenuGroup aria-label="Source" className="grid grid-cols-2">
+          <DropdownMenuLabel className="col-span-2">Source</DropdownMenuLabel>
+          {[{ href: REPO_URL, label: "GitHub" }, ...npmPackages].map(({ href, label }) => (
+            <DropdownMenuItem key={href} asChild>
+              <a href={href} target="_blank" rel="noreferrer">{label}<span className="sr-only"> (opens in a new tab)</span></a>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

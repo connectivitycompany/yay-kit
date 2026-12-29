@@ -1,8 +1,8 @@
 /* ==========================================================================
    YaYKit palettes. Optional — import after tokens.css:
      @import "@yaykit/tokens/themes.css";
-   then put data-palette="riso" (or pastel, night-market, mono, black-white, rosewood, spring,
-   vivid, earth) on <html> or any element. Works with data-theme="dark" too.
+   then put data-palette="riso" (or pastel, night-market, mono, black-white, cobalt, midnight,
+   clinic, high-contrast, rosewood, spring, vivid, earth) on <html> or any element. Works with data-theme="dark" too.
    Or data-season="winter" (spring, summer, autumn, launch), further down.
    Only colours change (the 2026 palettes also bring their own chart colours);
    shapes and motion stay the same.
@@ -296,6 +296,239 @@
 [data-palette="black-white"] .stroke-accent {
   stroke: var(--yay-color-fg);
 }
+
+/* Cobalt: a serious blue for money and business */
+[data-palette="cobalt"],
+[data-palette="cobalt"] [data-theme="light"]:not([data-palette]) {
+  --yay-color-canvas: #f5f7fa;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e9edf3;
+  --yay-color-line: #cfd8e4;
+  --yay-color-fg: #0d1b2e;
+  --yay-color-fg-muted: #4b5b73;
+  --yay-color-primary: #1746a2;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #f2b632;
+  --yay-color-on-accent: #0d1b2e;
+  --yay-color-success: #0f7a56;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b42318;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #1746a2;
+  --yay-color-edge: #ffffff;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-chart-1: #2a5fc9;
+  --yay-chart-2: #b8720a;
+  --yay-chart-3: #0f8a6a;
+  --yay-chart-4: #8a4fb8;
+  --yay-chart-5: #c2413a;
+}
+
+[data-theme="dark"][data-palette="cobalt"],
+[data-theme="dark"] [data-palette="cobalt"],
+[data-palette="cobalt"] [data-theme="dark"]:not([data-palette]) {
+  --yay-color-canvas: #0b1424;
+  --yay-color-surface: #132039;
+  --yay-color-sunken: #08101d;
+  --yay-color-line: #2d3f60;
+  --yay-color-fg: #eef3fb;
+  --yay-color-fg-muted: #a9b8d0;
+  --yay-color-primary: #8db4ff;
+  --yay-color-on-primary: #0b1424;
+  --yay-color-accent: #f5c451;
+  --yay-color-on-accent: #0b1424;
+  --yay-color-success: #4fc99a;
+  --yay-color-on-success: #0b1424;
+  --yay-color-danger: #ff8f80;
+  --yay-color-on-danger: #0b1424;
+  --yay-color-focus: #f5c451;
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-chart-1: #5b8def;
+  --yay-chart-2: #c08a1e;
+  --yay-chart-3: #22a37d;
+  --yay-chart-4: #a06cd5;
+  --yay-chart-5: #e0655a;
+}
+
+/* Midnight: drawn for dark mode first, with a light side that matches */
+[data-palette="midnight"],
+[data-palette="midnight"] [data-theme="light"]:not([data-palette]) {
+  --yay-color-canvas: #f2f4f8;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e6e9f1;
+  --yay-color-line: #cdd3e1;
+  --yay-color-fg: #0b0e1c;
+  --yay-color-fg-muted: #50566f;
+  --yay-color-primary: #0b665d;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #ff8b6a;
+  --yay-color-on-accent: #0b0e1c;
+  --yay-color-success: #3a7416;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b3202f;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #0b665d;
+  --yay-color-edge: #ffffff;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-chart-1: #0a8c80;
+  --yay-chart-2: #d0532e;
+  --yay-chart-3: #4a63c8;
+  --yay-chart-4: #a07a08;
+  --yay-chart-5: #b0418f;
+}
+
+[data-theme="dark"][data-palette="midnight"],
+[data-theme="dark"] [data-palette="midnight"],
+[data-palette="midnight"] [data-theme="dark"]:not([data-palette]) {
+  --yay-color-canvas: #07080f;
+  --yay-color-surface: #11131f;
+  --yay-color-sunken: #0c0d16;
+  --yay-color-line: #2b2f47;
+  --yay-color-fg: #eceefc;
+  --yay-color-fg-muted: #a2a7c4;
+  --yay-color-primary: #7fe7d4;
+  --yay-color-on-primary: #07080f;
+  --yay-color-accent: #ff8b6a;
+  --yay-color-on-accent: #07080f;
+  --yay-color-success: #a4dc6f;
+  --yay-color-on-success: #07080f;
+  --yay-color-danger: #ff8597;
+  --yay-color-on-danger: #07080f;
+  --yay-color-focus: #ff8b6a;
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-chart-1: #1fa595;
+  --yay-chart-2: #d9633f;
+  --yay-chart-3: #6c86ee;
+  --yay-chart-4: #a8861c;
+  --yay-chart-5: #c75aa6;
+}
+
+/* Clinic: calm blue-green and peach, for care and health */
+[data-palette="clinic"],
+[data-palette="clinic"] [data-theme="light"]:not([data-palette]) {
+  --yay-color-canvas: #f4f8f9;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #e7f0f2;
+  --yay-color-line: #cbdce0;
+  --yay-color-fg: #132b33;
+  --yay-color-fg-muted: #4c656e;
+  --yay-color-primary: #24687f;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #f7c5ab;
+  --yay-color-on-accent: #132b33;
+  --yay-color-success: #2c7a52;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #b0342b;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #24687f;
+  --yay-color-edge: #ffffff;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-chart-1: #0b7fa8;
+  --yay-chart-2: #c2623a;
+  --yay-chart-3: #7a57b8;
+  --yay-chart-4: #9a7414;
+  --yay-chart-5: #b0457f;
+}
+
+[data-theme="dark"][data-palette="clinic"],
+[data-theme="dark"] [data-palette="clinic"],
+[data-palette="clinic"] [data-theme="dark"]:not([data-palette]) {
+  --yay-color-canvas: #0d1c21;
+  --yay-color-surface: #16292f;
+  --yay-color-sunken: #0a161a;
+  --yay-color-line: #30484f;
+  --yay-color-fg: #edf5f6;
+  --yay-color-fg-muted: #a5bcc2;
+  --yay-color-primary: #8ccde0;
+  --yay-color-on-primary: #0d1c21;
+  --yay-color-accent: #f7c5ab;
+  --yay-color-on-accent: #0d1c21;
+  --yay-color-success: #79cf9f;
+  --yay-color-on-success: #0d1c21;
+  --yay-color-danger: #ff9a8c;
+  --yay-color-on-danger: #0d1c21;
+  --yay-color-focus: #f7c5ab;
+  --yay-color-edge: color-mix(in oklab, var(--yay-color-fg) 85%, transparent);
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-chart-1: #3a9dbd;
+  --yay-chart-2: #d07448;
+  --yay-chart-3: #9b72c8;
+  --yay-chart-4: #ab8429;
+  --yay-chart-5: #cc6a9c;
+}
+
+/* High Contrast: every text at 7:1 or more, with solid lines round everything */
+[data-palette="high-contrast"],
+[data-palette="high-contrast"] [data-theme="light"]:not([data-palette]) {
+  --yay-color-canvas: #ffffff;
+  --yay-color-surface: #ffffff;
+  --yay-color-sunken: #f0f0f0;
+  --yay-color-line: #595959;
+  --yay-color-fg: #000000;
+  --yay-color-fg-muted: #333333;
+  --yay-color-primary: #00349e;
+  --yay-color-on-primary: #ffffff;
+  --yay-color-accent: #ffdd00;
+  --yay-color-on-accent: #000000;
+  --yay-color-success: #004d26;
+  --yay-color-on-success: #ffffff;
+  --yay-color-danger: #9c0000;
+  --yay-color-on-danger: #ffffff;
+  --yay-color-focus: #00349e;
+  --yay-color-edge: #000000;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);
+  --yay-chart-1: #0a4fd1;
+  --yay-chart-2: #c25200;
+  --yay-chart-3: #0b8457;
+  --yay-chart-4: #8a2fb0;
+  --yay-chart-5: #8f6400;
+}
+
+[data-theme="dark"][data-palette="high-contrast"],
+[data-theme="dark"] [data-palette="high-contrast"],
+[data-palette="high-contrast"] [data-theme="dark"]:not([data-palette]) {
+  --yay-color-canvas: #000000;
+  --yay-color-surface: #000000;
+  --yay-color-sunken: #1a1a1a;
+  --yay-color-line: #b3b3b3;
+  --yay-color-fg: #ffffff;
+  --yay-color-fg-muted: #e0e0e0;
+  --yay-color-primary: #ffe600;
+  --yay-color-on-primary: #000000;
+  --yay-color-accent: #7df9ff;
+  --yay-color-on-accent: #000000;
+  --yay-color-success: #7dffa8;
+  --yay-color-on-success: #000000;
+  --yay-color-danger: #ffb3ab;
+  --yay-color-on-danger: #000000;
+  --yay-color-focus: #7df9ff;
+  --yay-color-edge: #ffffff;
+  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, white);
+  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, white);
+  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, white);
+  --yay-chart-1: #4d8dff;
+  --yay-chart-2: #cf7a10;
+  --yay-chart-3: #12a873;
+  --yay-chart-4: #b867e0;
+  --yay-chart-5: #f0567a;
+}
+
 
 /* ---- 2026 palettes (generated from the 2026 colour ramps) ---- */
 
@@ -1038,4 +1271,11 @@ html[data-season][data-motion="reduce"] body::after {
 }
 [data-style="pebble"] [data-slot="code-block-title"] {
   inset-inline-start: 2.5rem;
+}
+
+/* ---- popups ----
+   Menus, dialogs and toasts look the same in Calm, Pebble and every ready-made style: a thin grey line and a soft shadow, never a colour. */
+:is([data-style="calm"], [data-style="pebble"]) .yay-popup:not(.shadow-none) {
+  border-color: transparent;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--yay-color-fg) 16%, var(--yay-color-surface)), 0 18px 40px -18px rgb(var(--yay-shadow-ink) / 0.38);
 }

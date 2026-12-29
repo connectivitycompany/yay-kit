@@ -14,7 +14,7 @@ const start = [
   { id: "rain", name: "Rainy day", left: 200, of: 200, tone: "bg-surface text-fg" },
 ];
 
-export default function EnvelopeBudget() {
+const EnvelopeBudget = () => {
   const [envelopes, setEnvelopes] = useState(start);
   const [from, setFrom] = useState<string | null>(null);
   const [said, setSaid] = useState("Twelve days left in May.");
@@ -73,4 +73,6 @@ export default function EnvelopeBudget() {
       </div>
     </div>
   );
-}
+};
+
+export default EnvelopeBudget;

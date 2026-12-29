@@ -1,12 +1,14 @@
 import { catalog } from "./catalog";
+import { designStyles } from "./design-styles";
 import { emailCatalog } from "./email-catalog";
+import { presets } from "./looks";
 import { allScreens } from "./screens";
 import { allSections } from "./sections";
-import { NPM_URL, REPO_URL } from "./site";
+import { npmPackages, REPO_URL } from "./site";
 import { allTemplates } from "./templates";
 
 export type NavPicture =
-  | "sections" | "screens" | "templates" | "emails" | "backgrounds" | "shaders" | "icons"
+  | "sections" | "screens" | "templates" | "emails" | "ai" | "charts" | "backgrounds" | "shaders" | "icons"
   | "themes" | "colors"
   | "start" | "cli" | "mcp" | "skills" | "accessibility" | "changelog";
 
@@ -24,22 +26,24 @@ export const primitivesLink = { href: "/primitives", label: "Primitives" };
 export const navGroups: NavGroup[] = [
   {
     label: "Library",
-    parts: [{ label: "Ready to use", size: 4 }, { label: "Finishing touches", size: 3 }],
+    parts: [{ label: "Ready to use", size: 4 }, { label: "Piece by piece", size: 4 }],
     items: [
       { href: "/sections", label: "Sections", body: "Openings, prices and footers.", picture: "sections", count: allSections.length },
       { href: "/ui", label: "UI screens", body: "Working app screens, one file each.", picture: "screens", count: allScreens.length },
       { href: "/templates", label: "Templates", body: "Whole sites to start a project from.", picture: "templates", count: allTemplates.length },
       { href: "/emails", label: "Emails", body: "Invoices, receipts and reports.", picture: "emails", count: emailCatalog.length },
+      { href: "/ai", label: "AI", body: "Voices, plans, answers, agents.", picture: "ai", count: inCatalog("AI") },
+      { href: "/charts", label: "Charts", body: "From lines to a world map.", picture: "charts", count: inCatalog("Charts") },
       { href: "/backgrounds", label: "Backgrounds", body: "Living backdrops for heroes.", picture: "backgrounds", count: inCatalog("Backgrounds") },
       { href: "/shaders", label: "Shaders", body: "Silk, metal, paper and ink.", picture: "shaders", count: inCatalog("Shaders") },
-      { href: "/icons", label: "Icons", body: "Animated icons, ready to copy.", picture: "icons" },
     ],
   },
   {
     label: "Style",
     items: [
-      { href: "/themes", label: "Themes", body: "Pick a look, or build your own.", picture: "themes" },
+      { href: "/themes", label: "Themes", body: "Styles, palettes and shapes.", picture: "themes", count: designStyles.length + Object.keys(presets).length },
       { href: "/colors", label: "Colors", body: "Every shade, with contrast checks.", picture: "colors" },
+      { href: "/icons", label: "Icons", body: "Animated icons, ready to copy.", picture: "icons" },
     ],
   },
   {
@@ -56,11 +60,10 @@ export const navGroups: NavGroup[] = [
   },
 ];
 
-export const footerGroups: { label: string; links: { href: string; label: string }[] }[] = navGroups.map(({ label, items }) => ({
-  label,
-  links: [
-    ...(label === "Library" ? [primitivesLink] : []),
-    ...items.map(({ href, label: text }) => ({ href, label: text })),
-    ...(label === "Docs" ? [{ href: REPO_URL, label: "GitHub" }, { href: NPM_URL, label: "npm" }] : []),
-  ],
-}));
+export const footerGroups: { label: string; links: { href: string; label: string }[] }[] = [
+  ...navGroups.map(({ label, items }) => ({
+    label,
+    links: [...(label === "Library" ? [primitivesLink] : []), ...items.map(({ href, label: text }) => ({ href, label: text }))],
+  })),
+  { label: "Source", links: [{ href: REPO_URL, label: "GitHub" }, ...npmPackages] },
+];

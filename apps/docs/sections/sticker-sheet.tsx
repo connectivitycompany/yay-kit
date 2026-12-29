@@ -13,7 +13,7 @@ const features: { id: string; icon: AnimatedIconName; name: string; title: strin
   { id: "news", icon: "bell", name: "News", title: "Only the news that matters", body: "One message in the morning: what sold, what's late and what needs packing first.", tone: "bg-accent text-on-accent" },
 ];
 
-export default function StickerSheet() {
+const StickerSheet = () => {
   const [peeled, setPeeled] = useState<string | null>(null);
   const now = features.find((f) => f.id === peeled);
   return (
@@ -52,4 +52,6 @@ export default function StickerSheet() {
       </div>
     </section>
   );
-}
+};
+
+export default StickerSheet;

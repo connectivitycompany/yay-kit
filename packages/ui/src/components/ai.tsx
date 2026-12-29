@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { ScrollPre } from "../lib/scroll-pre";
 import { useCalm } from "./motion/hooks";
@@ -9,7 +9,7 @@ const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-da
 
 /* ---- PromptInput ------------------------------------------------------------- */
 
-export interface PromptInputProps extends Omit<React.ComponentProps<"form">, "onSubmit"> {
+export interface PromptInputProps extends Omit<ComponentProps<"form">, "onSubmit"> {
   value: string;
   onValueChange: (v: string) => void;
   onSubmit: (v: string) => void;
@@ -18,9 +18,9 @@ export interface PromptInputProps extends Omit<React.ComponentProps<"form">, "on
   onStop?: () => void;
   placeholder?: string;
   /** Extra controls on the left of the bar (attach, model picker…). */
-  tools?: React.ReactNode;
+  tools?: ReactNode;
   /** Shown above the text (attachment chips). */
-  attachments?: React.ReactNode;
+  attachments?: ReactNode;
   label?: string;
 }
 
@@ -28,9 +28,9 @@ export interface PromptInputProps extends Omit<React.ComponentProps<"form">, "on
  * PromptInput — the message box for AI chats. It grows with your text; Enter
  * sends, Shift+Enter adds a line, and while a reply streams Send turns into Stop.
  */
-export function PromptInput({ value, onValueChange, onSubmit, busy = false, onStop, placeholder = "Ask anything…", tools, attachments, label = "Message", className, ...props }: PromptInputProps) {
-  const ta = React.useRef<HTMLTextAreaElement>(null);
-  React.useLayoutEffect(() => {
+export const PromptInput = ({ value, onValueChange, onSubmit, busy = false, onStop, placeholder = "Ask anything…", tools, attachments, label = "Message", className, ...props }: PromptInputProps) => {
+  const ta = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
     const el = ta.current;
     if (!el) return;
     el.style.height = "auto";
@@ -84,11 +84,11 @@ export function PromptInput({ value, onValueChange, onSubmit, busy = false, onSt
       </div>
     </form>
   );
-}
+};
 
 /* ---- StreamingText ----------------------------------------------------------- */
 
-export interface StreamingTextProps extends React.ComponentProps<"div"> {
+export interface StreamingTextProps extends ComponentProps<"div"> {
   /** The full text so far; as it grows, new words fade in. */
   text: string;
   /** Show the blinking cursor. */
@@ -99,10 +99,10 @@ export interface StreamingTextProps extends React.ComponentProps<"div"> {
  * StreamingText — an AI reply arriving word by word. Screen readers aren't
  * spammed: the region is aria-busy while streaming and read once it's done.
  */
-export function StreamingText({ text, streaming = false, className, ...props }: StreamingTextProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const StreamingText = ({ text, streaming = false, className, ...props }: StreamingTextProps) => {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
-  const prevLen = React.useRef(0);
+  const prevLen = useRef(0);
   const words = text.split(/(\s+)/);
   let chars = 0;
   const out = words.map((w, i) => {
@@ -115,7 +115,7 @@ export function StreamingText({ text, streaming = false, className, ...props }: 
       </span>
     );
   });
-  React.useEffect(() => {
+  useEffect(() => {
     prevLen.current = text.length;
   }, [text]);
   return (
@@ -124,65 +124,61 @@ export function StreamingText({ text, streaming = false, className, ...props }: 
       {streaming ? <span aria-hidden="true" className="yay-caret ms-0.5 inline-block h-[1.1em] w-2 translate-y-0.5 rounded-[2px] bg-primary" /> : null}
     </div>
   );
-}
+};
 
 /* ---- ThinkingPanel ----------------------------------------------------------- */
 
-export interface ThinkingPanelProps extends React.ComponentProps<"details"> {
+export interface ThinkingPanelProps extends ComponentProps<"details"> {
   /** True while the model is still thinking. */
   active?: boolean;
   /** e.g. "Thought for 6 seconds". */
-  summary?: React.ReactNode;
+  summary?: ReactNode;
 }
 
 /** ThinkingPanel — the model's reasoning, folded away; peek inside if you want. */
-export function ThinkingPanel({ active = false, summary, className, children, ...props }: ThinkingPanelProps) {
-  return (
-    <details data-slot="thinking-panel" className={cn("group rounded-[16px] border-2 border-dashed border-line bg-sunken/60 px-4 py-2", className)} {...props}>
-      <summary className={cn("flex cursor-pointer list-none items-center gap-2 py-1 text-sm font-semibold text-fg-muted [&::-webkit-details-marker]:hidden", focusRing)}>
-        <span aria-hidden="true" className={cn("grid size-5 place-items-center rounded-full bg-accent text-[10px] text-on-accent", active && "animate-yay-breathe motion-reduce:animate-none")}>✦</span>
-        <span>{summary ?? (active ? "Thinking…" : "Thought it through")}</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="ms-auto size-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 9l6 6 6-6" /></svg>
-      </summary>
-      <div className="border-t-2 border-dashed border-line pb-2 pt-3 text-sm leading-relaxed text-fg-muted">{children}</div>
-    </details>
-  );
-}
+export const ThinkingPanel = ({ active = false, summary, className, children, ...props }: ThinkingPanelProps) => (
+  <details data-slot="thinking-panel" className={cn("group rounded-[16px] border-2 border-dashed border-line bg-sunken/60 px-4 py-2", className)} {...props}>
+    <summary className={cn("flex cursor-pointer list-none items-center gap-2 py-1 text-sm font-semibold text-fg-muted [&::-webkit-details-marker]:hidden", focusRing)}>
+      <span aria-hidden="true" className={cn("grid size-5 place-items-center rounded-full bg-accent text-[10px] text-on-accent", active && "animate-yay-breathe motion-reduce:animate-none")}>✦</span>
+      <span>{summary ?? (active ? "Thinking…" : "Thought it through")}</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="ms-auto size-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 9l6 6 6-6" /></svg>
+    </summary>
+    <div className="border-t-2 border-dashed border-line pb-2 pt-3 text-sm leading-relaxed text-fg-muted">{children}</div>
+  </details>
+);
 
 /* ---- SuggestionChips --------------------------------------------------------- */
 
-export interface SuggestionChipsProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
+export interface SuggestionChipsProps extends Omit<ComponentProps<"div">, "onSelect"> {
   suggestions: string[];
   onSelect: (s: string) => void;
   label?: string;
 }
 
 /** SuggestionChips — "Try asking…" prompts as tilted stickers. */
-export function SuggestionChips({ suggestions, onSelect, label = "Suggestions", className, ...props }: SuggestionChipsProps) {
-  return (
-    <div data-slot="suggestion-chips" role="group" aria-label={label} className={cn("flex flex-wrap gap-2", className)} {...props}>
-      {suggestions.map((s, i) => (
-        <button
-          key={s}
-          type="button"
-          onClick={() => onSelect(s)}
-          className={cn("rounded-pill border-2 border-line bg-surface px-3.5 py-1.5 text-sm font-semibold transition-[border-color,background-color] hover:border-fg-muted/60 hover:bg-sunken", focusRing)}
-        >
-          {s}
-        </button>
-      ))}
-    </div>
-  );
-}
+export const SuggestionChips = ({ suggestions, onSelect, label = "Suggestions", className, ...props }: SuggestionChipsProps) => (
+  <div data-slot="suggestion-chips" role="group" aria-label={label} className={cn("flex flex-wrap gap-2", className)} {...props}>
+    {suggestions.map((s) => (
+      <button
+        key={s}
+        type="button"
+        onClick={() => onSelect(s)}
+        className={cn("rounded-pill border-2 border-line bg-surface px-3.5 py-1.5 text-sm font-semibold transition-[border-color,background-color] hover:border-fg-muted/60 hover:bg-sunken", focusRing)}
+      >
+        {s}
+      </button>
+    ))}
+  </div>
+);
 
 /* ---- ToolCallCard ------------------------------------------------------------ */
 
-export interface ToolCallCardProps extends Omit<React.ComponentProps<"details">, "title"> {
+export interface ToolCallCardProps extends Omit<ComponentProps<"details">, "title"> {
   name: string;
   status: "running" | "done" | "error";
   input?: unknown;
   output?: unknown;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
 }
 
 const statusCopy = { running: "Running", done: "Done", error: "Failed" };
@@ -190,31 +186,29 @@ const statusTone = { running: "bg-accent text-on-accent", done: "bg-success text
 const show = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v, null, 2));
 
 /** ToolCallCard — which tool the assistant used, with what, and what came back. */
-export function ToolCallCard({ name, status, input, output, icon, className, ...props }: ToolCallCardProps) {
-  return (
-    <details data-slot="tool-call-card" className={cn("group overflow-hidden rounded-[16px] border-2 border-line bg-surface", className)} {...props}>
-      <summary className={cn("flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 [&::-webkit-details-marker]:hidden", focusRing)}>
-        <span aria-hidden="true" className="grid size-8 place-items-center rounded-[10px] bg-sky text-ink [&_svg]:size-4">{icon ?? "⚙"}</span>
-        <span className="min-w-0 flex-1 truncate font-mono text-sm font-bold">{name}</span>
-        <span className={cn("rounded-pill px-2 py-0.5 text-xs font-bold", statusTone[status])}>
-          {status === "running" ? <span aria-hidden="true" className="me-1 inline-block size-1.5 animate-yay-breathe rounded-full bg-current align-middle motion-reduce:animate-none" /> : null}
-          {statusCopy[status]}
-        </span>
-      </summary>
-      <div className="grid gap-2 border-t-2 border-dashed border-line p-3 text-xs">
-        {input !== undefined ? (
-          <div>
-            <p className="m-0 mb-1 font-bold text-fg-muted">Input</p>
-            <ScrollPre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(input)}</ScrollPre>
-          </div>
-        ) : null}
-        {output !== undefined ? (
-          <div>
-            <p className="m-0 mb-1 font-bold text-fg-muted">Result</p>
-            <ScrollPre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(output)}</ScrollPre>
-          </div>
-        ) : null}
-      </div>
-    </details>
-  );
-}
+export const ToolCallCard = ({ name, status, input, output, icon, className, ...props }: ToolCallCardProps) => (
+  <details data-slot="tool-call-card" className={cn("group overflow-hidden rounded-[16px] border-2 border-line bg-surface", className)} {...props}>
+    <summary className={cn("flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 [&::-webkit-details-marker]:hidden", focusRing)}>
+      <span aria-hidden="true" className="grid size-8 place-items-center rounded-[10px] bg-sky text-ink [&_svg]:size-4">{icon ?? "⚙"}</span>
+      <span className="min-w-0 flex-1 truncate font-mono text-sm font-bold">{name}</span>
+      <span className={cn("rounded-pill px-2 py-0.5 text-xs font-bold", statusTone[status])}>
+        {status === "running" ? <span aria-hidden="true" className="me-1 inline-block size-1.5 animate-yay-breathe rounded-full bg-current align-middle motion-reduce:animate-none" /> : null}
+        {statusCopy[status]}
+      </span>
+    </summary>
+    <div className="grid gap-2 border-t-2 border-dashed border-line p-3 text-xs">
+      {input !== undefined ? (
+        <div>
+          <p className="m-0 mb-1 font-bold text-fg-muted">Input</p>
+          <ScrollPre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(input)}</ScrollPre>
+        </div>
+      ) : null}
+      {output !== undefined ? (
+        <div>
+          <p className="m-0 mb-1 font-bold text-fg-muted">Result</p>
+          <ScrollPre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(output)}</ScrollPre>
+        </div>
+      ) : null}
+    </div>
+  </details>
+);

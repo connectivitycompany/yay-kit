@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { selectFocusedRadioOnArrow } from "../lib/radio-arrow-fix";
@@ -19,17 +19,17 @@ import { selectFocusedRadioOnArrow } from "../lib/radio-arrow-fix";
 
 export interface SegmentOption {
   value: string;
-  label: React.ReactNode;
+  label: ReactNode;
   disabled?: boolean;
 }
 
 export interface SegmentedControlProps
-  extends Omit<React.ComponentProps<typeof RadioGroupPrimitive.Root>, "children" | "orientation"> {
+  extends Omit<ComponentProps<typeof RadioGroupPrimitive.Root>, "children" | "orientation"> {
   options: SegmentOption[];
   size?: "sm" | "md";
 }
 
-export function SegmentedControl({
+export const SegmentedControl = ({
   options,
   value: valueProp,
   defaultValue,
@@ -38,8 +38,8 @@ export function SegmentedControl({
   className,
   style,
   ...props
-}: SegmentedControlProps) {
-  const [inner, setInner] = React.useState(defaultValue ?? options[0]?.value ?? "");
+}: SegmentedControlProps) => {
+  const [inner, setInner] = useState(defaultValue ?? options[0]?.value ?? "");
   const value = valueProp ?? inner;
   const index = Math.max(0, options.findIndex((o) => o.value === value));
 
@@ -77,7 +77,7 @@ export function SegmentedControl({
           {
             width: `calc((100% - 0.5rem) / ${options.length})`,
             "--seg-i": index,
-          } as React.CSSProperties
+          } as CSSProperties
         }
       />
       {options.map((o) => (
@@ -88,7 +88,7 @@ export function SegmentedControl({
           className={cn(
             "relative z-10 flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[12px] font-display font-bold text-fg-muted",
             size === "sm" ? "h-8 px-3 text-sm" : "h-10 px-4 text-[0.95rem]",
-            "transition-colors duration-150 hover:text-fg data-[state=checked]:text-fg",
+            "transition-colors duration-300 hover:text-fg data-[state=checked]:text-fg",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
             "disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
           )}
@@ -98,4 +98,4 @@ export function SegmentedControl({
       ))}
     </RadioGroupPrimitive.Root>
   );
-}
+};

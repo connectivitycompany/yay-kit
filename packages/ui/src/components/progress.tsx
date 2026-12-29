@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Progress as ProgressPrimitive } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -31,7 +31,7 @@ export const progressVariants = cva(
 );
 
 export interface ProgressProps
-  extends Omit<React.ComponentProps<typeof ProgressPrimitive.Root>, "value">,
+  extends Omit<ComponentProps<typeof ProgressPrimitive.Root>, "value">,
     VariantProps<typeof progressVariants> {
   /** 0–max, or null for indeterminate. */
   value?: number | null;
@@ -40,7 +40,7 @@ export interface ProgressProps
   animated?: boolean;
 }
 
-export function Progress({
+export const Progress = ({
   className,
   value = null,
   max = 100,
@@ -48,7 +48,7 @@ export function Progress({
   tone = "mint",
   animated = true,
   ...props
-}: ProgressProps) {
+}: ProgressProps) => {
   const indeterminate = value === null;
   const pct = indeterminate ? 0 : Math.min(100, Math.max(0, (value / max) * 100));
 
@@ -75,4 +75,4 @@ export function Progress({
       />
     </ProgressPrimitive.Root>
   );
-}
+};

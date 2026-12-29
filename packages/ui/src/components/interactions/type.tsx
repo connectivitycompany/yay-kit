@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useMemo, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { jitter } from "../motion/hooks";
 
@@ -8,7 +8,7 @@ const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-da
 
 /* ---- ContextMeter ------------------------------------------------------------ */
 
-export interface ContextMeterProps extends React.ComponentProps<"div"> {
+export interface ContextMeterProps extends ComponentProps<"div"> {
   value: number;
   max: number;
   /** e.g. "characters", "tokens". */
@@ -18,7 +18,7 @@ export interface ContextMeterProps extends React.ComponentProps<"div"> {
 }
 
 /** ContextMeter — a ring that fills as you get close to a limit: calm, then yellow, then red. */
-export function ContextMeter({ value, max, unit = "characters", size = 36, locale, className, ...props }: ContextMeterProps) {
+export const ContextMeter = ({ value, max, unit = "characters", size = 36, locale, className, ...props }: ContextMeterProps) => {
   const ratio = Math.min(1, value / Math.max(1, max));
   const fmt = new Intl.NumberFormat(locale ?? "en-US");
   const tone = ratio >= 1 ? "stroke-danger" : ratio >= 0.8 ? "stroke-accent" : "stroke-success";
@@ -45,11 +45,11 @@ export function ContextMeter({ value, max, unit = "characters", size = 36, local
       </span>
     </div>
   );
-}
+};
 
 /* ---- VoiceNote --------------------------------------------------------------- */
 
-export interface VoiceNoteProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface VoiceNoteProps extends Omit<ComponentProps<"div">, "children"> {
   src: string;
   /** Bar heights 0–1; generated if not given. */
   peaks?: number[];
@@ -59,13 +59,13 @@ export interface VoiceNoteProps extends Omit<React.ComponentProps<"div">, "child
 const t = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 /** VoiceNote — play a recorded message: waveform you can click or arrow through, and a speed toggle. */
-export function VoiceNote({ src, peaks, label = "Voice message", className, ...props }: VoiceNoteProps) {
-  const audio = React.useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = React.useState(false);
-  const [time, setTime] = React.useState(0);
-  const [dur, setDur] = React.useState(0);
-  const [rate, setRate] = React.useState(1);
-  const bars = React.useMemo(() => peaks ?? Array.from({ length: 36 }, (_, i) => 0.25 + jitter(i, 4) * 0.75), [peaks]);
+export const VoiceNote = ({ src, peaks, label = "Voice message", className, ...props }: VoiceNoteProps) => {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [dur, setDur] = useState(0);
+  const [rate, setRate] = useState(1);
+  const bars = useMemo(() => peaks ?? Array.from({ length: 36 }, (_, i) => 0.25 + jitter(i, 4) * 0.75), [peaks]);
   const p = dur ? time / dur : 0;
   const seek = (s: number) => {
     if (!audio.current || !dur) return;
@@ -129,4 +129,4 @@ export function VoiceNote({ src, peaks, label = "Voice message", className, ...p
       </button>
     </div>
   );
-}
+};

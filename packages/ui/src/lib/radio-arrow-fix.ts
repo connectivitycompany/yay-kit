@@ -1,4 +1,4 @@
-import type * as React from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 
 const ARROWS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 
@@ -10,7 +10,7 @@ const ARROWS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
  *
  * Use as `onKeyDown` on a RadioGroup root.
  */
-export function selectFocusedRadioOnArrow(e: React.KeyboardEvent<HTMLElement>) {
+export const selectFocusedRadioOnArrow = (e: ReactKeyboardEvent<HTMLElement>) => {
   if (!ARROWS.has(e.key)) return;
   const root = e.currentTarget;
   setTimeout(() => {
@@ -25,4 +25,4 @@ export function selectFocusedRadioOnArrow(e: React.KeyboardEvent<HTMLElement>) {
       el.click();
     }
   }, 0);
-}
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Slider } from "@yaykit/ui";
 
 /* Tonight's sleep on a 24-hour clock. Drag the moon and the sun, or use the sliders. */
@@ -15,7 +15,7 @@ const at = (m: number, r: number) => {
   return { x: Number((150 + Math.sin(a) * r).toFixed(2)), y: Number((150 - Math.cos(a) * r).toFixed(2)) };
 };
 
-export default function SleepDial() {
+const SleepDial = () => {
   const [bed, setBed] = useState(1365);
   const [wake, setWake] = useState(420);
   const dial = useRef<SVGSVGElement>(null);
@@ -23,7 +23,7 @@ export default function SleepDial() {
   const a = at(bed, 112);
   const b = at(wake, 112);
 
-  const drag = (which: "bed" | "wake") => (e: React.PointerEvent) => {
+  const drag = (which: "bed" | "wake") => (e: ReactPointerEvent) => {
     if (e.type === "pointerdown") e.currentTarget.setPointerCapture(e.pointerId);
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
     const box = dial.current!.getBoundingClientRect();
@@ -82,4 +82,6 @@ export default function SleepDial() {
       </div>
     </div>
   );
-}
+};
+
+export default SleepDial;

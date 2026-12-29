@@ -15,7 +15,7 @@ const stations = [
 ];
 const place = (f: number) => `${(((f - LOW) / (HIGH - LOW)) * 100).toFixed(2)}%`;
 
-export default function RadioDial() {
+const RadioDial = () => {
   const [freq, setFreq] = useState(97.6);
   const [playing, setPlaying] = useState(true);
   const near = stations.reduce((a, b) => (Math.abs(b.at - freq) < Math.abs(a.at - freq) ? b : a));
@@ -59,4 +59,6 @@ export default function RadioDial() {
       </div>
     </div>
   );
-}
+};
+
+export default RadioDial;

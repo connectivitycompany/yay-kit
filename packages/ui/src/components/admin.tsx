@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../lib/cn";
 import { Button } from "./button";
@@ -14,7 +14,7 @@ import { usePortalContainer } from "./utilities";
 export interface MatrixRow { id: string; label: string; description?: string }
 export interface MatrixColumn { id: string; label: string; description?: string }
 
-export interface CheckboxMatrixProps extends Omit<React.ComponentProps<"table">, "onChange"> {
+export interface CheckboxMatrixProps extends Omit<ComponentProps<"table">, "onChange"> {
   rows: MatrixRow[];
   columns: MatrixColumn[];
   /** Ticked columns per row: { rowId: [columnId, …] }. */
@@ -34,7 +34,7 @@ export interface CheckboxMatrixProps extends Omit<React.ComponentProps<"table">,
  * cells stay ticked and say why with a lock. On phones it scrolls sideways
  * with the row names pinned.
  */
-export function CheckboxMatrix({ rows, columns, value, onValueChange, caption, rowHeader = "", isLocked, className, ...props }: CheckboxMatrixProps) {
+export const CheckboxMatrix = ({ rows, columns, value, onValueChange, caption, rowHeader = "", isLocked, className, ...props }: CheckboxMatrixProps) => {
   const toggle = (r: string, c: string) => {
     const cur = value[r] ?? [];
     onValueChange({ ...value, [r]: cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c] });
@@ -86,7 +86,7 @@ export function CheckboxMatrix({ rows, columns, value, onValueChange, caption, r
       </table>
     </div>
   );
-}
+};
 
 /* ==========================================================================
    PlanPicker — monthly / yearly and the plans
@@ -102,7 +102,7 @@ export interface Plan {
   popular?: boolean;
 }
 
-export interface PlanPickerProps extends Omit<React.ComponentProps<"fieldset">, "onChange"> {
+export interface PlanPickerProps extends Omit<ComponentProps<"fieldset">, "onChange"> {
   plans: Plan[];
   value: string;
   onValueChange: (id: string) => void;
@@ -120,8 +120,8 @@ export interface PlanPickerProps extends Omit<React.ComponentProps<"fieldset">, 
  * plans as radio cards: price per month, what's included, "Popular" and
  * "Current" marked in words.
  */
-export function PlanPicker({ plans, value, onValueChange, interval, onIntervalChange, current, currency = "USD", locale, legend = "Choose a plan", className, ...props }: PlanPickerProps) {
-  const name = React.useId();
+export const PlanPicker = ({ plans, value, onValueChange, interval, onIntervalChange, current, currency = "USD", locale, legend = "Choose a plan", className, ...props }: PlanPickerProps) => {
+  const name = useId();
   const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
   const paid = plans.filter((p) => p.price.monthly > 0);
   const save = paid.length ? Math.round(Math.max(...paid.map((p) => (1 - p.price.yearly / p.price.monthly) * 100))) : 0;
@@ -185,7 +185,7 @@ export function PlanPicker({ plans, value, onValueChange, interval, onIntervalCh
       </div>
     </fieldset>
   );
-}
+};
 
 /* ==========================================================================
    Tour — a guided tour that points at parts of the page
@@ -195,7 +195,7 @@ export interface TourStep {
   /** CSS selector of the element to point at. */
   target: string;
   title: string;
-  body: React.ReactNode;
+  body: ReactNode;
 }
 
 export interface TourProps {
@@ -213,18 +213,18 @@ export interface TourProps {
  * back where it was. If a step's element isn't on the page, or it's hidden, the
  * card shows in the middle.
  */
-export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
-  const [i, setI] = React.useState(0);
-  const [rect, setRect] = React.useState<DOMRect | null>(null);
-  const card = React.useRef<HTMLDivElement>(null);
-  const returnTo = React.useRef<HTMLElement | null>(null);
+export const Tour = ({ steps, open, onOpenChange, onFinish }: TourProps) => {
+  const [i, setI] = useState(0);
+  const [rect, setRect] = useState<DOMRect | null>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const returnTo = useRef<HTMLElement | null>(null);
   const container = usePortalContainer();
-  const titleId = React.useId();
+  const titleId = useId();
   const step = steps[i];
 
   // remember where focus was *before* the card takes it, and give it back on close
-  const wasOpen = React.useRef(false);
-  React.useLayoutEffect(() => {
+  const wasOpen = useRef(false);
+  useLayoutEffect(() => {
     if (open && !wasOpen.current) {
       returnTo.current = document.activeElement as HTMLElement | null;
       setI(0);
@@ -234,7 +234,7 @@ export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
     wasOpen.current = open;
   }, [open]);
 
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     if (!open || !step) return;
     const el = document.querySelector(step.target) as HTMLElement | null;
     if (!el || el.getClientRects().length === 0) {
@@ -300,7 +300,7 @@ export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
           if (e.key === "ArrowRight" && !last) setI(i + 1);
           if (e.key === "ArrowLeft" && i > 0) setI(i - 1);
         }}
-        className="fixed flex flex-col gap-3 rounded-card border-2 border-line bg-surface p-5 text-fg shadow-sticker-lift outline-none"
+        className="yay-popup fixed flex flex-col gap-3 rounded-card border-2 border-line bg-surface p-5 text-fg shadow-sticker-lift outline-none"
         style={{ top, left, width: cardW }}
       >
         <p className="m-0 text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">Step {i + 1} of {steps.length}</p>
@@ -316,4 +316,4 @@ export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
     </div>,
     container ?? document.body,
   );
-}
+};

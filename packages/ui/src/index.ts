@@ -92,6 +92,7 @@ export { CodeBlock, type CodeBlockProps } from "./components/code-block";
 export { SkipNavLink, SkipNavContent, VisuallyHidden } from "./components/skip-nav";
 
 // the final six
+export { ScatterChart, RadarChart, Treemap, WorldMap, type ScatterChartProps, type ScatterPoint, type RadarChartProps, type TreemapProps, type TreemapItem, type WorldMapProps, type WorldMapMarker } from "./components/charts-more";
 export { Chart, type ChartProps, type ChartSeries } from "./components/chart";
 export { DonutChart, RadialRings, Gauge, FunnelChart, SankeyChart, Sparkline, type DonutChartProps, type RadialRingsProps, type GaugeProps, type FunnelChartProps, type SankeyChartProps, type SankeyLink, type SparklineProps } from "./components/charts";
 export { DataTable, type DataTableProps, type DataTableColumn } from "./components/data-table";
@@ -672,3 +673,68 @@ export {
 export { Waitlist, type WaitlistProps, type WaitlistPlace, type WaitlistReward, type WaitlistLabels } from "./components/waitlist";
 export { PasswordStrength, passwordScore, LoginForm, TwoFactorSetup, otpauthUri, ImageCropper, cropImage } from "./components/account";
 export type { PasswordCheck, PasswordScore, PasswordStrengthProps, AuthProvider, AuthValues, LoginFormProps, TwoFactorSetupProps, CropArea, ImageCropperProps } from "./components/account";
+export {
+  CardForm, PaymentMethods, PlanUsage, AddressForm, addressCountries, cardBrand, isCardNumber,
+  type CardBrand, type CardDetails, type CardDraft, type CardFormProps, type CardFormLabels, type PaymentMethod, type PaymentMethodsProps, type PaymentMethodsLabels,
+  type UsageMeter, type PlanUsageProps, type PlanUsageLabels, type Address, type AddressFormProps, type AddressFormLabels,
+} from "./components/billing";
+export {
+  ShareDialog, InvitePeople, RolePermissions, ApiKeys, ActivityLog,
+  type AccessRole, type SharePerson, type ShareDialogProps, type ShareDialogLabels, type InvitePeopleProps, type InvitePeopleLabels,
+  type Permission, type PermissionGroup, type PermissionRole, type RolePermissionsProps, type RolePermissionsLabels,
+  type ApiKey, type ApiKeysProps, type ApiKeysLabels, type ActivityEvent, type ActivityLogProps, type ActivityLogLabels,
+} from "./components/access";
+export { RepeatPicker, repeatDates, repeatRule, type RepeatValue, type RepeatUnit, type RepeatPickerProps, type RepeatPickerLabels } from "./components/repeat-picker";
+export {
+  ConditionBuilder, matchConditions, ColumnMapper, guessColumns,
+  type ConditionOp, type ConditionField, type Condition, type ConditionSet, type ConditionBuilderProps, type ConditionBuilderLabels, type ImportField, type ColumnMapperProps, type ColumnMapperLabels,
+} from "./components/rules";
+export { OpeningHours, isOpenAt, DurationInput, parseDuration, durationText, type OpenSpan, type WeekHours, type OpeningHoursProps, type OpeningHoursLabels, type DurationInputProps } from "./components/hours";
+export {
+  ShortcutRecorder, shortcutFrom, UnsavedBar, SessionTimeout, SignedInDevices,
+  type ShortcutRecorderProps, type ShortcutRecorderLabels, type UnsavedBarProps, type UnsavedBarLabels, type SessionTimeoutProps, type SessionTimeoutLabels, type DeviceSession, type SignedInDevicesProps, type SignedInDevicesLabels,
+} from "./components/safety";
+export {
+  Knob, SplitFlap, PullCord, PrizeWheel, PunchCard, Polaroid, Dice, MagnetWords,
+  type KnobProps, type SplitFlapProps, type PullCordProps, type WheelPrize, type PrizeWheelProps, type PunchCardProps, type PolaroidProps, type DiceProps, type MagnetWordsProps,
+} from "./components/playful";
+export {
+  VariantPicker, findVariant, PriceRange, TipPicker, ReturnPicker, DeliveryCutoff, nextDelivery,
+  type VariantOption, type ProductVariant, type VariantChoice, type VariantPickerProps, type VariantPickerLabels, type PriceRangeProps, type PriceRangeLabels, type TipPickerProps, type TipPickerLabels,
+  type ReturnItem, type ReturnLine, type ReturnPickerProps, type ReturnPickerLabels, type DeliveryRules, type DeliveryCutoffProps,
+} from "./components/shop";
+export {
+  MeetingPlanner, midnightIn, hourComfort, bestMeetingHour, BudgetSplit, rebalance, PhotoPins, FindReplace, findMatches, UnitInput,
+  type MeetingPerson, type MeetingPlannerProps, type MeetingPlannerLabels, type BudgetSplitProps, type PhotoPin, type PhotoPinsProps, type PhotoPinsLabels,
+  type FindOptions, type FindReplaceProps, type FindReplaceLabels, type UnitChoice, type UnitInputProps,
+} from "./components/planning";
+export {
+  ComboLock, EggTimer, BeatMaker, PixelPad, BubbleWrap, MagicBall,
+  type ComboLockProps, type EggTimerProps, type Drum, type Beat, type BeatMakerProps, type PixelPadProps, type BubbleWrapProps, type MagicBallProps,
+} from "./components/toys";
+export {
+  SnowGlobe, NewtonsCradle, FlipBook, Shredder,
+  type SnowGlobeProps, type NewtonsCradleProps, type FlipBookProps, type ShredderProps,
+} from "./components/desk";
+export {
+  AwayStatus, ContrastCheck, readableShade, ReadingSettings, readingStyle, ZoomControl, PageRange, parsePages, pagesText, SortBuilder, sortRows, SlugInput, CouponInput, HistorySteps, Rsvp,
+  type AwayChoice, type AwayValue, type AwayStatusProps, type ContrastCheckProps, type ReadingChoice, type ReadingSettingsProps, type ZoomControlProps, type PageRangeProps,
+  type SortField, type SortRule, type SortBuilderProps, type SlugInputProps, type CouponInputProps, type HistoryStep, type HistoryStepsProps, type RsvpAnswer, type RsvpReply, type RsvpProps,
+} from "./components/handy";
+export {
+  ZipReveal, Matchbox, PictureReel, RotaryDial, Abacus, Typewriter, TearPad, WaxSeal, Hourglass, SlidingPuzzle,
+  type ZipRevealProps, type MatchboxProps, type ReelPicture, type PictureReelProps, type RotaryDialProps, type AbacusProps, type TypewriterProps, type TearPadProps, type WaxSealProps, type HourglassProps, type SlidingPuzzleProps,
+} from "./components/objects";
+export {
+  Loupe, ContactSheet, LightTable, PhotoMobile, PhotoCube, BrokenPane, Candle, SnakeGame,
+  type DarkroomPicture, type LoupeProps, type ContactSheetProps, type LightTableProps, type PhotoMobileProps, type PhotoCubeProps, type BrokenPaneProps, type CandleProps, type SnakeGameProps,
+} from "./components/darkroom";
+export {
+  BankCard, LiveCardForm, CardWallet, PaySheet, ExpressCheckout, TapToPay,
+  type BankCardLook, type BankCardProps, type LiveCardFormProps, type WalletCard, type CardWalletProps, type PaySheetProps, type ExpressMethod, type ExpressCheckoutProps, type TapToPayStatus, type TapToPayProps,
+} from "./components/wallet";
+export {
+  VoiceOrb, DictationBar, AgentPlan, AgentCrew, PictureMaker, SourceList, AnswerActions, PromptBlanks, AssistantDock, SureText, MemoryList, TonePad,
+  type VoiceOrbState, type VoiceOrbProps, type DictationBarProps, type PlanStatus, type PlanStep, type AgentPlanProps, type CrewStatus, type CrewAgent, type AgentCrewProps, type PictureMakerProps,
+  type AnswerSource, type SourceListProps, type AnswerActionsProps, type PromptBlank, type PromptBlanksProps, type AssistantDockProps, type SurePart, type SureTextProps, type MemoryItem, type MemoryListProps, type Tone, type TonePadProps,
+} from "./components/ai-studio";

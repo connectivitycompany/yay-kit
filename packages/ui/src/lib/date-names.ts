@@ -40,7 +40,7 @@ const hasIntlData = (locale: string) => {
   }
 };
 
-export function calendarNames(locale: string): CalendarNames {
+export const calendarNames = (locale: string): CalendarNames => {
   const fallback = FALLBACK[locale.toLowerCase().split(/[-_]/)[0]!];
   if (fallback && !hasIntlData(locale)) {
     return {
@@ -61,4 +61,4 @@ export function calendarNames(locale: string): CalendarNames {
     weekdayLong: (d) => long.format(d),
     full: (d) => full.format(d),
   };
-}
+};

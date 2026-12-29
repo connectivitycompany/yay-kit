@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useScrolls } from "../lib/use-scrolls";
 import { CheckIcon, MinusIcon } from "../lib/icons";
@@ -32,7 +32,7 @@ export interface PricingFeature {
   values: Record<string, boolean | string>;
 }
 
-export interface PricingTableProps extends Omit<React.ComponentProps<"section">, "onSelect"> {
+export interface PricingTableProps extends Omit<ComponentProps<"section">, "onSelect"> {
   plans: PricingPlan[];
   billing: Billing;
   onBillingChange: (b: Billing) => void;
@@ -53,10 +53,10 @@ export interface PricingTableProps extends Omit<React.ComponentProps<"section">,
  * (✓ and — are also said as “Included” / “Not included”). On phones the
  * cards stack and the table scrolls with the feature names pinned.
  */
-export function PricingTable({ plans, billing, onBillingChange, onSelect, features, currency = "USD", locale, yearlyNote, current, title = "Pricing", className, ...props }: PricingTableProps) {
-  const box = React.useRef<HTMLDivElement>(null);
+export const PricingTable = ({ plans, billing, onBillingChange, onSelect, features, currency = "USD", locale, yearlyNote, current, title = "Pricing", className, ...props }: PricingTableProps) => {
+  const box = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(box);
-  const id = React.useId();
+  const id = useId();
   const groups = features ? [...new Set(features.map((f) => f.group ?? ""))] : [];
   return (
     <section aria-labelledby={id} data-slot="pricing-table" className={cn("flex flex-col gap-6", className)} {...props}>
@@ -147,13 +147,13 @@ export function PricingTable({ plans, billing, onBillingChange, onSelect, featur
       ) : null}
     </section>
   );
-}
+};
 
 /* ==========================================================================
    QuantityStepper — − 2 +, with a bin at the minimum
    ========================================================================== */
 
-export interface QuantityStepperProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+export interface QuantityStepperProps extends Omit<ComponentProps<"div">, "onChange"> {
   value: number;
   onValueChange: (n: number) => void;
   min?: number;
@@ -171,8 +171,8 @@ export interface QuantityStepperProps extends Omit<React.ComponentProps<"div">, 
  * spinbutton (arrow keys, Home/End, typing). With onRemove, the − at the
  * minimum turns into a bin labelled “Remove”.
  */
-export function QuantityStepper({ value, onValueChange, min = 1, max = 99, label = "Quantity", onRemove, size = "md", disabled, className, ...props }: QuantityStepperProps) {
-  const [draft, setDraft] = React.useState<string | null>(null);
+export const QuantityStepper = ({ value, onValueChange, min = 1, max = 99, label = "Quantity", onRemove, size = "md", disabled, className, ...props }: QuantityStepperProps) => {
+  const [draft, setDraft] = useState<string | null>(null);
   const clamp = (n: number) => Math.max(min, Math.min(max, n));
   const atMin = value <= min;
   const bin = atMin && onRemove;
@@ -211,17 +211,17 @@ export function QuantityStepper({ value, onValueChange, min = 1, max = 99, label
       <button type="button" disabled={disabled || value >= max} aria-label="Increase" onClick={() => onValueChange(clamp(value + 1))} className={btn}>+</button>
     </div>
   );
-}
+};
 
 /* ==========================================================================
    ProductCard
    ========================================================================== */
 
 export interface Swatch { name: string; color: string }
-export interface ProductCardProps extends Omit<React.ComponentProps<"article">, "onAdd"> {
+export interface ProductCardProps extends Omit<ComponentProps<"article">, "onAdd"> {
   name: string;
   /** An image URL or your own element. */
-  image: string | React.ReactNode;
+  image: string | ReactNode;
   imageAlt?: string;
   price: number;
   /** The old price, for a sale. */
@@ -248,7 +248,7 @@ export interface ProductCardProps extends Omit<React.ComponentProps<"article">, 
  * toggle and Add to cart. The whole card is not one giant link, so every
  * control stays reachable.
  */
-export function ProductCard({ name, image, imageAlt = "", price, compareAt, currency = "USD", locale, href, rating, reviews, badge, swatches, swatch, onSwatchChange, onAdd, added, wished, onWishedChange, soldOut, className, ...props }: ProductCardProps) {
+export const ProductCard = ({ name, image, imageAlt = "", price, compareAt, currency = "USD", locale, href, rating, reviews, badge, swatches, swatch, onSwatchChange, onAdd, added, wished, onWishedChange, soldOut, className, ...props }: ProductCardProps) => {
   const sale = compareAt && compareAt > price;
   const off = sale ? Math.round((1 - price / compareAt) * 100) : 0;
   return (
@@ -298,7 +298,7 @@ export function ProductCard({ name, image, imageAlt = "", price, compareAt, curr
       </div>
     </article>
   );
-}
+};
 
 /* ==========================================================================
    CartSummary — lines, coupon, free-shipping goal and totals
@@ -307,16 +307,16 @@ export function ProductCard({ name, image, imageAlt = "", price, compareAt, curr
 export interface CartLine { id: string; name: string; price: number; qty: number; image?: string; options?: string; max?: number }
 export interface CartTotals { subtotal: number; discount: number; shipping: number; tax: number; total: number; count: number }
 
-export function cartTotals(lines: CartLine[], o: { discount?: number; shipping?: number; freeShippingAt?: number; taxRate?: number } = {}): CartTotals {
+export const cartTotals = (lines: CartLine[], o: { discount?: number; shipping?: number; freeShippingAt?: number; taxRate?: number } = {}): CartTotals => {
   const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
   const discount = Math.min(subtotal, o.discount ?? 0);
   const after = subtotal - discount;
   const shipping = !lines.length || (o.freeShippingAt !== undefined && after >= o.freeShippingAt) ? 0 : o.shipping ?? 0;
   const tax = Math.round(after * (o.taxRate ?? 0) * 100) / 100;
   return { subtotal, discount, shipping, tax, total: Math.round((after + shipping + tax) * 100) / 100, count: lines.reduce((s, l) => s + l.qty, 0) };
-}
+};
 
-export interface CartSummaryProps extends React.ComponentProps<"section"> {
+export interface CartSummaryProps extends ComponentProps<"section"> {
   lines: CartLine[];
   onQtyChange: (id: string, qty: number) => void;
   onRemove: (id: string) => void;
@@ -337,17 +337,17 @@ export interface CartSummaryProps extends React.ComponentProps<"section"> {
  * coupon box, a free-shipping goal bar, and the totals as a description
  * list. Changes are announced (“Oat latte removed. Total $12.40”).
  */
-export function CartSummary({ lines, onQtyChange, onRemove, onCheckout, currency = "USD", locale, shipping = 0, freeShippingAt, taxRate, onApplyCoupon, checkoutLabel = "Checkout", title = "Your cart", className, ...props }: CartSummaryProps) {
-  const [code, setCode] = React.useState("");
-  const [coupon, setCoupon] = React.useState<{ code: string; discount: number; label?: string } | null>(null);
-  const [err, setErr] = React.useState("");
-  const [said, setSaid] = React.useState("");
-  const id = React.useId();
+export const CartSummary = ({ lines, onQtyChange, onRemove, onCheckout, currency = "USD", locale, shipping = 0, freeShippingAt, taxRate, onApplyCoupon, checkoutLabel = "Checkout", title = "Your cart", className, ...props }: CartSummaryProps) => {
+  const [code, setCode] = useState("");
+  const [coupon, setCoupon] = useState<{ code: string; discount: number; label?: string } | null>(null);
+  const [err, setErr] = useState("");
+  const [said, setSaid] = useState("");
+  const id = useId();
   const t = cartTotals(lines, { discount: coupon?.discount, shipping, freeShippingAt, taxRate });
   const m = (n: number) => money(n, currency, locale);
   const toFree = freeShippingAt !== undefined ? Math.max(0, freeShippingAt - (t.subtotal - t.discount)) : 0;
 
-  const apply = (e: React.FormEvent) => {
+  const apply = (e: FormEvent) => {
     e.preventDefault();
     if (!onApplyCoupon || !code.trim()) return;
     const r = onApplyCoupon(code.trim());
@@ -421,4 +421,4 @@ export function CartSummary({ lines, onQtyChange, onRemove, onCheckout, currency
       <span role="status" className="sr-only">{said ? `${said} Total ${m(t.total)}.` : ""}</span>
     </section>
   );
-}
+};

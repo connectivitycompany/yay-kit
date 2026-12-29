@@ -147,6 +147,6 @@ const Inbox = () => {
   );
 };
 
-export default function NotificationsPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><Inbox /></ClientOnly>;
-}
+const NotificationsPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-3xl rounded-card" />}><Inbox /></ClientOnly>;
+
+export default NotificationsPage;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@yaykit/ui";
 
 interface LiveFrameProps {
@@ -9,7 +9,7 @@ interface LiveFrameProps {
   /** Previews in cards are pictures, not something to click or tab into. */
   still?: boolean;
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
   onReady?: () => void;
 }
 

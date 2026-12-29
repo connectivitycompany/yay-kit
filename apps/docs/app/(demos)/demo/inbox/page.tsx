@@ -135,7 +135,7 @@ const Postbox = () => {
       <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
         {FOLDERS.map((f) => (
           <li key={f.id}>
-            <button type="button" aria-current={folder === f.id && !label ? "page" : undefined} onClick={() => { setFolder(f.id); setLabel(null); setOpenId(null); setCursor(0); }} className="flex w-full items-center gap-2 rounded-[10px] px-2 py-1.5 text-start text-sm outline-none hover:bg-sunken aria-[current=page]:bg-sunken aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-focus">
+            <button type="button" aria-current={folder === f.id && !label ? "page" : undefined} onClick={() => { setFolder(f.id); setLabel(null); setOpenId(null); setCursor(0); }} className="flex w-full items-center gap-2 rounded-[10px] px-2 py-1.5 text-start text-sm outline-none hover:bg-sunken aria-[current=page]:bg-sunken aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-focus transition-colors">
               <span aria-hidden="true">{f.icon}</span>
               <span className="flex-1">{f.name}</span>
               {f.id === "inbox" && unread ? <span className="text-xs font-bold">{unread}<span className="sr-only"> unread</span></span> : null}
@@ -146,7 +146,7 @@ const Postbox = () => {
       <div className="flex flex-col gap-0.5">
         <p className="m-0 px-2 pb-1 text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">Labels</p>
         {labels.map((l) => (
-          <button key={l.id} type="button" aria-pressed={label === l.id} onClick={() => { setLabel(label === l.id ? null : l.id); setOpenId(null); }} className="flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-start text-sm outline-none hover:bg-sunken aria-pressed:bg-sunken aria-pressed:font-semibold focus-visible:outline-2 focus-visible:outline-focus">
+          <button key={l.id} type="button" aria-pressed={label === l.id} onClick={() => { setLabel(label === l.id ? null : l.id); setOpenId(null); }} className="flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-start text-sm outline-none hover:bg-sunken aria-pressed:bg-sunken aria-pressed:font-semibold focus-visible:outline-2 focus-visible:outline-focus transition-colors">
             <span aria-hidden="true" className={`size-2.5 rounded-full ${l.color}`} />
             {l.name}
           </button>
@@ -248,7 +248,7 @@ const Postbox = () => {
             const isOpen = expanded.includes(i);
             return (
               <li key={i} className="rounded-card border-2 border-line bg-surface">
-                <button type="button" aria-expanded={isOpen} onClick={() => setExpanded((e) => (isOpen ? e.filter((x) => x !== i) : [...e, i]))} className="flex w-full items-center gap-3 rounded-[inherit] p-3 text-start outline-none hover:bg-sunken/50 focus-visible:outline-2 focus-visible:outline-focus">
+                <button type="button" aria-expanded={isOpen} onClick={() => setExpanded((e) => (isOpen ? e.filter((x) => x !== i) : [...e, i]))} className="flex w-full items-center gap-3 rounded-[inherit] p-3 text-start outline-none hover:bg-sunken/50 focus-visible:outline-2 focus-visible:outline-focus transition-colors">
                   <Avatar size="sm" aria-hidden="true"><AvatarFallback tone={m.from.tone}>{m.from.initials}</AvatarFallback></Avatar>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold">{m.from.name}{m.from.email === me.email ? " (you)" : ""}</span>
@@ -287,6 +287,6 @@ const Postbox = () => {
   );
 };
 
-export default function InboxPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Postbox /></ClientOnly>;
-}
+const InboxPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Postbox /></ClientOnly>;
+
+export default InboxPage;

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { BackPill } from "./back-pill";
 
@@ -7,11 +8,11 @@ import { BackPill } from "./back-pill";
  */
 export const metadata: Metadata = { robots: { index: false, follow: true } };
 
-export default function DemoLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      {children}
-      <BackPill />
-    </>
-  );
-}
+const DemoLayout = ({ children }: { children: ReactNode }) => (
+  <>
+    {children}
+    <BackPill />
+  </>
+);
+
+export default DemoLayout;

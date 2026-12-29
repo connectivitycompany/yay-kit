@@ -5,7 +5,7 @@ import { SoundProvider } from "./sounds";
 import { LikeButton } from "./interactions";
 
 /** A fake AudioContext that records whether anything tried to make sound. */
-function fakeAudio() {
+const fakeAudio = () => {
   const node = () => ({ connect: vi.fn(function (this: unknown) { return this; }), gain: { value: 0, setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, frequency: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, start: vi.fn(), stop: vi.fn(), type: "" });
   const created = vi.fn();
   class FakeAC {
@@ -25,7 +25,7 @@ function fakeAudio() {
   }
   (window as unknown as { AudioContext: unknown }).AudioContext = FakeAC;
   return created;
-}
+};
 
 afterEach(() => {
   delete (window as unknown as { AudioContext?: unknown }).AudioContext;

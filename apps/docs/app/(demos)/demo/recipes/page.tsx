@@ -6,7 +6,7 @@ import { Badge, Input } from "@yaykit/ui";
 import { BASE } from "./_lib/config";
 import { recipes } from "./_lib/recipes";
 
-export default function RecipesPage() {
+const RecipesPage = () => {
   const [q, setQ] = useState("");
   const tags = [...new Set(recipes.flatMap((r) => r.tags))];
   const [tag, setTag] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export default function RecipesPage() {
         <Input id="find" type="search" placeholder="Find a recipe…" value={q} onChange={(e) => setQ(e.target.value)} />
         <div role="group" aria-label="Filter by tag" className="flex flex-wrap gap-2">
           {tags.map((t) => (
-            <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)} className="rounded-pill border-2 border-line px-3 py-1 text-sm font-semibold outline-none aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-surface hover:border-fg focus-visible:outline-2 focus-visible:outline-focus">
+            <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)} className="rounded-pill border-2 border-line px-3 py-1 text-sm font-semibold outline-none aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-surface hover:border-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors">
               {t}
             </button>
           ))}
@@ -32,7 +32,7 @@ export default function RecipesPage() {
       <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((r) => (
           <li key={r.id}>
-            <Link href={`${BASE}/${r.id}`} className="group flex h-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface no-underline outline-none transition-[box-shadow] duration-200 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
+            <Link href={`${BASE}/${r.id}`} className="group flex h-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface no-underline outline-none transition-[box-shadow] duration-300 hover:shadow-sticker-lift focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">
               <span aria-hidden="true" className="grid aspect-[4/3] place-items-center text-7xl" style={{ background: `linear-gradient(135deg, ${r.colors[0]}, ${r.colors[1]})` }}>{r.emoji}</span>
               <span className="flex flex-1 flex-col gap-2 p-4">
                 <span className="font-display text-lg font-extrabold">{r.title}</span>
@@ -46,4 +46,6 @@ export default function RecipesPage() {
       {!shown.length ? <p className="m-0 text-center text-fg-muted">Nothing matches. Try another word.</p> : null}
     </main>
   );
-}
+};
+
+export default RecipesPage;

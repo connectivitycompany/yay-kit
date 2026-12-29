@@ -38,7 +38,7 @@ export const Transfer: Story = {
   render: () => <TransferList className="w-full" options={["Cats", "Foxes", "Suns", "Ferns"].map((t) => ({ value: t, label: t }))} />,
 };
 
-function NavStory() {
+const NavStory = () => {
   const [v, setV] = useState("home");
   return (
     <div className="w-80 overflow-hidden rounded-card border-2 border-line">
@@ -46,7 +46,7 @@ function NavStory() {
       <BottomNavigation value={v} onValueChange={setV} items={[{ value: "home", label: "Home", icon: dot }, { value: "find", label: "Find", icon: dot }, { value: "me", label: "Me", icon: dot, badge: 2 }]} />
     </div>
   );
-}
+};
 export const BottomNav: Story = { render: () => <NavStory /> };
 
 const art = (c: string, h: number) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 ${h}"><rect width="400" height="${h}" fill="${c}"/></svg>`)}`;
@@ -73,10 +73,10 @@ export const Range: Story = {
   render: () => <Field label="Dates" className="w-80"><DateRangePicker /></Field>,
 };
 
-function SortStory() {
+const SortStory = () => {
   const [items, setItems] = useState(["Design", "Print", "Cut", "Ship"]);
   return <SortableList className="w-80" label="Steps" items={items} getKey={(s) => s} getLabel={(s) => s} renderItem={(s) => s} onReorder={setItems} />;
-}
+};
 export const Sortable: Story = { render: () => <SortStory /> };
 
 export const Phone: Story = {

@@ -97,7 +97,7 @@
   --yay-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --yay-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --yay-duration-quick: 140ms;
-  --yay-duration-base: 220ms;
+  --yay-duration-base: 300ms;
 
   --yay-font-display-stack: var(--font-bricolage, "Bricolage Grotesque"), ui-rounded, sans-serif;
   --yay-font-body-stack: var(--font-figtree, "Figtree"), ui-sans-serif, sans-serif;

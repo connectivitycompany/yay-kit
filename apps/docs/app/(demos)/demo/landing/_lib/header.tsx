@@ -36,7 +36,7 @@ export const Header = () => {
               <DrawerDescription className="sr-only">Jump to a section</DrawerDescription>
               <nav aria-label="Mobile" className="mt-4 flex flex-col gap-1">
                 {nav.map((n) => (
-                  <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-[10px] px-3 py-2 font-semibold hover:bg-fg/6">
+                  <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-[10px] px-3 py-2 font-semibold hover:bg-fg/6 transition-colors">
                     {n.label}
                   </a>
                 ))}

@@ -1,7 +1,7 @@
 "use client";
 
 /** The order basket, kept in the browser so a refresh doesn't lose it. */
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, use, useEffect, useState, type ReactNode } from "react";
 import type { OptionSelections } from "@yaykit/ui";
 
 export interface CartLine {
@@ -36,7 +36,7 @@ const CartContext = createContext<Cart | null>(null);
 const KEY = "lemon-cafe-cart";
 const ORDER = "lemon-cafe-order";
 
-export const CartProvider = ({ children }: { children: React.ReactNode }) => {
+export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [order, setOrder] = useState<PlacedOrder | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -75,11 +75,11 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       return o;
     },
   };
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return <CartContext value={value}>{children}</CartContext>;
 };
 
 export const useCart = () => {
-  const c = useContext(CartContext);
+  const c = use(CartContext);
   if (!c) throw new Error("useCart needs <CartProvider>");
   return c;
 };

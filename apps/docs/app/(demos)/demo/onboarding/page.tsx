@@ -1,14 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, Field, Input, PasswordInput, PinInput, RadioCard, RadioCardGroup, SegmentedControl, Steps, TagsInput, toast } from "@yaykit/ui";
 
 const BASE = "/demo/onboarding";
 const STEPS = [{ title: "Account" }, { title: "Verify" }, { title: "About you" }, { title: "Workspace" }, { title: "Invite" }];
 const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").slice(0, 40);
 
-export default function OnboardingPage() {
+const OnboardingPage = () => {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({ name: "", email: "", password: "", code: "", role: "design", size: "2-10", workspace: "", slug: "", invites: [] as string[] });
@@ -33,7 +33,7 @@ export default function OnboardingPage() {
     return s;
   })();
 
-  const next = (e: React.FormEvent) => {
+  const next = (e: FormEvent) => {
     e.preventDefault();
     setError("");
     if (step === 0) {
@@ -137,4 +137,6 @@ export default function OnboardingPage() {
       {step === 0 ? <p className="m-0 text-center text-sm text-fg-muted">Already have an account? <a href="/demo/dashboard/sign-in" className="font-semibold text-fg underline underline-offset-4">Sign in</a></p> : null}
     </main>
   );
-}
+};
+
+export default OnboardingPage;

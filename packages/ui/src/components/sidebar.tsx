@@ -1,6 +1,19 @@
 "use client";
 
-import * as React from "react";
+import {
+  cloneElement,
+  createContext,
+  isValidElement,
+  use,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Slot } from "radix-ui";
 import { cn } from "../lib/cn";
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "./drawer";
@@ -37,17 +50,17 @@ interface SidebarContextValue {
   toggle: () => void;
 }
 
-const SidebarContext = React.createContext<SidebarContextValue | null>(null);
+const SidebarContext = createContext<SidebarContextValue | null>(null);
 
-export function useSidebar() {
-  const ctx = React.useContext(SidebarContext);
+export const useSidebar = () => {
+  const ctx = use(SidebarContext);
   if (!ctx) throw new Error("useSidebar must be used inside <SidebarProvider>.");
   return ctx;
-}
+};
 
-function useIsMobile(query = "(max-width: 767px)") {
-  const [mobile, setMobile] = React.useState(false);
-  React.useEffect(() => {
+const useIsMobile = (query = "(max-width: 767px)") => {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
     const mq = window.matchMedia(query);
     const update = () => setMobile(mq.matches);
     update();
@@ -55,9 +68,9 @@ function useIsMobile(query = "(max-width: 767px)") {
     return () => mq.removeEventListener?.("change", update);
   }, [query]);
   return mobile;
-}
+};
 
-export interface SidebarProviderProps extends React.ComponentProps<"div"> {
+export interface SidebarProviderProps extends ComponentProps<"div"> {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -65,7 +78,7 @@ export interface SidebarProviderProps extends React.ComponentProps<"div"> {
   shortcut?: string | null;
 }
 
-export function SidebarProvider({
+export const SidebarProvider = ({
   defaultOpen = true,
   open: openProp,
   onOpenChange,
@@ -74,22 +87,22 @@ export function SidebarProvider({
   style,
   children,
   ...props
-}: SidebarProviderProps) {
+}: SidebarProviderProps) => {
   const isMobile = useIsMobile();
-  const [inner, setInner] = React.useState(defaultOpen);
+  const [inner, setInner] = useState(defaultOpen);
   const open = openProp ?? inner;
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const setOpen = React.useCallback(
+  const setOpen = useCallback(
     (v: boolean) => {
       if (openProp === undefined) setInner(v);
       onOpenChange?.(v);
     },
     [openProp, onOpenChange],
   );
-  const toggle = React.useCallback(() => (isMobile ? setMobileOpen((o) => !o) : setOpen(!open)), [isMobile, open, setOpen]);
+  const toggle = useCallback(() => (isMobile ? setMobileOpen((o) => !o) : setOpen(!open)), [isMobile, open, setOpen]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!shortcut) return;
     const handle = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === shortcut && (e.metaKey || e.ctrlKey)) {
@@ -101,32 +114,32 @@ export function SidebarProvider({
     return () => window.removeEventListener("keydown", handle);
   }, [shortcut, toggle]);
 
-  const value = React.useMemo(
+  const value = useMemo(
     () => ({ open, setOpen, mobileOpen, setMobileOpen, isMobile, toggle }),
     [open, setOpen, mobileOpen, isMobile, toggle],
   );
 
   return (
-    <SidebarContext.Provider value={value}>
+    <SidebarContext value={value}>
       <div
         data-slot="sidebar-wrapper"
         data-state={open ? "expanded" : "collapsed"}
         className={cn("group/sidebar flex min-h-full w-full", className)}
-        style={{ "--yay-sidebar-width": "16rem", "--yay-sidebar-rail": "4.75rem", ...style } as React.CSSProperties}
+        style={{ "--yay-sidebar-width": "16rem", "--yay-sidebar-rail": "4.75rem", ...style } as CSSProperties}
         {...props}
       >
         {children}
       </div>
-    </SidebarContext.Provider>
+    </SidebarContext>
   );
-}
+};
 
-export function Sidebar({
+export const Sidebar = ({
   className,
   children,
   label = "Sidebar",
   ...props
-}: React.ComponentProps<"aside"> & { label?: string }) {
+}: ComponentProps<"aside"> & { label?: string }) => {
   const { open, isMobile, mobileOpen, setMobileOpen } = useSidebar();
 
   if (isMobile) {
@@ -158,33 +171,27 @@ export function Sidebar({
       {children}
     </aside>
   );
-}
+};
 
-export function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sidebar-header" className={cn("flex items-center gap-2.5 px-1", className)} {...props} />;
-}
+export const SidebarHeader = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="sidebar-header" className={cn("flex items-center gap-2.5 px-1", className)} {...props} />;
 
-export function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sidebar-content"
-      className={cn("-mx-3 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overflow-x-hidden px-3", className)}
-      {...props}
-    />
-  );
-}
+export const SidebarContent = ({ className, ...props }: ComponentProps<"div">) => (
+  <div
+    data-slot="sidebar-content"
+    className={cn("-mx-3 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overflow-x-hidden px-3", className)}
+    {...props}
+  />
+);
 
-export function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sidebar-footer" className={cn("mt-auto flex flex-col gap-2 border-t-2 border-dashed border-line pt-3", className)} {...props} />;
-}
+export const SidebarFooter = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="sidebar-footer" className={cn("mt-auto flex flex-col gap-2 border-t-2 border-dashed border-line pt-3", className)} {...props} />;
 
-export function SidebarGroup({
+export const SidebarGroup = ({
   label,
   className,
   children,
   ...props
-}: React.ComponentProps<"div"> & { label?: React.ReactNode }) {
-  const id = React.useId();
+}: ComponentProps<"div"> & { label?: ReactNode }) => {
+  const id = useId();
   return (
     <div data-slot="sidebar-group" role="group" aria-labelledby={label ? id : undefined} className={cn("flex flex-col gap-1", className)} {...props}>
       {label ? (
@@ -198,26 +205,22 @@ export function SidebarGroup({
       {children}
     </div>
   );
-}
+};
 
-export function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
-  return <ul data-slot="sidebar-menu" className={cn("flex flex-col gap-0.5", className)} {...props} />;
-}
+export const SidebarMenu = ({ className, ...props }: ComponentProps<"ul">) => <ul data-slot="sidebar-menu" className={cn("flex flex-col gap-0.5", className)} {...props} />;
 
-export function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
-  return <li data-slot="sidebar-menu-item" className={cn("relative", className)} {...props} />;
-}
+export const SidebarMenuItem = ({ className, ...props }: ComponentProps<"li">) => <li data-slot="sidebar-menu-item" className={cn("relative", className)} {...props} />;
 
-export interface SidebarMenuButtonProps extends React.ComponentProps<"button"> {
+export interface SidebarMenuButtonProps extends ComponentProps<"button"> {
   asChild?: boolean;
   isActive?: boolean;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   /** Shown in a tooltip when the sidebar is collapsed. Defaults to the text. */
   tooltip?: string;
-  badge?: React.ReactNode;
+  badge?: ReactNode;
 }
 
-export function SidebarMenuButton({
+export const SidebarMenuButton = ({
   asChild = false,
   isActive = false,
   icon,
@@ -226,12 +229,12 @@ export function SidebarMenuButton({
   className,
   children,
   ...props
-}: SidebarMenuButtonProps) {
+}: SidebarMenuButtonProps) => {
   const { open, isMobile } = useSidebar();
   const Comp = asChild ? Slot.Root : "button";
   const collapsed = !open && !isMobile;
 
-  const inner = (label: React.ReactNode) => (
+  const inner = (label: ReactNode) => (
     <>
       {icon}
       <span className={cn("min-w-0 flex-1 truncate", collapsed && "sr-only")}>{label}</span>
@@ -246,7 +249,7 @@ export function SidebarMenuButton({
       aria-current={isActive ? "page" : undefined}
       className={cn(
         "flex h-11 w-full items-center gap-3 rounded-[12px] px-3 text-start font-semibold text-fg",
-        "transition-[background-color,rotate] duration-150",
+        "transition-[background-color,rotate] duration-300",
         "hover:bg-fg/6",
         "data-active:-rotate-[0.8deg] data-active:bg-accent data-active:font-bold data-active:text-on-accent motion-reduce:data-active:rotate-0",
         "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
@@ -256,9 +259,9 @@ export function SidebarMenuButton({
       )}
       {...props}
     >
-      {asChild && React.isValidElement<{ children?: React.ReactNode }>(children)
+      {asChild && isValidElement<{ children?: ReactNode }>(children)
         ? // keep icon, label and badge when rendering your own link: put them inside it
-          React.cloneElement(children, undefined, inner(children.props.children))
+          cloneElement(children, undefined, inner(children.props.children))
         : inner(children)}
     </Comp>
   );
@@ -268,9 +271,9 @@ export function SidebarMenuButton({
     if (tip) return <Tooltip content={tip} side="right">{content}</Tooltip>;
   }
   return content;
-}
+};
 
-export function SidebarTrigger({ className, ...props }: React.ComponentProps<"button">) {
+export const SidebarTrigger = ({ className, ...props }: ComponentProps<"button">) => {
   const { toggle, open, isMobile, mobileOpen } = useSidebar();
   const expanded = isMobile ? mobileOpen : open;
   return (
@@ -282,7 +285,7 @@ export function SidebarTrigger({ className, ...props }: React.ComponentProps<"bu
       aria-expanded={expanded}
       className={cn(
         "grid size-10 place-items-center rounded-[12px] border-2 border-edge bg-surface shadow-sticker",
-        "transition-[background-color,scale] duration-(--yay-duration-quick) ease-pop hover:bg-sunken active:scale-95",
+        "transition-[background-color,scale] duration-(--yay-duration-base) ease-pop hover:bg-sunken active:scale-95",
         "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}
@@ -294,9 +297,7 @@ export function SidebarTrigger({ className, ...props }: React.ComponentProps<"bu
       </svg>
     </button>
   );
-}
+};
 
 /** The page area beside the sidebar. Renders `<main>`; pass `as="div"` when it sits inside another page's main (a demo, an embed). */
-export function SidebarInset({ className, as: Tag = "main", ...props }: React.ComponentProps<"main"> & { as?: "main" | "div" }) {
-  return <Tag data-slot="sidebar-inset" className={cn("flex min-w-0 flex-1 flex-col", className)} {...(props as React.ComponentProps<"div">)} />;
-}
+export const SidebarInset = ({ className, as: Tag = "main", ...props }: ComponentProps<"main"> & { as?: "main" | "div" }) => <Tag data-slot="sidebar-inset" className={cn("flex min-w-0 flex-1 flex-col", className)} {...(props as ComponentProps<"div">)} />;

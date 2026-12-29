@@ -82,6 +82,6 @@ const StatusPage = () => {
   );
 };
 
-export default function Page() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-10 h-[80dvh] max-w-3xl rounded-card" />}><StatusPage /></ClientOnly>;
-}
+const Page = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-10 h-[80dvh] max-w-3xl rounded-card" />}><StatusPage /></ClientOnly>;
+
+export default Page;

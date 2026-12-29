@@ -1,5 +1,21 @@
 # @yaykit/mcp
 
+## 0.3.4
+
+### Patch Changes
+
+- Eight complete styles in the new `@yaykit/tokens/looks.css`: Minimal, Swiss, Editorial, Retro, Pop Art, Y2K, Clay and Cyberpunk, each in light and dark. Set `data-look="swiss"` on `<html>` and the colours, fonts, corners, shadows and background change together. The MCP server's `get_theme` can return any of them.
+
+  `--yay-duration-base` is now 300ms (it was 220ms), so hovers feel softer.
+
+  Menus, dialogs and toasts look the same in every style, and in the Calm and Pebble shapes: a thin grey line and a soft neutral shadow.
+- Four palettes: Cobalt, Midnight, Clinic and High Contrast, each in light and dark.
+- Works with the shadcn command: `npx shadcn@latest add https://yay-kit.vercel.app/r/button.json` copies any of the 500 primitives into a shadcn/ui project. The new `@yaykit/ui/shadcn.css` gives them that project's colours, corners and dark mode.
+
+  Menus, popovers, selects, hover cards and pickers now close by themselves when the button they hang from leaves the page, for example when a resize swaps the header. Before, they jumped to the corner of the screen.
+
+  The registry behind the MCP server and the command line now has the import line, examples and props of 84 newer primitives that were missing them.
+
 ## 0.3.3
 
 ### Patch Changes
@@ -24,7 +40,7 @@
 
 - Added a command line to the same package: `npx -y @yaykit/mcp add gauge` copies a primitive's source, `template` a whole site, and `search`, `list`, `show`, `setup` and `check` work without an AI assistant. `skill` installs a YaYKit skill for Claude Code. With no command it still starts the MCP server.
 - Components are now called primitives: `get_component` is `get_primitive`, `get_component_source` is `get_primitive_source`, and the `component` kind in `search` and `browse` is `primitive`.
-  
+
   Removed page blocks: the `get_block` tool and the `block` kind are gone. Use `get_template` or `get_primitive` instead.
 - Added app screens: 12 working screens (savings, budget, sales, health, smart home, timetable, music, messages, shifts and more), each a single file to copy. Assistants get them with `get_screen`, and the command line copies them with `screen <slug>`.
 - Added page sections: 16 parts of a page (openings, features, prices, questions, contact, footers), each a single file to copy. Assistants get them with `get_section`, and the command line copies them with `section <slug>`.
@@ -32,7 +48,7 @@
 ### Patch Changes
 
 - Fixes from an end-to-end pass in a real browser
-  
+
   - Reduced motion is now respected by everything that opens and closes: dialogs, drawers, menus, tooltips, toasts, tabs, accordions and choice cards
   - `Carousel`: quick presses on Next no longer lose a slide, and slides with `scale` stop exactly in the middle
   - `InvoiceView`, `PricingTable`, `ComparisonTable`, `EventCalendar` and code inside `Markdown`, `ToolCallCard` and the log viewer can be scrolled with the keyboard when they don't fit

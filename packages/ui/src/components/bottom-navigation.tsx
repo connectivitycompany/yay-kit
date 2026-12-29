@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { Slot } from "radix-ui";
 import { cn } from "../lib/cn";
 
@@ -15,13 +15,13 @@ import { cn } from "../lib/cn";
 export interface BottomNavigationItem {
   value: string;
   label: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   href?: string;
   /** Small count sticker, e.g. unread messages. */
   badge?: number;
 }
 
-export interface BottomNavigationProps extends Omit<React.ComponentProps<"nav">, "children"> {
+export interface BottomNavigationProps extends Omit<ComponentProps<"nav">, "children"> {
   items: BottomNavigationItem[];
   value: string;
   onValueChange?: (value: string) => void;
@@ -32,16 +32,16 @@ export interface BottomNavigationProps extends Omit<React.ComponentProps<"nav">,
   /** What a `fixed` bar does while people scroll down. It comes back on the way up, or when it gets focus. */
   whileScrolling?: "stay" | "hide" | "minimize";
   /** The scrolling element, when it isn't the page. */
-  scrollRef?: React.RefObject<HTMLElement | null>;
+  scrollRef?: RefObject<HTMLElement | null>;
   /** Render each item through your own link component. */
-  renderLink?: (item: BottomNavigationItem, props: React.ComponentProps<"a">) => React.ReactNode;
+  renderLink?: (item: BottomNavigationItem, props: ComponentProps<"a">) => ReactNode;
   "aria-label"?: string;
 }
 
 /** True while the page (or `target`) is being scrolled down; false again on the way up. */
-function useScrollingDown(on: boolean, target?: React.RefObject<HTMLElement | null>) {
-  const [down, setDown] = React.useState(false);
-  React.useEffect(() => {
+const useScrollingDown = (on: boolean, target?: RefObject<HTMLElement | null>) => {
+  const [down, setDown] = useState(false);
+  useEffect(() => {
     if (!on) return setDown(false);
     const el = target?.current;
     const at = () => (el ? el.scrollTop : window.scrollY);
@@ -58,9 +58,9 @@ function useScrollingDown(on: boolean, target?: React.RefObject<HTMLElement | nu
     return () => from.removeEventListener("scroll", onScroll);
   }, [on, target]);
   return down;
-}
+};
 
-export function BottomNavigation({
+export const BottomNavigation = ({
   items,
   value,
   onValueChange,
@@ -72,15 +72,15 @@ export function BottomNavigation({
   className,
   "aria-label": ariaLabel = "Main",
   ...props
-}: BottomNavigationProps) {
-  const listRef = React.useRef<HTMLUListElement>(null);
-  const [spot, setSpot] = React.useState<{ x: number; y: number } | null>(null);
+}: BottomNavigationProps) => {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
   const down = useScrollingDown(whileScrolling !== "stay", scrollRef);
   const small = down && whileScrolling === "minimize";
   const hidden = down && whileScrolling === "hide";
 
   // one sticker for the whole bar, laid over the current tab's icon
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     const list = listRef.current;
     if (!list) return;
     const measure = () => {
@@ -130,7 +130,7 @@ export function BottomNavigation({
           const cls = cn(
             "group relative flex w-full flex-col items-center justify-center gap-0.5 rounded-[14px] px-1 pt-1.5 pb-1 text-[11px] font-semibold text-fg-muted no-underline",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:-outline-offset-2 focus-visible:outline-focus",
-            "transition-colors duration-(--yay-duration-quick) hover:text-fg",
+            "transition-colors duration-(--yay-duration-base) hover:text-fg",
             "transition-[color,min-height] motion-reduce:transition-none",
             small ? "min-h-11" : "min-h-14",
             active && "text-fg",
@@ -190,4 +190,4 @@ export function BottomNavigation({
       </div>
     </nav>
   );
-}
+};

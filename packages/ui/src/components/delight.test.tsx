@@ -211,7 +211,7 @@ describe("media", () => {
 describe("board", () => {
   it("KnockoutBracket reads each match and supports picking", async () => {
     const user = userEvent.setup();
-    function Vote() {
+    const Vote = () => {
       const [w, setW] = useState<"a" | "b" | undefined>();
       return (
         <KnockoutBracket
@@ -223,7 +223,7 @@ describe("board", () => {
           ]}
         />
       );
-    }
+    };
     const { container } = render(<Vote />);
     expect(screen.getByRole("region", { name: "Sticker of the year" })).toBeInTheDocument();
     expect(screen.getByText("Lemon 3, Kiwi 1 — Lemon won")).toBeInTheDocument();

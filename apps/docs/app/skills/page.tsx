@@ -14,7 +14,7 @@ const asks = [
   "Look through my checkout for missing labels.",
 ];
 
-export default async function SkillsPage() {
+const SkillsPage = async () => {
   const file = await readFile(join(process.cwd(), "..", "..", "packages", "mcp", "skill", "SKILL.md"), "utf8");
   return (
     <GuidePage href="/skills" label="Skills" title="Teach your assistant YaYKit" lead="A skill is a short set of instructions your AI assistant reads when it's needed. This one covers which pieces to reach for, how to use motion, and what to check before finishing.">
@@ -39,4 +39,6 @@ export default async function SkillsPage() {
       </GuideSection>
     </GuidePage>
   );
-}
+};
+
+export default SkillsPage;

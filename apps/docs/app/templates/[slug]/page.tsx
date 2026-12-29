@@ -20,14 +20,12 @@ const SETUP = `pnpm add @yaykit/ui @yaykit/tokens
 @import "@yaykit/ui/styles.css";
 @source "../node_modules/@yaykit/ui/dist";`;
 
-export function generateStaticParams() {
-  return allTemplates.map((t) => ({ slug: t.slug }));
-}
+export const generateStaticParams = () => allTemplates.map((t) => ({ slug: t.slug }));
 export const dynamicParams = false;
 
 type Params = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export const generateMetadata = async ({ params }: Params): Promise<Metadata> => {
   const found = findTemplate((await params).slug);
   if (!found) return {};
   const { name, slug, description: blurb } = found.entry;
@@ -37,10 +35,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${name} template`,
     description,
     alternates: { canonical: url },
-    openGraph: { siteName: "YaYKit", type: "article", title: `${name} · YaYKit Templates`, description, url },
-    twitter: { card: "summary_large_image", title: `${name} · YaYKit Templates`, description },
+    openGraph: { siteName: "YaYKit", type: "article", title: `YaYKit | ${name} template`, description, url },
+    twitter: { card: "summary_large_image", title: `YaYKit | ${name} template`, description },
   };
-}
+};
 
 const templateFiles = async (slug: string) => {
   const dir = join(process.cwd(), "app", "(demos)", "demo", slug);
@@ -52,7 +50,7 @@ const templateFiles = async (slug: string) => {
   return Promise.all(files.map(async (path) => ({ path, code: await readFile(join(dir, path), "utf8") })));
 };
 
-export default async function TemplatePage({ params }: Params) {
+const TemplatePage = async ({ params }: Params) => {
   const { slug } = await params;
   const found = findTemplate(slug);
   if (!found) notFound();
@@ -139,4 +137,6 @@ export default async function TemplatePage({ params }: Params) {
       </section>
     </article>
   );
-}
+};
+
+export default TemplatePage;

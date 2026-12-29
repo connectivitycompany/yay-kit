@@ -1,11 +1,11 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useState, type RefObject } from "react";
 
 /** True when the OS asks for reduced motion, or an ancestor has data-motion="reduce". */
-export function useCalm(ref?: React.RefObject<Element | null>) {
-  const [calm, setCalm] = React.useState(false);
-  React.useEffect(() => {
+export const useCalm = (ref?: RefObject<Element | null>) => {
+  const [calm, setCalm] = useState(false);
+  useEffect(() => {
     const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const check = () => setCalm(Boolean(mq?.matches) || Boolean(ref?.current?.closest('[data-motion="reduce"]')));
     check();
@@ -13,19 +13,19 @@ export function useCalm(ref?: React.RefObject<Element | null>) {
     return () => mq?.removeEventListener?.("change", check);
   }, [ref]);
   return calm;
-}
+};
 
 /** How much to stretch JS-timed motion (reads --yay-motion-scale). */
-export function motionScale(el: Element | null) {
+export const motionScale = (el: Element | null) => {
   if (!el) return 1;
   const v = parseFloat(getComputedStyle(el).getPropertyValue("--yay-motion-scale"));
   return Number.isFinite(v) && v > 0 ? v : 1;
-}
+};
 
 /** Fires once (or every time) the element scrolls into view. */
-export function useInView<T extends Element>(ref: React.RefObject<T | null>, { once = true, margin = "0px 0px -12% 0px", threshold = 0.15 } = {}) {
-  const [inView, setInView] = React.useState(false);
-  React.useEffect(() => {
+export const useInView = <T extends Element>(ref: RefObject<T | null>, { once = true, margin = "0px 0px -12% 0px", threshold = 0.15 } = {}) => {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
@@ -45,12 +45,12 @@ export function useInView<T extends Element>(ref: React.RefObject<T | null>, { o
     return () => io.disconnect();
   }, [ref, once, margin, threshold]);
   return inView;
-}
+};
 
 /** 0 → 1 as an element travels through the viewport (or its own height when `pinned`). */
-export function useScrollProgress<T extends HTMLElement>(ref: React.RefObject<T | null>, mode: "through" | "pinned" = "through") {
-  const [p, setP] = React.useState(0);
-  React.useEffect(() => {
+export const useScrollProgress = <T extends HTMLElement>(ref: RefObject<T | null>, mode: "through" | "pinned" = "through") => {
+  const [p, setP] = useState(0);
+  useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -74,14 +74,14 @@ export function useScrollProgress<T extends HTMLElement>(ref: React.RefObject<T 
     };
   }, [ref, mode]);
   return p;
-}
+};
 
 /** Arms an element for an entrance only after hydration, so content is never hidden without JS. */
-export function useArmed() {
-  const [armed, setArmed] = React.useState(false);
-  React.useEffect(() => setArmed(true), []);
+export const useArmed = () => {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => setArmed(true), []);
   return armed;
-}
+};
 
 /**
  * Small deterministic "random" in [0, 1) per index. Integer-only hashing, so the

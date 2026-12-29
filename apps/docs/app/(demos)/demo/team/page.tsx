@@ -165,7 +165,7 @@ const Hive = () => {
           <h2 className="m-0 font-display text-base font-extrabold">Thread</h2>
           <p className="m-0 text-xs text-fg-muted">{title}</p>
         </div>
-        {wide ? <button type="button" onClick={() => setThreadOf(null)} aria-label="Close thread" className="grid size-8 place-items-center rounded-full outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">✕</button> : null}
+        {wide ? <button type="button" onClick={() => setThreadOf(null)} aria-label="Close thread" className="grid size-8 place-items-center rounded-full outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">✕</button> : null}
       </div>
       <MessageScroller label={`Thread on ${byId(parent.author).name}'s message`} className="min-h-0 flex-1 py-2">
         <MessageRow author={byId(parent.author)} at={parent.at}><Text text={parent.text} /></MessageRow>
@@ -196,7 +196,7 @@ const Hive = () => {
             {w.letter}
           </button>
         ))}
-        <button type="button" aria-label="Add a workspace" className="grid size-11 place-items-center rounded-full border-2 border-dashed border-line text-xl text-fg-muted outline-none hover:border-fg hover:text-fg focus-visible:outline-2 focus-visible:outline-focus">+</button>
+        <button type="button" aria-label="Add a workspace" className="grid size-11 place-items-center rounded-full border-2 border-dashed border-line text-xl text-fg-muted outline-none hover:border-fg hover:text-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors">+</button>
       </nav>
 
       {/* channel sidebar */}
@@ -211,7 +211,7 @@ const Hive = () => {
       {/* channel */}
       <main className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-3 border-b border-line px-4 py-3">
-          <button type="button" aria-label="Open channels" onClick={() => setNavOpen(true)} className="grid size-9 place-items-center rounded-[10px] border border-line outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus lg:hidden">☰</button>
+          <button type="button" aria-label="Open channels" onClick={() => setNavOpen(true)} className="grid size-9 place-items-center rounded-[10px] border border-line outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus lg:hidden transition-colors">☰</button>
           <div className="min-w-0 flex-1">
             <h1 className="m-0 truncate font-display text-lg font-extrabold">{title}</h1>
             {channel.topic ? <p className="m-0 truncate text-xs text-fg-muted">{channel.topic}</p> : null}
@@ -220,7 +220,7 @@ const Hive = () => {
             type="button"
             aria-pressed={showMembers}
             onClick={() => setShowMembers((v) => !v)}
-            className="flex items-center gap-1.5 rounded-pill border border-line px-2.5 py-1 text-sm font-semibold outline-none hover:bg-sunken aria-pressed:bg-sunken focus-visible:outline-2 focus-visible:outline-focus"
+            className="flex items-center gap-1.5 rounded-pill border border-line px-2.5 py-1 text-sm font-semibold outline-none hover:bg-sunken aria-pressed:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors"
           >
             <span aria-hidden="true">👥</span>{channel.members.length}<span className="sr-only"> members</span>
           </button>
@@ -269,8 +269,8 @@ const Hive = () => {
                 placeholder={`Message ${title}`}
                 tools={
                   <>
-                    <button type="button" aria-label="Attach a file" className="grid size-8 place-items-center rounded-[8px] text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus">📎</button>
-                    <button type="button" aria-label="Add an emoji" onClick={() => setDraft((d) => `${d}🙂`)} className="grid size-8 place-items-center rounded-[8px] text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus">🙂</button>
+                    <button type="button" aria-label="Attach a file" className="grid size-8 place-items-center rounded-[8px] text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors">📎</button>
+                    <button type="button" aria-label="Add an emoji" onClick={() => setDraft((d) => `${d}🙂`)} className="grid size-8 place-items-center rounded-[8px] text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors">🙂</button>
                   </>
                 }
               />
@@ -309,6 +309,6 @@ const Hive = () => {
   );
 };
 
-export default function TeamPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Hive /></ClientOnly>;
-}
+const TeamPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Hive /></ClientOnly>;
+
+export default TeamPage;

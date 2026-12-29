@@ -10,8 +10,8 @@ export const guideMetadata = (title: string, description: string, url: string): 
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { siteName: "YaYKit", type: "website", title: `${title} · YaYKit`, description, url },
-  twitter: { card: "summary_large_image", title: `${title} · YaYKit`, description },
+  openGraph: { siteName: "YaYKit", type: "website", title: `YaYKit | ${title}`, description, url },
+  twitter: { card: "summary_large_image", title: `YaYKit | ${title}`, description },
 });
 
 /** The shell of every guide page: header, opening, content, and the way to the other guides. */

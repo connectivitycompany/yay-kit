@@ -18,7 +18,7 @@ export const sample: ProductUpdate = {
   unsubscribeUrl: "https://example.com/emails/stop",
 };
 
-export default function productUpdate(data: ProductUpdate, t: Theme = theme): Email {
+const productUpdate = (data: ProductUpdate, t: Theme = theme): Email => {
   const subject = `${data.title}, and ${data.changes.length} more changes`;
   const look = { New: [t.primary, t.onPrimary], Better: [t.accent, t.onAccent], Fixed: [t.canvas, t.text] } as const;
   const rows = data.changes
@@ -40,4 +40,6 @@ ${line(`<a href="${link(data.allUrl)}" target="_blank" style="color:${t.text}">E
   );
   const text = plain(`${brand.name} ${data.version}: ${data.title}`, data.about, `See how it works: ${data.url}`, data.changes.map((c) => `${c.kind}: ${c.what}`).join("\n"), `Every change so far: ${data.allUrl}`, `Stop product news: ${data.unsubscribeUrl}`);
   return { subject, html: page({ subject, peek: data.about, body, theme: t, foot: `<a href="${link(data.unsubscribeUrl)}" target="_blank" style="color:${t.muted}">Stop product news</a>. You'll still get receipts.<br>` }), text };
-}
+};
+
+export default productUpdate;

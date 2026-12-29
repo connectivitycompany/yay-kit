@@ -111,14 +111,14 @@ describe("Carousel", () => {
 });
 
 describe("FloatingPanel", () => {
-  function Demo() {
+  const Demo = () => {
     const [open, setOpen] = useState(true);
     return (
       <FloatingPanel inline open={open} onOpenChange={setOpen} title="Notes" defaultPosition={{ x: 20, y: 20 }}>
         <p>Jot here</p>
       </FloatingPanel>
     );
-  }
+  };
   it("is a non-modal dialog that moves with arrows and closes on Escape", async () => {
     const user = userEvent.setup();
     render(<Demo />);

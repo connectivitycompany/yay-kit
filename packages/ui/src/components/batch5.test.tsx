@@ -88,7 +88,7 @@ describe("PinInput", () => {
 
   it("fills every slot from a paste and goes back with Backspace", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [v, setV] = useState("");
       return (
         <>
@@ -96,7 +96,7 @@ describe("PinInput", () => {
           <output>{v || "empty"}</output>
         </>
       );
-    }
+    };
     render(<Demo />);
     await user.click(screen.getByRole("textbox", { name: "Character 1 of 6" }));
     await user.paste("98-76-54");

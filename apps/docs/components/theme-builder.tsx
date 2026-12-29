@@ -1,64 +1,77 @@
 "use client";
 
 import { switchLook } from "@/lib/switch-look";
-import { useEffect, useMemo, useState } from "react";
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-  Badge,
-  Button,
-  Card,
-  Field,
-  Input,
-  LikeButton,
-  Progress,
-  Switch,
-} from "@yaykit/ui";
+import { useEffect, useState, type CSSProperties } from "react";
+import { Button } from "@yaykit/ui";
 import { CodeView } from "./demo-block";
 import { presets, shapes, type Palette, type Role, type Shape } from "@/lib/looks";
 import { setSeason } from "@/lib/season";
+import { wearStyle, wornStyle } from "@/lib/wear";
+import { designStyles, styleSetup, type DesignStyleId } from "@/lib/design-styles";
+import { ownCss, ownOnSite, showOnSite } from "@/lib/own-colours";
+import { OwnColoursEditor } from "./own-colours";
 import { SeasonPicker } from "./season-picker";
-
-const toLin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number];
-const lum = (h: string) => {
-  const [r, g, b] = rgb(h).map(toLin) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-export const contrast = (a: string, b: string) => {
-  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p) as [number, number];
-  return (x + 0.05) / (y + 0.05);
-};
-const M = {
-  normal: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
-  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
-  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
-};
-const oklab = (h: string, m: number[][]) => {
-  const l0 = rgb(h).map(toLin);
-  const [r, g, b] = m.map((row) => Math.max(0, row[0]! * l0[0]! + row[1]! * l0[1]! + row[2]! * l0[2]!)) as [number, number, number];
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const mm = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  return [0.2104542553 * l + 0.793617785 * mm - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * mm + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * mm - 0.808675766 * s];
-};
-const dE = (a: string, b: string, m: number[][]) => {
-  const [x, y] = [oklab(a, m), oklab(b, m)];
-  return Math.hypot(x[0]! - y[0]!, x[1]! - y[1]!, x[2]! - y[2]!) * 100;
-};
+import { StylePoster } from "./style-poster";
 
 const PALETTE_KEY = "yay-palette";
 const SITE_DEFAULT = "sage";
 
+/** Which ready-made style the site is wearing, if any. */
+const useWorn = () => {
+  const [worn, setWorn] = useState<DesignStyleId | null>(null);
+  useEffect(() => {
+    const read = () => setWorn(wornStyle());
+    read();
+    window.addEventListener("yay-look", read);
+    return () => window.removeEventListener("yay-look", read);
+  }, []);
+  return worn;
+};
+
+const card = "cursor-pointer rounded-[16px] border-2 border-line bg-surface hover:border-fg-muted/60 has-[:checked]:border-fg has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-dashed has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus";
+
+const uses: Record<string, string> = {
+  sage: "Calm and natural. This site's own.",
+  "black-white": "No colour except for errors.",
+  cobalt: "Money, business and reports.",
+  midnight: "Made for dark mode first.",
+  clinic: "Health, care and public services.",
+  "high-contrast": "The easiest to read for everyone.",
+  rosewood: "Warm and quiet. Hotels, beauty.",
+  mono: "Black and grey with one yellow.",
+};
+
+/** A corner of an app in this palette's own colours. */
+const PalettePicture = ({ colours }: { colours: Palette }) => (
+  <span aria-hidden="true" className="flex h-24 items-stretch gap-2.5 overflow-hidden rounded-[10px] p-2.5" style={{ background: colours.canvas, color: colours.fg }}>
+    <span className="flex flex-1 flex-col justify-between rounded-[8px] p-2.5" style={{ background: colours.surface }}>
+      <span className="font-display text-xl font-bold leading-none">Aa</span>
+      <span className="flex flex-col gap-1.5">
+        <span className="h-1.5 w-4/5 rounded-full" style={{ background: colours["fg-muted"], opacity: 0.55 }} />
+        <span className="grid h-5 w-14 place-items-center rounded-[5px] text-[0.6rem] font-bold" style={{ background: colours.primary, color: colours["on-primary"] }}>Save</span>
+      </span>
+    </span>
+    <span className="flex w-1/4 flex-col gap-1.5">{(["primary", "accent", "success"] as const).map((role) => <span key={role} className="flex-1 rounded-[5px]" style={{ background: colours[role] }} />)}</span>
+  </span>
+);
+
+const shapeLooks: Record<Shape, { about: string; style: CSSProperties }> = {
+  calm: { about: "Soft corners, flat, no outline.", style: { borderRadius: 9 } },
+  sticker: { about: "A cut-out edge and a drop shadow.", style: { borderRadius: 10, boxShadow: "0 0 0 2.5px var(--yay-color-surface), 0 0 0 3.5px color-mix(in srgb, var(--yay-color-fg) 22%, transparent), 0 6px 9px -2px rgb(0 0 0 / 0.35)" } },
+  block: { about: "Square, outlined, a hard shadow.", style: { borderRadius: 0, boxShadow: "0 0 0 2px var(--yay-color-fg), 4px 4px 0 2px var(--yay-color-fg)" } },
+  pebble: { about: "Fully round, a wide faint shadow.", style: { borderRadius: 999, boxShadow: "0 9px 16px -9px rgb(0 0 0 / 0.45)" } },
+};
+
 const ShapeSwitch = () => {
+  const worn = useWorn();
   const [style, setStyle] = useState<Shape>("calm");
   useEffect(() => {
-    setStyle((document.documentElement.dataset.style as Shape | undefined) ?? "sticker");
-  }, []);
+    setStyle((document.documentElement.dataset.style as Shape | undefined) ?? (worn ? "calm" : "sticker"));
+  }, [worn]);
   const choose = (v: Shape) => {
     setStyle(v);
     switchLook(() => {
+      wearStyle(null);
       if (v === "sticker") delete document.documentElement.dataset.style;
       else document.documentElement.dataset.style = v;
     });
@@ -69,13 +82,52 @@ const ShapeSwitch = () => {
     }
   };
   return (
-    <fieldset className="m-0 flex flex-wrap items-center gap-2 border-0 p-0 text-sm">
-      <legend className="float-left me-2 font-semibold">Shapes</legend>
-      {shapes.map(({ id, label, about, radius }) => (
-        // each choice wears its own corners, whichever shape is on
-        <label key={id} style={{ borderRadius: radius }} className="cursor-pointer border-2 border-line bg-surface px-3.5 py-1.5 font-semibold text-fg-muted hover:border-fg has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-surface has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-dashed has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus">
-          <input type="radio" name="shape" value={id} checked={style === id} onChange={() => choose(id)} className="sr-only" />
-          {label}, {about}
+    <fieldset className="m-0 grid grid-cols-2 gap-3 border-0 p-0 lg:grid-cols-4">
+      <legend className="sr-only">Shapes</legend>
+      {shapes.map(({ id, label }) => (
+        <label key={id} className={`${card} flex flex-col gap-3 p-3 pb-4`}>
+          <input type="radio" name="shape" value={id} checked={!worn && style === id} onChange={() => choose(id)} className="sr-only" />
+          <span aria-hidden="true" className="grid h-24 place-items-center rounded-[10px] bg-sunken"><span className="grid h-9 place-items-center bg-primary px-5 text-sm font-semibold text-on-primary" style={shapeLooks[id].style}>Button</span></span>
+          <span className="flex flex-col px-1"><span className="font-semibold">{label}</span><span className="text-sm leading-snug text-fg-muted">{shapeLooks[id].about}</span></span>
+        </label>
+      ))}
+    </fieldset>
+  );
+};
+
+const roles = Object.keys(presets[SITE_DEFAULT]!.light) as Role[];
+
+/** The light colours of the style on the page, read from its CSS so there is no second copy to keep in step. */
+const lightColours = () => {
+  const probe = document.createElement("div");
+  probe.dataset.theme = "light";
+  document.body.append(probe);
+  const css = getComputedStyle(probe);
+  // built CSS shortens #ffffff to #fff; a canvas always answers with six digits
+  const ink = document.createElement("canvas").getContext("2d")!;
+  const full = (colour: string) => {
+    ink.fillStyle = colour;
+    return ink.fillStyle;
+  };
+  const colours = Object.fromEntries(roles.map((role) => [role, full(css.getPropertyValue(`--yay-color-${role}`).trim())])) as Palette;
+  probe.remove();
+  return colours;
+};
+
+const StyleSwitch = ({ worn }: { worn: DesignStyleId | null }) => {
+  const wear = (id: DesignStyleId) =>
+    switchLook(() => {
+      setSeason(null);
+      wearStyle(id);
+    });
+  return (
+    <fieldset className="m-0 grid min-w-0 grid-cols-2 gap-2.5 border-0 p-0 lg:grid-cols-4">
+      <legend className="sr-only">Styles</legend>
+      {designStyles.map(({ id, name }) => (
+        <label key={id} className={`${card} flex min-w-0 items-center gap-2 p-1.5 sm:gap-3 sm:pe-3`}>
+          <input type="radio" name="design-style" value={id} checked={worn === id} onChange={() => wear(id)} className="sr-only" />
+          <StylePoster look={id} className="h-14 w-[2.7rem] shrink-0 rounded-[8px]" />
+          <span data-look={id} className="min-w-0"><span className="block truncate font-display text-[0.9375rem] font-extrabold leading-tight sm:text-lg">{name}</span></span>
         </label>
       ))}
     </fieldset>
@@ -83,163 +135,168 @@ const ShapeSwitch = () => {
 };
 
 export const ThemeBuilder = () => {
-  const [preset, setPreset] = useState(SITE_DEFAULT);
-  const [p, setP] = useState<Palette>(presets[SITE_DEFAULT]!.light);
+  const worn = useWorn();
+  const [baseId, setBaseId] = useState(SITE_DEFAULT);
+  const [base, setBase] = useState<Palette>(presets[SITE_DEFAULT]!.light);
+  const [colours, setColours] = useState(base);
+  const [onSite, setOnSite] = useState(false);
 
-  // start on the palette the site is wearing
+  const startFrom = (id: string, palette: Palette) => {
+    setBaseId(id);
+    setBase(palette);
+    setColours(palette);
+    setOnSite(false);
+  };
+
+  // start on what the site is wearing, and follow it when that changes
   useEffect(() => {
-    const worn = document.documentElement.dataset.palette ?? "sticker";
-    if (!(worn in presets)) return;
-    setPreset(worn);
-    setP(presets[worn]!.light);
+    const own = ownOnSite();
+    if (own) {
+      startFrom(own.baseId, own.base);
+      setColours(own.colours);
+      setOnSite(true);
+      return;
+    }
+    if (worn) return startFrom(worn, lightColours());
+    const { palette = SITE_DEFAULT } = document.documentElement.dataset;
+    startFrom(palette, (presets[palette] ?? presets[SITE_DEFAULT]!).light);
+  }, [worn]);
+
+  // a season stands in for your own colours while it's on
+  useEffect(() => {
+    const read = () => {
+      if (document.documentElement.dataset.season) setOnSite(false);
+    };
+    window.addEventListener("yay-season", read);
+    return () => window.removeEventListener("yay-season", read);
   }, []);
 
-  const pick = (k: string) => {
-    setPreset(k);
-    setP(presets[k]!.light);
+  const remember = (id: string) => {
     try {
-      if (k === SITE_DEFAULT) localStorage.removeItem(PALETTE_KEY);
-      else localStorage.setItem(PALETTE_KEY, k);
+      if (id === SITE_DEFAULT) localStorage.removeItem(PALETTE_KEY);
+      else localStorage.setItem(PALETTE_KEY, id);
     } catch {
     }
+  };
+  const pick = (id: string) => {
+    startFrom(id, presets[id]!.light);
+    remember(id);
     switchLook(() => {
+      wearStyle(null);
       setSeason(null);
-      if (k === "sticker") delete document.documentElement.dataset.palette;
-      else document.documentElement.dataset.palette = k;
+      document.documentElement.dataset.palette = id;
     });
   };
-  const set = (role: Role, v: string) => {
-    setPreset("custom");
-    setP((x) => ({ ...x, [role]: v }));
+
+  const change = (next: Palette) => {
+    setColours(next);
+    if (onSite) showOnSite({ baseId, base, colours: next });
+  };
+  const wearOwn = (on: boolean) => {
+    setOnSite(on);
+    switchLook(() => {
+      const { dataset } = document.documentElement;
+      if (on) {
+        showOnSite({ baseId, base, colours });
+        if (dataset.theme === "dark") {
+          dataset.theme = "light"; // these are light colours
+          try {
+            localStorage.setItem("yay-theme", "light");
+          } catch {
+          }
+        }
+      } else if (worn) {
+        delete dataset.palette;
+        remember(SITE_DEFAULT);
+      } else {
+        dataset.palette = baseId in presets ? baseId : SITE_DEFAULT;
+        remember(dataset.palette);
+      }
+    });
+  };
+  const startAgain = () => {
+    setColours(base);
+    if (onSite) wearOwn(false);
   };
 
-  const checks = useMemo(
-    () => [
-      { label: "Text on page", a: "fg", b: "canvas", min: 4.5 },
-      { label: "Muted text on cards", a: "fg-muted", b: "surface", min: 4.5 },
-      { label: "Text on primary", a: "on-primary", b: "primary", min: 4.5 },
-      { label: "Text on accent", a: "on-accent", b: "accent", min: 4.5 },
-      { label: "Text on success", a: "on-success", b: "success", min: 4.5 },
-      { label: "Primary button vs page", a: "primary", b: "canvas", min: 3 },
-    ].map((c) => ({ ...c, ratio: contrast(p[c.a as Role], p[c.b as Role]) })),
-    [p],
-  );
-  const cvd = useMemo(
-    () =>
-      ([["primary", "success"], ["primary", "accent"], ["accent", "success"]] as const).map(([a, b]) => ({
-        pair: `${a} / ${b}`,
-        normal: dE(p[a], p[b], M.normal),
-        deutan: dE(p[a], p[b], M.deutan),
-        protan: dE(p[a], p[b], M.protan),
-      })),
-    [p],
-  );
-
-  const style = Object.fromEntries(Object.entries(p).map(([k, v]) => [`--yay-color-${k}`, v])) as React.CSSProperties;
-  const css = `:root {\n${Object.entries(p).map(([k, v]) => `  --yay-color-${k}: ${v};`).join("\n")}\n  --yay-color-primary-hover: color-mix(in oklab, var(--yay-color-primary) 86%, black);\n  --yay-color-accent-hover: color-mix(in oklab, var(--yay-color-accent) 86%, black);\n  --yay-color-success-hover: color-mix(in oklab, var(--yay-color-success) 86%, black);\n}`;
+  const changed = roles.some((role) => colours[role] !== base[role]);
+  const wornLook = designStyles.find((d) => d.id === worn);
+  const setup = wornLook && !changed ? styleSetup(wornLook) : null;
 
   return (
     <div className="flex flex-col gap-10">
-      <section aria-labelledby="presets-title" className="flex flex-col gap-4">
-        <h2 id="presets-title" className="m-0 font-display text-2xl font-extrabold">Start from a palette</h2>
-        <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
-            <legend className="sr-only">Palette</legend>
-            {[...Object.entries(presets).map(([value, v]) => ({ value, label: v.label })), ...(preset === "custom" ? [{ value: "custom", label: "Custom" }] : [])].map((o) => (
-              <label
-                key={o.value}
-                className="cursor-pointer rounded-pill border-2 border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-fg-muted hover:border-fg has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-surface has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-dashed has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus"
-              >
-                <input type="radio" name="palette" value={o.value} checked={preset === o.value} onChange={() => o.value !== "custom" && pick(o.value)} className="sr-only" />
-                {o.label}
-              </label>
-            ))}
-          </fieldset>
+      <section aria-labelledby="styles-title" className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div className="flex flex-col gap-1">
+            <h2 id="styles-title" className="m-0 font-display text-2xl font-extrabold">Style</h2>
+            <p className="m-0 text-fg-muted" aria-live="polite">{wornLook?.about ?? "Colours, fonts, corners and shadows in one click."}</p>
+          </div>
+          {worn ? <Button size="sm" variant="paper" onClick={() => pick(SITE_DEFAULT)}>Back to YaYKit&apos;s look</Button> : null}
+        </div>
+        <StyleSwitch worn={worn} />
+      </section>
+
+      <section aria-labelledby="presets-title" className="flex flex-col gap-5">
+        <div className="flex flex-col gap-1">
+          <h2 id="presets-title" className="m-0 font-display text-2xl font-extrabold">Palette</h2>
+          <p className="m-0 text-fg-muted">
+            {worn ? `Picking a palette or a shape replaces the ${wornLook!.name} style.` : onSite ? "The site is in your own colours. Pick a palette to replace them." : "Each comes in light and dark."}
+          </p>
+        </div>
+        <fieldset className="m-0 grid min-w-0 grid-cols-2 gap-3 border-0 p-0 lg:grid-cols-4">
+          <legend className="sr-only">Palettes</legend>
+          {Object.entries(presets).map(([id, { label, light }]) => (
+            <label key={id} className={`${card} flex flex-col gap-3 p-2 pb-4`}>
+              <input type="radio" name="palette" value={id} checked={!worn && !onSite && baseId === id} onChange={() => pick(id)} className="sr-only" />
+              <PalettePicture colours={light} />
+              <span className="flex flex-col px-2"><span className="font-semibold">{label}</span><span className="text-sm leading-snug text-fg-muted">{uses[id]}</span></span>
+            </label>
+          ))}
+        </fieldset>
+      </section>
+
+      <section aria-labelledby="shapes-title" className="flex flex-col gap-5">
+        <div className="flex flex-col gap-1">
+          <h2 id="shapes-title" className="m-0 font-display text-2xl font-extrabold">Shape</h2>
+          <p className="m-0 text-fg-muted">Corners, edges and shadows. Every shape works with every palette.</p>
+        </div>
         <ShapeSwitch />
       </section>
 
-      <SeasonPicker />
-
-      <div className="grid gap-8 lg:grid-cols-[18rem_1fr]">
-        <section aria-labelledby="colours-title" className="flex flex-col gap-3">
-          <h2 id="colours-title" className="m-0 font-display text-2xl font-extrabold">Colours</h2>
-          {(Object.keys(p) as Role[]).map((role) => (
-            <label key={role} className="flex items-center gap-3 text-sm font-semibold">
-              <input type="color" value={p[role]} onChange={(e) => set(role, e.target.value)} className="size-9 shrink-0 cursor-pointer rounded-[8px] border-2 border-line bg-transparent p-0.5" />
-              <span className="flex-1">{role}</span>
-              <code className="font-mono text-xs text-fg-muted">{p[role]}</code>
-            </label>
-          ))}
-        </section>
-
-        <section aria-labelledby="preview-title" className="flex flex-col gap-3">
-          <h2 id="preview-title" className="m-0 font-display text-2xl font-extrabold">Preview</h2>
-          <div data-theme="light" style={style} className="flex flex-col gap-5 rounded-card border-[4px] border-edge bg-canvas p-6 text-fg shadow-sticker">
-            <div className="flex flex-wrap items-center gap-3">
-              <Button>Primary</Button>
-              <Button variant="sunny">Accent</Button>
-              <Button variant="mint">Success</Button>
-              <Button variant="paper">Paper</Button>
-              <Badge variant="tomato" tilt="left">New</Badge>
-              <Badge variant="sunny">Holo</Badge>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <Card className="gap-3">
-                <h3 className="m-0 font-display text-xl font-extrabold">Holo cats</h3>
-                <p className="m-0 text-sm text-fg-muted">Six sleepy cats in rainbow holo.</p>
-                <Progress value={64} aria-label="Printed" />
-                <div className="flex items-center justify-between"><LikeButton count={120} /><label className="flex items-center gap-2 text-sm">Gift wrap <Switch defaultChecked /></label></div>
-              </Card>
-              <div className="flex flex-col gap-3">
-                <Field label="Email"><Input placeholder="you@example.com" /></Field>
-                <Alert tone="success"><AlertTitle>Order shipped</AlertTitle><AlertDescription>Arrives in about 3 days.</AlertDescription></Alert>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section aria-labelledby="checks-title" className="grid gap-6 lg:grid-cols-2">
-        <div className="flex flex-col gap-3">
-          <h2 id="checks-title" className="m-0 font-display text-2xl font-extrabold">Readability (WCAG)</h2>
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {checks.map((c) => {
-              const ok = c.ratio >= c.min;
-              return (
-                <li key={c.label} className="flex items-center gap-3 rounded-[12px] border-2 border-line bg-surface px-3 py-2 text-sm">
-                  <span aria-hidden="true" className="grid h-7 w-10 place-items-center rounded-[6px] text-xs font-bold" style={{ background: p[c.b as Role], color: p[c.a as Role] }}>Aa</span>
-                  <span className="flex-1">{c.label}</span>
-                  <span className="font-mono tabular-nums">{c.ratio.toFixed(2)}:1</span>
-                  <Badge variant={ok ? "mint" : "tomato"}>{ok ? "Pass" : `Needs ${c.min}`}</Badge>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        <div className="flex flex-col gap-3">
-          <h2 className="m-0 font-display text-2xl font-extrabold">Colour-blind safety</h2>
-          <p className="m-0 text-sm text-fg-muted">How different the main colours stay for red–green colour blindness (ΔE in OKLab; 8+ is comfortable, under 6 is hard to tell apart).</p>
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {cvd.map((c) => {
-              const worst = Math.min(c.deutan, c.protan);
-              return (
-                <li key={c.pair} className="flex items-center gap-3 rounded-[12px] border-2 border-line bg-surface px-3 py-2 text-sm">
-                  <span className="flex-1 font-semibold">{c.pair}</span>
-                  <span className="font-mono text-xs tabular-nums text-fg-muted">normal {c.normal.toFixed(0)} · deutan {c.deutan.toFixed(0)} · protan {c.protan.toFixed(0)}</span>
-                  <Badge variant={worst >= 8 ? "mint" : worst >= 6 ? "sunny" : "tomato"}>{worst >= 8 ? "Clear" : worst >= 6 ? "Add labels" : "Too close"}</Badge>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+      <OwnColoursEditor
+        colours={colours}
+        before={base}
+        from={wornLook?.name ?? presets[baseId]?.label ?? "this palette"}
+        onSite={onSite}
+        onColour={(role, hex) => change({ ...colours, [role]: hex })}
+        onReset={startAgain}
+        onSiteChange={wearOwn}
+      />
 
       <section aria-labelledby="export-title" className="flex flex-col gap-3">
         <h2 id="export-title" className="m-0 font-display text-2xl font-extrabold">Use it</h2>
-        <p className="m-0 text-fg-muted">
-          Built-in palettes: import <code className="font-mono">@yaykit/tokens/themes.css</code> and add <code className="font-mono">data-palette=&quot;riso&quot;</code> to &lt;html&gt;. Custom colours: paste this after the YaYKit styles.
-        </p>
-        <CodeView code={css} />
+        {setup ? (
+          <>
+            <p className="m-0 text-fg-muted">Install the fonts, import the styles, then name the one you want on &lt;html&gt;. Leave <code className="font-mono">data-palette</code> and <code className="font-mono">data-style</code> off.</p>
+            <CodeView code={setup.install} />
+            <CodeView code={setup.css} />
+            <CodeView code={setup.html} />
+          </>
+        ) : (
+          <>
+            <p className="m-0 text-fg-muted">
+{changed ? (
+                <>Paste this after the YaYKit styles. Dark mode keeps its own colours.</>
+              ) : (
+                <>Import <code className="font-mono">@yaykit/tokens/themes.css</code>, then name the palette on &lt;html&gt;.</>
+              )}
+            </p>
+            <CodeView code={changed ? ownCss(colours) : `<html data-palette="${baseId}">`} />
+          </>
+        )}
       </section>
+
+      <SeasonPicker />
     </div>
   );
 };

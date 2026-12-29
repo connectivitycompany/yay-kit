@@ -35,13 +35,13 @@ const ChatDemo = () => {
     { id: 2, me: true, text: "Holo, obviously ✨" },
   ]);
   const [draft, setDraft] = useState("");
-  function send() {
+  const send = () => {
     if (!draft.trim()) return;
     const text = draft.trim();
     setMessages((m) => [...m, { id: Date.now(), me: true, text }]);
     setDraft("");
     setTimeout(() => setMessages((m) => [...m, { id: Date.now() + 1, me: false, text: "Yay! Adding it to your cart." }]), 900);
-  }
+  };
   return (
     <div className="flex h-[26rem] w-full max-w-lg flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-sunken shadow-sticker">
       <MessageScroller label="Chat with Sticker Studio" className="flex-1">

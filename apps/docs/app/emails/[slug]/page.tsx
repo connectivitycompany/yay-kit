@@ -16,7 +16,7 @@ export const dynamicParams = false;
 
 type Params = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export const generateMetadata = async ({ params }: Params): Promise<Metadata> => {
   const e = findEmail((await params).slug);
   if (!e) return {};
   const description = pageDescription(e.description, ["A free HTML email template from YaYKit, in your colours.", "A free HTML email template.", "A free email template."]);
@@ -25,12 +25,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${e.name} email template`,
     description,
     alternates: { canonical: url },
-    openGraph: { siteName: "YaYKit", type: "article", title: `${e.name} email · YaYKit`, description, url },
-    twitter: { card: "summary_large_image", title: `${e.name} email · YaYKit`, description },
+    openGraph: { siteName: "YaYKit", type: "article", title: `YaYKit | ${e.name} email`, description, url },
+    twitter: { card: "summary_large_image", title: `YaYKit | ${e.name} email`, description },
   };
-}
+};
 
-export default async function EmailPage({ params }: Params) {
+const EmailPage = async ({ params }: Params) => {
   const { slug } = await params;
   const e = findEmail(slug);
   if (!e) notFound();
@@ -58,4 +58,6 @@ export default async function EmailPage({ params }: Params) {
       </main>
     </div>
   );
-}
+};
+
+export default EmailPage;

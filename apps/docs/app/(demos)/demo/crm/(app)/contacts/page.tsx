@@ -24,6 +24,6 @@ const cols: DataTableColumn<Contact>[] = [
   { key: "owner", header: "Owner", sortable: true },
 ];
 
-export default function ContactsPage() {
-  return <DataTable data={contacts} columns={cols} rowKey={(c) => c.id} caption="Contacts" defaultPageSize={10} selectable />;
-}
+const ContactsPage = () => <DataTable data={contacts} columns={cols} rowKey={(c) => c.id} caption="Contacts" defaultPageSize={10} selectable />;
+
+export default ContactsPage;

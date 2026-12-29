@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon } from "../lib/icons";
 
@@ -13,11 +13,11 @@ import { CheckIcon } from "../lib/icons";
  */
 
 export interface StepItem {
-  title: React.ReactNode;
-  description?: React.ReactNode;
+  title: ReactNode;
+  description?: ReactNode;
 }
 
-export interface StepsProps extends Omit<React.ComponentProps<"ol">, "onChange"> {
+export interface StepsProps extends Omit<ComponentProps<"ol">, "onChange"> {
   steps: StepItem[];
   /** Index of the current step (0-based). steps.length means "all done". */
   current: number;
@@ -27,7 +27,7 @@ export interface StepsProps extends Omit<React.ComponentProps<"ol">, "onChange">
   completedLabel?: string;
 }
 
-export function Steps({
+export const Steps = ({
   steps,
   current,
   orientation = "horizontal",
@@ -35,7 +35,7 @@ export function Steps({
   completedLabel = "completed",
   className,
   ...props
-}: StepsProps) {
+}: StepsProps) => {
   const vertical = orientation === "vertical";
   return (
     <ol
@@ -105,4 +105,4 @@ export function Steps({
       })}
     </ol>
   );
-}
+};

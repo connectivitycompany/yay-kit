@@ -5,14 +5,14 @@ import { COMPONENTS_DESCRIPTION } from "@/lib/site";
 import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
-  title: "Primitives",
+  title: "All primitives",
   description: COMPONENTS_DESCRIPTION,
   alternates: { canonical: "/primitives" },
-  openGraph: { siteName: "YaYKit", type: "website", title: "Primitives · YaYKit", description: COMPONENTS_DESCRIPTION, url: "/primitives" },
-  twitter: { card: "summary_large_image", title: "Primitives · YaYKit", description: COMPONENTS_DESCRIPTION },
+  openGraph: { siteName: "YaYKit", type: "website", title: "YaYKit | All primitives", description: COMPONENTS_DESCRIPTION, url: "/primitives" },
+  twitter: { card: "summary_large_image", title: "YaYKit | All primitives", description: COMPONENTS_DESCRIPTION },
 };
 
-export default function ComponentsIndex() {
+const ComponentsIndex = () => {
   const pct = Math.round((counts.ready / counts.total) * 100);
   return (
     <div className="flex flex-col gap-12">
@@ -47,4 +47,6 @@ export default function ComponentsIndex() {
       <Album catalog={catalog} />
     </div>
   );
-}
+};
+
+export default ComponentsIndex;

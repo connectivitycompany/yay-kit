@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 import { AlertIcon, CheckIcon, SparkIcon } from "../lib/icons";
@@ -46,12 +46,12 @@ const defaultIcon = {
   danger: <AlertIcon className="size-4" />,
 } as const;
 
-export interface AlertProps extends React.ComponentProps<"div">, VariantProps<typeof alertVariants> {
+export interface AlertProps extends ComponentProps<"div">, VariantProps<typeof alertVariants> {
   /** Replace the tone's icon, or pass `null` to hide it. */
-  icon?: React.ReactNode;
+  icon?: ReactNode;
 }
 
-export function Alert({ className, tone, icon, role, children, ...props }: AlertProps) {
+export const Alert = ({ className, tone, icon, role, children, ...props }: AlertProps) => {
   const t = tone ?? "info";
   const shownIcon = icon === undefined ? defaultIcon[t] : icon;
   return (
@@ -86,29 +86,23 @@ export function Alert({ className, tone, icon, role, children, ...props }: Alert
       {children}
     </div>
   );
-}
+};
 
-export function AlertTitle({ className, ...props }: React.ComponentProps<"p">) {
-  return (
-    <p
-      data-slot="alert-title"
-      className={cn("pt-1 font-display text-base font-extrabold leading-tight", className)}
-      {...props}
-    />
-  );
-}
+export const AlertTitle = ({ className, ...props }: ComponentProps<"p">) => (
+  <p
+    data-slot="alert-title"
+    className={cn("pt-1 font-display text-base font-extrabold leading-tight", className)}
+    {...props}
+  />
+);
 
-export function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="alert-description"
-      className={cn("text-sm leading-relaxed text-fg-muted [&_a]:font-semibold [&_a]:text-fg [&_a]:underline", className)}
-      {...props}
-    />
-  );
-}
+export const AlertDescription = ({ className, ...props }: ComponentProps<"div">) => (
+  <div
+    data-slot="alert-description"
+    className={cn("text-sm leading-relaxed text-fg-muted [&_a]:font-semibold [&_a]:text-fg [&_a]:underline", className)}
+    {...props}
+  />
+);
 
 /** Optional row of buttons under the description. */
-export function AlertActions({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="alert-actions" className={cn("mt-2 flex flex-wrap gap-2", className)} {...props} />;
-}
+export const AlertActions = ({ className, ...props }: ComponentProps<"div">) => <div data-slot="alert-actions" className={cn("mt-2 flex flex-wrap gap-2", className)} {...props} />;

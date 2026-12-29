@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -10,19 +10,19 @@ import { cn } from "../lib/cn";
  *   frame="snapshot" → instant-photo look with a caption strip at the bottom
  */
 
-export interface ImageProps extends Omit<React.ComponentProps<"img">, "alt"> {
+export interface ImageProps extends Omit<ComponentProps<"img">, "alt"> {
   /** Required: describe the image, or "" if it's purely decorative. */
   alt: string;
   frame?: "none" | "sticker" | "snapshot";
   /** e.g. "4 / 3" or "1". Keeps space reserved before the image loads. */
   ratio?: string;
-  caption?: React.ReactNode;
+  caption?: ReactNode;
   tilt?: "left" | "right" | "none";
-  fallback?: React.ReactNode;
+  fallback?: ReactNode;
   containerClassName?: string;
 }
 
-export function Image({
+export const Image = ({
   alt,
   frame = "none",
   ratio,
@@ -35,16 +35,16 @@ export function Image({
   onError,
   src,
   ...props
-}: ImageProps) {
-  const [state, setState] = React.useState<"loading" | "loaded" | "error">(src ? "loading" : "error");
-  const imgRef = React.useRef<HTMLImageElement>(null);
+}: ImageProps) => {
+  const [state, setState] = useState<"loading" | "loaded" | "error">(src ? "loading" : "error");
+  const imgRef = useRef<HTMLImageElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setState(src ? "loading" : "error");
   }, [src]);
 
   // images already in cache can finish before React attaches onLoad
-  React.useEffect(() => {
+  useEffect(() => {
     const img = imgRef.current;
     if (img?.complete && img.naturalWidth > 0) setState("loaded");
   }, [src]);
@@ -144,4 +144,4 @@ export function Image({
       ) : null}
     </figure>
   );
-}
+};

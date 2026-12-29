@@ -54,10 +54,10 @@ describe("TransactionList", () => {
 describe("AmountInput", () => {
   it("cleans input, fills quick amounts and checks the balance", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [v, setV] = useState<number | null>(null);
       return <><AmountInput label="Send" locale="de-DE" currency="EUR" max={50} quick={[20]} value={v} onValueChange={setV} /><output>{String(v)}</output></>;
-    }
+    };
     const { container } = render(<Demo />);
     const input = screen.getByLabelText("Send");
     await user.type(input, "12.345");
@@ -76,7 +76,7 @@ import { Dialog, DialogContent, DialogTitle } from "./dialog";
 describe("Dialog without a trigger", () => {
   it("returns focus to whatever opened it", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [open, setOpen] = useState(false);
       return (
         <>
@@ -84,7 +84,7 @@ describe("Dialog without a trigger", () => {
           <Dialog open={open} onOpenChange={setOpen}><DialogContent aria-describedby={undefined}><DialogTitle>Details</DialogTitle></DialogContent></Dialog>
         </>
       );
-    }
+    };
     render(<Demo />);
     await user.click(screen.getByRole("button", { name: "Row 3" }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();

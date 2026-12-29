@@ -28,7 +28,7 @@ export const sample: Newsletter = {
   unsubscribeUrl: "https://example.com/letters/stop",
 };
 
-export default function newsletter(data: Newsletter, t: Theme = theme): Email {
+const newsletter = (data: Newsletter, t: Theme = theme): Email => {
   const subject = data.lead.title;
   const stories = data.stories
     .map(
@@ -65,4 +65,6 @@ ${line(`Until next month,<br><strong>${safe(data.signedBy)}</strong>`, t.text)}
 
   const foot = `You asked for this letter. <a href="${link(data.unsubscribeUrl)}" target="_blank" style="color:${t.muted}">Stop getting it</a>.<br>`;
   return { subject, html: page({ subject, peek: data.lead.about, body, theme: t, foot }), text };
-}
+};
+
+export default newsletter;

@@ -72,8 +72,8 @@ const List = () => {
             </thead>
             <tbody>
               {shown.map((i) => (
-                <tr key={i.id} className="border-b border-line last:border-0 hover:bg-sunken/60">
-                  <td className="px-4 py-3 font-mono"><Link href={`${BASE}/${i.id}`} className="font-semibold underline decoration-line underline-offset-4 hover:decoration-primary">{i.number}</Link></td>
+                <tr key={i.id} className="border-b border-line last:border-0 hover:bg-sunken/60 transition-colors">
+                  <td className="px-4 py-3 font-mono"><Link href={`${BASE}/${i.id}`} className="font-semibold underline decoration-line underline-offset-4 hover:decoration-primary transition-colors">{i.number}</Link></td>
                   <td className="px-4 py-3 font-semibold">{clientOf(i).name}</td>
                   <td className="px-4 py-3 tabular-nums text-fg-muted">{fmt.format(new Date(i.issued))}</td>
                   <td className="px-4 py-3 tabular-nums">{fmt.format(new Date(i.due))}</td>
@@ -91,6 +91,6 @@ const List = () => {
   );
 };
 
-export default function InvoicesPage() {
-  return <ClientOnly fallback={<Skeleton className="h-[480px] w-full rounded-card" />}><List /></ClientOnly>;
-}
+const InvoicesPage = () => <ClientOnly fallback={<Skeleton className="h-[480px] w-full rounded-card" />}><List /></ClientOnly>;
+
+export default InvoicesPage;

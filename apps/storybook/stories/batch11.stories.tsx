@@ -51,7 +51,7 @@ export const CarouselStory: Story = {
   ),
 };
 
-function PanelStory() {
+const PanelStory = () => {
   const [open, setOpen] = useState(true);
   return (
     <div className="relative h-72 w-full rounded-card border-2 border-dashed border-line bg-sunken">
@@ -61,7 +61,7 @@ function PanelStory() {
       </FloatingPanel>
     </div>
   );
-}
+};
 export const Panel: Story = { render: () => <PanelStory /> };
 
 export const Qr: Story = {

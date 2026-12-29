@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { Children, useCallback, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { ChevronRightIcon } from "../lib/icons";
 import { RollingNumber } from "./motion/text";
@@ -15,10 +15,10 @@ import { RollingNumber } from "./motion/text";
  * and never runs under reduced motion.
  */
 
-export interface CarouselProps extends Omit<React.ComponentProps<"section">, "children"> {
+export interface CarouselProps extends Omit<ComponentProps<"section">, "children"> {
   /** Accessible name, e.g. "Featured packs". */
   label: string;
-  children: React.ReactNode[];
+  children: ReactNode[];
   /** Slides visible at once (responsive values via CSS are fine too). */
   perView?: number;
   /** ms between slides; off by default. */
@@ -34,27 +34,27 @@ export interface CarouselProps extends Omit<React.ComponentProps<"section">, "ch
   labels?: { previous?: string; next?: string; pause?: string; play?: string; slide?: (i: number, n: number) => string };
 }
 
-export function Carousel({ label, children, perView = 1, autoplay, loop = false, scale, counter = false, orientation = "horizontal", height = "20rem", labels, className, ...props }: CarouselProps) {
-  const slides = React.Children.toArray(children);
+export const Carousel = ({ label, children, perView = 1, autoplay, loop = false, scale, counter = false, orientation = "horizontal", height = "20rem", labels, className, ...props }: CarouselProps) => {
+  const slides = Children.toArray(children);
   const n = slides.length;
-  const trackRef = React.useRef<HTMLDivElement>(null);
-  const [index, setIndex] = React.useState(0);
-  const [paused, setPaused] = React.useState(false);
-  const [hovering, setHovering] = React.useState(false);
-  const [reduced, setReduced] = React.useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const upright = orientation === "vertical";
-  const dotsRef = React.useRef<HTMLDivElement>(null);
+  const dotsRef = useRef<HTMLDivElement>(null);
   const centred = scale !== undefined;
   const last = centred ? Math.max(0, n - 1) : Math.max(0, Math.ceil(n - perView));
   const full = upright ? height : "100%";
   const size = `calc((100% - ${perView - 1} * 1rem) / ${perView})`;
 
-  React.useEffect(() => {
+  useEffect(() => {
     setReduced(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
   }, []);
 
   // everything that follows the scroll: which slide is current, how big each one is, how wide each dot is
-  const read = React.useCallback(() => {
+  const read = useCallback(() => {
     const track = trackRef.current;
     const items = track ? ([...track.children] as HTMLElement[]) : [];
     if (!track || items.length < 2) return null;
@@ -64,7 +64,7 @@ export function Carousel({ label, children, perView = 1, autoplay, loop = false,
     return { track, items, step, at, rtl: !upright && getComputedStyle(track).direction === "rtl" };
   }, [upright]);
 
-  const follow = React.useCallback(() => {
+  const follow = useCallback(() => {
     const now = read();
     if (!now) return;
     const p = Math.min(last, now.at / now.step);
@@ -89,7 +89,7 @@ export function Carousel({ label, children, perView = 1, autoplay, loop = false,
     });
   }, [read, last, scale, reduced, upright]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
     let raf = 0;
@@ -112,12 +112,12 @@ export function Carousel({ label, children, perView = 1, autoplay, loop = false,
   }, [follow, n]);
 
   // where a press is heading; while it glides there `index` still passes the slides in between
-  const heading = React.useRef<number | null>(null);
-  const settle = React.useRef<ReturnType<typeof setTimeout>>(undefined);
-  React.useEffect(() => () => clearTimeout(settle.current), []);
+  const heading = useRef<number | null>(null);
+  const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(settle.current), []);
   const step = (by: number) => go((heading.current ?? index) + by);
 
-  const go = React.useCallback(
+  const go = useCallback(
     (i: number) => {
       const target = loop ? (i + last + 1) % (last + 1) : Math.min(last, Math.max(0, i));
       heading.current = target;
@@ -135,7 +135,7 @@ export function Carousel({ label, children, perView = 1, autoplay, loop = false,
   );
 
   const running = Boolean(autoplay) && !paused && !hovering && !reduced;
-  React.useEffect(() => {
+  useEffect(() => {
     if (!running) return;
     const t = setInterval(() => go(index + 1), autoplay);
     return () => clearInterval(t);
@@ -239,4 +239,4 @@ export function Carousel({ label, children, perView = 1, autoplay, loop = false,
       </div>
     </section>
   );
-}
+};

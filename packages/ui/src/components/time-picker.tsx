@@ -1,6 +1,14 @@
 "use client";
 
-import * as React from "react";
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 import { useFieldControl, useFieldLabelId } from "./field";
@@ -16,7 +24,7 @@ import { useFieldControl, useFieldLabelId } from "./field";
 
 type Part = "hour" | "minute" | "period";
 
-export interface TimePickerProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
+export interface TimePickerProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   value?: string | null;
   defaultValue?: string | null;
   onValueChange?: (value: string | null) => void;
@@ -31,13 +39,13 @@ export interface TimePickerProps extends Omit<React.ComponentProps<"div">, "defa
   segmentLabels?: Partial<Record<Part, string>>;
 }
 
-function localeCycle(locale: string): { h12: boolean; am: string; pm: string } {
+const localeCycle = (locale: string): { h12: boolean; am: string; pm: string } => {
   const f = new Intl.DateTimeFormat(locale, { hour: "numeric" });
   const h12 = f.resolvedOptions().hourCycle === "h12" || f.resolvedOptions().hourCycle === "h11";
   const p = (h: number) =>
     new Intl.DateTimeFormat(locale, { hour: "numeric", hour12: true }).formatToParts(new Date(2026, 0, 1, h)).find((x) => x.type === "dayPeriod")?.value ?? (h < 12 ? "AM" : "PM");
   return { h12, am: p(9), pm: p(15) };
-}
+};
 
 const parse = (v?: string | null) => {
   const m = v?.match(/^(\d{1,2}):(\d{2})$/);
@@ -45,7 +53,7 @@ const parse = (v?: string | null) => {
 };
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function TimePicker({
+export const TimePicker = ({
   value: valueProp,
   defaultValue = null,
   onValueChange,
@@ -59,7 +67,7 @@ export function TimePicker({
   segmentLabels,
   className,
   ...props
-}: TimePickerProps) {
+}: TimePickerProps) => {
   const field = useFieldControl({ id: idProp, disabled: disabledProp, "aria-describedby": describedByProp }) as {
     id?: string;
     disabled?: boolean;
@@ -68,7 +76,7 @@ export function TimePicker({
   };
   const labelId = useFieldLabelId();
   const locale = useLocale(localeProp);
-  const cyc = React.useMemo(() => localeCycle(locale), [locale]);
+  const cyc = useMemo(() => localeCycle(locale), [locale]);
   const h12 = hourCycle ? hourCycle === 12 : cyc.h12;
   const names: Record<Part, string> = { hour: "Hours", minute: "Minutes", period: "AM/PM", ...segmentLabels };
 
@@ -82,9 +90,9 @@ export function TimePicker({
       period: (t.h < 12 ? "am" : "pm") as "am" | "pm",
     };
   };
-  const [segs, setSegs] = React.useState(() => toSegs(valueProp ?? defaultValue));
-  const [out, setOut] = React.useState<string | null>(valueProp ?? defaultValue);
-  React.useEffect(() => {
+  const [segs, setSegs] = useState(() => toSegs(valueProp ?? defaultValue));
+  const [out, setOut] = useState<string | null>(valueProp ?? defaultValue);
+  useEffect(() => {
     if (valueProp !== undefined) {
       segsRef.current = toSegs(valueProp);
       setSegs(segsRef.current);
@@ -92,11 +100,11 @@ export function TimePicker({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [valueProp, h12]);
-  const refs = React.useRef<Partial<Record<Part, HTMLSpanElement | null>>>({});
+  const refs = useRef<Partial<Record<Part, HTMLSpanElement | null>>>({});
   const order: Part[] = h12 ? ["hour", "minute", "period"] : ["hour", "minute"];
 
-  const segsRef = React.useRef(segs);
-  function emit(next: typeof segs) {
+  const segsRef = useRef(segs);
+  const emit = (next: typeof segs) => {
     segsRef.current = next;
     setSegs(next);
     let v: string | null = null;
@@ -107,14 +115,14 @@ export function TimePicker({
     }
     setOut(v);
     onValueChange?.(v);
-  }
+  };
 
   const focus = (p: Part, d: 1 | -1) => {
     const t = order[order.indexOf(p) + d];
     if (t) refs.current[t]?.focus();
   };
 
-  function onKey(part: Part, e: React.KeyboardEvent) {
+  const onKey = (part: Part, e: ReactKeyboardEvent) => {
     if (field.disabled) return;
     const segs = segsRef.current; // always the latest, even between fast keystrokes
     const k = e.key;
@@ -163,12 +171,12 @@ export function TimePicker({
       e.preventDefault();
       focus(part, 1);
     }
-  }
+  };
 
   const seg = cn(
     "inline-grid h-8 min-w-[2.75ch] place-items-center rounded-[8px] px-1 text-center font-display font-bold tabular-nums caret-transparent",
     "outline-none focus-visible:-rotate-2 focus-visible:bg-accent focus-visible:text-on-accent focus-visible:shadow-sticker motion-reduce:focus-visible:rotate-0",
-    "transition-[background-color,rotate] duration-(--yay-duration-quick) ease-pop",
+    "transition-[background-color,rotate] duration-(--yay-duration-base) ease-pop",
   );
 
   return (
@@ -191,7 +199,7 @@ export function TimePicker({
         const v = segs[part];
         const [min, max] = part === "hour" ? (h12 ? [1, 12] : [0, 23]) : [0, 59];
         return (
-          <React.Fragment key={part}>
+          <Fragment key={part}>
             {i ? <span aria-hidden="true" className="font-display font-bold text-fg-muted">:</span> : null}
             <span
               ref={(el) => {
@@ -217,7 +225,7 @@ export function TimePicker({
             >
               {v ? (part === "hour" && !h12 ? pad(Number(v)) : v.length === 1 && part === "minute" ? v : v.padStart(2, "0")) : part === "hour" ? "hh" : "mm"}
             </span>
-          </React.Fragment>
+          </Fragment>
         );
       })}
       {h12 ? (
@@ -245,4 +253,4 @@ export function TimePicker({
       {name ? <input type="hidden" name={name} value={out ?? ""} /> : null}
     </div>
   );
-}
+};

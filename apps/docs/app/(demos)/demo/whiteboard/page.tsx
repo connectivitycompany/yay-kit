@@ -107,6 +107,6 @@ const Sketchpad = () => {
   );
 };
 
-export default function WhiteboardPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Sketchpad /></ClientOnly>;
-}
+const WhiteboardPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Sketchpad /></ClientOnly>;
+
+export default WhiteboardPage;

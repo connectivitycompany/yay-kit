@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { BRAND, FAVICON_SVG, SITE_HOST } from "./site";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -22,7 +22,7 @@ export const ogFonts = async () => {
 export const faviconDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(FAVICON_SVG)}`;
 
 /** A white die-cut sticker wrapper. */
-const Sticker = ({ children, rotate, style }: { children: ReactNode; rotate: number; style?: React.CSSProperties }) => (
+const Sticker = ({ children, rotate, style }: { children: ReactNode; rotate: number; style?: CSSProperties }) => (
   <div
     style={{
       display: "flex",

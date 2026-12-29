@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 import { buttonVariants, type ButtonProps } from "./button";
@@ -42,12 +42,10 @@ export const stickerVariants = cva(
   },
 );
 
-export interface StickerProps extends React.ComponentProps<"div">, VariantProps<typeof stickerVariants> {}
+export interface StickerProps extends ComponentProps<"div">, VariantProps<typeof stickerVariants> {}
 
 /** Sticker — wraps anything in a die-cut white edge and soft drop. */
-export function Sticker({ shape, edge, tilt, peel, className, ...props }: StickerProps) {
-  return <div data-slot="sticker" className={cn(stickerVariants({ shape, edge, tilt, peel }), className)} {...props} />;
-}
+export const Sticker = ({ shape, edge, tilt, peel, className, ...props }: StickerProps) => <div data-slot="sticker" className={cn(stickerVariants({ shape, edge, tilt, peel }), className)} {...props} />;
 
 /* ---- Confetti ------------------------------------------------------------------------- */
 
@@ -70,14 +68,14 @@ const SHAPES = ["circle", "square", "star", "strip"] as const;
  * Fire a burst of sticker confetti. Does nothing for people who prefer
  * reduced motion. Pieces are decorative (aria-hidden) and clean themselves up.
  */
-export function confetti({
+export const confetti = ({
   x,
   y,
   count = 36,
   colors = CONFETTI_COLORS,
   spread = 220,
   container,
-}: ConfettiOptions = {}) {
+}: ConfettiOptions = {}) => {
   if (typeof window === "undefined") return;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   const host = container ?? document.body;
@@ -117,28 +115,26 @@ export function confetti({
   }
   host.appendChild(layer);
   window.setTimeout(() => layer.remove(), 1900);
-}
+};
 
 export interface ConfettiButtonProps extends ButtonProps {
   confettiOptions?: Omit<ConfettiOptions, "x" | "y">;
 }
 
 /** A Button that bursts confetti from itself when pressed. */
-export function ConfettiButton({ confettiOptions, onClick, variant = "sunny", size, tilt, className, ...props }: ConfettiButtonProps) {
-  return (
-    <button
-      type="button"
-      data-slot="confetti-button"
-      className={cn(buttonVariants({ variant, size, tilt }), className)}
-      onClick={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        confetti({ x: r.left + r.width / 2, y: r.top + r.height / 2, ...confettiOptions });
-        onClick?.(e);
-      }}
-      {...props}
-    />
-  );
-}
+export const ConfettiButton = ({ confettiOptions, onClick, variant = "sunny", size, tilt, className, ...props }: ConfettiButtonProps) => (
+  <button
+    type="button"
+    data-slot="confetti-button"
+    className={cn(buttonVariants({ variant, size, tilt }), className)}
+    onClick={(e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      confetti({ x: r.left + r.width / 2, y: r.top + r.height / 2, ...confettiOptions });
+      onClick?.(e);
+    }}
+    {...props}
+  />
+);
 
 /* ---- Stamp ------------------------------------------------------------------------------ */
 
@@ -168,18 +164,16 @@ export const stampVariants = cva(
   },
 );
 
-export interface StampProps extends React.ComponentProps<"span">, VariantProps<typeof stampVariants> {
+export interface StampProps extends ComponentProps<"span">, VariantProps<typeof stampVariants> {
   /** Thump onto the page when it appears. */
   animate?: boolean;
 }
 
 /** Stamp — a rubber-stamp label: APPROVED, SOLD OUT, NEW… */
-export function Stamp({ tone, size, angle, animate = true, className, ...props }: StampProps) {
-  return (
-    <span
-      data-slot="stamp"
-      className={cn(stampVariants({ tone, size, angle }), animate && "animate-yay-thump motion-reduce:animate-none", className)}
-      {...props}
-    />
-  );
-}
+export const Stamp = ({ tone, size, angle, animate = true, className, ...props }: StampProps) => (
+  <span
+    data-slot="stamp"
+    className={cn(stampVariants({ tone, size, angle }), animate && "animate-yay-thump motion-reduce:animate-none", className)}
+    {...props}
+  />
+);

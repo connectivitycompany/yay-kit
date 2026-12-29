@@ -59,10 +59,10 @@ export const DocsSidebar = ({
   const total = catalog.reduce((n, cat) => n + cat.items.length, 0);
   const noun = label.toLowerCase();
 
-  function clear() {
+  const clear = () => {
     setQuery("");
     inputRef.current?.focus();
-  }
+  };
 
   return (
     <nav ref={rootRef} aria-label={label} className="flex flex-col pb-10">
@@ -86,7 +86,7 @@ export const DocsSidebar = ({
                   setQuery("");
                 }
               }}
-              className="h-10 ps-9 pe-9 text-sm [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-10 ps-9 pe-9 text-sm [&::-webkit-search-cancel-button]:hidden"
             />
             <svg
               aria-hidden="true"
@@ -125,7 +125,7 @@ export const DocsSidebar = ({
         </p>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-full h-9 bg-linear-to-b from-(--sidebar-bg,var(--yay-color-canvas)) to-transparent opacity-0 transition-opacity duration-200 group-data-scrolled/filter:opacity-100"
+          className="pointer-events-none absolute inset-x-0 top-full h-9 bg-linear-to-b from-(--sidebar-bg,var(--yay-color-canvas)) to-transparent opacity-0 transition-opacity duration-300 group-data-scrolled/filter:opacity-100"
         />
       </div>
 
@@ -211,7 +211,7 @@ const SideLink = ({
     aria-current={active ? "page" : undefined}
     className={cn(
       "group/link flex items-center justify-between gap-2 rounded-[10px] px-3 py-1.5 text-[0.95rem] outline-none",
-      "transition-[background-color] duration-150 ease-settle",
+      "transition-[background-color] duration-300 ease-settle",
       "hover:bg-fg/5",
       planned ? "text-fg-muted" : "font-semibold text-fg",
       active && "-rotate-[0.8deg] bg-accent font-bold text-on-accent shadow-sticker hover:bg-accent motion-reduce:rotate-0",

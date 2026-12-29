@@ -23,7 +23,7 @@ import { TagsInput } from "./tags-input";
 describe("Table", () => {
   it("renders semantic rows and a sortable header with aria-sort", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [dir, setDir] = useState<"ascending" | "descending">("ascending");
       return (
         <Table aria-label="Packs">
@@ -43,7 +43,7 @@ describe("Table", () => {
           </TableBody>
         </Table>
       );
-    }
+    };
     const { container } = render(<Demo />);
     const header = screen.getByRole("columnheader", { name: "Name" });
     expect(header).toHaveAttribute("aria-sort", "ascending");
@@ -149,7 +149,7 @@ describe("Combobox", () => {
 });
 
 describe("Command", () => {
-  function renderCommand(onSelect = vi.fn()) {
+  const renderCommand = (onSelect = vi.fn()) => {
     render(
       <Command label="Commands">
         <CommandInput />
@@ -166,7 +166,7 @@ describe("Command", () => {
       </Command>,
     );
     return onSelect;
-  }
+  };
 
   it("filters by text and keywords, and runs the active item with Enter", async () => {
     const user = userEvent.setup();

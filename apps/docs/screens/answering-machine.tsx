@@ -11,23 +11,21 @@ const tapes = [
   { id: 4, from: "Bike shop", when: "Yesterday, 10:12", seconds: 8, says: "Your bike is ready. We also fixed the bell, because it was making everybody here sad." },
 ];
 
-function Tape({ turn, live }: { turn: number; live: boolean }) {
-  return (
-    <svg viewBox="0 0 120 76" aria-hidden="true" className="w-24 shrink-0 sm:w-32">
-      <rect width="120" height="76" rx="9" className={live ? "fill-on-primary" : "fill-fg"} />
-      <rect x="10" y="9" width="100" height="42" rx="5" className={live ? "fill-accent" : "fill-canvas"} />
-      <rect x="28" y="20" width="64" height="22" rx="11" className={live ? "fill-on-primary" : "fill-fg"} />
-      {[40, 80].map((x) => (
-        <g key={x} transform={`translate(${x} 31) rotate(${turn})`} className={live ? "stroke-primary" : "stroke-canvas"} strokeWidth="3" strokeLinecap="round">
-          <path d="M-6 0H6M0-6V6" />
-        </g>
-      ))}
-      <path d="M28 76l5-14h54l5 14Z" className={live ? "fill-accent" : "fill-fg-muted"} />
-    </svg>
-  );
-}
+const Tape = ({ turn, live }: { turn: number; live: boolean }) => (
+  <svg viewBox="0 0 120 76" aria-hidden="true" className="w-24 shrink-0 sm:w-32">
+    <rect width="120" height="76" rx="9" className={live ? "fill-on-primary" : "fill-fg"} />
+    <rect x="10" y="9" width="100" height="42" rx="5" className={live ? "fill-accent" : "fill-canvas"} />
+    <rect x="28" y="20" width="64" height="22" rx="11" className={live ? "fill-on-primary" : "fill-fg"} />
+    {[40, 80].map((x) => (
+      <g key={x} transform={`translate(${x} 31) rotate(${turn})`} className={live ? "stroke-primary" : "stroke-canvas"} strokeWidth="3" strokeLinecap="round">
+        <path d="M-6 0H6M0-6V6" />
+      </g>
+    ))}
+    <path d="M28 76l5-14h54l5 14Z" className={live ? "fill-accent" : "fill-fg-muted"} />
+  </svg>
+);
 
-export default function AnsweringMachine() {
+const AnsweringMachine = () => {
   const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm(ref);
   const [kept, setKept] = useState(tapes.map((t) => t.id));
@@ -93,4 +91,6 @@ export default function AnsweringMachine() {
       </div>
     </div>
   );
-}
+};
+
+export default AnsweringMachine;

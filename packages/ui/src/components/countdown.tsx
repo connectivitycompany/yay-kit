@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 
@@ -12,12 +12,12 @@ import { useLocale } from "./i18n";
 
 type Unit = "days" | "hours" | "minutes" | "seconds";
 
-export interface CountdownProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface CountdownProps extends Omit<ComponentProps<"div">, "children"> {
   to: Date | string | number;
   units?: Unit[];
   onComplete?: () => void;
   /** Shown once the time is up. */
-  completed?: React.ReactNode;
+  completed?: ReactNode;
   locale?: string;
   size?: "sm" | "md" | "lg";
   label?: string;
@@ -25,7 +25,7 @@ export interface CountdownProps extends Omit<React.ComponentProps<"div">, "child
 
 const MS: Record<Unit, number> = { days: 86_400_000, hours: 3_600_000, minutes: 60_000, seconds: 1000 };
 
-function split(ms: number, units: Unit[]) {
+const split = (ms: number, units: Unit[]) => {
   let rest = Math.max(0, ms);
   const out = {} as Record<Unit, number>;
   for (const u of units) {
@@ -33,7 +33,7 @@ function split(ms: number, units: Unit[]) {
     rest -= out[u] * MS[u];
   }
   return out;
-}
+};
 
 const sizes = {
   sm: { box: "min-w-10 px-1.5 py-1 text-xl", gap: "gap-1.5" },
@@ -42,7 +42,7 @@ const sizes = {
 };
 const tints = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-surface text-fg"];
 
-export function Countdown({
+export const Countdown = ({
   to,
   units = ["days", "hours", "minutes", "seconds"],
   onComplete,
@@ -52,20 +52,20 @@ export function Countdown({
   label = "Time left",
   className,
   ...props
-}: CountdownProps) {
+}: CountdownProps) => {
   const locale = useLocale(localeProp);
-  const target = React.useMemo(() => new Date(to).getTime(), [to]);
+  const target = useMemo(() => new Date(to).getTime(), [to]);
   // null until mounted, so server and first client render match
-  const [now, setNow] = React.useState<number | null>(null);
+  const [now, setNow] = useState<number | null>(null);
   const done = now !== null && now >= target;
-  const doneRef = React.useRef(false);
+  const doneRef = useRef(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setNow(Date.now());
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
-  React.useEffect(() => {
+  useEffect(() => {
     if (done && !doneRef.current) {
       doneRef.current = true;
       onComplete?.();
@@ -130,4 +130,4 @@ export function Countdown({
       </p>
     </div>
   );
-}
+};

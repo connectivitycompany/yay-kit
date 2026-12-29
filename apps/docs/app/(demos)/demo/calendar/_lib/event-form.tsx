@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   Button,
   DateInput,
@@ -74,7 +74,7 @@ export const EventForm = ({
     setError(null);
   }, [draft, existing]);
 
-  function submit(e: React.FormEvent) {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!day) return setError("Pick a day.");
     const start = allDay ? withTime(day, "00:00") : withTime(day, from ?? "09:00");
@@ -92,7 +92,7 @@ export const EventForm = ({
       description: notes.trim() || undefined,
       repeat: repeat ? { every: repeat } : undefined,
     });
-  }
+  };
 
   return (
     <Drawer open={draft !== null} onOpenChange={(o) => !o && onClose()}>

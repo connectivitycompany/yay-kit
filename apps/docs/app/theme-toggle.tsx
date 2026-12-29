@@ -19,7 +19,7 @@ export const ThemeToggle = () => {
     return () => watch.disconnect();
   }, []);
 
-  function handleToggle() {
+  const handleToggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
     themeWipe(() => {
       document.documentElement.dataset.theme = next;
@@ -30,7 +30,7 @@ export const ThemeToggle = () => {
       localStorage.setItem("yay-theme", next);
     } catch {
     }
-  }
+  };
 
   const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 

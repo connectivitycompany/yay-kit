@@ -88,7 +88,7 @@ describe("Calendar", () => {
 
   it("selects a range in either order", async () => {
     const user = userEvent.setup();
-    function Demo() {
+    const Demo = () => {
       const [r, setR] = useState<DateRange>({ from: null, to: null });
       return (
         <>
@@ -96,7 +96,7 @@ describe("Calendar", () => {
           <output>{r.from?.getDate() ?? "-"}–{r.to?.getDate() ?? "-"}</output>
         </>
       );
-    }
+    };
     render(<Demo />);
     await user.click(screen.getByRole("button", { name: /^Friday,? 20 November 2026$/ }));
     await user.click(screen.getByRole("button", { name: /^Tuesday,? 10 November 2026$/ }));

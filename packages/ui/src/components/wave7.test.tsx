@@ -6,10 +6,10 @@ import { expectNoA11yViolations } from "../../test/axe";
 import { BlockEditor, blocksToText, type Block } from "./block-editor";
 import { CallControls, VideoTile, type CallControl } from "./call";
 
-function Editor({ start, spy }: { start: Block[]; spy?: (b: Block[]) => void }) {
+const Editor = ({ start, spy }: { start: Block[]; spy?: (b: Block[]) => void }) => {
   const [b, setB] = useState(start);
   return <BlockEditor label="Launch plan" value={b} onValueChange={(x) => { setB(x); spy?.(x); }} />;
-}
+};
 
 describe("BlockEditor", () => {
   it("turns '# ' into a heading and Enter makes a new block", async () => {
@@ -59,10 +59,10 @@ describe("call", () => {
   it("CallControls is a toolbar of toggles with arrow keys", async () => {
     const user = userEvent.setup();
     const leave = vi.fn();
-    function H() {
+    const H = () => {
       const [s, setS] = useState<Partial<Record<CallControl, boolean>>>({ mic: true, camera: true });
       return <CallControls state={s} onToggle={(c) => setS((x) => ({ ...x, [c]: !x[c] }))} onLeave={leave} unread={2} />;
-    }
+    };
     const { container } = render(<H />);
     const mute = screen.getByRole("button", { name: "Mute microphone" });
     await user.click(mute);

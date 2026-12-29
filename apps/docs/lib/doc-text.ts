@@ -1,6 +1,16 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+/** Pages made by a helper at the top of the file, `silk: doc("Silk", …)`: the helper's text with this one's name filled in. */
+const fromHelper = (src: string, helper: string, name: string, line: string) => {
+  const body = src.match(new RegExp(String.raw`^const ${helper} = [\s\S]*?^\}\);$`, "m"))?.[0] ?? "";
+  const shared = [...src.matchAll(/^const (?:props|interactive)\b[^=]*= (?:\{.*\}|\[[\s\S]*?^\]);$/gm)].map((m) => m[0]).join("\n");
+  const notes = src.match(/^const a11y = \[([\s\S]*?)\];$/m)?.[1];
+  const colors = line.match(/\[(?:"#\w+"(?:, )?)+\]/)?.[0] ?? "";
+  const filled = body.replaceAll("${name}", name).replaceAll("${JSON.stringify(colors)}", colors).replaceAll("\\n", "\n");
+  return `${filled}\n${notes === undefined ? "" : `a11y: [${notes}],\n`}${line}\n${shared}`;
+};
+
 /** What each primitive's page says, as plain text: the registry and the pages for AI tools read it. */
 export const docsBySlug = async () => {
   const dir = join(process.cwd(), "lib");
@@ -16,11 +26,14 @@ export const docsBySlug = async () => {
     const raw = await readFile(join(dir, f), "utf8");
     // shared lines such as `calmLine` are written once at the top of a file: put their text back in place
     const shared = Object.fromEntries([...raw.matchAll(/^const (\w+Line) = ("(?:[^"\\]|\\.)*");$/gm)].map((m) => [m[1]!, m[2]!]));
-    const src = raw.replace(/^( *a11y: \[)(.*)(\],)$/gm, (_, a: string, b: string, c: string) => a + b.replace(/"(?:[^"\\]|\\.)*"|\b\w+Line\b/g, (w) => shared[w] ?? w) + c);
-    const starts = [...src.matchAll(/^ {2}(?:"([a-z0-9-]+)"|([a-z0-9-]+)): (?:\{|one\()$/gm)];
+    const src = raw
+      .replace(/importLine: from\("([^"]+)"\)/g, (_, names: string) => `importLine: \`import { ${names} } from "@yaykit/ui";\``)
+      .replace(/^( *a11y: \[)(.*)(\],)$/gm, (_, a: string, b: string, c: string) => a + b.replace(/"(?:[^"\\]|\\.)*"|\b\w+Line\b/g, (w) => shared[w] ?? w) + c);
+    const starts = [...src.matchAll(/^ {2}(?:"([a-z0-9-]+)"|([a-z0-9-]+)): (?:\{|one\(|(doc|scene)\("(\w+)".*)$/gm)];
     starts.forEach((m, i) => {
       const slug = m[1] ?? m[2]!;
-      const chunk = src.slice(m.index!, starts[i + 1]?.index ?? src.length);
+      const own = src.slice(m.index!, starts[i + 1]?.index ?? src.length);
+      const chunk = m[3] ? fromHelper(src, m[3], m[4]!, m[0]) : own;
       const strings = (re: RegExp) => [...chunk.matchAll(re)].map((x) => x[1]!);
       if (m[0].endsWith("one(")) {
         const ticks = strings(/`([\s\S]*?)`/g);

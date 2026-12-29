@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -38,7 +38,7 @@ const stickerTone = {
   danger: "bg-danger text-on-danger",
 } as const;
 
-export interface IconProps extends React.ComponentProps<"span">, VariantProps<typeof iconVariants> {
+export interface IconProps extends ComponentProps<"span">, VariantProps<typeof iconVariants> {
   /** Accessible name. Leave out for decorative icons. */
   label?: string;
   /** Put the icon on a round sticker chip. */
@@ -46,7 +46,7 @@ export interface IconProps extends React.ComponentProps<"span">, VariantProps<ty
   asChild?: boolean;
 }
 
-export function Icon({ size, tone, label, sticker = false, asChild = false, className, children, ...props }: IconProps) {
+export const Icon = ({ size, tone, label, sticker = false, asChild = false, className, children, ...props }: IconProps) => {
   const Comp = asChild ? Slot.Root : "span";
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
   if (sticker) {
@@ -71,4 +71,4 @@ export function Icon({ size, tone, label, sticker = false, asChild = false, clas
       {children}
     </Comp>
   );
-}
+};

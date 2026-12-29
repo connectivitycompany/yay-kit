@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, use, useEffect, useMemo, useState, type ReactNode } from "react";
 import { findProduct, unitPrice } from "./products";
 
 export interface CartLine {
@@ -25,7 +25,7 @@ const CartContext = createContext<CartValue | null>(null);
 const KEY = "yay-demo-cart";
 
 /** Cart state, kept in this browser. Swap for your commerce backend's cart. */
-export const CartProvider = ({ children }: { children: React.ReactNode }) => {
+export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [open, setOpen] = useState(false);
 
@@ -70,11 +70,11 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     };
   }, [lines, open]);
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return <CartContext value={value}>{children}</CartContext>;
 };
 
 export const useCart = () => {
-  const c = useContext(CartContext);
+  const c = use(CartContext);
   if (!c) throw new Error("useCart must be used inside <CartProvider>");
   return c;
 };

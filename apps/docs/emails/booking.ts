@@ -34,7 +34,7 @@ export const sample: Booking = {
   changeUntil: "Friday at 10:30",
 };
 
-export default function booking(data: Booking, t: Theme = theme): Email {
+const booking = (data: Booking, t: Theme = theme): Email => {
   const subject = `Booked: ${data.what}, ${data.day} ${data.month}`;
   const fact = (label: string, value: string) =>
     `<tr><td width="84" valign="top" style="padding:10px 0;border-bottom:1px solid ${t.line};font:400 16px/1.4 ${font};color:${t.muted}">${label}</td><td style="padding:10px 0;border-bottom:1px solid ${t.line};font:400 16px/1.4 ${font};color:${t.text}">${safe(value)}</td></tr>`;
@@ -68,4 +68,6 @@ ${line(`Something came up? <a href="${link(data.changeUrl)}" target="_blank" sty
   ].join("\n\n");
 
   return { subject, html: page({ subject, peek: `${data.weekday} at ${data.time}, ${data.where}.`, body, theme: t }), text };
-}
+};
+
+export default booking;

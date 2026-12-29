@@ -1,20 +1,20 @@
 "use client";
 
-import * as React from "react";
+import { Fragment, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useScrolls } from "../lib/use-scrolls";
 import { Marquee } from "./marquee";
 
 /* ---- DeviceFrame ------------------------------------------------------------- */
 
-export interface DeviceFrameProps extends React.ComponentProps<"div"> {
+export interface DeviceFrameProps extends ComponentProps<"div"> {
   device?: "phone" | "laptop" | "browser";
   /** Browser frame: the URL shown in the bar. */
   url?: string;
 }
 
 /** DeviceFrame — wraps a screenshot or live UI in a phone, laptop or browser window. */
-export function DeviceFrame({ device = "phone", url = "yaykit.dev", className, children, ...props }: DeviceFrameProps) {
+export const DeviceFrame = ({ device = "phone", url = "yaykit.dev", className, children, ...props }: DeviceFrameProps) => {
   if (device === "phone") {
     return (
       <div data-slot="device-frame" data-device="phone" className={cn("relative mx-auto w-64 rounded-[42px] border-[10px] border-ink bg-ink shadow-sticker-lift", className)} {...props}>
@@ -46,18 +46,16 @@ export function DeviceFrame({ device = "phone", url = "yaykit.dev", className, c
       <div className="[&>img]:block [&>img]:w-full">{children}</div>
     </div>
   );
-}
+};
 
 /* ---- BentoGrid --------------------------------------------------------------- */
 
-export interface BentoGridProps extends React.ComponentProps<"div"> {}
+export interface BentoGridProps extends ComponentProps<"div"> {}
 
 /** BentoGrid — a 4-column grid of mixed-size tiles. Give children BentoTile with a span. */
-export function BentoGrid({ className, ...props }: BentoGridProps) {
-  return <div data-slot="bento-grid" className={cn("grid auto-rows-[11rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4", className)} {...props} />;
-}
+export const BentoGrid = ({ className, ...props }: BentoGridProps) => <div data-slot="bento-grid" className={cn("grid auto-rows-[11rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4", className)} {...props} />;
 
-export interface BentoTileProps extends React.ComponentProps<"div"> {
+export interface BentoTileProps extends ComponentProps<"div"> {
   /** Columns × rows on large screens. */
   size?: "1x1" | "2x1" | "1x2" | "2x2";
   tone?: "paper" | "tomato" | "sunny" | "mint" | "sky" | "ink";
@@ -66,21 +64,19 @@ export interface BentoTileProps extends React.ComponentProps<"div"> {
 const tileTone = { paper: "bg-surface text-fg", tomato: "bg-primary text-on-primary", sunny: "bg-accent text-on-accent", mint: "bg-success text-on-success", sky: "bg-sky text-ink", ink: "bg-ink text-[#fff]" };
 const tileSize = { "1x1": "", "2x1": "sm:col-span-2", "1x2": "row-span-2", "2x2": "sm:col-span-2 row-span-2" };
 
-export function BentoTile({ size = "1x1", tone = "paper", className, ...props }: BentoTileProps) {
-  return <div data-slot="bento-tile" className={cn("relative flex flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge p-5 shadow-sticker", tileTone[tone], tileSize[size], className)} {...props} />;
-}
+export const BentoTile = ({ size = "1x1", tone = "paper", className, ...props }: BentoTileProps) => <div data-slot="bento-tile" className={cn("relative flex flex-col overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge p-5 shadow-sticker", tileTone[tone], tileSize[size], className)} {...props} />;
 
 /* ---- LogoCloud --------------------------------------------------------------- */
 
-export interface LogoCloudProps extends Omit<React.ComponentProps<"section">, "title"> {
-  logos: { name: string; logo?: React.ReactNode }[];
-  title?: React.ReactNode;
+export interface LogoCloudProps extends Omit<ComponentProps<"section">, "title"> {
+  logos: { name: string; logo?: ReactNode }[];
+  title?: ReactNode;
   /** "grid" or a moving strip. */
   variant?: "grid" | "marquee";
 }
 
 /** LogoCloud — "trusted by" logos as a tidy grid or a slow moving strip. */
-export function LogoCloud({ logos, title = "Trusted by small shops everywhere", variant = "grid", className, ...props }: LogoCloudProps) {
+export const LogoCloud = ({ logos, title = "Trusted by small shops everywhere", variant = "grid", className, ...props }: LogoCloudProps) => {
   const item = (l: LogoCloudProps["logos"][number]) => (
     <span className="flex h-12 items-center justify-center gap-2 whitespace-nowrap px-4 font-display text-lg font-extrabold text-fg-muted grayscale transition-[filter,color] hover:text-fg hover:grayscale-0">
       {l.logo ?? null}
@@ -92,7 +88,7 @@ export function LogoCloud({ logos, title = "Trusted by small shops everywhere", 
       {title ? <p className="m-0 text-center text-sm font-semibold text-fg-muted">{title}</p> : null}
       {variant === "marquee" ? (
         <Marquee label={typeof title === "string" ? title : "Clients"} className="w-full">
-          {logos.map((l) => <React.Fragment key={l.name}>{item(l)}</React.Fragment>)}
+          {logos.map((l) => <Fragment key={l.name}>{item(l)}</Fragment>)}
         </Marquee>
       ) : (
         <ul className="m-0 grid w-full list-none grid-cols-2 gap-2 p-0 sm:grid-cols-3 lg:grid-cols-6">
@@ -101,19 +97,19 @@ export function LogoCloud({ logos, title = "Trusted by small shops everywhere", 
       )}
     </section>
   );
-}
+};
 
 /* ---- ComparisonTable --------------------------------------------------------- */
 
-export interface ComparisonTableProps extends Omit<React.ComponentProps<"div">, "children"> {
-  plans: { name: string; highlight?: boolean; price?: React.ReactNode }[];
+export interface ComparisonTableProps extends Omit<ComponentProps<"div">, "children"> {
+  plans: { name: string; highlight?: boolean; price?: ReactNode }[];
   rows: { feature: string; values: (boolean | string)[] }[];
   caption: string;
 }
 
 /** ComparisonTable — plans across the top, features down the side, ticks and crosses that are read out properly. */
-export function ComparisonTable({ plans, rows, caption, className, ...props }: ComparisonTableProps) {
-  const box = React.useRef<HTMLDivElement>(null);
+export const ComparisonTable = ({ plans, rows, caption, className, ...props }: ComparisonTableProps) => {
+  const box = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(box);
   const cell = (v: boolean | string) =>
     typeof v === "string" ? (
@@ -157,4 +153,4 @@ export function ComparisonTable({ plans, rows, caption, className, ...props }: C
       </table>
     </div>
   );
-}
+};

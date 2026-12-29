@@ -6,9 +6,9 @@ export const alt = "The YaYKit sticker album — every primitive";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-export default async function Image() {
-  return new ImageResponse(
-    <PageOg kicker="The sticker album" title="Every primitive" description={`${counts.ready} accessible React primitives with live demos, code and keyboard notes.`} path="/primitives" />,
-    { ...OG_SIZE, fonts: await ogFonts() },
-  );
-}
+const Image = async () => new ImageResponse(
+  <PageOg kicker="The sticker album" title="Every primitive" description={`${counts.ready} accessible React primitives with live demos, code and keyboard notes.`} path="/primitives" />,
+  { ...OG_SIZE, fonts: await ogFonts() },
+);
+
+export default Image;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Button, Citation, ClientOnly, Drawer, DrawerContent, DrawerHeader, DrawerTitle, Message, MessageScroller, PromptInput,
   Skeleton, SourcePassage, StreamingText, SuggestionChips, Switch, toast,
@@ -51,7 +51,7 @@ const Kb = () => {
   /** Renders the answer text up to `shown` words, with citation chips in place. */
   const renderAnswer = (a: Answer, shown: number, done: boolean) => {
     let left = shown;
-    const out: React.ReactNode[] = [];
+    const out: ReactNode[] = [];
     a.parts.forEach((p, i) => {
       if (typeof p === "number") {
         if (left > 0 || done) {
@@ -91,7 +91,7 @@ const Kb = () => {
           <summary className="cursor-pointer text-sm font-bold">Sources the assistant can use <span className="text-fg-muted">({enabled.length}/{docs.length})</span></summary>
           <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0">
             {docs.map((d) => (
-              <li key={d.id} className="flex items-center gap-2 rounded-[12px] p-2 text-sm hover:bg-sunken">
+              <li key={d.id} className="flex items-center gap-2 rounded-[12px] p-2 text-sm hover:bg-sunken transition-colors">
                 <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-sunken">{d.icon}</span>
                 <label htmlFor={`src-${d.id}`} className="flex min-w-0 flex-1 flex-col"><span className="truncate font-semibold">{d.title}</span><span className="text-xs text-fg-muted">Updated {d.updated}</span></label>
                 <Switch id={`src-${d.id}`} checked={enabled.includes(d.id)} onCheckedChange={(c) => setEnabled((e) => (c ? [...e, d.id] : e.filter((x) => x !== d.id)))} />
@@ -128,7 +128,7 @@ const Kb = () => {
                             const d = docs.find((x) => x.id === c.doc)!;
                             const on = open?.cite === c;
                             return (
-                              <button key={i} type="button" aria-pressed={on} onClick={() => showSource(c, i + 1)} className="rounded-pill border-2 border-line px-2 py-0.5 font-semibold outline-none hover:border-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-canvas focus-visible:outline-2 focus-visible:outline-focus">
+                              <button key={i} type="button" aria-pressed={on} onClick={() => showSource(c, i + 1)} className="rounded-pill border-2 border-line px-2 py-0.5 font-semibold outline-none hover:border-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-canvas focus-visible:outline-2 focus-visible:outline-focus transition-colors">
                                 {i + 1} · {d.title}<span className="sr-only">, {d.sections[c.section]!.heading}</span>
                               </button>
                             );
@@ -137,7 +137,7 @@ const Kb = () => {
                         <div role="group" aria-label="Was this helpful?" className="flex items-center gap-1 text-xs text-fg-muted">
                           Helpful?
                           {(["up", "down"] as const).map((v) => (
-                            <button key={v} type="button" aria-pressed={m.vote === v} onClick={() => { setMsgs((ms) => ms.map((x) => (x.id === m.id && x.role === "bot" ? { ...x, vote: x.vote === v ? null : v } : x))); if (v === "down") toast("Thanks — we'll improve this article"); }} className="grid size-8 place-items-center rounded-full outline-none hover:bg-sunken aria-pressed:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">
+                            <button key={v} type="button" aria-pressed={m.vote === v} onClick={() => { setMsgs((ms) => ms.map((x) => (x.id === m.id && x.role === "bot" ? { ...x, vote: x.vote === v ? null : v } : x))); if (v === "down") toast("Thanks — we'll improve this article"); }} className="grid size-8 place-items-center rounded-full outline-none hover:bg-sunken aria-pressed:bg-sunken focus-visible:outline-2 focus-visible:outline-focus transition-colors">
                               <span aria-hidden="true">{v === "up" ? "👍" : "👎"}</span><span className="sr-only">{v === "up" ? "Yes" : "No"}</span>
                             </button>
                           ))}
@@ -180,6 +180,6 @@ const Kb = () => {
   );
 };
 
-export default function KbPage() {
-  return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Kb /></ClientOnly>;
-}
+const KbPage = () => <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Kb /></ClientOnly>;
+
+export default KbPage;

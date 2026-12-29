@@ -22,7 +22,7 @@ const blocks = (a: Spot, b: Spot) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 const length = (stops: Spot[]) => [home, ...stops, home].reduce((sum, s, i, all) => (i ? sum + blocks(all[i - 1]!, s) : 0), 0);
 const orders = (list: Spot[]): Spot[][] => (list.length < 2 ? [list] : list.flatMap((s, i) => orders([...list.slice(0, i), ...list.slice(i + 1)]).map((rest) => [s, ...rest])));
 
-export default function ErrandMap() {
+const ErrandMap = () => {
   const [stops, setStops] = useState<Spot[]>([places[1]!, places[4]!]);
   const walk = length(stops);
   const best = orders(stops).reduce((a, b) => (length(b) < length(a) ? b : a));
@@ -78,4 +78,6 @@ export default function ErrandMap() {
       <style>{"@keyframes walk{from{stroke-dashoffset:1}}"}</style>
     </div>
   );
-}
+};
+
+export default ErrandMap;

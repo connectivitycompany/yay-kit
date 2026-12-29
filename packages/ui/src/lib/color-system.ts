@@ -34,16 +34,16 @@ export interface ColorSystem {
 const toLin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const fromLin = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
 
-function parseHex(hex: string): [number, number, number] | null {
+const parseHex = (hex: string): [number, number, number] | null => {
   const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return null;
   const h = m[1]!.length === 3 ? [...m[1]!].map((c) => c + c).join("") : m[1]!;
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number];
-}
+};
 
 const toHex = (rgb: number[]) => "#" + rgb.map((x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, "0")).join("");
 
-export function hexToOklch(hex: string): [number, number, number] {
+export const hexToOklch = (hex: string): [number, number, number] => {
   const rgb = parseHex(hex);
   if (!rgb) throw new Error(`Not a hex colour: ${hex}`);
   const [r, g, b] = rgb.map(toLin) as [number, number, number];
@@ -54,19 +54,19 @@ export function hexToOklch(hex: string): [number, number, number] {
   const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
   const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
   return [L, Math.hypot(A, B), ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360];
-}
+};
 
-function oklchToLinear(L: number, C: number, H: number) {
+const oklchToLinear = (L: number, C: number, H: number) => {
   const a = C * Math.cos((H * Math.PI) / 180);
   const b = C * Math.sin((H * Math.PI) / 180);
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
   return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
-}
+};
 
 /** OKLCH → hex, lowering chroma until it fits in sRGB. */
-export function oklchToHex(L: number, C: number, H: number): string {
+export const oklchToHex = (L: number, C: number, H: number): string => {
   let c = C;
   let rgb = oklchToLinear(L, c, H);
   while (c > 0 && rgb.some((x) => x < -0.0005 || x > 1.0005)) {
@@ -74,24 +74,24 @@ export function oklchToHex(L: number, C: number, H: number): string {
     rgb = oklchToLinear(L, c, H);
   }
   return toHex(rgb.map((x) => fromLin(Math.min(1, Math.max(0, x)))));
-}
+};
 
 /** WCAG 2 contrast ratio. */
-export function contrastRatio(a: string, b: string): number {
+export const contrastRatio = (a: string, b: string): number => {
   const lum = (h: string) => {
     const [r, g, bl] = parseHex(h)!.map(toLin) as [number, number, number];
     return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
   };
   const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m) as [number, number];
   return (x + 0.05) / (y + 0.05);
-}
+};
 
 /* ---- ramps ----------------------------------------------------------------- */
 
 const LIGHTNESS: Record<SystemStep, number> = { 25: 0.985, 50: 0.97, 100: 0.935, 200: 0.88, 300: 0.8, 400: 0.71, 500: 0.62, 600: 0.54, 700: 0.46, 800: 0.38, 900: 0.3, 950: 0.22, 975: 0.15 };
 const CHROMA: Record<SystemStep, number> = { 25: 0.1, 50: 0.18, 100: 0.32, 200: 0.52, 300: 0.75, 400: 0.92, 500: 1, 600: 1, 700: 0.92, 800: 0.8, 900: 0.65, 950: 0.5, 975: 0.38 };
 
-function ramp(H: number, peakChroma: number, anchor?: string): SystemRamp {
+const ramp = (H: number, peakChroma: number, anchor?: string): SystemRamp => {
   const out = {} as SystemRamp;
   let near: SystemStep | null = null;
   if (anchor) {
@@ -100,32 +100,32 @@ function ramp(H: number, peakChroma: number, anchor?: string): SystemRamp {
   }
   for (const s of SYSTEM_STEPS) out[s] = s === near ? normalize(anchor!) : oklchToHex(LIGHTNESS[s], peakChroma * CHROMA[s], H);
   return out;
-}
+};
 
 const normalize = (hex: string) => toHex(parseHex(hex)!);
 
 /* ---- picking roles by contrast ------------------------------------------------ */
 
 /** First step (in the order given) that reads at least `min` against every colour in `against`. */
-function pick(r: SystemRamp, order: SystemStep[], against: string[], min = 4.5): string {
+const pick = (r: SystemRamp, order: SystemStep[], against: string[], min = 4.5): string => {
   for (const s of order) if (against.every((c) => contrastRatio(r[s], c) >= min)) return r[s];
   // fall back to the strongest option
   return order.map((s) => r[s]).sort((a, b) => Math.min(...against.map((c) => contrastRatio(b, c))) - Math.min(...against.map((c) => contrastRatio(a, c))))[0]!;
-}
+};
 
 const UTILITY_HUES = [25, 78, 150, 258]; // error, warning, success, info
 
 /** Keep accent hues at least 30° away from the utility colours, so they never look like a warning or an error. */
-function awayFromUtility(h: number): number {
+const awayFromUtility = (h: number): number => {
   for (const u of UTILITY_HUES) {
     const d = ((h - u + 540) % 360) - 180; // signed distance, -180..180
     if (Math.abs(d) < 30) return (u + (d >= 0 ? 30 : -30) + 360) % 360;
   }
   return h;
-}
+};
 
 /** Make a colour system from one brand colour (hex). */
-export function createColorSystem(brandHex: string): ColorSystem {
+export const createColorSystem = (brandHex: string): ColorSystem => {
   const input = normalize(brandHex);
   const [, C0, H] = hexToOklch(input);
   const vivid = Math.max(C0, 0.06); // a grey brand still gets gentle accents
@@ -218,10 +218,10 @@ export function createColorSystem(brandHex: string): ColorSystem {
     },
     checks,
   };
-}
+};
 
 /** CSS for a system: ramps as --yay-<ramp>-<step>, roles for light and dark, under data-palette="<name>". */
-export function colorSystemCss(system: ColorSystem, name = "custom"): string {
+export const colorSystemCss = (system: ColorSystem, name = "custom"): string => {
   const roles = (r: Record<ColorRole, string>, mix: string, charts: string[], edge: string) =>
     [
       ...Object.entries(r).map(([k, v]) => `  --yay-color-${k}: ${v};`),
@@ -246,4 +246,4 @@ export function colorSystemCss(system: ColorSystem, name = "custom"): string {
     roles(system.dark, "white", system.charts.dark, "color-mix(in oklab, var(--yay-color-fg) 85%, transparent)"),
     "}",
   ].join("\n");
-}
+};

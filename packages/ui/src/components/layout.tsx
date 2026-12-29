@@ -1,4 +1,4 @@
-import * as React from "react";
+import { Children, Fragment, type ComponentProps, type ElementType } from "react";
 import { AspectRatio as AspectRatioPrimitive, Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
@@ -12,41 +12,37 @@ import { cn } from "../lib/cn";
 type Space = number | string;
 const space = (v?: Space) => (v === undefined ? undefined : typeof v === "number" ? `calc(var(--spacing) * ${v})` : v);
 
-type PolyProps<T extends React.ElementType> = { as?: T; asChild?: boolean } & Omit<React.ComponentProps<T>, "as">;
+type PolyProps<T extends ElementType> = { as?: T; asChild?: boolean } & Omit<ComponentProps<T>, "as">;
 
-function poly<T extends React.ElementType>(as: T | undefined, asChild: boolean | undefined, fallback: React.ElementType) {
-  return asChild ? Slot.Root : (as ?? fallback);
-}
+const poly = <T extends ElementType>(as: T | undefined, asChild: boolean | undefined, fallback: ElementType) => asChild ? Slot.Root : (as ?? fallback);
 
 /* ---- Box ------------------------------------------------------------------ */
 
-export function Box<T extends React.ElementType = "div">({ as, asChild, ...props }: PolyProps<T>) {
+export const Box = <T extends ElementType = "div">({ as, asChild, ...props }: PolyProps<T>) => {
   const Comp = poly(as, asChild, "div");
   return <Comp data-slot="box" {...props} />;
-}
+};
 
 /* ---- Center ------------------------------------------------------------------ */
 
-export interface CenterProps extends React.ComponentProps<"div"> {
+export interface CenterProps extends ComponentProps<"div"> {
   inline?: boolean;
   /** Centre over the nearest positioned parent (Center Absolute). */
   absolute?: boolean;
 }
 
-export function Center({ inline, absolute, className, ...props }: CenterProps) {
-  return (
-    <div
-      data-slot="center"
-      className={cn(
-        inline ? "inline-flex" : "flex",
-        "items-center justify-center",
-        absolute && "absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export const Center = ({ inline, absolute, className, ...props }: CenterProps) => (
+  <div
+    data-slot="center"
+    className={cn(
+      inline ? "inline-flex" : "flex",
+      "items-center justify-center",
+      absolute && "absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2",
+      className,
+    )}
+    {...props}
+  />
+);
 
 /* ---- Container ------------------------------------------------------------------ */
 
@@ -63,21 +59,21 @@ export const containerVariants = cva("mx-auto w-full px-5 sm:px-8", {
   defaultVariants: { size: "lg" },
 });
 
-export interface ContainerProps extends React.ComponentProps<"div">, VariantProps<typeof containerVariants> {
+export interface ContainerProps extends ComponentProps<"div">, VariantProps<typeof containerVariants> {
   asChild?: boolean;
 }
 
-export function Container({ size, asChild, className, ...props }: ContainerProps) {
+export const Container = ({ size, asChild, className, ...props }: ContainerProps) => {
   const Comp = asChild ? Slot.Root : "div";
   return <Comp data-slot="container" className={cn(containerVariants({ size }), className)} {...props} />;
-}
+};
 
 /* ---- Flex & Stack ----------------------------------------------------------------- */
 
 const alignMap = { start: "flex-start", center: "center", end: "flex-end", stretch: "stretch", baseline: "baseline" } as const;
 const justifyMap = { start: "flex-start", center: "center", end: "flex-end", between: "space-between", around: "space-around", evenly: "space-evenly" } as const;
 
-export interface FlexProps extends React.ComponentProps<"div"> {
+export interface FlexProps extends ComponentProps<"div"> {
   direction?: "row" | "column" | "row-reverse" | "column-reverse";
   align?: keyof typeof alignMap;
   justify?: keyof typeof justifyMap;
@@ -87,7 +83,7 @@ export interface FlexProps extends React.ComponentProps<"div"> {
   asChild?: boolean;
 }
 
-export function Flex({ direction = "row", align, justify, wrap, gap, inline, asChild, style, ...props }: FlexProps) {
+export const Flex = ({ direction = "row", align, justify, wrap, gap, inline, asChild, style, ...props }: FlexProps) => {
   const Comp = asChild ? Slot.Root : "div";
   return (
     <Comp
@@ -104,7 +100,7 @@ export function Flex({ direction = "row", align, justify, wrap, gap, inline, asC
       {...props}
     />
   );
-}
+};
 
 export interface StackProps extends Omit<FlexProps, "direction"> {
   direction?: "row" | "column";
@@ -113,14 +109,14 @@ export interface StackProps extends Omit<FlexProps, "direction"> {
 }
 
 /** Stack — evenly spaced children; optionally with cut lines between them. */
-export function Stack({ direction = "column", gap = 4, separator = false, align, children, ...props }: StackProps) {
-  const items = React.Children.toArray(children).filter(Boolean);
+export const Stack = ({ direction = "column", gap = 4, separator = false, align, children, ...props }: StackProps) => {
+  const items = Children.toArray(children).filter(Boolean);
   const vertical = direction === "column";
   return (
     <Flex direction={direction} gap={gap} align={align ?? (vertical ? "stretch" : "center")} data-slot="stack" {...props}>
       {separator
         ? items.map((child, i) => (
-            <React.Fragment key={i}>
+            <Fragment key={i}>
               {i > 0 ? (
                 <span
                   aria-hidden="true"
@@ -128,16 +124,16 @@ export function Stack({ direction = "column", gap = 4, separator = false, align,
                 />
               ) : null}
               {child}
-            </React.Fragment>
+            </Fragment>
           ))
         : items}
     </Flex>
   );
-}
+};
 
 /* ---- Grid ------------------------------------------------------------------------ */
 
-export interface GridProps extends React.ComponentProps<"div"> {
+export interface GridProps extends ComponentProps<"div"> {
   /** Fixed number of columns. */
   columns?: number;
   /** Fit as many columns as possible, each at least this wide (e.g. "14rem"). */
@@ -148,7 +144,7 @@ export interface GridProps extends React.ComponentProps<"div"> {
   asChild?: boolean;
 }
 
-export function Grid({ columns, minChildWidth, gap = 4, rowGap, columnGap, asChild, style, ...props }: GridProps) {
+export const Grid = ({ columns, minChildWidth, gap = 4, rowGap, columnGap, asChild, style, ...props }: GridProps) => {
   const Comp = asChild ? Slot.Root : "div";
   const template = minChildWidth
     ? `repeat(auto-fill, minmax(min(${minChildWidth}, 100%), 1fr))`
@@ -162,24 +158,22 @@ export function Grid({ columns, minChildWidth, gap = 4, rowGap, columnGap, asChi
       {...props}
     />
   );
-}
+};
 
 /* ---- Wrap ------------------------------------------------------------------------- */
 
-export function Wrap({ gap = 3, align = "center", justify, ...props }: Omit<FlexProps, "wrap" | "direction">) {
-  return <Flex data-slot="wrap" wrap gap={gap} align={align} justify={justify} {...props} />;
-}
+export const Wrap = ({ gap = 3, align = "center", justify, ...props }: Omit<FlexProps, "wrap" | "direction">) => <Flex data-slot="wrap" wrap gap={gap} align={align} justify={justify} {...props} />;
 
 /* ---- Group ------------------------------------------------------------------------ */
 
-export interface GroupProps extends React.ComponentProps<"div"> {
+export interface GroupProps extends ComponentProps<"div"> {
   /** Join children edge-to-edge (shared borders, inner corners squared). */
   attached?: boolean;
   orientation?: "horizontal" | "vertical";
   gap?: Space;
 }
 
-export function Group({ attached = false, orientation = "horizontal", gap = 2, className, style, ...props }: GroupProps) {
+export const Group = ({ attached = false, orientation = "horizontal", gap = 2, className, style, ...props }: GroupProps) => {
   const h = orientation === "horizontal";
   return (
     <div
@@ -197,20 +191,20 @@ export function Group({ attached = false, orientation = "horizontal", gap = 2, c
       {...props}
     />
   );
-}
+};
 
 /* ---- Float ------------------------------------------------------------------------- */
 
 export type FloatPlacement = "top-start" | "top-center" | "top-end" | "middle-start" | "middle-end" | "bottom-start" | "bottom-center" | "bottom-end";
 
-export interface FloatProps extends React.ComponentProps<"span"> {
+export interface FloatProps extends ComponentProps<"span"> {
   placement?: FloatPlacement;
   /** Move the centre inwards from the corner, e.g. "4px". */
   offset?: string;
 }
 
 /** Float — pins a small element (a badge, a dot) onto a corner of its positioned parent. */
-export function Float({ placement = "top-end", offset = "0px", className, style, ...props }: FloatProps) {
+export const Float = ({ placement = "top-end", offset = "0px", className, style, ...props }: FloatProps) => {
   const [v, h] = placement.split("-") as ["top" | "middle" | "bottom", "start" | "center" | "end"];
   return (
     <span
@@ -228,17 +222,17 @@ export function Float({ placement = "top-end", offset = "0px", className, style,
       {...props}
     />
   );
-}
+};
 
 /* ---- Bleed ------------------------------------------------------------------------- */
 
-export interface BleedProps extends React.ComponentProps<"div"> {
+export interface BleedProps extends ComponentProps<"div"> {
   /** How far to break out sideways: a spacing step, a CSS length, or "full" for edge-to-edge. */
   inline?: Space | "full";
   block?: Space;
 }
 
-export function Bleed({ inline = 5, block, className, style, ...props }: BleedProps) {
+export const Bleed = ({ inline = 5, block, className, style, ...props }: BleedProps) => {
   const full = inline === "full";
   return (
     <div
@@ -252,10 +246,8 @@ export function Bleed({ inline = 5, block, className, style, ...props }: BleedPr
       {...props}
     />
   );
-}
+};
 
 /* ---- AspectRatio ---------------------------------------------------------------------- */
 
-export function AspectRatio({ className, ...props }: React.ComponentProps<typeof AspectRatioPrimitive.Root>) {
-  return <AspectRatioPrimitive.Root data-slot="aspect-ratio" className={cn("overflow-hidden", className)} {...props} />;
-}
+export const AspectRatio = ({ className, ...props }: ComponentProps<typeof AspectRatioPrimitive.Root>) => <AspectRatioPrimitive.Root data-slot="aspect-ratio" className={cn("overflow-hidden", className)} {...props} />;

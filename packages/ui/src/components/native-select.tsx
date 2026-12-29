@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { ChevronDownIcon } from "../lib/icons";
 import { useFieldControl } from "./field";
@@ -10,7 +10,7 @@ import { useFieldControl } from "./field";
  * yellow chevron sticker. Best on phones (native picker), in long forms, and
  * when the form must work without JavaScript. Works inside <Field>.
  */
-export function NativeSelect({ className, children, ...props }: React.ComponentProps<"select">) {
+export const NativeSelect = ({ className, children, ...props }: ComponentProps<"select">) => {
   const controlProps = useFieldControl(props);
   return (
     <div data-slot="native-select" className={cn("relative h-11 w-full", className)}>
@@ -35,4 +35,4 @@ export function NativeSelect({ className, children, ...props }: React.ComponentP
       </span>
     </div>
   );
-}
+};

@@ -17,7 +17,7 @@ const first: { name: string; max: number; week: Shift[] }[] = [
   { name: "Yuki", max: 3, week: ["", "E", "", "E", "E", "", ""] },
 ];
 
-export default function ShiftRota() {
+const ShiftRota = () => {
   const [team, setTeam] = useState(first);
   const [sent, setSent] = useState(false);
   const turn = (who: number, day: number) => {
@@ -56,7 +56,7 @@ export default function ShiftRota() {
                     </th>
                     {p.week.map((s, day) => (
                       <td key={day} className="border-y-4 border-canvas bg-sunken p-1.5 last:rounded-e-[16px] last:pe-3">
-                        <button type="button" aria-label={`${p.name}, ${days[day]}: ${words[s]}`} onClick={() => turn(who, day)} className={`grid h-14 w-full cursor-pointer place-items-center rounded-[10px] font-semibold outline-none transition-[background-color,scale] duration-200 active:scale-95 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none ${looks[s]}`}>
+                        <button type="button" aria-label={`${p.name}, ${days[day]}: ${words[s]}`} onClick={() => turn(who, day)} className={`grid h-14 w-full cursor-pointer place-items-center rounded-[10px] font-semibold outline-none transition-[background-color,scale] duration-300 active:scale-95 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none ${looks[s]}`}>
                           {s === "" ? <span aria-hidden="true" className="size-2 rounded-full bg-fg/35" /> : s === "E" ? "Early" : "Late"}
                         </button>
                       </td>
@@ -79,4 +79,6 @@ export default function ShiftRota() {
       </div>
     </div>
   );
-}
+};
+
+export default ShiftRota;

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon } from "../lib/icons";
 import { buttonVariants } from "./button";
@@ -14,13 +14,13 @@ import { InputGroup, InputGroupInput } from "./input-group";
  *   <ClipboardInput value="https://yaykit.dev/p/summer" label="Share link" />
  */
 
-export function useClipboard(timeout = 1600) {
-  const [copied, setCopied] = React.useState(false);
-  const [error, setError] = React.useState(false);
-  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
-  React.useEffect(() => () => clearTimeout(timer.current), []);
+export const useClipboard = (timeout = 1600) => {
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  const copy = React.useCallback(
+  const copy = useCallback(
     async (text: string) => {
       try {
         await navigator.clipboard.writeText(text);
@@ -37,9 +37,9 @@ export function useClipboard(timeout = 1600) {
     [timeout],
   );
   return { copy, copied, error };
-}
+};
 
-export interface ClipboardButtonProps extends Omit<React.ComponentProps<"button">, "value"> {
+export interface ClipboardButtonProps extends Omit<ComponentProps<"button">, "value"> {
   value: string;
   copyLabel?: string;
   copiedLabel?: string;
@@ -47,7 +47,7 @@ export interface ClipboardButtonProps extends Omit<React.ComponentProps<"button"
   size?: "sm" | "md";
 }
 
-export function ClipboardButton({
+export const ClipboardButton = ({
   value,
   copyLabel = "Copy",
   copiedLabel = "Copied!",
@@ -56,7 +56,7 @@ export function ClipboardButton({
   className,
   children,
   ...props
-}: ClipboardButtonProps) {
+}: ClipboardButtonProps) => {
   const { copy, copied, error } = useClipboard();
   return (
     <>
@@ -87,26 +87,24 @@ export function ClipboardButton({
       </span>
     </>
   );
-}
+};
 
-export interface ClipboardInputProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface ClipboardInputProps extends Omit<ComponentProps<"div">, "children"> {
   value: string;
   /** Accessible name of the read-only field (use Field instead when you have a visible label). */
   label?: string;
   onCopied?: (value: string) => void;
 }
 
-export function ClipboardInput({ value, label, onCopied, className, ...props }: ClipboardInputProps) {
-  return (
-    <InputGroup data-slot="clipboard-input" className={cn("pe-1.5", className)} {...props}>
-      <InputGroupInput
-        readOnly
-        value={value}
-        aria-label={label}
-        onFocus={(e) => e.currentTarget.select()}
-        className="font-mono text-sm"
-      />
-      <ClipboardButton value={value} onCopied={onCopied} className="h-8 shrink-0" />
-    </InputGroup>
-  );
-}
+export const ClipboardInput = ({ value, label, onCopied, className, ...props }: ClipboardInputProps) => (
+  <InputGroup data-slot="clipboard-input" className={cn("pe-1.5", className)} {...props}>
+    <InputGroupInput
+      readOnly
+      value={value}
+      aria-label={label}
+      onFocus={(e) => e.currentTarget.select()}
+      className="font-mono text-sm"
+    />
+    <ClipboardButton value={value} onCopied={onCopied} className="h-8 shrink-0" />
+  </InputGroup>
+);

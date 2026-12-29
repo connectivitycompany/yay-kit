@@ -6,7 +6,7 @@ import { Button, Input } from "@yaykit/ui";
 /* An opening shaped like a ticket. Signing up tears off the stub. */
 const event = { name: "Night of the Long Table", when: "Friday 14 May, 19:00", where: "The Old Tram Depot", seats: 80 };
 
-export default function TearOffTicket() {
+const TearOffTicket = () => {
   const id = useId();
   const [torn, setTorn] = useState(false);
   const facts = [["When", event.when], ["Where", event.where], ["Seats", `${event.seats}, all at one table`]];
@@ -51,4 +51,6 @@ export default function TearOffTicket() {
       </div>
     </section>
   );
-}
+};
+
+export default TearOffTicket;

@@ -23,7 +23,7 @@ export const sample: LeftInCart = {
   unsubscribeUrl: "https://example.com/emails/stop",
 };
 
-export default function leftInCart(data: LeftInCart, t: Theme = theme): Email {
+const leftInCart = (data: LeftInCart, t: Theme = theme): Email => {
   const cash = (cents: number) => money(cents, data.currency), first = data.items[0]!, more = data.items.length - 1;
   const subject = `${first.name}${more ? ` and ${more} more` : ""}, still in your cart`;
   const total = data.items.reduce((sum, i) => sum + i.price, 0);
@@ -49,4 +49,6 @@ ${button(`Back to my cart, ${cash(total)}`, data.url, t.primary, t.onPrimary)}`,
   );
   const text = plain("You left something behind.", data.items.map((i) => `${i.name}, ${i.about}: ${cash(i.price)}`).join("\n"), `Hello ${data.name}. ${data.note}`, `Back to your cart: ${data.url}`, `No more reminders: ${data.unsubscribeUrl}`);
   return { subject, html: page({ subject, peek: data.note, body, theme: t, foot: `This is the only reminder. <a href="${safe(data.unsubscribeUrl)}" target="_blank" style="color:${t.muted}">No more like this</a>.<br>` }), text };
-}
+};
+
+export default leftInCart;

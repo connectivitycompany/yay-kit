@@ -10,7 +10,7 @@ const plans = [
   { name: "High street", month: 52, year: 44, line: "For a team with keys and opinions.", points: ["Ten logins", "Your own domain", "A person who picks up"], cta: "Try it for 14 days", tone: "bg-surface text-fg", hang: "-rotate-1", string: "h-16 md:h-20", button: "solid" as const },
 ];
 
-export default function SwingTags() {
+const SwingTags = () => {
   const [billing, setBilling] = useState("month");
   return (
     <section className="overflow-hidden bg-canvas px-5 pb-20 pt-16 text-fg sm:px-12 lg:pb-28 lg:pt-20">
@@ -47,4 +47,6 @@ export default function SwingTags() {
       </div>
     </section>
   );
-}
+};
+
+export default SwingTags;

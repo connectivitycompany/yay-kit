@@ -29,7 +29,7 @@ import { PageHead } from "./_lib/shell";
 
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("");
 
-export default function Board() {
+const Board = () => {
   const [columns, setColumns] = useState<KanbanColumn[]>(initialColumns);
   const [openId, setOpenId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -40,10 +40,10 @@ export default function Board() {
   };
   const open = useMemo(() => find(openId), [openId, columns]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function update(id: string, patch: (t: Ticket) => Ticket) {
+  const update = (id: string, patch: (t: Ticket) => Ticket) => {
     setColumns((cs) => cs.map((c) => ({ ...c, cards: c.cards.map((card) => (card.id === id ? patch(card as Ticket) : card)) })));
-  }
-  function move(id: string, to: string) {
+  };
+  const move = (id: string, to: string) => {
     setColumns((cs) => {
       const card = cs.flatMap((c) => c.cards).find((x) => x.id === id);
       if (!card) return cs;
@@ -51,7 +51,7 @@ export default function Board() {
       const moved = { ...(card as Ticket), activity: [{ text: `Moved to ${title}`, when: "just now" }, ...(card as Ticket).activity] };
       return cs.map((c) => ({ ...c, cards: c.id === to ? [...c.cards.filter((x) => x.id !== id), moved] : c.cards.filter((x) => x.id !== id) }));
     });
-  }
+  };
 
   return (
     <>
@@ -77,7 +77,7 @@ export default function Board() {
               <button
                 type="button"
                 onClick={() => setOpenId(t.id)}
-                className="rounded-[6px] text-start font-display font-extrabold leading-snug outline-none hover:underline focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus"
+                className="rounded-[6px] text-start font-display font-extrabold leading-snug outline-none hover:underline focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus transition-colors"
               >
                 {t.title}
               </button>
@@ -171,4 +171,6 @@ export default function Board() {
       </Drawer>
     </>
   );
-}
+};
+
+export default Board;

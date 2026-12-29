@@ -1,16 +1,16 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { CheckIcon, MinusIcon } from "../lib/icons";
 import { useFieldControl } from "./field";
 
 /** Checkbox — a small square sticker; the check lands like a rubber stamp. */
-export function Checkbox({
+export const Checkbox = ({
   className,
   ...props
-}: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
+}: ComponentProps<typeof CheckboxPrimitive.Root>) => {
   const controlProps = useFieldControl(props);
   return (
     <CheckboxPrimitive.Root
@@ -19,7 +19,7 @@ export function Checkbox({
         "peer grid size-6 shrink-0 place-items-center rounded-[8px]",
         "border-[2.5px] border-edge bg-surface text-on-primary",
         "[box-shadow:inset_0_0_0_2px_var(--yay-color-line),var(--yay-shadow-sticker)]",
-        "transition-[background-color,box-shadow,scale] duration-(--yay-duration-quick) ease-pop",
+        "transition-[background-color,box-shadow,scale] duration-(--yay-duration-base) ease-pop",
         "active:scale-95 motion-reduce:active:scale-100",
         "data-[state=checked]:bg-primary data-[state=checked]:shadow-sticker",
         "data-[state=indeterminate]:bg-accent data-[state=indeterminate]:text-on-accent data-[state=indeterminate]:shadow-sticker",
@@ -39,4 +39,4 @@ export function Checkbox({
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );
-}
+};

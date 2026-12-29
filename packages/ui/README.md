@@ -4,7 +4,7 @@
 
 **[Live demos](https://yay-kit.vercel.app)** · **[Get started](https://yay-kit.vercel.app/getting-started)** · **[Changelog](https://yay-kit.vercel.app/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
 
-380+ accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
+500 accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
 Works in Next.js, Vite and any other React 19 app. Right-to-left languages, dark mode and
 keyboard use are built in.
 
@@ -38,29 +38,42 @@ imported once in `src/main.tsx`). In a monorepo, point it at wherever `node_modu
 ```tsx
 import { AnimatedIcon, Badge, Button } from "@yaykit/ui";
 
-export function Hello() {
-  return (
-    <div className="flex items-center gap-3">
-      <Button>
-        <AnimatedIcon name="heart" filled /> Say yay
-      </Button>
-      <Badge>New</Badge>
-    </div>
-  );
-}
+export const Hello = () => (
+  <div className="flex items-center gap-3">
+    <Button>
+      <AnimatedIcon name="heart" filled /> Say yay
+    </Button>
+    <Badge>New</Badge>
+  </div>
+);
 ```
 
 Primitives that need the browser are marked `"use client"`, so you can import them straight
 into Next.js server components.
 
+## With shadcn/ui
+
+In a shadcn/ui project, copy any primitive's source in and it takes on your theme:
+
+```bash
+npx shadcn@latest add https://yay-kit.vercel.app/r/date-picker.json
+```
+
+Your own `components/ui` files stay as they are. More on the [Command line](https://yay-kit.vercel.app/cli#shadcn) page.
+
+## Browsers
+
+Tested in Chrome 159 and in the engine of Safari 27, on a Mac. Edge, Brave and Opera run on Chrome's
+engine. Firefox and real phones haven't had a full test yet.
+
 ## What's inside
 
 | Part | What you get |
 | --- | --- |
-| [Primitives](https://yay-kit.vercel.app/primitives) | Buttons, forms, menus, calendars, charts, AI chat and more, each with live demos |
+| [Primitives](https://yay-kit.vercel.app/primitives) | Buttons, forms, menus, calendars, charts, payments, AI and more, each with live demos |
 | [Animated icons](https://yay-kit.vercel.app/icons) | 76 icons that act out what they mean, in any colour, as lines or softly filled |
 | [Shaders](https://yay-kit.vercel.app/shaders) | 20 live backgrounds, from silk and brushed metal to foil and glitter, in your theme's colours |
-| [Backgrounds](https://yay-kit.vercel.app/backgrounds) | 20 moving backdrops for heroes and sections |
+| [Backgrounds](https://yay-kit.vercel.app/backgrounds) | 36 moving backdrops for heroes and sections |
 
 The docs site also has [16 page sections](https://yay-kit.vercel.app/sections),
 [16 app screens](https://yay-kit.vercel.app/ui) and [63 templates](https://yay-kit.vercel.app/templates)
@@ -75,9 +88,14 @@ npx -y @yaykit/mcp template dashboard
 - **Dark mode:** put `data-theme="dark"` on `<html>`. To use Tailwind's `dark:` prefix with
   the same switch, add
   `@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));` to your CSS.
+- **Styles:** add `@import "@yaykit/tokens/looks.css";` and put `data-look="swiss"` (or `minimal`,
+  `editorial`, `retro`, `pop-art`, `y2k`, `clay`, `cyberpunk`) on `<html>` for a whole look at once:
+  colours, fonts, corners, shadows and background. See them on
+  [Themes](https://yay-kit.vercel.app/themes), with the fonts each one needs.
 - **Palettes:** add `@import "@yaykit/tokens/themes.css";` and put `data-palette="sage"` (or
-  `rosewood`, `spring`, `vivid`, `earth`, `riso`, `pastel`, `night-market`, `mono`, `black-white`) on `<html>`
-  or any element. Eleven palettes in all, counting the default.
+  `rosewood`, `mono`, `black-white`, `cobalt`,
+  `midnight`, `clinic`, `high-contrast`) on `<html>`
+  or any element.
 - **Shapes:** the default look is **Sticker Pop**: die-cut white edges, soft drops, a little tilt.
   Put `data-style="calm"` on `<html>` for flat, straight shapes, `"block"` for square corners with a
   hard shadow, or `"pebble"` for very round, soft ones. All work with any palette.

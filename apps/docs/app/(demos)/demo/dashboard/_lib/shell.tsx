@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -33,7 +34,7 @@ const nav = [
   { href: "/customers", label: "Customers", icon: <UsersIcon /> },
 ];
 
-export const Shell = ({ children }: { children: React.ReactNode }) => {
+export const Shell = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
   const is = (href: string) => pathname === `${BASE}${href}` || (href !== "" && pathname.startsWith(`${BASE}${href}/`));
   const title = [...nav, { href: "/settings", label: "Settings" }].find((n) => is(n.href))?.label ?? appName;

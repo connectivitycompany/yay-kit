@@ -12,10 +12,10 @@ const b = { name: "Sam Lee", initials: "SL", tone: "sky" as const };
 describe("CommentThread", () => {
   it("replies inline, likes and collapses", async () => {
     const user = userEvent.setup();
-    function H() {
+    const H = () => {
       const [cs, setCs] = useState<Comment[]>([{ id: "c1", author: a, at: new Date(2026, 10, 1), text: "Love it", likes: 2, replies: [{ id: "c2", author: b, at: new Date(2026, 10, 2), text: "Same!" }] }]);
       return <CommentThread locale="en-US" comments={cs} onReply={(p, t) => setCs((x) => addReply(x, p, { id: `n${t}`, author: b, at: new Date(2026, 10, 3), text: t }))} />;
-    }
+    };
     const { container } = render(<H />);
     expect(screen.getByRole("heading", { name: "Comments (2)" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Like Gor M.'s comment, 2 likes" }));
@@ -99,10 +99,10 @@ describe("lifestyle", () => {
   it("HabitGrid names each day and counts streaks", async () => {
     expect(habitStreak(["2026-11-27", "2026-11-28"], new Date(2026, 10, 29))).toBe(2);
     const user = userEvent.setup();
-    function H() {
+    const H = () => {
       const [hs, setHs] = useState<Habit[]>([{ id: "r", name: "Read", done: ["2026-11-28"] }]);
       return <HabitGrid locale="en-US" end={new Date(2026, 10, 29)} habits={hs} onToggle={(id, iso, on) => setHs((x) => x.map((h) => (h.id === id ? { ...h, done: on ? [...h.done, iso] : h.done.filter((d) => d !== iso) } : h)))} />;
-    }
+    };
     const { container } = render(<H />);
     const sun = screen.getByRole("checkbox", { name: "Read, Sunday, Nov 29" });
     await user.click(sun);

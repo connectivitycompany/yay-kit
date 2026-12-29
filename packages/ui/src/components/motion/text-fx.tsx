@@ -1,12 +1,12 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { graphemes, motionScale, useCalm, useInView } from "./hooks";
 
 /* ---- TypingText -------------------------------------------------------------- */
 
-export interface TypingTextProps extends Omit<React.ComponentProps<"span">, "children"> {
+export interface TypingTextProps extends Omit<ComponentProps<"span">, "children"> {
   /** One line, or several to type, erase and replace in turn. */
   text: string | string[];
   /** ms per character. */
@@ -19,17 +19,17 @@ export interface TypingTextProps extends Omit<React.ComponentProps<"span">, "chi
 }
 
 /** TypingText — a line types itself; several lines take turns. Screen readers hear the first line, once. */
-export function TypingText({ text, speed = 60, hold = 1600, rounds = 2, cursor = true, className, ...props }: TypingTextProps) {
-  const ref = React.useRef<HTMLSpanElement>(null);
+export const TypingText = ({ text, speed = 60, hold = 1600, rounds = 2, cursor = true, className, ...props }: TypingTextProps) => {
+  const ref = useRef<HTMLSpanElement>(null);
   const calm = useCalm(ref);
   const inView = useInView(ref);
   const lines = Array.isArray(text) ? text : [text];
-  const [{ step, n, erasing }, set] = React.useState({ step: 0, n: 0, erasing: false });
+  const [{ step, n, erasing }, set] = useState({ step: 0, n: 0, erasing: false });
   const line = lines[step % lines.length] ?? "";
   const last = lines.length < 2 || (rounds > 0 && step >= rounds * lines.length);
   const done = n >= line.length && last;
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!inView || calm || done) return;
     const full = n >= line.length;
     const wait = erasing ? speed / 2 : full ? hold : speed;
@@ -54,13 +54,13 @@ export function TypingText({ text, speed = 60, hold = 1600, rounds = 2, cursor =
       </span>
     </span>
   );
-}
+};
 
 const Caret = () => <span className="yay-caret ms-[0.06em] inline-block h-[0.95em] w-[0.09em] translate-y-[0.14em] rounded-full bg-primary" />;
 
 /* ---- ShimmerText ------------------------------------------------------------- */
 
-export interface ShimmerTextProps extends React.ComponentProps<"span"> {
+export interface ShimmerTextProps extends ComponentProps<"span"> {
   /** Seconds per sweep. */
   duration?: number;
   /** Letters also hop as the glint passes. Needs plain text inside. */
@@ -68,7 +68,7 @@ export interface ShimmerTextProps extends React.ComponentProps<"span"> {
 }
 
 /** ShimmerText — a glint runs across the letters. Good for “Thinking…” and other waiting lines. */
-export function ShimmerText({ duration = 2.4, wave = false, className, style, children, ...props }: ShimmerTextProps) {
+export const ShimmerText = ({ duration = 2.4, wave = false, className, style, children, ...props }: ShimmerTextProps) => {
   const vars = { ["--dur" as string]: `${duration}s`, ...style };
   if (wave && typeof children === "string") {
     const letters = graphemes(children);
@@ -84,11 +84,11 @@ export function ShimmerText({ duration = 2.4, wave = false, className, style, ch
     );
   }
   return <span data-slot="shimmer-text" data-fx="" className={cn("yay-shimmer-text", className)} style={vars} {...props}>{children}</span>;
-}
+};
 
 /* ---- GradientText ------------------------------------------------------------ */
 
-export interface GradientTextProps extends React.ComponentProps<"span"> {
+export interface GradientTextProps extends ComponentProps<"span"> {
   /** Any CSS colours. Check they stand out from your background. */
   colors?: string[];
   /** Seconds for one drift. */
@@ -100,17 +100,15 @@ export interface GradientTextProps extends React.ComponentProps<"span"> {
 const themeColors = ["var(--yay-color-primary)", "var(--yay-color-accent)", "var(--yay-color-success)"];
 
 /** GradientText — text filled with your theme's colours, drifting slowly. */
-export function GradientText({ colors = themeColors, duration = 12, glow = false, className, style, ...props }: GradientTextProps) {
-  return (
-    <span
-      data-slot="gradient-text"
-      data-fx=""
-      className={cn("yay-gradient-text", className)}
-      style={{ backgroundImage: `linear-gradient(90deg, ${[...colors, colors[0]].join(", ")})`, ["--dur" as string]: `${duration}s`, filter: glow ? `drop-shadow(0 0 0.18em color-mix(in oklab, ${colors[0]} 70%, transparent)) drop-shadow(0 0 0.5em color-mix(in oklab, ${colors[1] ?? colors[0]} 45%, transparent))` : undefined, ...style }}
-      {...props}
-    />
-  );
-}
+export const GradientText = ({ colors = themeColors, duration = 12, glow = false, className, style, ...props }: GradientTextProps) => (
+  <span
+    data-slot="gradient-text"
+    data-fx=""
+    className={cn("yay-gradient-text", className)}
+    style={{ backgroundImage: `linear-gradient(90deg, ${[...colors, colors[0]].join(", ")})`, ["--dur" as string]: `${duration}s`, filter: glow ? `drop-shadow(0 0 0.18em color-mix(in oklab, ${colors[0]} 70%, transparent)) drop-shadow(0 0 0.5em color-mix(in oklab, ${colors[1] ?? colors[0]} 45%, transparent))` : undefined, ...style }}
+    {...props}
+  />
+);
 
 /* ---- HighlighterText --------------------------------------------------------- */
 
@@ -120,15 +118,15 @@ const penTone = {
   mint: "[--pen:var(--yay-color-success)] [--pen-ink:var(--yay-color-on-success)]",
 };
 
-export interface HighlighterTextProps extends React.ComponentProps<"mark"> {
+export interface HighlighterTextProps extends ComponentProps<"mark"> {
   tone?: keyof typeof penTone;
   /** ms before the pen starts. */
   delay?: number;
 }
 
 /** HighlighterText — a marker pen sweeps over the words when they scroll into view. */
-export function HighlighterText({ tone = "sunny", delay = 0, className, style, ...props }: HighlighterTextProps) {
-  const ref = React.useRef<HTMLElement>(null);
+export const HighlighterText = ({ tone = "sunny", delay = 0, className, style, ...props }: HighlighterTextProps) => {
+  const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
   return (
     <mark
@@ -141,11 +139,11 @@ export function HighlighterText({ tone = "sunny", delay = 0, className, style, .
       {...props}
     />
   );
-}
+};
 
 /* ---- MorphText --------------------------------------------------------------- */
 
-export interface MorphTextProps extends Omit<React.ComponentProps<"span">, "children"> {
+export interface MorphTextProps extends Omit<ComponentProps<"span">, "children"> {
   words: string[];
   /** ms each word stays. */
   interval?: number;
@@ -160,23 +158,23 @@ const lettersOf = (word: string) => {
 };
 
 /** MorphText — one word turns into the next; letters they share glide to their new place. */
-export function MorphText({ words, interval = 2200, rounds = 3, className, ...props }: MorphTextProps) {
-  const ref = React.useRef<HTMLSpanElement>(null);
-  const row = React.useRef<HTMLSpanElement>(null);
-  const places = React.useRef(new Map<string, number>());
+export const MorphText = ({ words, interval = 2200, rounds = 3, className, ...props }: MorphTextProps) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const row = useRef<HTMLSpanElement>(null);
+  const places = useRef(new Map<string, number>());
   const calm = useCalm(ref);
-  const [step, setStep] = React.useState(0);
-  const [hold, setHold] = React.useState(false);
+  const [step, setStep] = useState(0);
+  const [hold, setHold] = useState(false);
   const settled = words.length < 2 || (rounds > 0 && step >= rounds * words.length);
   const word = words[calm ? 0 : step % words.length] ?? "";
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (calm || hold || settled) return;
     const t = setTimeout(() => setStep((s) => s + 1), interval * motionScale(ref.current));
     return () => clearTimeout(t);
   }, [calm, hold, settled, step, interval]);
 
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     const next = new Map<string, number>();
     const first = places.current.size === 0;
     const duration = 520 * motionScale(ref.current);
@@ -213,4 +211,4 @@ export function MorphText({ words, interval = 2200, rounds = 3, className, ...pr
       </span>
     </span>
   );
-}
+};

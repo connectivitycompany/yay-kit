@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
@@ -30,15 +30,13 @@ export const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends React.ComponentProps<"span">,
+  extends ComponentProps<"span">,
     VariantProps<typeof badgeVariants> {}
 
-export function Badge({ className, variant, tilt, ...props }: BadgeProps) {
-  return (
-    <span
-      data-slot="badge"
-      className={cn(badgeVariants({ variant, tilt }), className)}
-      {...props}
-    />
-  );
-}
+export const Badge = ({ className, variant, tilt, ...props }: BadgeProps) => (
+  <span
+    data-slot="badge"
+    className={cn(badgeVariants({ variant, tilt }), className)}
+    {...props}
+  />
+);

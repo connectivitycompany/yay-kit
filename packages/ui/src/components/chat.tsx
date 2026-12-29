@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { AlertIcon, CheckIcon, ChevronDownIcon } from "../lib/icons";
 import { Button } from "./button";
@@ -18,13 +18,13 @@ import { Textarea } from "./input";
 
 /* ---- Message ------------------------------------------------------------------------- */
 
-export interface MessageProps extends React.ComponentProps<"article"> {
+export interface MessageProps extends ComponentProps<"article"> {
   /** "end" for messages from the current user. */
   side?: "start" | "end";
-  avatar?: React.ReactNode;
-  author?: React.ReactNode;
+  avatar?: ReactNode;
+  author?: ReactNode;
   /** Shown under the bubble, e.g. "09:14". Pass a <time> for machine-readable dates. */
-  meta?: React.ReactNode;
+  meta?: ReactNode;
   tone?: "paper" | "sunny" | "mint" | "ink";
 }
 
@@ -36,7 +36,7 @@ const bubbleTone = {
 } as const;
 
 /** Message — one chat bubble: a sticker speech bubble with a little tail. */
-export function Message({ side = "start", avatar, author, meta, tone, className, children, ...props }: MessageProps) {
+export const Message = ({ side = "start", avatar, author, meta, tone, className, children, ...props }: MessageProps) => {
   const mine = side === "end";
   const t = tone ?? (mine ? "sunny" : "paper");
   return (
@@ -62,11 +62,11 @@ export function Message({ side = "start", avatar, author, meta, tone, className,
       </div>
     </article>
   );
-}
+};
 
 /* ---- MessageScroller ------------------------------------------------------------------- */
 
-export interface MessageScrollerProps extends React.ComponentProps<"div"> {
+export interface MessageScrollerProps extends ComponentProps<"div"> {
   /** Accessible name of the conversation log. */
   label: string;
   jumpLabel?: string;
@@ -77,13 +77,13 @@ export interface MessageScrollerProps extends React.ComponentProps<"div"> {
  * at the bottom, and shows a "New messages" sticker when you've scrolled up.
  * It's a polite live region (role="log") so new messages are announced.
  */
-export function MessageScroller({ label, jumpLabel = "New messages", className, children, ...props }: MessageScrollerProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const atBottom = React.useRef(true);
-  const [hasNew, setHasNew] = React.useState(false);
-  const count = React.Children.count(children);
+export const MessageScroller = ({ label, jumpLabel = "New messages", className, children, ...props }: MessageScrollerProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const atBottom = useRef(true);
+  const [hasNew, setHasNew] = useState(false);
+  const count = Children.count(children);
 
-  const scrollToBottom = React.useCallback((smooth: boolean) => {
+  const scrollToBottom = useCallback((smooth: boolean) => {
     const el = ref.current;
     if (!el) return;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -91,7 +91,7 @@ export function MessageScroller({ label, jumpLabel = "New messages", className, 
     setHasNew(false);
   }, []);
 
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     if (atBottom.current) scrollToBottom(false);
     else setHasNew(true);
   }, [count, scrollToBottom]);
@@ -126,11 +126,11 @@ export function MessageScroller({ label, jumpLabel = "New messages", className, 
       ) : null}
     </div>
   );
-}
+};
 
 /* ---- Attachment ------------------------------------------------------------------------- */
 
-export interface AttachmentProps extends React.ComponentProps<"div"> {
+export interface AttachmentProps extends ComponentProps<"div"> {
   name: string;
   /** Size in bytes. */
   size?: number;
@@ -139,11 +139,11 @@ export interface AttachmentProps extends React.ComponentProps<"div"> {
   /** 0–100 while uploading; omit when done. */
   progress?: number;
   error?: string;
-  actions?: React.ReactNode;
+  actions?: ReactNode;
 }
 
 /** Attachment — a file stuck onto a message: type badge or thumbnail, name, size, progress. */
-export function Attachment({ name, size, preview, progress, error, actions, className, ...props }: AttachmentProps) {
+export const Attachment = ({ name, size, preview, progress, error, actions, className, ...props }: AttachmentProps) => {
   const locale = useLocale();
   const ext = name.includes(".") ? name.split(".").pop()!.slice(0, 4) : "file";
   const uploading = progress !== undefined && progress < 100 && !error;
@@ -178,31 +178,29 @@ export function Attachment({ name, size, preview, progress, error, actions, clas
       {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
     </div>
   );
-}
+};
 
 /* ---- Marker --------------------------------------------------------------------------- */
 
-export interface MarkerProps extends React.ComponentProps<"div"> {
+export interface MarkerProps extends ComponentProps<"div"> {
   tone?: "new" | "date" | "info";
 }
 
 /** Marker — a labelled cut line in a conversation: "New messages", "Today"… */
-export function Marker({ tone = "date", className, children, ...props }: MarkerProps) {
-  return (
-    <div data-slot="marker" role="separator" aria-label={typeof children === "string" ? children : undefined} className={cn("flex items-center gap-3", className)} {...props}>
-      <span aria-hidden="true" className={cn("h-0 flex-1 border-t-2 border-dashed", tone === "new" ? "border-primary" : "border-line")} />
-      <span
-        className={cn(
-          "rounded-pill border-2 border-edge px-3 py-0.5 font-display text-xs font-bold uppercase tracking-[0.08em] shadow-sticker",
-          tone === "new" ? "-rotate-2 bg-primary text-on-primary" : tone === "info" ? "bg-sky text-ink" : "bg-surface text-fg-muted",
-        )}
-      >
-        {children}
-      </span>
-      <span aria-hidden="true" className={cn("h-0 flex-1 border-t-2 border-dashed", tone === "new" ? "border-primary" : "border-line")} />
-    </div>
-  );
-}
+export const Marker = ({ tone = "date", className, children, ...props }: MarkerProps) => (
+  <div data-slot="marker" role="separator" aria-label={typeof children === "string" ? children : undefined} className={cn("flex items-center gap-3", className)} {...props}>
+    <span aria-hidden="true" className={cn("h-0 flex-1 border-t-2 border-dashed", tone === "new" ? "border-primary" : "border-line")} />
+    <span
+      className={cn(
+        "rounded-pill border-2 border-edge px-3 py-0.5 font-display text-xs font-bold uppercase tracking-[0.08em] shadow-sticker",
+        tone === "new" ? "-rotate-2 bg-primary text-on-primary" : tone === "info" ? "bg-sky text-ink" : "bg-surface text-fg-muted",
+      )}
+    >
+      {children}
+    </span>
+    <span aria-hidden="true" className={cn("h-0 flex-1 border-t-2 border-dashed", tone === "new" ? "border-primary" : "border-line")} />
+  </div>
+);
 
 /* ---- Questionnaire --------------------------------------------------------------------------- */
 
@@ -217,7 +215,7 @@ export interface QuestionnaireQuestion {
 
 export type QuestionnaireAnswers = Record<string, string | string[]>;
 
-export interface QuestionnaireProps extends Omit<React.ComponentProps<"section">, "onSubmit"> {
+export interface QuestionnaireProps extends Omit<ComponentProps<"section">, "onSubmit"> {
   questions: QuestionnaireQuestion[];
   onComplete?: (answers: QuestionnaireAnswers) => void;
   labels?: { back?: string; next?: string; finish?: string; progress?: (step: number, total: number) => string };
@@ -227,18 +225,18 @@ export interface QuestionnaireProps extends Omit<React.ComponentProps<"section">
  * Questionnaire — asks a few questions one at a time, with a progress bar.
  * Each step moves focus to its question so screen-reader users know where they are.
  */
-export function Questionnaire({ questions, onComplete, labels, className, ...props }: QuestionnaireProps) {
-  const [step, setStep] = React.useState(0);
-  const [answers, setAnswers] = React.useState<QuestionnaireAnswers>({});
-  const headingRef = React.useRef<HTMLHeadingElement>(null);
-  const firstRender = React.useRef(true);
+export const Questionnaire = ({ questions, onComplete, labels, className, ...props }: QuestionnaireProps) => {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<QuestionnaireAnswers>({});
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
   const q = questions[step]!;
   const total = questions.length;
   const last = step === total - 1;
   const value = answers[q.id];
   const answered = Array.isArray(value) ? value.length > 0 : Boolean(value && String(value).trim());
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
@@ -299,21 +297,21 @@ export function Questionnaire({ questions, onComplete, labels, className, ...pro
       </div>
     </section>
   );
-}
+};
 
 /* ---- Trace --------------------------------------------------------------------------------- */
 
 export interface TraceStep {
   id: string;
-  title: React.ReactNode;
+  title: ReactNode;
   status: "pending" | "running" | "done" | "error";
   /** e.g. "1.2 s" */
-  duration?: React.ReactNode;
+  duration?: ReactNode;
   /** Expandable detail: inputs, outputs, logs. */
-  detail?: React.ReactNode;
+  detail?: ReactNode;
 }
 
-export interface TraceProps extends React.ComponentProps<"ol"> {
+export interface TraceProps extends ComponentProps<"ol"> {
   steps: TraceStep[];
   statusLabels?: Partial<Record<TraceStep["status"], string>>;
 }
@@ -321,7 +319,7 @@ export interface TraceProps extends React.ComponentProps<"ol"> {
 const statusWord = { pending: "Waiting", running: "Running", done: "Done", error: "Failed" };
 
 /** Trace — the steps an AI assistant (or any job) took, each expandable. */
-export function Trace({ steps, statusLabels, className, ...props }: TraceProps) {
+export const Trace = ({ steps, statusLabels, className, ...props }: TraceProps) => {
   const words = { ...statusWord, ...statusLabels };
   return (
     <ol data-slot="trace" className={cn("flex flex-col", className)} {...props}>
@@ -371,4 +369,4 @@ export function Trace({ steps, statusLabels, className, ...props }: TraceProps) 
       })}
     </ol>
   );
-}
+};

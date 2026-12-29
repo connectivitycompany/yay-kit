@@ -190,7 +190,7 @@ const Scout = () => {
             <>
               <div role="group" aria-label="Files" className="flex flex-wrap gap-2">
                 {files.map((f) => (
-                  <button key={f.name} type="button" aria-pressed={file?.name === f.name} onClick={() => setOpenFile(f.name)} className="rounded-pill border border-line px-3 py-1 font-mono text-xs outline-none hover:border-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-surface focus-visible:outline-2 focus-visible:outline-focus">
+                  <button key={f.name} type="button" aria-pressed={file?.name === f.name} onClick={() => setOpenFile(f.name)} className="rounded-pill border border-line px-3 py-1 font-mono text-xs outline-none hover:border-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-surface focus-visible:outline-2 focus-visible:outline-focus transition-colors">
                     📄 {f.name}
                   </button>
                 ))}
@@ -235,6 +235,6 @@ const Scout = () => {
   );
 };
 
-export default function AgentPage() {
-  return <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Scout /></ClientOnly>;
-}
+const AgentPage = () => <ClientOnly fallback={<Skeleton className="h-dvh w-full" />}><Scout /></ClientOnly>;
+
+export default AgentPage;

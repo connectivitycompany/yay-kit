@@ -5,7 +5,7 @@ export type ConfirmEmail = { name: string; address: string; hours: number; url: 
 
 export const sample: ConfirmEmail = { name: "Mika", address: "mika@example.com", hours: 24, url: "https://example.com/confirm?code=p4Vn8sLq" };
 
-export default function confirmEmail(data: ConfirmEmail, t: Theme = theme): Email {
+const confirmEmail = (data: ConfirmEmail, t: Theme = theme): Email => {
   const subject = `Confirm your email for ${brand.name}`;
   const body = card(
     `${heading("Is this your address?", t.text, 38)}
@@ -22,4 +22,6 @@ ${line(`The button works for ${safe(data.hours)} hours. If it doesn't open, copy
   );
   const text = plain(`Is this your address? ${data.address}`, `Hello ${data.name}. Confirm it and your account is ready.`, `Confirm it (works for ${data.hours} hours): ${data.url}`, "Didn't sign up? Ignore this email and nothing happens.");
   return { subject, html: page({ subject, peek: "One click and your account is ready.", body, theme: t, foot: "Didn't sign up? Ignore this email and nothing happens.<br>" }), text };
-}
+};
+
+export default confirmEmail;

@@ -16,7 +16,7 @@ const kinds = {
 export const generateStaticParams = () => Object.entries(kinds).flatMap(([slug, { items }]) => items.map((e) => ({ slug, piece: `${e.slug}.md` })));
 
 /** One section or screen as Markdown, with its whole file, for AI tools. */
-export async function GET(_: Request, { params }: { params: Promise<{ slug: string; piece: string }> }) {
+export const GET = async (_: Request, { params }: { params: Promise<{ slug: string; piece: string }> }) => {
   const { slug, piece } = await params;
   const { folder, items } = kinds[slug as keyof typeof kinds];
   const entry = items.find((e) => `${e.slug}.md` === piece)!;
@@ -36,4 +36,4 @@ ${code.trim()}
 \`\`\`
 `;
   return new Response(text, { headers: { "content-type": "text/markdown; charset=utf-8" } });
-}
+};

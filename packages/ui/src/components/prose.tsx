@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { Slot } from "radix-ui";
 import { cn } from "../lib/cn";
 
@@ -8,7 +8,7 @@ import { cn } from "../lib/cn";
  * code, tables, images and dashed rules — all in the Sticker Pop style,
  * at a comfortable reading width.
  */
-export function Prose({ className, asChild, ...props }: React.ComponentProps<"div"> & { asChild?: boolean }) {
+export const Prose = ({ className, asChild, ...props }: ComponentProps<"div"> & { asChild?: boolean }) => {
   const Comp = asChild ? Slot.Root : "div";
   return (
     <Comp
@@ -45,4 +45,4 @@ export function Prose({ className, asChild, ...props }: React.ComponentProps<"di
       {...props}
     />
   );
-}
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { Fragment, useId, useMemo, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 /* ==========================================================================
@@ -18,7 +18,7 @@ export interface Upload {
   error?: string;
 }
 
-export interface UploadQueueProps extends React.ComponentProps<"section"> {
+export interface UploadQueueProps extends ComponentProps<"section"> {
   uploads: Upload[];
   onCancel?: (id: string) => void;
   onRetry?: (id: string) => void;
@@ -28,15 +28,15 @@ export interface UploadQueueProps extends React.ComponentProps<"section"> {
   locale?: string;
 }
 
-function formatBytes(n: number, locale?: string) {
+const formatBytes = (n: number, locale?: string) => {
   const units = ["B", "KB", "MB", "GB", "TB"];
   let i = 0;
   let v = n;
   while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
   return `${new Intl.NumberFormat(locale, { maximumFractionDigits: v < 10 && i ? 1 : 0 }).format(v)} ${units[i]}`;
-}
+};
 
-export function fileIcon(name: string) {
+export const fileIcon = (name: string) => {
   const ext = name.split(".").pop()?.toLowerCase() ?? "";
   if (["png", "jpg", "jpeg", "gif", "webp", "svg", "heic"].includes(ext)) return "🖼️";
   if (["mp4", "mov", "webm"].includes(ext)) return "🎬";
@@ -47,7 +47,7 @@ export function fileIcon(name: string) {
   if (["ppt", "pptx", "key"].includes(ext)) return "📽️";
   if (["fig", "sketch", "psd", "ai"].includes(ext)) return "🎨";
   return "📄";
-}
+};
 
 const statusWord = { queued: "Waiting", uploading: "Uploading", paused: "Paused", done: "Uploaded", error: "Failed" } as const;
 
@@ -56,8 +56,8 @@ const statusWord = { queued: "Waiting", uploading: "Uploading", paused: "Paused"
  * with "45%, 1.2 MB of 2.6 MB"), plus pause, cancel and retry. Failures say
  * why in words. The summary line is announced as uploads finish.
  */
-export function UploadQueue({ uploads, onCancel, onRetry, onPauseToggle, onClearDone, title = "Uploads", locale, className, ...props }: UploadQueueProps) {
-  const id = React.useId();
+export const UploadQueue = ({ uploads, onCancel, onRetry, onPauseToggle, onClearDone, title = "Uploads", locale, className, ...props }: UploadQueueProps) => {
+  const id = useId();
   const done = uploads.filter((u) => u.status === "done").length;
   const failed = uploads.filter((u) => u.status === "error").length;
   const active = uploads.filter((u) => u.status === "uploading" || u.status === "queued").length;
@@ -117,13 +117,13 @@ export function UploadQueue({ uploads, onCancel, onRetry, onPauseToggle, onClear
       </ul>
     </section>
   );
-}
+};
 
 /* ==========================================================================
    UpvoteButton — vote for an idea
    ========================================================================== */
 
-export interface UpvoteButtonProps extends Omit<React.ComponentProps<"button">, "onChange"> {
+export interface UpvoteButtonProps extends Omit<ComponentProps<"button">, "onChange"> {
   count: number;
   voted: boolean;
   onVotedChange: (voted: boolean) => void;
@@ -133,7 +133,7 @@ export interface UpvoteButtonProps extends Omit<React.ComponentProps<"button">, 
 }
 
 /** UpvoteButton — a toggle that says what it votes for and the count ("Vote for Dark mode, 42 votes"). */
-export function UpvoteButton({ count, voted, onVotedChange, label, locale, className, ...props }: UpvoteButtonProps) {
+export const UpvoteButton = ({ count, voted, onVotedChange, label, locale, className, ...props }: UpvoteButtonProps) => {
   const n = new Intl.NumberFormat(locale, { notation: count >= 10_000 ? "compact" : "standard" }).format(count);
   return (
     <button
@@ -153,7 +153,7 @@ export function UpvoteButton({ count, voted, onVotedChange, label, locale, class
       <span aria-hidden="true" className="text-sm tabular-nums leading-none">{n}</span>
     </button>
   );
-}
+};
 
 /* ==========================================================================
    DiffViewer — what changed in a file
@@ -162,7 +162,7 @@ export function UpvoteButton({ count, voted, onVotedChange, label, locale, class
 export interface DiffLine { kind: "same" | "add" | "del"; text: string; oldNo?: number; newNo?: number }
 
 /** Line diff (longest common subsequence) — fine for files up to a few thousand lines. */
-export function diffLines(oldText: string, newText: string): DiffLine[] {
+export const diffLines = (oldText: string, newText: string): DiffLine[] => {
   const a = oldText.split("\n");
   const b = newText.split("\n");
   const m = a.length;
@@ -180,14 +180,14 @@ export function diffLines(oldText: string, newText: string): DiffLine[] {
   while (i < m) { out.push({ kind: "del", text: a[i]!, oldNo: i + 1 }); i++; }
   while (j < n) { out.push({ kind: "add", text: b[j]!, newNo: j + 1 }); j++; }
   return out;
-}
+};
 
-export interface DiffViewerProps extends React.ComponentProps<"section"> {
+export interface DiffViewerProps extends ComponentProps<"section"> {
   filename: string;
   oldText: string;
   newText: string;
   /** Extra rows under a line, keyed by "new:12" or "old:7" (e.g. comment threads). */
-  annotations?: Record<string, React.ReactNode>;
+  annotations?: Record<string, ReactNode>;
   /** Shows a “+” on each line to start a comment. */
   onAddComment?: (lineKey: string, line: DiffLine) => void;
 }
@@ -197,11 +197,11 @@ export interface DiffViewerProps extends React.ComponentProps<"section"> {
  * added / removed lines marked with + / − and said in words, not only by
  * colour. Lines can carry comment threads.
  */
-export function DiffViewer({ filename, oldText, newText, annotations = {}, onAddComment, className, ...props }: DiffViewerProps) {
-  const lines = React.useMemo(() => diffLines(oldText, newText), [oldText, newText]);
+export const DiffViewer = ({ filename, oldText, newText, annotations = {}, onAddComment, className, ...props }: DiffViewerProps) => {
+  const lines = useMemo(() => diffLines(oldText, newText), [oldText, newText]);
   const adds = lines.filter((l) => l.kind === "add").length;
   const dels = lines.filter((l) => l.kind === "del").length;
-  const id = React.useId();
+  const id = useId();
   return (
     <section aria-labelledby={id} data-slot="diff-viewer" className={cn("overflow-hidden rounded-card border-2 border-line bg-surface text-fg", className)} {...props}>
       <header className="flex items-center gap-3 border-b-2 border-line bg-sunken px-4 py-2">
@@ -217,7 +217,7 @@ export function DiffViewer({ filename, oldText, newText, annotations = {}, onAdd
               const lineKey = l.newNo ? `new:${l.newNo}` : `old:${l.oldNo}`;
               const note = annotations[lineKey];
               return (
-                <React.Fragment key={k}>
+                <Fragment key={k}>
                   <tr className={cn("group", l.kind === "add" && "bg-success/12", l.kind === "del" && "bg-danger/10")}>
                     <td className="w-12 select-none border-e border-line px-2 text-end text-fg-muted">{l.oldNo ?? ""}</td>
                     <td className="w-12 select-none border-e border-line px-2 text-end text-fg-muted">{l.newNo ?? ""}</td>
@@ -233,7 +233,7 @@ export function DiffViewer({ filename, oldText, newText, annotations = {}, onAdd
                   {note ? (
                     <tr><td colSpan={4} className="border-y border-line bg-canvas px-4 py-3 font-sans text-sm">{note}</td></tr>
                   ) : null}
-                </React.Fragment>
+                </Fragment>
               );
             })}
           </tbody>
@@ -241,4 +241,4 @@ export function DiffViewer({ filename, oldText, newText, annotations = {}, onAdd
       </div>
     </section>
   );
-}
+};

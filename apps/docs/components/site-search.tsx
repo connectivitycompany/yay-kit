@@ -26,7 +26,7 @@ export const SiteSearch = ({ compact = false }: { compact?: boolean }) => {
   const results = useMemo(() => search(query), [query]);
 
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
+    const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -36,7 +36,7 @@ export const SiteSearch = ({ compact = false }: { compact?: boolean }) => {
         e.preventDefault();
         setOpen(true);
       }
-    }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);

@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 import { CloseIcon } from "../lib/icons";
@@ -32,14 +32,14 @@ export const tagVariants = cva(
   },
 );
 
-export interface TagProps extends React.ComponentProps<"span">, VariantProps<typeof tagVariants> {
+export interface TagProps extends ComponentProps<"span">, VariantProps<typeof tagVariants> {
   /** Shows a × button. Called when it's pressed. */
   onRemove?: () => void;
   /** Accessible name of the × button. Defaults to "Remove {text}". */
   removeLabel?: string;
 }
 
-export function Tag({ className, tone, size, onRemove, removeLabel, children, ...props }: TagProps) {
+export const Tag = ({ className, tone, size, onRemove, removeLabel, children, ...props }: TagProps) => {
   const text = typeof children === "string" ? children : undefined;
   return (
     <span
@@ -54,7 +54,7 @@ export function Tag({ className, tone, size, onRemove, removeLabel, children, ..
           onClick={onRemove}
           aria-label={removeLabel ?? (text ? `Remove ${text}` : "Remove")}
           className={cn(
-            "grid size-5 shrink-0 place-items-center rounded-full bg-current/12 transition-[background-color] duration-150",
+            "grid size-5 shrink-0 place-items-center rounded-full bg-current/12 transition-[background-color] duration-300",
             "hover:bg-current/22",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
           )}
@@ -64,4 +64,4 @@ export function Tag({ className, tone, size, onRemove, removeLabel, children, ..
       ) : null}
     </span>
   );
-}
+};

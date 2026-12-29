@@ -17,7 +17,7 @@ import { InstallCommand } from "@/components/install-command";
 import { JsonLd } from "@/components/json-ld";
 import { SheetGrid } from "@/components/sheet-grid";
 import { SiteHeader } from "@/components/site-header";
-import { palettes2026 } from "@/lib/colors";
+import { presets } from "@/lib/looks";
 import { counts } from "@/lib/catalog";
 import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { footerGroups } from "@/lib/nav";
@@ -50,7 +50,7 @@ const capabilities = [
   { label: "Accessible", href: "/primitives/field" },
   { label: "Every language", href: "/primitives/locale-provider" },
   { label: "Dark mode", href: "/themes" },
-  { label: "11 palettes", href: "/colors" },
+  { label: "8 palettes", href: "/themes" },
   { label: "Charts", href: "/primitives/chart" },
   { label: "Forms", href: "/primitives/form-layout" },
   { label: "Motion", href: "/primitives/holo-card" },
@@ -77,8 +77,8 @@ const Count = ({ value, label }: { value: number | string; label: string }) => (
   </div>
 );
 
-export default function Home() {
-  const palettes = 11;
+const Home = () => {
+  const palettes = 8;
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
@@ -132,7 +132,7 @@ export default function Home() {
                 key={c.label}
                 href={c.href}
                 prefetch={false}
-                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-pill border-2 border-edge bg-surface px-3.5 py-1.5 font-display text-sm font-bold text-fg shadow-sticker outline-none transition-[background-color] duration-200 ease-pop hover:bg-canvas focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none ${chipTilt[i % chipTilt.length]}`}
+                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-pill border-2 border-edge bg-surface px-3.5 py-1.5 font-display text-sm font-bold text-fg shadow-sticker outline-none transition-[background-color] duration-300 ease-pop hover:bg-canvas focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none ${chipTilt[i % chipTilt.length]}`}
               >
                 <Star className={`size-3.5 ${chipInk[i % chipInk.length]}`} />
                 {c.label}
@@ -304,7 +304,7 @@ export default function Home() {
           <span className="font-display text-base font-bold text-fg">Say yay. ✦</span>
           <span>Free and open source · MIT licensed</span>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:gap-x-16">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4 sm:gap-x-10 xl:gap-x-16">
           {footerGroups.map(({ label, links }) => (
             <div key={label} className="flex flex-col gap-3">
               <h2 id={`footer-${label}`} className="m-0 font-display text-sm font-bold text-fg-muted">{label}</h2>
@@ -324,7 +324,9 @@ export default function Home() {
       </footer>
     </div>
   );
-}
+};
+
+export default Home;
 
 const ChipRow = ({ items, className }: { items: string[]; className?: string }) => (
   <ul aria-hidden="true" className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0">
@@ -355,11 +357,11 @@ const AlbumPreview = () => (
 
 const SwatchRow = () => (
   <ul aria-hidden="true" className="m-0 mt-2 flex list-none p-0">
-    {palettes2026.map((p) => (
+    {Object.entries(presets).map(([id, { light }]) => (
       <li
-        key={p.id}
+        key={id}
         className="-ms-1.5 size-7 rounded-full border-2 border-on-accent/60 first:ms-0"
-        style={{ background: `linear-gradient(135deg, ${p.light.primary} 50%, ${p.light.accent} 50%)` }}
+        style={{ background: `linear-gradient(135deg, ${light.primary} 50%, ${light.accent} 50%)` }}
       />
     ))}
   </ul>

@@ -129,7 +129,7 @@ const Stays = () => {
                   <span><strong>{eur(pickedStay.price)}</strong> a night</span>
                   <Button size="sm" className="mt-1 self-start" onClick={() => setOpen(pickedStay)}>See stay</Button>
                 </div>
-                <button type="button" onClick={() => setPicked(null)} className="self-start rounded-full px-2 text-fg-muted outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true">✕</span><span className="sr-only">Close {pickedStay.title} preview</span></button>
+                <button type="button" onClick={() => setPicked(null)} className="self-start rounded-full px-2 text-fg-muted outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-focus transition-colors"><span aria-hidden="true">✕</span><span className="sr-only">Close {pickedStay.title} preview</span></button>
               </div>
             ) : null}
           </PinMap>
@@ -170,6 +170,6 @@ const Stays = () => {
   );
 };
 
-export default function StaysPage() {
-  return <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Stays /></ClientOnly>;
-}
+const StaysPage = () => <ClientOnly fallback={<Skeleton className="m-4 h-[80dvh] rounded-card" />}><Stays /></ClientOnly>;
+
+export default StaysPage;

@@ -1,9 +1,37 @@
 let usedPointer = false;
+let watching = false;
 
-if (typeof window !== "undefined") {
-  window.addEventListener("pointerdown", () => (usedPointer = true), { capture: true, passive: true });
-  window.addEventListener("keydown", () => (usedPointer = false), { capture: true, passive: true });
-}
+/** Closing with Escape, or holding a modifier, doesn't make someone who is using a mouse a keyboard user. */
+const NOT_A_SWITCH = new Set(["Escape", "Shift", "Control", "Alt", "Meta"]);
+const QUIET = "data-quiet-focus";
+const TYPING = "input, textarea, select, [contenteditable]";
+
+/**
+ * Keeps track of mouse or keyboard, and marks what gets focus back from a menu or dialog that was
+ * used with a mouse or finger. The browser would draw a focus ring there; styles.css leaves it out.
+ * The next key press takes the mark off, so Tab always shows the ring.
+ */
+export const watchInput = () => {
+  if (watching || typeof window === "undefined") return;
+  watching = true;
+  const on = <K extends keyof WindowEventMap>(type: K, run: (e: WindowEventMap[K]) => void) => window.addEventListener(type, run, { capture: true, passive: true });
+  on("pointerdown", () => {
+    usedPointer = true;
+  });
+  on("keydown", ({ key }) => {
+    if (NOT_A_SWITCH.has(key)) return;
+    usedPointer = false;
+    document.activeElement?.removeAttribute(QUIET);
+  });
+  on("focusin", ({ target }) => {
+    if (usedPointer && target instanceof HTMLElement && !target.matches(TYPING)) target.setAttribute(QUIET, "");
+  });
+  on("focusout", ({ target }) => {
+    if (target instanceof HTMLElement) target.removeAttribute(QUIET);
+  });
+};
+
+watchInput();
 
 export const lastInputWasPointer = () => usedPointer;
 

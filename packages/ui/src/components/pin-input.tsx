@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { Fragment, useRef, useState, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { cn } from "../lib/cn";
 import { useFieldControl, useFieldLabelId } from "./field";
 
@@ -14,7 +14,7 @@ import { useFieldControl, useFieldLabelId } from "./field";
  */
 
 export interface PinInputProps
-  extends Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> {
+  extends Omit<ComponentProps<"div">, "onChange" | "defaultValue"> {
   length?: number;
   value?: string;
   defaultValue?: string;
@@ -34,7 +34,7 @@ export interface PinInputProps
   "aria-describedby"?: string;
 }
 
-export function PinInput({
+export const PinInput = ({
   length = 6,
   value: valueProp,
   defaultValue = "",
@@ -50,7 +50,7 @@ export function PinInput({
   id: idProp,
   "aria-describedby": describedByProp,
   ...props
-}: PinInputProps) {
+}: PinInputProps) => {
   const field = useFieldControl({ id: idProp, disabled: disabledProp, "aria-describedby": describedByProp }) as {
     id?: string;
     disabled?: boolean;
@@ -59,38 +59,38 @@ export function PinInput({
   };
   const disabled = Boolean(field.disabled);
   const labelId = useFieldLabelId();
-  const [inner, setInner] = React.useState(defaultValue.slice(0, length));
+  const [inner, setInner] = useState(defaultValue.slice(0, length));
   const value = (valueProp ?? inner).slice(0, length);
-  const refs = React.useRef<(HTMLInputElement | null)[]>([]);
+  const refs = useRef<(HTMLInputElement | null)[]>([]);
   const pattern = type === "numeric" ? /[0-9]/ : /[0-9a-zA-Z]/;
 
   const isComplete = (code: string) => code.length === length && !code.includes(" ");
 
-  function update(next: string) {
+  const update = (next: string) => {
     const clipped = next.slice(0, length);
     if (valueProp === undefined) setInner(clipped);
     onValueChange?.(clipped);
     if (isComplete(clipped)) onComplete?.(clipped);
     return clipped;
-  }
+  };
 
-  function finish() {
+  const finish = () => {
     refs.current.forEach((el) => el?.blur());
-  }
+  };
 
-  function focusSlot(i: number) {
+  const focusSlot = (i: number) => {
     const el = refs.current[Math.max(0, Math.min(length - 1, i))];
     el?.focus();
     el?.select();
-  }
+  };
 
-  function setChar(i: number, ch: string) {
+  const setChar = (i: number, ch: string) => {
     const chars = value.padEnd(length, " ").split("");
     chars[i] = ch;
     return update(chars.join("").replace(/\s+$/, ""));
-  }
+  };
 
-  function handleChange(i: number, raw: string) {
+  const handleChange = (i: number, raw: string) => {
     const chars = raw.split("").filter((c) => pattern.test(c));
     if (chars.length === 0) return;
     if (chars.length > 1) {
@@ -101,9 +101,9 @@ export function PinInput({
     const next = setChar(i, type === "alphanumeric" ? chars[0]!.toUpperCase() : chars[0]!);
     if (i === length - 1 && isComplete(next)) finish();
     else focusSlot(i + 1);
-  }
+  };
 
-  function handlePasteText(start: number, text: string) {
+  const handlePasteText = (start: number, text: string) => {
     const clean = text
       .split("")
       .filter((c) => pattern.test(c))
@@ -115,9 +115,9 @@ export function PinInput({
     const next = update(chars.join("").replace(/\s+$/, ""));
     if (isComplete(next)) finish();
     else focusSlot(Math.min(length - 1, start + clean.length));
-  }
+  };
 
-  function handleKeyDown(i: number, e: React.KeyboardEvent<HTMLInputElement>) {
+  const handleKeyDown = (i: number, e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Backspace") {
       e.preventDefault();
       if (value[i] && value[i] !== " ") setChar(i, " ");
@@ -138,7 +138,7 @@ export function PinInput({
       e.preventDefault();
       focusSlot(length - 1);
     }
-  }
+  };
 
   return (
     <div
@@ -152,7 +152,7 @@ export function PinInput({
       {Array.from({ length }, (_, i) => {
         const ch = value[i] && value[i] !== " " ? value[i] : "";
         return (
-          <React.Fragment key={i}>
+          <Fragment key={i}>
             {groupSize && i > 0 && i % groupSize === 0 ? (
               <span aria-hidden="true" className="w-2 border-t-2 border-dashed border-line" />
             ) : null}
@@ -184,7 +184,7 @@ export function PinInput({
                 ch && !mask && "yay-pin-char",
                 "h-12 w-12 min-w-0 shrink rounded-[12px] border-2 border-line bg-surface text-center font-display text-xl font-extrabold text-fg caret-transparent selection:bg-transparent selection:text-fg",
                 "shadow-[inset_0_2px_0_rgb(var(--yay-shadow-ink)/0.05)]",
-                "transition-[border-color,box-shadow,rotate] duration-(--yay-duration-quick) ease-pop",
+                "transition-[border-color,box-shadow,rotate] duration-(--yay-duration-base) ease-pop",
                 "data-filled:border-edge data-filled:border-[3px] data-filled:shadow-sticker",
                 i % 2 ? "pointer-fine:data-filled:rotate-[1.5deg]" : "pointer-fine:data-filled:-rotate-[1.5deg]",
                 "motion-reduce:data-filled:rotate-0",
@@ -193,9 +193,9 @@ export function PinInput({
                 "disabled:cursor-not-allowed disabled:opacity-55",
               )}
             />
-          </React.Fragment>
+          </Fragment>
         );
       })}
     </div>
   );
-}
+};

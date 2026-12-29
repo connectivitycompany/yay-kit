@@ -1,6 +1,19 @@
 "use client";
 
-import * as React from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 import { menuItem, menuSeparator } from "../lib/surfaces";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
@@ -34,24 +47,24 @@ interface CommandContextValue {
   label: string;
 }
 
-const CommandContext = React.createContext<CommandContextValue | null>(null);
+const CommandContext = createContext<CommandContextValue | null>(null);
 
-function useCommand() {
-  const ctx = React.useContext(CommandContext);
+const useCommand = () => {
+  const ctx = use(CommandContext);
   if (!ctx) throw new Error("Command parts must be used inside <Command>.");
   return ctx;
-}
+};
 
 /** Default matcher: every word of the query appears in the value or keywords. */
-export function defaultCommandFilter(query: string, haystack: string[]) {
+export const defaultCommandFilter = (query: string, haystack: string[]) => {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const text = haystack.join(" ").toLowerCase();
   return words.every((w) => text.includes(w));
-}
+};
 
-const CommandFilterContext = React.createContext(defaultCommandFilter);
+const CommandFilterContext = createContext(defaultCommandFilter);
 
-export interface CommandProps extends React.ComponentProps<"div"> {
+export interface CommandProps extends ComponentProps<"div"> {
   /** Accessible name for the list, e.g. "Commands". */
   label?: string;
   filter?: (query: string, haystack: string[]) => boolean;
@@ -60,7 +73,7 @@ export interface CommandProps extends React.ComponentProps<"div"> {
   onSearchChange?: (search: string) => void;
 }
 
-export function Command({
+export const Command = ({
   label = "Commands",
   filter = defaultCommandFilter,
   search,
@@ -69,15 +82,15 @@ export function Command({
   children,
   onKeyDown,
   ...props
-}: CommandProps) {
-  const [innerQuery, setInnerQuery] = React.useState("");
+}: CommandProps) => {
+  const [innerQuery, setInnerQuery] = useState("");
   const query = search ?? innerQuery;
-  const [activeId, setActiveId] = React.useState<string | null>(null);
-  const [count, setCount] = React.useState(0);
-  const listId = React.useId();
-  const rootRef = React.useRef<HTMLDivElement>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [count, setCount] = useState(0);
+  const listId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
 
-  const setQuery = React.useCallback(
+  const setQuery = useCallback(
     (q: string) => {
       if (search === undefined) setInnerQuery(q);
       onSearchChange?.(q);
@@ -89,7 +102,7 @@ export function Command({
     Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ?? []);
 
   // keep count + active option in sync with what's rendered
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     const all = rootRef.current?.querySelectorAll('[role="option"]').length ?? 0;
     if (all !== count) setCount(all);
     const enabled = options();
@@ -100,12 +113,12 @@ export function Command({
     }
   });
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!activeId) return;
     rootRef.current?.ownerDocument.getElementById(activeId)?.scrollIntoView?.({ block: "nearest" });
   }, [activeId]);
 
-  function move(delta: number | "first" | "last") {
+  const move = (delta: number | "first" | "last") => {
     const list = options();
     if (list.length === 0) return;
     const i = list.findIndex((o) => o.id === activeId);
@@ -121,9 +134,9 @@ export function Command({
               : last
             : (i + delta + list.length) % list.length;
     setActiveId(list[next]!.id);
-  }
+  };
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+  const handleKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented) return;
     const keys: Record<string, () => void> = {
@@ -140,16 +153,16 @@ export function Command({
       e.preventDefault();
       fn();
     }
-  }
+  };
 
-  const value = React.useMemo(
+  const value = useMemo(
     () => ({ query, setQuery, activeId, setActiveId, listId, count, label }),
     [query, setQuery, activeId, listId, count, label],
   );
 
   return (
-    <CommandContext.Provider value={value}>
-      <CommandFilterContext.Provider value={filter}>
+    <CommandContext value={value}>
+      <CommandFilterContext value={filter}>
         <div
           ref={rootRef}
           data-slot="command"
@@ -162,12 +175,12 @@ export function Command({
         >
           {children}
         </div>
-      </CommandFilterContext.Provider>
-    </CommandContext.Provider>
+      </CommandFilterContext>
+    </CommandContext>
   );
-}
+};
 
-export function CommandInput({ className, placeholder = "Search…", ...props }: React.ComponentProps<"input">) {
+export const CommandInput = ({ className, placeholder = "Search…", ...props }: ComponentProps<"input">) => {
   const { query, setQuery, activeId, listId, label } = useCommand();
   return (
     <div data-slot="command-input" className="flex items-center gap-3 border-b-2 border-dashed border-line px-4">
@@ -193,9 +206,9 @@ export function CommandInput({ className, placeholder = "Search…", ...props }:
       />
     </div>
   );
-}
+};
 
-export function CommandList({ className, ...props }: React.ComponentProps<"div">) {
+export const CommandList = ({ className, ...props }: ComponentProps<"div">) => {
   const { listId, label } = useCommand();
   return (
     <div
@@ -207,9 +220,9 @@ export function CommandList({ className, ...props }: React.ComponentProps<"div">
       {...props}
     />
   );
-}
+};
 
-export function CommandEmpty({ className, ...props }: React.ComponentProps<"div">) {
+export const CommandEmpty = ({ className, ...props }: ComponentProps<"div">) => {
   const { count } = useCommand();
   if (count > 0) return null;
   return (
@@ -220,20 +233,20 @@ export function CommandEmpty({ className, ...props }: React.ComponentProps<"div"
       {...props}
     />
   );
-}
+};
 
-export function CommandGroup({
+export const CommandGroup = ({
   heading,
   className,
   children,
   ...props
-}: React.ComponentProps<"div"> & { heading?: React.ReactNode }) {
-  const headingId = React.useId();
+}: ComponentProps<"div"> & { heading?: ReactNode }) => {
+  const headingId = useId();
   const { query } = useCommand(); // re-render when the search changes
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [empty, setEmpty] = React.useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [empty, setEmpty] = useState(false);
   // a group with no matching options disappears (and leaves the a11y tree)
-  React.useLayoutEffect(() => {
+  useLayoutEffect(() => {
     const none = !ref.current?.querySelector('[role="option"]');
     if (none !== empty) setEmpty(none);
   });
@@ -256,9 +269,9 @@ export function CommandGroup({
       {children}
     </div>
   );
-}
+};
 
-export interface CommandItemProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
+export interface CommandItemProps extends Omit<ComponentProps<"div">, "onSelect"> {
   /** Text used for filtering. Defaults to the item's text when children is a string. */
   value?: string;
   keywords?: string[];
@@ -268,7 +281,7 @@ export interface CommandItemProps extends Omit<React.ComponentProps<"div">, "onS
   forceMount?: boolean;
 }
 
-export function CommandItem({
+export const CommandItem = ({
   value,
   keywords = [],
   disabled = false,
@@ -277,10 +290,10 @@ export function CommandItem({
   className,
   children,
   ...props
-}: CommandItemProps) {
+}: CommandItemProps) => {
   const { query, activeId, setActiveId } = useCommand();
-  const filter = React.useContext(CommandFilterContext);
-  const id = React.useId();
+  const filter = use(CommandFilterContext);
+  const id = useId();
   const text = value ?? (typeof children === "string" ? children : "");
 
   if (!forceMount && query && !filter(query, [text, ...keywords])) return null;
@@ -304,27 +317,25 @@ export function CommandItem({
       {children}
     </div>
   );
-}
+};
 
-export function CommandSeparator({ className, ...props }: React.ComponentProps<"div">) {
+export const CommandSeparator = ({ className, ...props }: ComponentProps<"div">) => {
   const { query } = useCommand();
   if (query) return null;
   return <div role="separator" data-slot="command-separator" className={cn(menuSeparator, className)} {...props} />;
-}
+};
 
-export function CommandShortcut({ className, ...props }: React.ComponentProps<"kbd">) {
-  return (
-    <kbd
-      data-slot="command-shortcut"
-      className={cn(
-        "ms-auto rounded-[6px] border-2 border-line bg-sunken px-1.5 py-px font-mono text-[0.7rem] font-semibold text-fg-muted",
-        "in-data-highlighted:border-current/25 in-data-highlighted:bg-transparent in-data-highlighted:text-current",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export const CommandShortcut = ({ className, ...props }: ComponentProps<"kbd">) => (
+  <kbd
+    data-slot="command-shortcut"
+    className={cn(
+      "ms-auto rounded-[6px] border-2 border-line bg-sunken px-1.5 py-px font-mono text-[0.7rem] font-semibold text-fg-muted",
+      "in-data-highlighted:border-current/25 in-data-highlighted:bg-transparent in-data-highlighted:text-current",
+      className,
+    )}
+    {...props}
+  />
+);
 
 /* ---- ⌘K dialog --------------------------------------------------------------- */
 
@@ -335,7 +346,7 @@ export interface CommandDialogProps extends Omit<CommandProps, "title"> {
   description?: string;
 }
 
-export function CommandDialog({
+export const CommandDialog = ({
   open,
   onOpenChange,
   title = "Command menu",
@@ -343,38 +354,36 @@ export function CommandDialog({
   className,
   children,
   ...props
-}: CommandDialogProps) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        hideClose
-        className="top-[18%] max-w-xl translate-y-0 gap-0 overflow-hidden p-0"
-        onOpenAutoFocus={(e) => {
-          if (isTouchDevice()) return;
-          e.preventDefault();
-          (e.currentTarget as HTMLElement).querySelector<HTMLInputElement>('[data-slot="command-input"] input')?.focus();
-        }}
-      >
-        <DialogTitle className="sr-only">{title}</DialogTitle>
-        <DialogDescription className="sr-only">{description}</DialogDescription>
-        <Command className={cn("rounded-none border-0 shadow-none", className)} {...props}>
-          {children}
-        </Command>
-      </DialogContent>
-    </Dialog>
-  );
-}
+}: CommandDialogProps) => (
+  <Dialog open={open} onOpenChange={onOpenChange}>
+    <DialogContent
+      hideClose
+      className="top-[18%] max-w-xl translate-y-0 gap-0 overflow-hidden p-0"
+      onOpenAutoFocus={(e) => {
+        if (isTouchDevice()) return;
+        e.preventDefault();
+        (e.currentTarget as HTMLElement).querySelector<HTMLInputElement>('[data-slot="command-input"] input')?.focus();
+      }}
+    >
+      <DialogTitle className="sr-only">{title}</DialogTitle>
+      <DialogDescription className="sr-only">{description}</DialogDescription>
+      <Command className={cn("rounded-none border-0 shadow-none", className)} {...props}>
+        {children}
+      </Command>
+    </DialogContent>
+  </Dialog>
+);
 
 /** Opens something on ⌘K / Ctrl+K (or another key). */
-export function useCommandShortcut(onTrigger: () => void, key = "k") {
-  React.useEffect(() => {
-    function handle(e: KeyboardEvent) {
+export const useCommandShortcut = (onTrigger: () => void, key = "k") => {
+  useEffect(() => {
+    const handle = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === key && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         onTrigger();
       }
-    }
+    };
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
   }, [onTrigger, key]);
-}
+};

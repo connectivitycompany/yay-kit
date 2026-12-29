@@ -21,7 +21,7 @@ export const sample: EventInvite = {
   noUrl: "https://example.com/evenings/signs/no",
 };
 
-export default function event(data: EventInvite, t: Theme = theme): Email {
+const event = (data: EventInvite, t: Theme = theme): Email => {
   const subject = `You're invited: ${data.title}`;
   const rows = data.programme
     .map((p) => `<tr><td width="76" valign="top" style="padding:13px 0;border-bottom:1px solid ${t.line};font:700 17px/1.4 ${font};color:${t.primary}">${safe(p.time)}</td><td style="padding:13px 0;border-bottom:1px solid ${t.line}">${line(`<strong>${safe(p.what)}</strong>`, t.text)}${p.who ? line(safe(p.who), t.muted, 16) : ""}</td></tr>`)
@@ -46,4 +46,6 @@ ${textLink("I can't make it", data.noUrl, t.text)}
   );
   const text = plain(`You're invited: ${data.title}`, data.about, `${data.date}\n${data.place}`, data.programme.map((p) => `${p.time}  ${p.what}${p.who ? `, ${p.who}` : ""}`).join("\n"), `Save me a seat (by ${data.replyBy}): ${data.url}`, `I can't make it: ${data.noUrl}`);
   return { subject, html: page({ subject, peek: `${data.date}. ${data.about}`, body, theme: t }), text };
-}
+};
+
+export default event;

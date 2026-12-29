@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -45,7 +45,7 @@ const SECTIONS = [
 ] as const;
 type SectionId = (typeof SECTIONS)[number]["id"];
 
-const Section = ({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) => (
+const Section = ({ title, description, children }: { title: string; description?: string; children: ReactNode }) => (
   <section aria-labelledby="section-title" className="flex flex-col gap-5">
     <div>
       <h1 id="section-title" className="m-0 font-display text-2xl font-extrabold tracking-[-0.02em]">{title}</h1>
@@ -75,7 +75,7 @@ const Settings = () => {
   const [prefs, setPrefs] = useState<Record<string, string[]>>({ mentions: ["inapp", "email", "push"], assigned: ["inapp", "email"], comments: ["inapp"], billing: ["email"], product: [] });
   const [auditFilter, setAuditFilter] = useState("all");
 
-  const content: Record<SectionId, React.ReactNode> = {
+  const content: Record<SectionId, ReactNode> = {
     profile: (
       <Section title="Profile" description="How people see you in the workspace.">
         <form className={card} onSubmit={(e) => { e.preventDefault(); toast.success("Profile saved"); }}>
@@ -375,6 +375,6 @@ const Settings = () => {
   );
 };
 
-export default function SettingsPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Settings /></ClientOnly>;
-}
+const SettingsPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-6xl rounded-card" />}><Settings /></ClientOnly>;
+
+export default SettingsPage;

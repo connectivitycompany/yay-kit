@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -46,7 +46,7 @@ const Detail = () => {
     toast.success(note);
   };
 
-  const actions: React.ReactNode[] = [];
+  const actions: ReactNode[] = [];
   if (inv.status === "draft") actions.push(<Button key="send" onClick={() => update({ status: "sent" }, `Sent to ${c.email}`)}>Send to {c.name}</Button>);
   if (["sent", "viewed", "overdue"].includes(inv.status)) {
     actions.push(<Button key="remind" variant="paper" onClick={() => update({}, `Reminder sent to ${c.email}`)}>Send a reminder</Button>);
@@ -75,7 +75,7 @@ const Detail = () => {
 
   return (
     <>
-      <Link href={BASE} className="self-start text-sm font-semibold text-fg-muted hover:text-fg">← All invoices</Link>
+      <Link href={BASE} className="self-start text-sm font-semibold text-fg-muted hover:text-fg transition-colors">← All invoices</Link>
       <h1 className="sr-only">Invoice {inv.number}</h1>
       {inv.status === "failed" ? (
         <Alert tone="danger">
@@ -128,6 +128,6 @@ const Detail = () => {
   );
 };
 
-export default function InvoicePage() {
-  return <ClientOnly fallback={<Skeleton className="h-[640px] w-full rounded-card" />}><Detail /></ClientOnly>;
-}
+const InvoicePage = () => <ClientOnly fallback={<Skeleton className="h-[640px] w-full rounded-card" />}><Detail /></ClientOnly>;
+
+export default InvoicePage;

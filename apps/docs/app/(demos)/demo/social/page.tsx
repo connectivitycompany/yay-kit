@@ -84,6 +84,6 @@ const App = () => {
 };
 
 /** Times like “2 hours ago” come from the reader's clock, so the app renders in the browser. */
-export default function SocialPage() {
-  return <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-lg rounded-card" />}><App /></ClientOnly>;
-}
+const SocialPage = () => <ClientOnly fallback={<Skeleton className="mx-auto mt-8 h-[80dvh] max-w-lg rounded-card" />}><App /></ClientOnly>;
+
+export default SocialPage;

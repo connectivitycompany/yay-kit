@@ -9,10 +9,10 @@ import { createServer } from "./tools.mjs";
  * @param {() => Promise<any>} registry
  * @param {string} [base]
  */
-export async function handleMcpRequest(request, registry, base) {
+export const handleMcpRequest = async (request, registry, base) => {
   const server = createServer(registry, base);
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   await server.connect(transport);
   // stateless: the server and transport are dropped after this response
   return transport.handleRequest(request);
-}
+};

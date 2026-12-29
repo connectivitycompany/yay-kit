@@ -24,20 +24,18 @@ import { Toaster, toast } from "./toast";
 import { Tooltip } from "./tooltip";
 
 describe("Dialog", () => {
-  function renderDialog() {
-    return render(
-      <Dialog>
-        <DialogTrigger asChild>
-          <Button>Open</Button>
-        </DialogTrigger>
-        <DialogContent>
-          <DialogTitle>Name your pack</DialogTitle>
-          <DialogDescription>You can rename it later.</DialogDescription>
-          <Input aria-label="Pack name" />
-        </DialogContent>
-      </Dialog>,
-    );
-  }
+  const renderDialog = () => render(
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Name your pack</DialogTitle>
+        <DialogDescription>You can rename it later.</DialogDescription>
+        <Input aria-label="Pack name" />
+      </DialogContent>
+    </Dialog>,
+  );
 
   it("opens, moves focus inside, and is labelled by its title", async () => {
     const user = userEvent.setup();

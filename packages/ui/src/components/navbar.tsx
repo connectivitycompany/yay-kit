@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useCalm } from "./motion/hooks";
 
@@ -8,16 +8,16 @@ const focusRing = "outline-none focus-visible:outline-3 focus-visible:outline-da
 
 /* ---- FloatingNavbar ---------------------------------------------------------- */
 
-export interface FloatingNavbarProps extends React.ComponentProps<"header"> {
+export interface FloatingNavbarProps extends ComponentProps<"header"> {
   /** Hide when scrolling down, show when scrolling up. */
   autoHide?: boolean;
 }
 
 /** FloatingNavbar — a pill bar that floats at the top; tucks away as you read, returns when you scroll up. */
-export function FloatingNavbar({ autoHide = true, className, children, ...props }: FloatingNavbarProps) {
-  const [hidden, setHidden] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
-  React.useEffect(() => {
+export const FloatingNavbar = ({ autoHide = true, className, children, ...props }: FloatingNavbarProps) => {
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
     let last = window.scrollY;
     const on = () => {
       const y = window.scrollY;
@@ -39,19 +39,19 @@ export function FloatingNavbar({ autoHide = true, className, children, ...props 
       <div className={cn("flex w-full max-w-4xl items-center gap-2 rounded-pill border-[3px] border-edge bg-surface/90 p-1.5 ps-4 backdrop-blur transition-shadow", scrolled ? "shadow-sticker-lift" : "shadow-sticker")}>{children}</div>
     </header>
   );
-}
+};
 
 /* ---- Dock -------------------------------------------------------------------- */
 
 export interface DockItem {
   label: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   href?: string;
   onSelect?: () => void;
   active?: boolean;
 }
 
-export interface DockProps extends Omit<React.ComponentProps<"nav">, "children"> {
+export interface DockProps extends Omit<ComponentProps<"nav">, "children"> {
   items: DockItem[];
   label?: string;
   /** Biggest scale when the pointer is right on an icon. */
@@ -59,11 +59,11 @@ export interface DockProps extends Omit<React.ComponentProps<"nav">, "children">
 }
 
 /** Dock — a row of sticker icons that grow as the pointer passes over them, with a name tag on hover/focus. */
-export function Dock({ items, label = "Dock", magnify = 1.6, className, ...props }: DockProps) {
-  const ref = React.useRef<HTMLElement>(null);
+export const Dock = ({ items, label = "Dock", magnify = 1.6, className, ...props }: DockProps) => {
+  const ref = useRef<HTMLElement>(null);
   const calm = useCalm(ref);
-  const [mx, setMx] = React.useState<number | null>(null);
-  const refs = React.useRef<(HTMLElement | null)[]>([]);
+  const [mx, setMx] = useState<number | null>(null);
+  const refs = useRef<(HTMLElement | null)[]>([]);
   const scale = (i: number) => {
     if (mx === null || calm) return 1;
     const el = refs.current[i];
@@ -111,4 +111,4 @@ export function Dock({ items, label = "Dock", magnify = 1.6, className, ...props
       </ul>
     </nav>
   );
-}
+};

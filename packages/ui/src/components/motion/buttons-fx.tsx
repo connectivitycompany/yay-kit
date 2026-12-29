@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Button, buttonVariants, type ButtonProps } from "../button";
 import { isCalm } from "./hooks";
@@ -11,9 +11,9 @@ import { RollingNumber } from "./text";
 export type RippleButtonProps = Omit<ButtonProps, "asChild">;
 
 /** RippleButton — a wave spreads from where you press. From the keyboard it starts in the middle. */
-export function RippleButton({ className, children, onPointerDown, onClick, ...props }: RippleButtonProps) {
-  const [waves, setWaves] = React.useState<{ id: number; x: number; y: number; size: number }[]>([]);
-  const id = React.useRef(0);
+export const RippleButton = ({ className, children, onPointerDown, onClick, ...props }: RippleButtonProps) => {
+  const [waves, setWaves] = useState<{ id: number; x: number; y: number; size: number }[]>([]);
+  const id = useRef(0);
   const add = (el: HTMLElement, at?: { x: number; y: number }) => {
     if (isCalm(el)) return;
     const r = el.getBoundingClientRect();
@@ -50,7 +50,7 @@ export function RippleButton({ className, children, onPointerDown, onClick, ...p
       {children}
     </Button>
   );
-}
+};
 
 /* ---- FillButton -------------------------------------------------------------- */
 
@@ -66,29 +66,28 @@ export interface FillButtonProps extends Omit<ButtonProps, "asChild" | "variant"
 }
 
 /** FillButton — paint sloshes up from the bottom on hover or keyboard focus. */
-export function FillButton({ fill = "tomato", className, children, ...props }: FillButtonProps) {
-  return (
-    <Button variant="paper" data-slot="fill-button" className={cn("group/fill", inkOf[fill].text, className)} {...props}>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[calc(var(--yay-radius-sticker,14px)-3px)]">
-        <span data-fx="" className={cn("yay-fill absolute left-1/2 top-full aspect-square w-[150%] rounded-[42%]", inkOf[fill].bg)} />
-      </span>
-      <span className="relative inline-flex items-center gap-2">{children}</span>
-    </Button>
-  );
-}
+export const FillButton = ({ fill = "tomato", className, children, ...props }: FillButtonProps) => (
+  <Button variant="paper" data-slot="fill-button" className={cn("group/fill", inkOf[fill].text, className)} {...props}>
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[calc(var(--yay-radius-sticker,14px)-3px)]">
+      <span data-fx="" className={cn("yay-fill absolute left-1/2 top-full aspect-square w-[150%] rounded-[42%]", inkOf[fill].bg)} />
+    </span>
+    <span className="relative inline-flex items-center gap-2">{children}</span>
+  </Button>
+);
 
 /* ---- FlipButton -------------------------------------------------------------- */
 
 export interface FlipButtonProps extends Omit<ButtonProps, "asChild"> {
   /** Shown on hover and focus. Decorative: the button is still named by its children. */
-  back: React.ReactNode;
+  back: ReactNode;
   /** The edge the back comes from. */
   from?: "top" | "bottom" | "left" | "right";
 }
 
 /** FlipButton — turns over on hover to show a second message, e.g. “Get the pack” → “It's free”. */
-export function FlipButton({ back, from = "bottom", variant = "solid", size, className, children, ...props }: FlipButtonProps) {
-  const face = cn(buttonVariants({ variant, size }), "pointer-events-none col-start-1 row-start-1 w-full");
+export const FlipButton = ({ back, from = "bottom", variant = "solid", size, className, children, ...props }: FlipButtonProps) => {
+  // the button's own transition would win over the flip's, so the faces name theirs here
+  const face = cn(buttonVariants({ variant, size }), "pointer-events-none col-start-1 row-start-1 w-full transition-[transform,opacity] duration-[calc(460ms*var(--yay-motion-scale,1))] ease-pop");
   return (
     <button
       type="button"
@@ -105,11 +104,11 @@ export function FlipButton({ back, from = "bottom", variant = "solid", size, cla
       <span data-fx="" aria-hidden="true" className={cn(face, "yay-flip-back", variant === "sunny" ? "bg-primary text-on-primary" : "bg-accent text-on-accent")}>{back}</span>
     </button>
   );
-}
+};
 
 /* ---- RepoStars --------------------------------------------------------------- */
 
-export interface RepoStarsProps extends Omit<React.ComponentProps<"a">, "href" | "children"> {
+export interface RepoStarsProps extends Omit<ComponentProps<"a">, "href" | "children"> {
   /** "owner/name" on GitHub. */
   repo: string;
   /** Pass the count yourself (e.g. fetched on your server) and nothing is requested from the browser. */
@@ -118,9 +117,9 @@ export interface RepoStarsProps extends Omit<React.ComponentProps<"a">, "href" |
 }
 
 /** RepoStars — a GitHub link with the star count rolling in. If the count can't load, it's simply left out. */
-export function RepoStars({ repo, stars, label = "Star", className, ...props }: RepoStarsProps) {
-  const [loaded, setLoaded] = React.useState<number>();
-  React.useEffect(() => {
+export const RepoStars = ({ repo, stars, label = "Star", className, ...props }: RepoStarsProps) => {
+  const [loaded, setLoaded] = useState<number>();
+  useEffect(() => {
     if (stars !== undefined) return;
     const stop = new AbortController();
     fetch(`https://api.github.com/repos/${repo}`, { signal: stop.signal })
@@ -153,4 +152,4 @@ export function RepoStars({ repo, stars, label = "Star", className, ...props }: 
       )}
     </a>
   );
-}
+};

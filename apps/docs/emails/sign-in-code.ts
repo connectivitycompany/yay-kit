@@ -5,7 +5,7 @@ export type SignInCode = { code: string; minutes: number; device: string; place:
 
 export const sample: SignInCode = { code: "482913", minutes: 10, device: "Safari on iPhone", place: "Rotterdam" };
 
-export default function signInCode(data: SignInCode, t: Theme = theme): Email {
+const signInCode = (data: SignInCode, t: Theme = theme): Email => {
   const subject = `${data.code} is your sign-in code`;
   const half = Math.ceil(data.code.length / 2);
   // one piece of text, so it copies as a whole; the gap in the middle is only padding
@@ -35,4 +35,6 @@ ${line(`<strong>Wasn't you?</strong> Don't share the code with anyone, even if t
   ].join("\n\n");
 
   return { subject, html: page({ subject, peek: `It works for ${data.minutes} minutes.`, body, theme: t }), text };
-}
+};
+
+export default signInCode;

@@ -13,7 +13,7 @@ export const sample: Invite = {
   url: "https://example.com/join/night-ferry",
 };
 
-export default function invite(data: Invite, t: Theme = theme): Email {
+const invite = (data: Invite, t: Theme = theme): Email => {
   const subject = `${data.from} invited you to ${data.team}`;
   const stub = (label: string, value: string | number) =>
     `<td valign="top" style="padding:0 10px 0 0">${line(label, t.onAccent, 14)}<p style="margin:0;font:800 21px/1.2 ${font};color:${t.onAccent}">${safe(value)}</p></td>`;
@@ -41,4 +41,6 @@ ${table(`<tr>${stub("Your role", data.role)}${stub("Already in", `${data.members
   ].join("\n\n");
 
   return { subject, html: page({ subject, peek: data.note ?? `Join as ${data.role} by ${data.until}.`, body, theme: t, foot: `Don't know ${safe(data.from)}? You can ignore this.<br>` }), text };
-}
+};
+
+export default invite;

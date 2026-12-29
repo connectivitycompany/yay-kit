@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button, Calendar, Card, ConfettiButton, EmptyState, Field, Input, PhoneInput, RadioCard, RadioCardGroup, Steps, TimeSlotPicker } from "@yaykit/ui";
 import { BASE, classes, slots, studio } from "../_lib/content";
 
-export default function BookPage() {
+const BookPage = () => {
   const [step, setStep] = useState(0);
   const [kind, setKind] = useState(classes[0]!.name);
   const [date, setDate] = useState<Date | null>(new Date(2026, 11, 1));
@@ -24,7 +24,7 @@ export default function BookPage() {
   return (
     <main className="min-h-dvh bg-canvas px-5 py-10 pb-24 text-fg sm:px-8">
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
-        <Link href={BASE} className="text-sm font-semibold text-fg-muted hover:text-fg">← {studio.name}</Link>
+        <Link href={BASE} className="text-sm font-semibold text-fg-muted hover:text-fg transition-colors">← {studio.name}</Link>
         <h1 className="m-0 font-display text-4xl font-extrabold tracking-[-0.04em]">Book a class</h1>
         <Steps current={step} onStepClick={setStep} steps={[{ title: "Class" }, { title: "Time" }, { title: "You" }]} />
         <Card className="p-6">
@@ -65,4 +65,6 @@ export default function BookPage() {
       </div>
     </main>
   );
-}
+};
+
+export default BookPage;

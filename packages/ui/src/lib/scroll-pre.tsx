@@ -1,12 +1,12 @@
 "use client";
 
-import * as React from "react";
+import { useRef, type ComponentProps } from "react";
 import { cn } from "./cn";
 import { useScrolls } from "./use-scrolls";
 
 /** A <pre> that takes a Tab stop only while its text doesn't fit, so it can be scrolled with the keyboard. */
-export function ScrollPre({ className, ...props }: Omit<React.ComponentProps<"pre">, "ref">) {
-  const ref = React.useRef<HTMLPreElement>(null);
+export const ScrollPre = ({ className, ...props }: Omit<ComponentProps<"pre">, "ref">) => {
+  const ref = useRef<HTMLPreElement>(null);
   const scrolls = useScrolls(ref);
   return (
     <pre
@@ -16,4 +16,4 @@ export function ScrollPre({ className, ...props }: Omit<React.ComponentProps<"pr
       {...props}
     />
   );
-}
+};

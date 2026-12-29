@@ -4,7 +4,7 @@
 const DEFAULT_SOURCE = "https://yay-kit.vercel.app/registry.json";
 
 /** @param {string} [source] URL or local file path (YAYKIT_REGISTRY). */
-export async function loadRegistry(source = process.env.YAYKIT_REGISTRY || DEFAULT_SOURCE) {
+export const loadRegistry = async (source = process.env.YAYKIT_REGISTRY || DEFAULT_SOURCE) => {
   if (/^https?:\/\//.test(source)) {
     const res = await fetch(source, { headers: { accept: "application/json" } }).catch(() => {
       throw new Error(`Couldn't reach ${source}. Check your internet connection and try again.`);
@@ -14,12 +14,12 @@ export async function loadRegistry(source = process.env.YAYKIT_REGISTRY || DEFAU
   }
   const { readFile } = await import("node:fs/promises");
   return JSON.parse(await readFile(source, "utf8"));
-}
+};
 
 export const norm = (s) => String(s ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
 
 /** Rank primitives, sections, screens and templates for a query. */
-export function search(reg, query, kind = "all", limit = 12) {
+export const search = (reg, query, kind = "all", limit = 12) => {
   const q = norm(query);
   if (!q) return [];
   const words = q.split(" ");
@@ -46,51 +46,47 @@ export function search(reg, query, kind = "all", limit = 12) {
     }
   }
   return out.sort((a, b) => b.score - a.score || a.name.length - b.name.length).slice(0, limit);
-}
+};
 
 /** Everything of one kind. The registry file keeps primitives under its original "components" key. */
 export const itemsOf = (reg, kind) => (kind === "primitive" ? reg.components : reg[`${kind}s`]) ?? [];
 
 export const find = (reg, kind, slug) => itemsOf(reg, kind).find((x) => x.slug === slug);
 
-export function setupText(reg) {
-  return [
-    "# Set up YaYKit",
-    "",
-    `1. Install: \`pnpm add ${reg.install.packages.join(" ")}\` (any React 19 app with Tailwind CSS 4: Next.js, Vite and others).`,
-    "2. In your global CSS:",
-    "```css",
-    ...reg.install.css,
-    "```",
-    "3. Import primitives from `@yaykit/ui`.",
-  ].join("\n");
-}
+export const setupText = (reg) => [
+  "# Set up YaYKit",
+  "",
+  `1. Install: \`pnpm add ${reg.install.packages.join(" ")}\` (any React 19 app with Tailwind CSS 4: Next.js, Vite and others).`,
+  "2. In your global CSS:",
+  "```css",
+  ...reg.install.css,
+  "```",
+  "3. Import primitives from `@yaykit/ui`.",
+].join("\n");
 
-export function primitiveText(c, base = "https://yay-kit.vercel.app") {
-  return [
-    `# ${c.name}`,
-    c.description,
-    "",
-    "```tsx",
-    c.importLine ?? `import { ${c.name.replace(/\W/g, "")} } from "@yaykit/ui";`,
-    "```",
-    ...(c.examples?.length ? ["", "## Examples", ...c.examples.flatMap((e) => ["```tsx", e, "```"])] : []),
-    ...(c.props?.length
-      ? [
-          "",
-          `## Props${c.propsFor ? ` (${c.propsFor})` : ""}`,
-          "| Prop | Type | Default | What it does |",
-          "| --- | --- | --- | --- |",
-          ...c.props.map((p) => `| \`${p.name}\` | \`${p.type.replace(/\|/g, "\\|")}\` | ${p.default ? `\`${p.default}\`` : "—"} | ${p.description} |`),
-        ]
-      : []),
-    ...(c.a11y?.length ? ["", "## Accessibility", ...c.a11y.map((a) => `- ${a}`)] : []),
-    "",
-    `Docs: ${base}${c.url}`,
-  ].join("\n");
-}
+export const primitiveText = (c, base = "https://yay-kit.vercel.app") => [
+  `# ${c.name}`,
+  c.description,
+  "",
+  "```tsx",
+  c.importLine ?? `import { ${c.name.replace(/\W/g, "")} } from "@yaykit/ui";`,
+  "```",
+  ...(c.examples?.length ? ["", "## Examples", ...c.examples.flatMap((e) => ["```tsx", e, "```"])] : []),
+  ...(c.props?.length
+    ? [
+        "",
+        `## Props${c.propsFor ? ` (${c.propsFor})` : ""}`,
+        "| Prop | Type | Default | What it does |",
+        "| --- | --- | --- | --- |",
+        ...c.props.map((p) => `| \`${p.name}\` | \`${p.type.replace(/\|/g, "\\|")}\` | ${p.default ? `\`${p.default}\`` : "—"} | ${p.description} |`),
+      ]
+    : []),
+  ...(c.a11y?.length ? ["", "## Accessibility", ...c.a11y.map((a) => `- ${a}`)] : []),
+  "",
+  `Docs: ${base}${c.url}`,
+].join("\n");
 
-export function templateText(t, file, base = "https://yay-kit.vercel.app") {
+export const templateText = (t, file, base = "https://yay-kit.vercel.app") => {
   if (file) {
     const f = t.files.find((x) => x.path === file);
     if (!f) return `No file "${file}" in the ${t.name} template. Files: ${t.files.map((x) => x.path).join(", ")}`;
@@ -107,24 +103,22 @@ export function templateText(t, file, base = "https://yay-kit.vercel.app") {
     "## Files (fetch each with get_template + file)",
     ...t.files.map((f) => `- ${f.path} (${f.code.split("\n").length} lines)`),
   ].join("\n");
-}
+};
 
 /** Where a section's or screen's file goes when it's copied into a project. */
 export const PIECE_DIR = { section: "components/sections", screen: "components/screens" };
 
-export function pieceText(kind, s, base = "https://yay-kit.vercel.app") {
-  return [
-    `# ${s.name} ${kind}`,
-    s.description,
-    "",
-    `Live demo: ${base}${s.demo}`,
-    `Save this as \`${PIECE_DIR[kind]}/${s.slug}.tsx\` and render it ${kind === "screen" ? "as a page of its own" : "full width in a page"}. The ${kind === "screen" ? "example data" : "words"} to change ${kind === "screen" ? "is" : "are"} at the top of the file.`,
-    "",
-    "```tsx",
-    s.code.trim(),
-    "```",
-  ].join("\n");
-}
+export const pieceText = (kind, s, base = "https://yay-kit.vercel.app") => [
+  `# ${s.name} ${kind}`,
+  s.description,
+  "",
+  `Live demo: ${base}${s.demo}`,
+  `Save this as \`${PIECE_DIR[kind]}/${s.slug}.tsx\` and render it ${kind === "screen" ? "as a page of its own" : "full width in a page"}. The ${kind === "screen" ? "example data" : "words"} to change ${kind === "screen" ? "is" : "are"} at the top of the file.`,
+  "",
+  "```tsx",
+  s.code.trim(),
+  "```",
+].join("\n");
 
 /* ---- new in v0.1: source, theme, suggest, check ------------------------------- */
 
@@ -132,7 +126,7 @@ export function pieceText(kind, s, base = "https://yay-kit.vercel.app") {
  * The primitive's own file(s) in full, plus a list of the helper files it
  * imports (fetch each with `file`), so one call never floods the context.
  */
-export function primitiveSourceText(reg, c, file) {
+export const primitiveSourceText = (reg, c, file) => {
   const files = c.sourceFiles ?? [];
   if (!files.length) return `No source files are listed for ${c.name}.`;
   const lines = (f) => (reg.sources?.[f] ?? "").split("\n").length;
@@ -153,29 +147,36 @@ export function primitiveSourceText(reg, c, file) {
     ...main.flatMap((f) => [`## ${f} (${lines(f)} lines)`, "```tsx", (reg.sources?.[f] ?? "// missing").trim(), "```", ""]),
     ...(helpers.length ? ["## Helper files it imports (fetch each with get_primitive_source + file)", ...helpers.map((f) => `- ${f} (${lines(f)} lines)`)] : []),
   ].join("\n");
-}
+};
 
-export function themeText(reg, palette) {
+export const themeText = (reg, palette, style) => {
   const t = reg.theme;
   if (!t) return "This registry has no theme information.";
+  if (style) {
+    const looks = t.looks ?? [];
+    if (!looks.includes(style)) return looks.length ? `No style "${style}". Styles: ${looks.join(", ")}.` : "This registry has no styles.";
+    const css = t.looksCss.match(new RegExp(`[^}]*data-look="${style}"\\][^{}]*\\{[\\s\\S]*?\\n\\}`, "g"))?.join("\n\n") ?? "";
+    return [`# YaYKit style: ${style}`, t.howTo, "", "```css", css.trim(), "```"].join("\n");
+  }
   if (palette && !t.palettes.includes(palette)) return `No palette "${palette}". Palettes: ${t.palettes.join(", ")}.`;
   const block = palette && palette !== "sticker" ? t.themesCss.match(new RegExp(`[^}]*data-palette="${palette}"[\\s\\S]*?\\n\\}`, "g"))?.join("\n\n") : null;
   return [
     "# YaYKit theme",
     t.howTo,
     `Palettes: ${t.palettes.join(", ")} (sticker is the default).`,
+    ...(t.looks?.length ? [`Complete styles: ${t.looks.join(", ")}.`] : []),
     "",
     palette && palette !== "sticker" ? `## ${palette} palette` : "## Default tokens (tokens.css)",
     "```css",
     (block ?? t.tokensCss).trim(),
     "```",
   ].join("\n");
-}
+};
 
 const STOP = new Set("a an and the with for of to in on my our your i we want need make build create page screen app site that this which where has have some show shows showing like using use".split(" "));
 
 /** Turn a description of a screen into the pieces to build it from. */
-export function suggest(reg, description) {
+export const suggest = (reg, description) => {
   const words = norm(description).split(" ").filter((w) => w.length > 2 && !STOP.has(w));
   if (!words.length) return null;
   const stem = (w) => w.replace(/(ies|es|s)$/, "");
@@ -219,9 +220,9 @@ export function suggest(reg, description) {
   const all = [...tally.values()].sort((a, b) => b.score - a.score);
   const pick = (k, n) => all.filter((x) => x.kind === k).slice(0, n);
   return { templates: pick("template", 2), screens: pick("screen", 3), sections: pick("section", 4), primitives: pick("primitive", 8) };
-}
+};
 
-export function suggestText(reg, description) {
+export const suggestText = (reg, description) => {
   const s = suggest(reg, description);
   if (!s) return "Describe the screen in a few words, e.g. 'settings page with a save bar'.";
   const line = (x) => `- ${x.name} (${x.kind}, slug: ${x.slug}) — ${x.description}`;
@@ -232,7 +233,7 @@ export function suggestText(reg, description) {
   if (s.primitives.length) out.push("## Primitives", ...s.primitives.map(line), "");
   out.push("Fetch details with get_template, get_screen, get_section or get_primitive.");
   return out.join("\n");
-}
+};
 
 /** Props a primitive must have to be accessible, as alternatives ("one of"). */
 const RULES = {
@@ -248,7 +249,7 @@ const FIELD_CONTROLS = new Set(["Input", "Textarea", "NativeSelect", "NumberInpu
 const NEEDS_TITLE = { DialogContent: "DialogTitle", AlertDialogContent: "AlertDialogTitle", DrawerContent: "DrawerTitle" };
 
 /** Opening JSX tags with their attribute names (skips over {…} and quotes). */
-function jsxTags(code) {
+const jsxTags = (code) => {
   const out = [];
   const re = /<([A-Z][A-Za-z0-9.]*)\b/g;
   let m;
@@ -270,10 +271,10 @@ function jsxTags(code) {
     out.push({ name: m[1], attrs: names, line });
   }
   return out;
-}
+};
 
 /** Look over code that uses YaYKit and point out likely problems. */
-export function checkUsage(reg, code) {
+export const checkUsage = (reg, code) => {
   const issues = [];
   const imported = [...code.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']@yaykit\/ui["']/g)].flatMap((m) =>
     m[1].split(",").map((x) => x.trim()).filter((x) => x && !x.startsWith("type ")).map((x) => x.split(/\s+as\s+/)[0].trim()),
@@ -298,17 +299,17 @@ export function checkUsage(reg, code) {
   }
   if (/<img\b(?![^>]*\balt=)/.test(code)) issues.push({ level: "warn", line: 0, text: "An <img> has no alt text (use alt=\"\" if it's decorative)." });
   return issues;
-}
+};
 
-export function checkText(reg, code) {
+export const checkText = (reg, code) => {
   const issues = checkUsage(reg, code);
   if (!issues.length) return "No problems found. (This is a quick static check — still try it with a keyboard and a screen reader.)";
   const icon = { error: "✗", warn: "⚠", info: "ℹ" };
   return ["# Check results", "", ...issues.map((i) => `${icon[i.level]} ${i.line ? `line ${i.line}: ` : ""}${i.text}`)].join("\n");
-}
+};
 
 /** Categories with counts, or everything in one category. */
-export function browseText(reg, kind = "primitive", category) {
+export const browseText = (reg, kind = "primitive", category) => {
   const items = itemsOf(reg, kind);
   const cats = new Map();
   for (const it of items) cats.set(it.category, [...(cats.get(it.category) ?? []), it]);
@@ -318,4 +319,4 @@ export function browseText(reg, kind = "primitive", category) {
   const key = [...cats.keys()].find((c) => norm(c) === norm(category)) ?? [...cats.keys()].find((c) => norm(c).includes(norm(category)));
   if (!key) return `No ${kind} category "${category}". Categories: ${[...cats.keys()].join(", ")}.`;
   return [`# ${key}`, "", ...cats.get(key).map((x) => `- ${x.name} (slug: ${x.slug}) — ${x.description}`)].join("\n");
-}
+};

@@ -21,7 +21,7 @@ interface PiecePageProps {
 }
 
 /** The page of one section or screen: a live preview, the code and what it's made with. */
-export async function PiecePage({ entry, category, folder, base, label, demo, start }: PiecePageProps) {
+export const PiecePage = async ({ entry, category, folder, base, label, demo, start }: PiecePageProps) => {
   const code = await readFile(join(process.cwd(), folder, `${entry.slug}.tsx`), "utf8");
   const uses = componentsUsed(code);
   return (
@@ -64,4 +64,4 @@ export async function PiecePage({ entry, category, folder, base, label, demo, st
       ) : null}
     </article>
   );
-}
+};

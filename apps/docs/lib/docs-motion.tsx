@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Button,
   CardStack,
@@ -32,7 +32,7 @@ import type { ComponentDoc } from "./doc-types";
 
 const calmLine = "Calm mode (the OS “reduce motion” setting, or data-motion=\"reduce\" on a parent): no movement, finished state shown.";
 
-const Tile = ({ children, tone = "bg-surface" }: { children: React.ReactNode; tone?: string }) => (
+const Tile = ({ children, tone = "bg-surface" }: { children: ReactNode; tone?: string }) => (
   <div className={`grid h-24 w-36 place-items-center rounded-card border-[4px] border-[#fff] font-display text-lg font-extrabold shadow-sticker ${tone}`}>{children}</div>
 );
 

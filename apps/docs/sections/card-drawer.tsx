@@ -11,7 +11,7 @@ const cards = [
   { q: "Do you post abroad?", a: "To most places a postman goes. The price at checkout already includes duties, so nobody knocks asking for cash." },
 ];
 
-export default function CardDrawer() {
+const CardDrawer = () => {
   const id = useId();
   const [open, setOpen] = useState<number | null>(null);
   return (
@@ -28,7 +28,7 @@ export default function CardDrawer() {
                   aria-expanded={open === i}
                   aria-controls={`${id}a${i}`}
                   onClick={() => setOpen(open === i ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 rounded-t-[16px] px-5 py-4 text-start font-display text-lg font-bold outline-none hover:bg-sunken focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-dashed focus-visible:outline-focus sm:text-xl"
+                  className="flex w-full items-center justify-between gap-4 rounded-t-[16px] px-5 py-4 text-start font-display text-lg font-bold outline-none hover:bg-sunken focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-dashed focus-visible:outline-focus sm:text-xl transition-colors"
                 >
                   {c.q}
                   <svg aria-hidden="true" viewBox="0 0 24 24" className={`size-5 shrink-0 text-primary transition-[rotate] duration-300 ease-pop motion-reduce:transition-none ${open === i ? "rotate-45" : ""}`} fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round"><path d="M12 4v16M4 12h16" /></svg>
@@ -50,4 +50,6 @@ export default function CardDrawer() {
       </div>
     </section>
   );
-}
+};
+
+export default CardDrawer;

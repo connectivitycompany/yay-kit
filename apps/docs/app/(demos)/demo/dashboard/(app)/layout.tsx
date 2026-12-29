@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { Shell } from "../_lib/shell";
 
 export const metadata: Metadata = { title: { absolute: "Dashboard", template: "%s · Sticker Studio" } };
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
-  return <Shell>{children}</Shell>;
-}
+const AppLayout = ({ children }: { children: ReactNode }) => <Shell>{children}</Shell>;
+
+export default AppLayout;

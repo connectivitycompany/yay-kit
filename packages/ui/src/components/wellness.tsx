@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useId, useMemo, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
 
@@ -8,7 +8,7 @@ import { useLocale } from "./i18n";
    AudioPlayer — a voice note / podcast player with a waveform you can seek
    ========================================================================== */
 
-export interface AudioPlayerProps extends Omit<React.ComponentProps<"div">, "title"> {
+export interface AudioPlayerProps extends Omit<ComponentProps<"div">, "title"> {
   src: string;
   /** Names the player. */
   title: string;
@@ -28,13 +28,13 @@ const fakePeaks = (n: number) => Array.from({ length: n }, (_, i) => 0.25 + 0.6 
  * AudioPlayer — play/pause, a waveform that is also the seek bar (a slider:
  * ←/→ jump 5 s), the time and a speed button.
  */
-export function AudioPlayer({ src, title, byline, peaks, bars = 48, speeds = [1, 1.5, 2, 0.75], className, ...props }: AudioPlayerProps) {
-  const audio = React.useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = React.useState(false);
-  const [time, setTime] = React.useState(0);
-  const [dur, setDur] = React.useState(0);
-  const [speed, setSpeed] = React.useState(speeds[0] ?? 1);
-  const wave = React.useMemo(() => {
+export const AudioPlayer = ({ src, title, byline, peaks, bars = 48, speeds = [1, 1.5, 2, 0.75], className, ...props }: AudioPlayerProps) => {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [dur, setDur] = useState(0);
+  const [speed, setSpeed] = useState(speeds[0] ?? 1);
+  const wave = useMemo(() => {
     const src = peaks?.length ? peaks : fakePeaks(bars);
     // resample to `bars`
     return Array.from({ length: bars }, (_, i) => src[Math.floor((i / bars) * src.length)] ?? 0.3);
@@ -119,7 +119,7 @@ export function AudioPlayer({ src, title, byline, peaks, bars = 48, speeds = [1,
       </button>
     </div>
   );
-}
+};
 
 /* ==========================================================================
    SleepChart — sleep stages through the night (a hypnogram)
@@ -140,13 +140,13 @@ const STAGES: { id: SleepStage; label: string; color: string }[] = [
 ];
 
 /** Minutes in each stage. */
-export function sleepTotals(segments: SleepSegment[]) {
+export const sleepTotals = (segments: SleepSegment[]) => {
   const out: Record<SleepStage, number> = { awake: 0, rem: 0, light: 0, deep: 0 };
   for (const s of segments) out[s.stage] += Math.round((s.end.getTime() - s.start.getTime()) / 60000);
   return out;
-}
+};
 
-export interface SleepChartProps extends Omit<React.ComponentProps<"figure">, "title"> {
+export interface SleepChartProps extends Omit<ComponentProps<"figure">, "title"> {
   segments: SleepSegment[];
   title: string;
   locale?: string;
@@ -158,7 +158,7 @@ const hm = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "
  * SleepChart — one lane per stage through the night, with totals. The image
  * is named with the totals, and a table lists every stretch.
  */
-export function SleepChart({ segments, title, locale: localeProp, className, ...props }: SleepChartProps) {
+export const SleepChart = ({ segments, title, locale: localeProp, className, ...props }: SleepChartProps) => {
   const locale = useLocale(localeProp);
   const time = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" });
   const hour = new Intl.DateTimeFormat(locale, { hour: "numeric" });
@@ -212,7 +212,7 @@ export function SleepChart({ segments, title, locale: localeProp, className, ...
       </details>
     </figure>
   );
-}
+};
 
 /* ==========================================================================
    NutritionBars — today's macros against goals
@@ -225,14 +225,14 @@ export interface Nutrient {
   unit?: string;
 }
 
-export interface NutritionBarsProps extends React.ComponentProps<"section"> {
+export interface NutritionBarsProps extends ComponentProps<"section"> {
   items: Nutrient[];
   title?: string;
 }
 
 /** NutritionBars — each macro as a labelled meter, with what's left. Over the goal shows a stripe, not only a colour. */
-export function NutritionBars({ items, title = "Today", className, ...props }: NutritionBarsProps) {
-  const id = React.useId();
+export const NutritionBars = ({ items, title = "Today", className, ...props }: NutritionBarsProps) => {
+  const id = useId();
   return (
     <section aria-labelledby={id} data-slot="nutrition-bars" className={cn("flex flex-col gap-3", className)} {...props}>
       <h3 id={id} className="m-0 font-display text-lg font-extrabold">{title}</h3>
@@ -257,4 +257,4 @@ export function NutritionBars({ items, title = "Today", className, ...props }: N
       })}
     </section>
   );
-}
+};

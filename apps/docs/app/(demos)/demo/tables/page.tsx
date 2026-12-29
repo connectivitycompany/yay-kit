@@ -106,7 +106,7 @@ const Tables = () => {
         <p className="m-0 flex items-center gap-2 font-display text-lg font-extrabold"><span aria-hidden="true" className="grid size-8 place-items-center rounded-[10px] bg-success text-on-success">▦</span>Tables</p>
         <nav aria-label="Tables" className="flex gap-1">
           {Object.entries(tables).map(([k, x]) => (
-            <button key={k} type="button" aria-current={table === k ? "page" : undefined} onClick={() => { setTable(k); setStatus(""); setHidden([]); setView("grid"); }} className="rounded-pill px-3 py-1.5 text-sm font-semibold outline-none hover:bg-sunken aria-[current=page]:bg-fg aria-[current=page]:text-surface focus-visible:outline-2 focus-visible:outline-focus">
+            <button key={k} type="button" aria-current={table === k ? "page" : undefined} onClick={() => { setTable(k); setStatus(""); setHidden([]); setView("grid"); }} className="rounded-pill px-3 py-1.5 text-sm font-semibold outline-none hover:bg-sunken aria-[current=page]:bg-fg aria-[current=page]:text-surface focus-visible:outline-2 focus-visible:outline-focus transition-colors">
               <span aria-hidden="true">{x.icon} </span>{x.name}
             </button>
           ))}
@@ -181,6 +181,6 @@ const Tables = () => {
   );
 };
 
-export default function TablesPage() {
-  return <ClientOnly fallback={<Skeleton className="m-6 h-[70dvh] rounded-card" />}><Tables /></ClientOnly>;
-}
+const TablesPage = () => <ClientOnly fallback={<Skeleton className="m-6 h-[70dvh] rounded-card" />}><Tables /></ClientOnly>;
+
+export default TablesPage;

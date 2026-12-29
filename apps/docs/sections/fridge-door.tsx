@@ -13,7 +13,7 @@ const notes = [
   { name: "Joan Whitlock", job: "Makes hot sauce", text: "Fridge, steam, oily fingers. Labels still look new.", tone: "bg-surface text-fg", spot: "lg:left-[67%] lg:top-[60%] lg:rotate-1" },
 ];
 
-export default function FridgeDoor() {
+const FridgeDoor = () => {
   const [order, setOrder] = useState<number[]>(notes.map((_, i) => i));
   return (
     <section className="bg-sunken px-5 py-20 text-fg sm:px-12 lg:py-28">
@@ -25,7 +25,7 @@ export default function FridgeDoor() {
               <button
                 type="button"
                 onClick={() => setOrder((o) => [...o.filter((x) => x !== i), i])}
-                className={`flex w-full flex-col justify-between gap-6 rounded-[6px] p-6 text-start shadow-sticker outline-none transition-[scale,box-shadow] duration-200 ease-settle hover:shadow-sticker-lift active:scale-[1.03] focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus motion-reduce:transition-none ${n.tone}`}
+                className={`flex w-full flex-col justify-between gap-6 rounded-[6px] p-6 text-start shadow-sticker outline-none transition-[scale,box-shadow] duration-300 ease-settle hover:shadow-sticker-lift active:scale-[1.03] focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus motion-reduce:transition-none ${n.tone}`}
               >
                 <span className="font-display text-2xl font-bold leading-tight tracking-[-0.02em]">{n.text}</span>
                 <span className="flex items-center gap-3">
@@ -39,4 +39,6 @@ export default function FridgeDoor() {
       </div>
     </section>
   );
-}
+};
+
+export default FridgeDoor;

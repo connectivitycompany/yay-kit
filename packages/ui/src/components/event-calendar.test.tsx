@@ -1,6 +1,6 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../test/axe";
 import { EventCalendar, expandEvents, layoutOverlaps, snap, type CalendarEvent } from "./event-calendar";
@@ -19,10 +19,10 @@ const calendars = [
   { id: "home", name: "Personal", color: 2 as const },
 ];
 
-function Harness(props: Partial<React.ComponentProps<typeof EventCalendar>>) {
+const Harness = (props: Partial<ComponentProps<typeof EventCalendar>>) => {
   const [events, setEvents] = useState(sample);
   return <EventCalendar events={events} onEventsChange={setEvents} calendars={calendars} defaultDate={mon} weekStartsOn={1} locale="en-US" {...props} />;
-}
+};
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -77,10 +77,10 @@ describe("EventCalendar", () => {
   it("moves and resizes with the keyboard, and says what happened", async () => {
     const user = userEvent.setup();
     const changes: CalendarEvent[][] = [];
-    function Spy() {
+    const Spy = () => {
       const [events, setEvents] = useState(sample);
       return <EventCalendar events={events} onEventsChange={(e) => { changes.push(e); setEvents(e); }} calendars={calendars} defaultDate={mon} weekStartsOn={1} locale="en-US" slotMinutes={15} />;
-    }
+    };
     render(<Spy />);
     screen.getByRole("button", { name: /Design review/ }).focus();
     await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
@@ -99,10 +99,10 @@ describe("EventCalendar", () => {
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 0, top: 0, width: 700, height: 1152, right: 700, bottom: 1152, x: 0, y: 0, toJSON() {} } as DOMRect);
     const changes: CalendarEvent[][] = [];
     const onEventCreate = vi.fn();
-    function Spy() {
+    const Spy = () => {
       const [events, setEvents] = useState(sample);
       return <EventCalendar events={events} onEventsChange={(e) => { changes.push(e); setEvents(e); }} onEventCreate={onEventCreate} calendars={calendars} defaultDate={mon} weekStartsOn={1} locale="en-US" />;
-    }
+    };
     render(<Spy />);
     const ev = screen.getByRole("button", { name: /Design review/ });
     const fire = (el: EventTarget, type: string, x: number, y: number) => act(() => void el.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX: x, clientY: y, button: 0 })));
