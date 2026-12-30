@@ -1,6 +1,6 @@
 {
   "name": "@yaykit/tokens",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "YaYKit design tokens: eight ready-made styles, palettes in light and dark, seasons and shapes, as CSS variables and a Tailwind CSS 4 theme.",
   "keywords": [
     "design-tokens",
@@ -12,7 +12,7 @@
     "yaykit"
   ],
   "license": "MIT",
-  "homepage": "https://yay-kit.vercel.app",
+  "homepage": "https://yaykit.co",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/connectivitycompany/yay-kit.git",

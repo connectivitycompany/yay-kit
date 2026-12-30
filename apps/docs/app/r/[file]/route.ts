@@ -1,6 +1,6 @@
 import { shadcnIndex, shadcnItem, shadcnSlugs } from "@/lib/shadcn";
 
-/** The shadcn registry: `npx shadcn@latest add https://yay-kit.vercel.app/r/button.json`. */
+/** The shadcn registry: `npx shadcn@latest add https://yaykit.co/r/button.json`. */
 export const dynamic = "force-static";
 export const dynamicParams = false;
 

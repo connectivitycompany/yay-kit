@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // YaYKit MCP server (stdio), and the YaYKit command line when it's given a
 // command (`npx @yaykit/mcp add button`). Set YAYKIT_REGISTRY to a URL or a local
-// registry.json to use your own copy (default: https://yay-kit.vercel.app/registry.json).
+// registry.json to use your own copy (default: https://yaykit.co/registry.json).
 import { loadRegistry } from "./registry.mjs";
 
 let cache;

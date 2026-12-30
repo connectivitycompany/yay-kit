@@ -1,5 +1,11 @@
 # @yaykit/mcp
 
+## 0.3.5
+
+### Patch Changes
+
+- YaYKit has a new home: https://yaykit.co. The links, the shadcn command, the MCP server and the command line now use it. The old address keeps working.
+
 ## 0.3.4
 
 ### Patch Changes

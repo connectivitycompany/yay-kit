@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://yay-kit.vercel.app">
+<a href="https://yaykit.co">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
 <img alt="YaYKit: primitives that make people say yay. A free, accessible React 19 UI kit for Tailwind CSS 4." src=".github/assets/banner-light.png">
@@ -11,7 +11,7 @@
 
 [![npm version](https://img.shields.io/npm/v/%40yaykit%2Fui?label=%40yaykit%2Fui&color=4d6b00)](https://www.npmjs.com/package/@yaykit/ui) [![Tests](https://github.com/connectivitycompany/yay-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/connectivitycompany/yay-kit/actions/workflows/ci.yml) [![React 19](https://img.shields.io/badge/React-19-1f706b)](https://react.dev) [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-1f706b)](https://tailwindcss.com) [![MIT license](https://img.shields.io/badge/license-MIT-7d2b3a)](LICENSE)
 
-**[Live demos](https://yay-kit.vercel.app)** &nbsp;·&nbsp; **[Get started](https://yay-kit.vercel.app/getting-started)** &nbsp;·&nbsp; **[Primitives](https://yay-kit.vercel.app/primitives)** &nbsp;·&nbsp; **[Templates](https://yay-kit.vercel.app/templates)** &nbsp;·&nbsp; **[Changelog](https://yay-kit.vercel.app/changelog)**
+**[Live demos](https://yaykit.co)** &nbsp;·&nbsp; **[Get started](https://yaykit.co/getting-started)** &nbsp;·&nbsp; **[Primitives](https://yaykit.co/primitives)** &nbsp;·&nbsp; **[Templates](https://yaykit.co/templates)** &nbsp;·&nbsp; **[Changelog](https://yaykit.co/changelog)**
 
 </div>
 
@@ -22,47 +22,47 @@ YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 ap
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://yay-kit.vercel.app/primitives"><img src=".github/assets/primitives.jpg" alt="Buttons, badges, fields, avatars and tabs from the kit"></a>
-      <h3><a href="https://yay-kit.vercel.app/primitives">500 primitives</a></h3>
+      <a href="https://yaykit.co/primitives"><img src=".github/assets/primitives.jpg" alt="Buttons, badges, fields, avatars and tabs from the kit"></a>
+      <h3><a href="https://yaykit.co/primitives">500 primitives</a></h3>
       Buttons to calendars, charts, payments and AI, each with live demos, props and accessibility notes.
     </td>
     <td width="50%" valign="top">
-      <a href="https://yay-kit.vercel.app/sections"><img src=".github/assets/sections.jpg" alt="A pricing section that prints a live receipt"></a>
-      <h3><a href="https://yay-kit.vercel.app/sections">76 sections</a></h3>
+      <a href="https://yaykit.co/sections"><img src=".github/assets/sections.jpg" alt="A pricing section that prints a live receipt"></a>
+      <h3><a href="https://yaykit.co/sections">76 sections</a></h3>
       Parts of a page: openings, prices, questions, contact and footers. One file each.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://yay-kit.vercel.app/ui"><img src=".github/assets/screens.jpg" alt="A kitchen timer screen with a dial you wind up"></a>
-      <h3><a href="https://yay-kit.vercel.app/ui">16 app screens</a></h3>
+      <a href="https://yaykit.co/ui"><img src=".github/assets/screens.jpg" alt="A kitchen timer screen with a dial you wind up"></a>
+      <h3><a href="https://yaykit.co/ui">16 app screens</a></h3>
       Working screens for money, health, home, travel and work. One file each.
     </td>
     <td width="50%" valign="top">
-      <a href="https://yay-kit.vercel.app/templates"><img src=".github/assets/templates.jpg" alt="A landing page template for a sticker shop"></a>
-      <h3><a href="https://yay-kit.vercel.app/templates">63 templates</a></h3>
+      <a href="https://yaykit.co/templates"><img src=".github/assets/templates.jpg" alt="A landing page template for a sticker shop"></a>
+      <h3><a href="https://yaykit.co/templates">63 templates</a></h3>
       Whole Next.js sites: shops, dashboards, booking, courses and landing pages.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://yay-kit.vercel.app/shaders"><img src=".github/assets/shaders.jpg" alt="Four live backgrounds: foil, marbling, misprint and satin stitch"></a>
-      <h3><a href="https://yay-kit.vercel.app/shaders">Shaders</a></h3>
+      <a href="https://yaykit.co/shaders"><img src=".github/assets/shaders.jpg" alt="Four live backgrounds: foil, marbling, misprint and satin stitch"></a>
+      <h3><a href="https://yaykit.co/shaders">Shaders</a></h3>
       Foil, marbling, thread and glitter, painted live in your theme's colours.
     </td>
     <td width="50%" valign="top">
-      <a href="https://yay-kit.vercel.app/icons"><img src=".github/assets/icons.jpg" alt="A grid of pink line icons with a soft fill"></a>
-      <h3><a href="https://yay-kit.vercel.app/icons">76 animated icons</a></h3>
+      <a href="https://yaykit.co/icons"><img src=".github/assets/icons.jpg" alt="A grid of pink line icons with a soft fill"></a>
+      <h3><a href="https://yaykit.co/icons">76 animated icons</a></h3>
       Icons that act out what they mean, in any colour, as lines or softly filled.
     </td>
   </tr>
 </table>
 
 - **Accessible:** built for keyboards and screen readers, and still for people who ask for less motion.
-- **For AI apps too:** [24 primitives](https://yay-kit.vercel.app/ai) for voice, prompts, agents and answers with sources. They work with any model.
+- **For AI apps too:** [24 primitives](https://yaykit.co/ai) for voice, prompts, agents and answers with sources. They work with any model.
 - **Every language:** right-to-left layouts are built in.
-- **Your look:** light and dark, [eight complete styles](https://yay-kit.vercel.app/themes), eight palettes, five seasons, four shapes, or [build your own theme](https://yay-kit.vercel.app/themes).
-- **Emails too:** [20 of them, from invoices to weekly reports](https://yay-kit.vercel.app/emails) in your theme's colours.
+- **Your look:** light and dark, [eight complete styles](https://yaykit.co/themes), eight palettes, five seasons, four shapes, or [build your own theme](https://yaykit.co/themes).
+- **Emails too:** [20 of them, from invoices to weekly reports](https://yaykit.co/emails) in your theme's colours.
 - **Try before you install:** change any demo's code right on its page, or open it in StackBlitz.
 - **Ready for AI assistants:** every primitive, section and screen has a **Copy for AI** button, and Claude, Cursor, VS Code and Codex can find, add and check YaYKit code.
 
@@ -105,17 +105,17 @@ export default Page;
 ```
 
 Steps for pnpm, yarn, bun, Next.js and Vite are on the
-[Get started](https://yay-kit.vercel.app/getting-started) page.
+[Get started](https://yaykit.co/getting-started) page.
 
 ## With shadcn/ui
 
 In a shadcn/ui project, copy any primitive's source in and it takes on your theme:
 
 ```bash
-npx shadcn@latest add https://yay-kit.vercel.app/r/date-picker.json
+npx shadcn@latest add https://yaykit.co/r/date-picker.json
 ```
 
-Your own `components/ui` files stay as they are. More on the [Command line](https://yay-kit.vercel.app/cli#shadcn) page.
+Your own `components/ui` files stay as they are. More on the [Command line](https://yaykit.co/cli#shadcn) page.
 
 ## Make it yours
 
@@ -145,7 +145,7 @@ the palettes and set both on `<html>`:
 **Styles:** a whole look in one setting. Import `@yaykit/tokens/looks.css` and set `data-look` to
 `minimal`, `swiss`, `editorial`, `retro`, `pop-art`, `y2k`, `clay` or `cyberpunk`.
 Each sets the colours, fonts, corners, shadows and background, so leave `data-palette` and `data-style`
-off. The [Themes](https://yay-kit.vercel.app/themes) page lets you try each one and lists the fonts to install.
+off. The [Themes](https://yaykit.co/themes) page lets you try each one and lists the fonts to install.
 
 **Palettes:** set `data-palette` to `sage`, `rosewood`, `mono`, `black-white`, `cobalt`, `midnight`, `clinic` or `high-contrast`. Leave it out for the default.
 
@@ -161,8 +161,8 @@ colours and lets something drift behind the page, over any palette.
 @import "@yaykit/tokens/colors.css";
 ```
 
-See them all on the [Themes](https://yay-kit.vercel.app/themes) and
-[Colors](https://yay-kit.vercel.app/colors) pages.
+See them all on the [Themes](https://yaykit.co/themes) and
+[Colors](https://yaykit.co/colors) pages.
 
 </details>
 
@@ -177,7 +177,7 @@ npx -y @yaykit/mcp screen fuse-box        # copy an app screen
 npx -y @yaykit/mcp template dashboard     # copy a whole site
 ```
 
-Everything it can do is on the [Command line](https://yay-kit.vercel.app/cli) page.
+Everything it can do is on the [Command line](https://yaykit.co/cli) page.
 
 ## Use it with your AI assistant
 
@@ -185,11 +185,11 @@ Connect the YaYKit server, then ask for what you want: *"Build a booking page wi
 In Claude Code:
 
 ```bash
-claude mcp add --transport http yaykit https://yay-kit.vercel.app/api/mcp
+claude mcp add --transport http yaykit https://yaykit.co/api/mcp
 ```
 
 Setup for the Claude app, Cursor, VS Code and Codex is on the
-[For AI agents](https://yay-kit.vercel.app/mcp) page.
+[For AI agents](https://yaykit.co/mcp) page.
 
 ## Browsers
 

@@ -1,34 +1,34 @@
 # @yaykit/mcp
 
-[![YaYKit: primitives that make people say yay](https://raw.githubusercontent.com/connectivitycompany/yay-kit/main/.github/assets/banner-light.png)](https://yay-kit.vercel.app)
+[![YaYKit: primitives that make people say yay](https://raw.githubusercontent.com/connectivitycompany/yay-kit/main/.github/assets/banner-light.png)](https://yaykit.co)
 
-**[Live demos](https://yay-kit.vercel.app)** · **[Get started](https://yay-kit.vercel.app/getting-started)** · **[Changelog](https://yay-kit.vercel.app/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
+**[Live demos](https://yaykit.co)** · **[Get started](https://yaykit.co/getting-started)** · **[Changelog](https://yaykit.co/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
 
-Two ways to bring [YaYKit](https://yay-kit.vercel.app) into a project:
+Two ways to bring [YaYKit](https://yaykit.co) into a project:
 
 - **[AI assistants](#ai-assistants):** Claude, Cursor, VS Code, Codex and others find, add and check YaYKit code for you.
 - **[Command line](#command-line):** copy primitives, sections, screens and whole sites from your terminal.
 
 ## AI assistants
 
-Setup for every app is also on the [For AI agents](https://yay-kit.vercel.app/mcp) page.
+Setup for every app is also on the [For AI agents](https://yaykit.co/mcp) page.
 
 ### Use the hosted server (nothing to install)
 
-The server runs at `https://yay-kit.vercel.app/api/mcp` (Streamable HTTP).
+The server runs at `https://yaykit.co/api/mcp` (Streamable HTTP).
 
-- **Claude Code:** `claude mcp add --transport http yaykit https://yay-kit.vercel.app/api/mcp`
+- **Claude Code:** `claude mcp add --transport http yaykit https://yaykit.co/api/mcp`
 - **Claude app:** Settings → Connectors → Add custom connector, then paste the URL.
 - **Cursor:** add to `.cursor/mcp.json` (or `~/.cursor/mcp.json` for all projects):
 
   ```json
-  { "mcpServers": { "yaykit": { "url": "https://yay-kit.vercel.app/api/mcp" } } }
+  { "mcpServers": { "yaykit": { "url": "https://yaykit.co/api/mcp" } } }
   ```
 
 - **VS Code:** add to `.vscode/mcp.json`:
 
   ```json
-  { "servers": { "yaykit": { "type": "http", "url": "https://yay-kit.vercel.app/api/mcp" } } }
+  { "servers": { "yaykit": { "type": "http", "url": "https://yaykit.co/api/mcp" } } }
   ```
 
 ### Or run it locally
@@ -49,7 +49,7 @@ The server runs at `https://yay-kit.vercel.app/api/mcp` (Streamable HTTP).
 
 - **Claude Code:** `claude mcp add yaykit -- npx -y @yaykit/mcp`
 
-The local server reads https://yay-kit.vercel.app/registry.json. Set `YAYKIT_REGISTRY` to a URL or
+The local server reads https://yaykit.co/registry.json. Set `YAYKIT_REGISTRY` to a URL or
 a local file to use your own copy.
 
 ### Tools

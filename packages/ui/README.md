@@ -1,8 +1,8 @@
 # @yaykit/ui
 
-[![YaYKit: primitives that make people say yay](https://raw.githubusercontent.com/connectivitycompany/yay-kit/main/.github/assets/banner-light.png)](https://yay-kit.vercel.app)
+[![YaYKit: primitives that make people say yay](https://raw.githubusercontent.com/connectivitycompany/yay-kit/main/.github/assets/banner-light.png)](https://yaykit.co)
 
-**[Live demos](https://yay-kit.vercel.app)** · **[Get started](https://yay-kit.vercel.app/getting-started)** · **[Changelog](https://yay-kit.vercel.app/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
+**[Live demos](https://yaykit.co)** · **[Get started](https://yaykit.co/getting-started)** · **[Changelog](https://yaykit.co/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
 
 500 accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
 Works in Next.js, Vite and any other React 19 app. Right-to-left languages, dark mode and
@@ -56,10 +56,10 @@ into Next.js server components.
 In a shadcn/ui project, copy any primitive's source in and it takes on your theme:
 
 ```bash
-npx shadcn@latest add https://yay-kit.vercel.app/r/date-picker.json
+npx shadcn@latest add https://yaykit.co/r/date-picker.json
 ```
 
-Your own `components/ui` files stay as they are. More on the [Command line](https://yay-kit.vercel.app/cli#shadcn) page.
+Your own `components/ui` files stay as they are. More on the [Command line](https://yaykit.co/cli#shadcn) page.
 
 ## Browsers
 
@@ -70,13 +70,13 @@ engine. Firefox and real phones haven't had a full test yet.
 
 | Part | What you get |
 | --- | --- |
-| [Primitives](https://yay-kit.vercel.app/primitives) | Buttons, forms, menus, calendars, charts, payments, AI and more, each with live demos |
-| [Animated icons](https://yay-kit.vercel.app/icons) | 76 icons that act out what they mean, in any colour, as lines or softly filled |
-| [Shaders](https://yay-kit.vercel.app/shaders) | 20 live backgrounds, from silk and brushed metal to foil and glitter, in your theme's colours |
-| [Backgrounds](https://yay-kit.vercel.app/backgrounds) | 36 moving backdrops for heroes and sections |
+| [Primitives](https://yaykit.co/primitives) | Buttons, forms, menus, calendars, charts, payments, AI and more, each with live demos |
+| [Animated icons](https://yaykit.co/icons) | 76 icons that act out what they mean, in any colour, as lines or softly filled |
+| [Shaders](https://yaykit.co/shaders) | 20 live backgrounds, from silk and brushed metal to foil and glitter, in your theme's colours |
+| [Backgrounds](https://yaykit.co/backgrounds) | 36 moving backdrops for heroes and sections |
 
-The docs site also has [16 page sections](https://yay-kit.vercel.app/sections),
-[16 app screens](https://yay-kit.vercel.app/ui) and [63 templates](https://yay-kit.vercel.app/templates)
+The docs site also has [16 page sections](https://yaykit.co/sections),
+[16 app screens](https://yaykit.co/ui) and [63 templates](https://yaykit.co/templates)
 built with this package. Copy them from the site or your terminal:
 
 ```bash
@@ -91,7 +91,7 @@ npx -y @yaykit/mcp template dashboard
 - **Styles:** add `@import "@yaykit/tokens/looks.css";` and put `data-look="swiss"` (or `minimal`,
   `editorial`, `retro`, `pop-art`, `y2k`, `clay`, `cyberpunk`) on `<html>` for a whole look at once:
   colours, fonts, corners, shadows and background. See them on
-  [Themes](https://yay-kit.vercel.app/themes), with the fonts each one needs.
+  [Themes](https://yaykit.co/themes), with the fonts each one needs.
 - **Palettes:** add `@import "@yaykit/tokens/themes.css";` and put `data-palette="sage"` (or
   `rosewood`, `mono`, `black-white`, `cobalt`,
   `midnight`, `clinic`, `high-contrast`) on `<html>`
@@ -103,7 +103,7 @@ npx -y @yaykit/mcp template dashboard
   (`bg-rosewood-600`…).
 
 The docs site uses `data-palette="sage" data-style="calm"`, so set both to match it. Build your
-own palette on the [Themes](https://yay-kit.vercel.app/themes) page.
+own palette on the [Themes](https://yaykit.co/themes) page.
 
 ## Class helper
 
@@ -117,7 +117,7 @@ import { cn } from "@yaykit/ui/lib/cn";
 
 [`@yaykit/mcp`](https://www.npmjs.com/package/@yaykit/mcp) lets Claude, Cursor, VS Code, Codex and
 other assistants find, add and check YaYKit primitives, sections, screens and templates for you. Setup for
-each app is on the [For AI agents](https://yay-kit.vercel.app/mcp) page.
+each app is on the [For AI agents](https://yaykit.co/mcp) page.
 
 ## License
 

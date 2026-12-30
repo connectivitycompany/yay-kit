@@ -1,6 +1,6 @@
 {
   "name": "@yaykit/ui",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "YaYKit: 500 accessible React 19 primitives, from buttons and charts to moving backgrounds, styled with Tailwind CSS 4.",
   "keywords": [
     "react",
@@ -19,7 +19,7 @@
     "yaykit"
   ],
   "license": "MIT",
-  "homepage": "https://yay-kit.vercel.app",
+  "homepage": "https://yaykit.co",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/connectivitycompany/yay-kit.git",

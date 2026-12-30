@@ -1,6 +1,6 @@
 /* ==========================================================================
    YaYKit inside a shadcn/ui project.
-     npx shadcn@latest add https://yay-kit.vercel.app/r/<name>.json
+     npx shadcn@latest add https://yaykit.co/r/<name>.json
    adds this line to your CSS for you:
      @import "@yaykit/ui/shadcn.css";
    Every colour and corner follows your shadcn theme, light and dark. To give

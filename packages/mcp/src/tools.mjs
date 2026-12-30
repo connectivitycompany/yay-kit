@@ -16,7 +16,7 @@ How to work with it:
 6. To change the look, use get_theme (palettes and CSS variables) instead of hard-coding colours.`;
 
 /** A ready MCP server with every tool, prompt and resource. */
-export const createServer = (registry, base = "https://yay-kit.vercel.app") => {
+export const createServer = (registry, base = "https://yaykit.co") => {
   const server = new McpServer({ name: "yaykit", title: "YaYKit", version: VERSION }, { instructions: INSTRUCTIONS });
   registerTools(server, registry, base);
   registerPrompts(server);
@@ -32,7 +32,7 @@ const notFound = (kind, slug) => text(`No ${kind} called "${slug}". Try the sear
  * @param {() => Promise<any>} registry loads (and caches) registry.json
  * @param {string} [base] the docs site, for links
  */
-export const registerTools = (server, registry, base = "https://yay-kit.vercel.app") => {
+export const registerTools = (server, registry, base = "https://yaykit.co") => {
   server.registerTool(
     "search",
     {
@@ -210,7 +210,7 @@ ${code}
 };
 
 /** Primitives, sections, screens and templates as resources apps can attach to a chat. */
-export const registerResources = (server, registry, base = "https://yay-kit.vercel.app") => {
+export const registerResources = (server, registry, base = "https://yaykit.co") => {
   const md = (uri, t) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: t }] });
   const kinds = [
     ["primitive", (reg, x) => primitiveText(x, base)],

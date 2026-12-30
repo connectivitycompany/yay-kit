@@ -1,7 +1,7 @@
 // Loads the YaYKit registry and answers questions about it. No MCP code here,
 // so it's easy to test.
 
-const DEFAULT_SOURCE = "https://yay-kit.vercel.app/registry.json";
+const DEFAULT_SOURCE = "https://yaykit.co/registry.json";
 
 /** @param {string} [source] URL or local file path (YAYKIT_REGISTRY). */
 export const loadRegistry = async (source = process.env.YAYKIT_REGISTRY || DEFAULT_SOURCE) => {
@@ -64,7 +64,7 @@ export const setupText = (reg) => [
   "3. Import primitives from `@yaykit/ui`.",
 ].join("\n");
 
-export const primitiveText = (c, base = "https://yay-kit.vercel.app") => [
+export const primitiveText = (c, base = "https://yaykit.co") => [
   `# ${c.name}`,
   c.description,
   "",
@@ -86,7 +86,7 @@ export const primitiveText = (c, base = "https://yay-kit.vercel.app") => [
   `Docs: ${base}${c.url}`,
 ].join("\n");
 
-export const templateText = (t, file, base = "https://yay-kit.vercel.app") => {
+export const templateText = (t, file, base = "https://yaykit.co") => {
   if (file) {
     const f = t.files.find((x) => x.path === file);
     if (!f) return `No file "${file}" in the ${t.name} template. Files: ${t.files.map((x) => x.path).join(", ")}`;
@@ -108,7 +108,7 @@ export const templateText = (t, file, base = "https://yay-kit.vercel.app") => {
 /** Where a section's or screen's file goes when it's copied into a project. */
 export const PIECE_DIR = { section: "components/sections", screen: "components/screens" };
 
-export const pieceText = (kind, s, base = "https://yay-kit.vercel.app") => [
+export const pieceText = (kind, s, base = "https://yaykit.co") => [
   `# ${s.name} ${kind}`,
   s.description,
   "",

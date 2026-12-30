@@ -49,7 +49,7 @@ const send = (title: string, files: Files, full: boolean) => {
     form.append(input);
   };
   add("project[title]", `YaYKit | ${title}`);
-  add("project[description]", "A YaYKit demo from yay-kit.vercel.app");
+  add("project[description]", "A YaYKit demo from yaykit.co");
   add("project[template]", "node");
   // a form field turns line breaks into CRLF; StackBlitz reads both
   for (const [path, code] of Object.entries(project(title, files, full))) add(`project[files][${path}]`, code);
