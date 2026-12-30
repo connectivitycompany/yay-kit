@@ -193,10 +193,10 @@ export const SleepChart = ({ segments, title, locale: localeProp, className, ...
       </svg>
       <ul aria-label="Totals" className="m-0 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
         {STAGES.map((s) => (
-          <li key={s.id} className="flex items-center gap-2 rounded-[12px] bg-sunken px-3 py-2 text-sm">
+          <li key={s.id} className="flex items-center flex-wrap gap-x-2 rounded-[12px] bg-sunken px-3 py-2 text-sm">
             <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: s.color }} />
-            <span className="flex-1">{s.label}</span>
-            <span className="font-semibold tabular-nums">{hm(tot[s.id])}</span>
+            <span className="max-w-[calc(100%-1.25rem)] flex-1 wrap-break-word">{s.label}</span>
+            <span className="max-w-full wrap-anywhere font-semibold tabular-nums">{hm(tot[s.id])}</span>
           </li>
         ))}
       </ul>
@@ -204,7 +204,7 @@ export const SleepChart = ({ segments, title, locale: localeProp, className, ...
         <summary className="cursor-pointer font-semibold text-fg-muted">Show every stretch as a table</summary>
         <table className="mt-2 w-full text-start">
           <caption className="sr-only">{title}, every stretch</caption>
-          <thead><tr><th scope="col" className="text-start">From</th><th scope="col" className="text-start">To</th><th scope="col" className="text-start">Stage</th></tr></thead>
+          <thead><tr><th scope="col" className="text-start min-w-0 wrap-anywhere">From</th><th scope="col" className="text-start min-w-0 wrap-anywhere">To</th><th scope="col" className="text-start min-w-0 wrap-anywhere">Stage</th></tr></thead>
           <tbody>
             {sorted.map((s, i) => <tr key={i}><td>{time.format(s.start)}</td><td>{time.format(s.end)}</td><td>{STAGES.find((x) => x.id === s.stage)!.label}</td></tr>)}
           </tbody>
@@ -243,8 +243,8 @@ export const NutritionBars = ({ items, title = "Today", className, ...props }: N
         return (
           <div key={n.label} className="flex flex-col gap-1">
             <div className="flex justify-between text-sm">
-              <span className="font-semibold">{n.label}</span>
-              <span className="tabular-nums text-fg-muted">{n.value}{unit} / {n.goal}{unit} · {over ? `${n.value - n.goal}${unit} over` : `${n.goal - n.value}${unit} left`}</span>
+              <span className="font-semibold min-w-0 wrap-anywhere">{n.label}</span>
+              <span className="tabular-nums text-fg-muted min-w-0 wrap-anywhere">{n.value}{unit} / {n.goal}{unit} · {over ? `${n.value - n.goal}${unit} over` : `${n.goal - n.value}${unit} left`}</span>
             </div>
             <div role="meter" aria-label={n.label} aria-valuemin={0} aria-valuemax={n.goal} aria-valuenow={n.value} aria-valuetext={`${n.value}${unit} of ${n.goal}${unit}${over ? ", over the goal" : ""}`} className="h-3 overflow-hidden rounded-pill bg-sunken">
               <div

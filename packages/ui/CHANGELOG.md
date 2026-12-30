@@ -1,5 +1,20 @@
 # @yaykit/ui
 
+## 0.6.0
+
+### Minor Changes
+
+- Helpers: more than 160 React hooks and small functions, imported from `@yaykit/ui` like everything else. Hooks for size and scroll, pointer and keys, state, storage, timing and the browser; functions for dates, prices, forms, color and text. Each has a live example on https://yaykit.co/helpers, and most can be copied on their own with the shadcn command.
+- 155 more animated icons, 231 in all: arrows and controls, people, shopping, files, media, computers, weather, travel, home, health and play. Each one moves in its own way and works with `filled`, `playing` and `color`. The [icons page](https://yaykit.co/icons) sorts them into tabs, and its search knows other words too, so "delete" finds `trash`. A few older icons (pin, mic, info, user) no longer tip over as they move.
+- Dialogs from code: put `<DialogHost />` in your layout once, then `await ask({ title: "Delete it?" })` or open your own with `openDialog`. Twenty charts: Line (gaps, smooth or stepped, a goal, last year as a dashed line), Waterfall, Candlestick, Forecast, Live, Mini Charts, Dumbbell, Rank, Bullet, Opinion, Sunburst, Chord, Clock, Heat Grid, Cohort, Histogram, Box Plot, Bar List, Bar Segment and Pie. `Chart` now draws numbers below zero. Three hooks: `useAsyncList`, `useControllableState` and `useUpdateEffect`.
+
+  Dialogs inside a shadow root or an iframe now give focus back to the button that opened them.
+
+### Patch Changes
+
+- Long text stays inside. Buttons, badges, tabs, toggles, cards, menus and the rest now wrap a long label, or shorten it with "…", instead of running out of their box or making the page scroll sideways. With normal text they look as before. A `h-*` class of your own on a Button still sets its height.
+- Color Picker: the tick on a chosen color is dark on mid-tones, where white was hard to see.
+
 ## 0.5.1
 
 ### Patch Changes

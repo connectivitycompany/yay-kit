@@ -12,7 +12,7 @@ import { cn } from "../lib/cn";
 
 export const toggleVariants = cva(
   [
-    "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
+    "inline-flex shrink-0 select-none items-center justify-center gap-2 max-w-full text-center wrap-anywhere in-[table]:wrap-break-word leading-tight",
     "font-display font-bold",
     "border-(length:--yay-edge-width) border-edge rounded-sticker bg-surface text-fg shadow-sticker",
     "transition-[translate,box-shadow,background-color,color] duration-(--yay-duration-base) ease-pop",
@@ -27,8 +27,8 @@ export const toggleVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-9 px-3 text-sm rounded-[11px]",
-        md: "h-11 px-4 text-base",
+        sm: "h-fit min-h-9 px-3 py-1 text-sm rounded-[11px]",
+        md: "h-fit min-h-11 px-4 py-1.5 text-base",
         icon: "size-11 p-0",
       },
     },
@@ -62,7 +62,7 @@ export const ToggleGroup = ({
     orientation={orientation}
     data-orientation={orientation}
     className={cn(
-      "group/tg inline-flex w-fit items-center rounded-sticker shadow-sticker",
+      "group/tg inline-flex w-fit max-w-full flex-wrap items-center rounded-sticker shadow-sticker",
       "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
       className,
     )}

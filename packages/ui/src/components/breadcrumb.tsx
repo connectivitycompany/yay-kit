@@ -38,7 +38,7 @@ export const BreadcrumbLink = ({
     <Comp
       data-slot="breadcrumb-link"
       className={cn(
-        "rounded-[6px] font-medium underline-offset-4 transition-colors hover:text-fg hover:underline",
+        "rounded-[6px] font-medium underline-offset-4 transition-colors hover:text-fg hover:underline min-w-0 wrap-anywhere",
         "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}
@@ -52,7 +52,7 @@ export const BreadcrumbPage = ({ className, ...props }: ComponentProps<"span">) 
     data-slot="breadcrumb-page"
     aria-current="page"
     className={cn(
-      "relative font-display font-bold text-fg",
+      "relative font-display font-bold text-fg min-w-0 wrap-anywhere",
       "bg-[linear-gradient(transparent_55%,var(--yay-color-accent)_55%,var(--yay-color-accent)_92%,transparent_92%)] px-0.5",
       className,
     )}

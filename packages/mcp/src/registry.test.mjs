@@ -84,7 +84,7 @@ test("every tool is registered", () => {
   const server = new McpServer({ name: "t", version: "0" });
   registerTools(server, async () => reg);
   const names = Object.keys(server._registeredTools).sort();
-  assert.deepEqual(names, ["browse", "check_usage", "get_primitive", "get_primitive_source", "get_screen", "get_section", "get_setup", "get_template", "get_theme", "search", "suggest"]);
+  assert.deepEqual(names, ["browse", "check_usage", "get_helper", "get_primitive", "get_primitive_source", "get_screen", "get_section", "get_setup", "get_template", "get_theme", "search", "suggest"]);
 });
 
 test("the hosted HTTP handler speaks MCP", async () => {
@@ -101,7 +101,7 @@ test("the hosted HTTP handler speaks MCP", async () => {
   assert.equal(init.status, 200);
   assert.equal((await init.json()).result.serverInfo.name, "yaykit");
   const list = await post({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-  assert.equal((await list.json()).result.tools.length, 11);
+  assert.equal((await list.json()).result.tools.length, 12);
   const call = await post({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search", arguments: { query: "date picker" } } });
   assert.match((await call.json()).result.content[0].text, /date-picker/);
 });

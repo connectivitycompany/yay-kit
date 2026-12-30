@@ -12,6 +12,7 @@ import {
 } from "react";
 import { cn } from "../lib/cn";
 import { useLocale } from "./i18n";
+import { ticks as roundSteps } from "./charts";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./table";
 
 /**
@@ -79,7 +80,7 @@ export const Chart = ({
   const series = seriesProp.slice(0, MAX_SERIES);
   const locale = useLocale(localeProp);
   const fmt = useMemo(() => new Intl.NumberFormat(locale, valueFormat), [locale, valueFormat]);
-  const axisFmt = useMemo(() => new Intl.NumberFormat(locale, { ...valueFormat, notation: "compact" }), [locale, valueFormat]);
+  const axisFmt = useMemo(() => new Intl.NumberFormat(locale, { ...valueFormat, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 2 }), [locale, valueFormat]);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
   const [active, setActive] = useState<number | null>(null);
@@ -100,12 +101,15 @@ export const Chart = ({
   const max = niceMax(
     Math.max(0, ...(stacked && type === "bar" ? data.map((r) => series.reduce((n, s) => n + val(r, s.key), 0)) : data.flatMap((r) => series.map((s) => val(r, s.key))))),
   );
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => t * max);
+  const lowest = Math.min(0, ...data.flatMap((r) => series.map((s) => val(r, s.key))));
+  // with numbers below zero the lines are round steps on both sides of it
+  const ticks = lowest < 0 && !stacked ? roundSteps(lowest, Math.max(0, ...data.flatMap((r) => series.map((s) => val(r, s.key))))) : [0, 0.25, 0.5, 0.75, 1].map((t) => t * max);
+  const floor = ticks[0]!, ceiling = ticks[ticks.length - 1]!;
 
   const iw = width - PAD.left - PAD.right;
   const ih = height - PAD.top - PAD.bottom;
   const band = data.length ? iw / data.length : iw;
-  const y = (v: number) => PAD.top + ih - (v / max) * ih;
+  const y = (v: number) => PAD.top + ih - ((v - floor) / (ceiling - floor)) * ih;
   const xCenter = (i: number) => PAD.left + band * i + band / 2;
   const showDirectLabels = type !== "bar" && series.length >= 2 && series.length <= 4;
   const rightPad = showDirectLabels ? 64 : 0;
@@ -116,14 +120,14 @@ export const Chart = ({
   // bars: grouped, 2px gap between neighbours, rounded 4px top, square base
   const barPath = (x: number, w: number, v: number) => {
     const top = y(v);
-    const base = PAD.top + ih;
-    const r = Math.min(4, w / 2, base - top);
-    if (base - top < 0.5) return "";
-    return `M${x},${base} V${top + r} Q${x},${top} ${x + r},${top} H${x + w - r} Q${x + w},${top} ${x + w},${top + r} V${base} Z`;
+    const base = y(0);
+    const r = Math.min(4, w / 2, Math.abs(base - top)) * (v < 0 ? -1 : 1);
+    if (Math.abs(base - top) < 0.5) return "";
+    return `M${x},${base} V${top + r} Q${x},${top} ${x + Math.abs(r)},${top} H${x + w - Math.abs(r)} Q${x + w},${top} ${x + w},${top + r} V${base} Z`;
   };
 
   const linePath = (k: string) => data.map((r, i) => `${i ? "L" : "M"}${xc(i)},${y(val(r, k))}`).join(" ");
-  const areaPath = (k: string) => `${linePath(k)} L${xc(data.length - 1)},${PAD.top + ih} L${xc(0)},${PAD.top + ih} Z`;
+  const areaPath = (k: string) => `${linePath(k)} L${xc(data.length - 1)},${y(0)} L${xc(0)},${y(0)} Z`;
 
   const handleKey = (e: ReactKeyboardEvent) => {
     if (!data.length) return;

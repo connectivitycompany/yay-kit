@@ -7,6 +7,8 @@ import { extendTailwindMerge } from "tailwind-merge";
  */
 const twMerge = extendTailwindMerge({
   extend: {
+    // Button and friends grow with their text (min-h-*). Your own h-* or size-* still sets the height.
+    conflictingClassGroups: { h: ["min-h"], size: ["min-h"] },
     theme: {
       shadow: ["sticker", "sticker-lift", "sticker-press"],
       radius: ["sticker", "card", "pill"],

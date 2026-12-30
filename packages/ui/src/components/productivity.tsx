@@ -70,7 +70,7 @@ export const OnboardingChecklist = ({ steps, title = "Get set up", onDismiss, do
                 <span aria-hidden="true" className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 text-xs font-bold", s.done ? "border-success bg-success text-on-success" : "border-line")}>
                   {s.done ? "✓" : ""}
                 </span>
-                <span className={cn("flex-1 font-semibold", s.done && "text-fg-muted line-through decoration-2")}>
+                <span className={cn("flex-1 font-semibold min-w-0 wrap-anywhere", s.done && "text-fg-muted line-through decoration-2 min-w-0 wrap-anywhere")}>
                   {s.title}
                   <span className="sr-only">{s.done ? " (done)" : ""}</span>
                 </span>

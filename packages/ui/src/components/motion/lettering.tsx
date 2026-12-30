@@ -87,7 +87,7 @@ export const RollerText = ({ children, colour = "var(--yay-color-primary)", dura
     <span ref={root} data-slot="roller-text" className={cn("relative inline-block px-[0.35em] py-[0.16em] text-white", className)} style={{ "--paint": colour, ...style } as CSSProperties} onClick={(e) => { onClick?.(e); if (again) setRound(round + 1); }} {...props}>
       <span ref={paint} className={cn("relative inline-block", waiting && "opacity-0")}>
         <svg aria-hidden="true" viewBox="0 0 400 100" preserveAspectRatio="none" className="absolute -inset-x-[0.35em] -inset-y-[0.16em] -z-1 h-[calc(100%+0.32em)] w-[calc(100%+0.7em)]"><path fill="var(--paint)" d="M5 4 60 2l90 2 120-3 122 2 5 12-3 14 4 16-4 20 3 18-4 13-90-2-118 3-92-3-86 3-6-14 3-16-4-18 4-17-3-14z" /><path stroke="#fff" strokeOpacity=".2" strokeWidth="1.4" fill="none" d="M20 14h150M210 26h170M12 44h90M150 60h220M30 78h190M260 86h110" vectorEffect="non-scaling-stroke" /></svg>
-        <span className="relative">{children}</span>
+        <span className="relative min-w-0 wrap-anywhere">{children}</span>
       </span>
       <span ref={roller} aria-hidden="true" className="pointer-events-none absolute z-1 h-[62%] w-[0.5em] opacity-0">
         <svg viewBox="0 0 30 90" preserveAspectRatio="none" className="size-full overflow-visible"><rect x="3" width="24" height="90" rx="5" fill="var(--paint)" /><rect x="7" y="4" width="5" height="82" rx="2.5" fill="#fff" fillOpacity=".35" /><path d="M15 92v12h22v26" fill="none" stroke="#8d949c" strokeWidth="5" vectorEffect="non-scaling-stroke" /><rect x="30" y="126" width="14" height="44" rx="6" fill="#d94f35" /></svg>

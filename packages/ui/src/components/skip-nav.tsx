@@ -24,7 +24,7 @@ export const SkipNavLink = ({
     data-slot="skip-nav-link"
     href={`#${contentId}`}
     className={cn(
-      "fixed start-4 top-4 z-[100] -translate-y-[200%] rounded-sticker border-(length:--yay-edge-width) border-edge bg-accent px-4 py-2.5",
+      "fixed start-4 top-4 z-[100] -translate-y-[200%] rounded-sticker border-(length:--yay-edge-width) border-edge bg-accent px-4 py-2.5 max-w-[calc(100%-2rem)] wrap-anywhere",
       "font-display font-bold text-on-accent shadow-sticker-lift",
       "focus-visible:translate-y-0 focus-visible:-rotate-2 transition-[translate,rotate] duration-(--yay-duration-base) ease-pop",
       "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-4 focus-visible:outline-focus",

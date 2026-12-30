@@ -21,6 +21,8 @@ export interface PlaygroundSpec {
 export const Playground = ({ spec }: { spec: PlaygroundSpec }) => {
   const [v, setV] = useState<Values>(() => Object.fromEntries(spec.controls.map((c) => [c.name, c.default])));
   const set = (k: string, val: Values[string]) => setV((x) => ({ ...x, [k]: val }));
+  // an empty label would leave an empty sticker, so the first text stands in until something is typed
+  const shown: Values = Object.fromEntries(spec.controls.map((c) => [c.name, c.type === "text" && !String(v[c.name]).trim() ? c.default : v[c.name]!]));
   return (
     <section id="playground" aria-labelledby="playground-title" className="scroll-mt-6">
       <h2 id="playground-title" className="font-display text-2xl font-extrabold tracking-[-0.03em]">Playground</h2>
@@ -42,7 +44,7 @@ export const Playground = ({ spec }: { spec: PlaygroundSpec }) => {
                 ) : c.type === "toggle" ? (
                   <Switch id={id} checked={Boolean(v[c.name])} onCheckedChange={(b) => set(c.name, b)} />
                 ) : c.type === "text" ? (
-                  <Input id={id} value={String(v[c.name])} onChange={(e) => set(c.name, e.target.value)} className="h-9" />
+                  <Input id={id} placeholder={c.default} value={String(v[c.name])} onChange={(e) => set(c.name, e.target.value)} className="h-9" />
                 ) : (
                   <Slider id={id} aria-label={c.name} min={c.min} max={c.max} step={c.step ?? 1} value={[Number(v[c.name])]} onValueChange={(x) => set(c.name, x[0] ?? c.min)} />
                 )}
@@ -51,8 +53,8 @@ export const Playground = ({ spec }: { spec: PlaygroundSpec }) => {
           })}
         </div>
         <div className="flex min-w-0 flex-col gap-3">
-          <div className="flex min-h-48 flex-wrap items-center justify-center gap-5 rounded-card border-(length:--yay-edge-width) border-edge bg-sunken p-8 shadow-sticker">{spec.render(v)}</div>
-          <CodeView code={spec.code(v)} />
+          <div className="flex min-h-48 flex-wrap items-center justify-center gap-5 wrap-break-word [:where(&>*)]:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken p-8 shadow-sticker">{spec.render(shown)}</div>
+          <CodeView code={spec.code(shown)} />
         </div>
       </div>
     </section>

@@ -118,7 +118,7 @@ export const MessageScroller = ({ label, jumpLabel = "New messages", className, 
         <button
           type="button"
           onClick={() => scrollToBottom(true)}
-          className="absolute bottom-3 left-1/2 z-10 inline-flex -translate-x-1/2 -rotate-2 items-center gap-1.5 rounded-pill border-[3px] border-edge bg-primary px-3.5 py-1.5 font-display text-sm font-bold text-on-primary shadow-sticker-lift animate-yay-pop-in outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:animate-none"
+          className="absolute bottom-3 left-1/2 z-10 inline-flex -translate-x-1/2 -rotate-2 items-center gap-1.5 rounded-[min(var(--yay-radius-pill),1.375rem)] border-[3px] border-edge bg-primary px-3.5 py-1.5 font-display text-sm font-bold text-on-primary shadow-sticker-lift animate-yay-pop-in outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:animate-none"
         >
           {jumpLabel}
           <ChevronDownIcon className="size-4" />
@@ -152,7 +152,7 @@ export const Attachment = ({ name, size, preview, progress, error, actions, clas
       data-slot="attachment"
       data-state={error ? "error" : uploading ? "uploading" : "done"}
       className={cn(
-        "flex w-full max-w-sm items-center gap-3 rounded-[16px] border-[3px] border-edge bg-surface p-2.5 shadow-sticker",
+        "flex w-full max-w-sm flex-wrap items-center gap-3 rounded-[16px] border-[3px] border-edge bg-surface p-2.5 shadow-sticker",
         error && "border-danger/60",
         className,
       )}
@@ -165,17 +165,17 @@ export const Attachment = ({ name, size, preview, progress, error, actions, clas
           {ext}
         </span>
       )}
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="flex min-w-0 flex-1 basis-24 flex-col gap-1">
         <span className="truncate font-semibold">{name}</span>
         {error ? (
-          <span className="flex items-center gap-1 text-xs font-semibold text-danger"><AlertIcon className="size-3.5" />{error}</span>
+          <span className="flex items-center gap-1 text-xs font-semibold text-danger min-w-0 wrap-anywhere"><AlertIcon className="size-3.5" />{error}</span>
         ) : uploading ? (
           <Progress value={progress} size="sm" aria-label={`Uploading ${name}`} />
         ) : size !== undefined ? (
           <span className="text-xs text-fg-muted">{formatByte(size, locale)}</span>
         ) : null}
       </div>
-      {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
+      {actions ? <div className="flex max-w-full shrink-0 flex-wrap items-center gap-1">{actions}</div> : null}
     </div>
   );
 };
@@ -192,7 +192,7 @@ export const Marker = ({ tone = "date", className, children, ...props }: MarkerP
     <span aria-hidden="true" className={cn("h-0 flex-1 border-t-2 border-dashed", tone === "new" ? "border-primary" : "border-line")} />
     <span
       className={cn(
-        "rounded-pill border-2 border-edge px-3 py-0.5 font-display text-xs font-bold uppercase tracking-[0.08em] shadow-sticker",
+        "rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 border-edge px-3 py-0.5 font-display text-xs font-bold uppercase tracking-[0.08em] shadow-sticker min-w-0 wrap-anywhere",
         tone === "new" ? "-rotate-2 bg-primary text-on-primary" : tone === "info" ? "bg-sky text-ink" : "bg-surface text-fg-muted",
       )}
     >
@@ -284,7 +284,7 @@ export const Questionnaire = ({ questions, onComplete, labels, className, ...pro
         <Textarea key={q.id} aria-label={q.title} value={(value as string) ?? ""} onChange={(e) => set(e.target.value)} />
       )}
 
-      <div className="flex justify-between gap-3">
+      <div className="flex flex-wrap justify-between gap-3">
         <Button variant="ghost" disabled={step === 0} onClick={() => setStep((s) => s - 1)}>
           {labels?.back ?? "Back"}
         </Button>

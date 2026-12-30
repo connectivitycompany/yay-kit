@@ -46,7 +46,7 @@ export const TimelineTitle = ({ className, ...props }: ComponentProps<"p">) => <
 export const TimelineTime = ({ className, ...props }: ComponentProps<"time">) => (
   <time
     data-slot="timeline-time"
-    className={cn("font-display text-xs font-bold uppercase tracking-[0.08em] text-fg-muted", className)}
+    className={cn("font-display text-xs font-bold uppercase tracking-[0.08em] text-fg-muted min-w-0 wrap-anywhere", className)}
     {...props}
   />
 );

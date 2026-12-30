@@ -484,7 +484,7 @@ export const EventCalendar = ({
           <span />
           {days.map((d) => (
             <div key={d.getTime()} className="flex flex-col items-center gap-0.5 py-2">
-              <span className={cn("text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted", isToday(d) && "text-primary")}>{fmt.weekday.format(d)}</span>
+              <span className={cn("text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted min-w-0 wrap-anywhere", isToday(d) && "text-primary")}>{fmt.weekday.format(d)}</span>
               <button
                 type="button"
                 onClick={() => {
@@ -561,6 +561,7 @@ export const EventCalendar = ({
                           className={cn(
                             "absolute overflow-hidden rounded-[calc(8px*var(--yay-radius-scale,1))] px-1.5 py-0.5 text-start text-xs leading-tight",
                             evSurface,
+                            height < 28 && "text-ellipsis whitespace-nowrap",
                             dragging ? "z-30 opacity-90 shadow-sticker-lift" : "z-10",
                             onEventsChange && "cursor-grab active:cursor-grabbing",
                           )}
@@ -583,7 +584,7 @@ export const EventCalendar = ({
                           }
                         >
                           <span className={cn("block truncate font-semibold", short && "inline")}>{e.title || L.untitled}</span>
-                          <span className={cn("tabular-nums text-fg-muted", short ? "ms-1 inline" : "block")}>{fmt.time.format(e.start)}</span>
+                          <span className={cn("tabular-nums text-fg-muted", short ? "ms-1 inline" : "block truncate")}>{fmt.time.format(e.start)}</span>
                           {!short && e.location ? <span className="block truncate text-fg-muted">{e.location}</span> : null}
                           {onEventsChange ? (
                             <span
@@ -729,7 +730,7 @@ export const EventCalendar = ({
                         setDate(d);
                         setView("day");
                       }}
-                      className="self-start rounded-[calc(6px*var(--yay-radius-scale,1))] px-1.5 text-xs font-semibold text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus"
+                      className="self-start rounded-[calc(6px*var(--yay-radius-scale,1))] px-1.5 text-xs font-semibold text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus max-w-full truncate"
                     >
                       {L.more(list.length - MAX)}
                     </button>
@@ -749,8 +750,8 @@ export const EventCalendar = ({
     return (
       <ol className="m-0 flex list-none flex-col p-0">
         {withEvents.map(({ d, list }) => (
-          <li key={d.getTime()} className="grid gap-x-4 gap-y-1 border-b border-line px-3 py-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <h3 className={cn("m-0 font-display text-sm font-extrabold", isToday(d) && "text-primary")}>{fmt.dayShort.format(d)}</h3>
+          <li key={d.getTime()} className="grid grid-cols-[minmax(0,1fr)] gap-x-4 gap-y-1 border-b border-line px-3 py-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
+            <h3 className={cn("m-0 font-display text-sm font-extrabold min-w-0 wrap-anywhere", isToday(d) && "text-primary")}>{fmt.dayShort.format(d)}</h3>
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {list.map((e) => (
                 <li key={e.key}>
@@ -914,7 +915,7 @@ const { openKey, setOpenKey, justDragged, eventKeys, whenText, L, calName, tone,
 };
 
 const smallBtn =
-  "inline-flex h-8 items-center rounded-[calc(8px*var(--yay-radius-scale,1))] border border-line bg-surface px-3 text-sm font-semibold text-fg outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus";
+  "inline-flex min-h-8 items-center rounded-[calc(8px*var(--yay-radius-scale,1))] border border-line bg-surface px-3 text-sm font-semibold text-fg outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus py-1 max-w-full wrap-anywhere";
 const iconBtn =
   "grid size-8 place-items-center rounded-full text-fg outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus";
 

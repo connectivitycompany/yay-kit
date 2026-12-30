@@ -14,7 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { slugify } from "./practical";
 
 const panel = "rounded-card border-(length:--yay-edge-width) border-edge bg-surface text-fg shadow-sticker";
-const chip = cn("min-h-10 cursor-pointer rounded-pill border-2 px-3.5 text-sm font-semibold", focusRing);
+const chip = cn("min-h-10 cursor-pointer rounded-[min(var(--yay-radius-pill),1.375rem)] border-2 px-3.5 text-sm font-semibold min-w-0 wrap-anywhere", focusRing);
 const picked = "border-fg bg-fg text-surface", loose = "border-line bg-surface hover:border-fg-muted";
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -60,17 +60,17 @@ export const AwayStatus = ({ choices = awayChoices, value, defaultValue, onValue
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button type="button" data-slot="away-status" className={cn("inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-pill border-2 border-line bg-surface px-4 text-start font-semibold text-fg hover:border-fg-muted", focusRing, className)} {...props}>
+        <button type="button" data-slot="away-status" className={cn("inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[min(var(--yay-radius-pill),1.375rem)] border-2 border-line bg-surface px-4 py-1.5 text-start font-semibold text-fg hover:border-fg-muted max-w-full wrap-anywhere", focusRing, className)} {...props}>
           <span aria-hidden="true" className={cn("size-3 shrink-0 rounded-full", dots[now.tone ?? "muted"])} />
-          <span>{now.label}</span>
+          <span className="min-w-0">{now.label}</span>
           {v.until ? <span className="font-normal text-fg-muted">{l.until(new Intl.DateTimeFormat(locale, { ...(v.until.toDateString() === new Date().toDateString() ? {} : { weekday: "short" }), hour: "numeric", minute: "2-digit" }).format(v.until))}</span> : null}
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="flex w-72 flex-col gap-4 p-4">
         <div role="group" aria-label={l.status} className="flex flex-col gap-1">
           {choices.map((c) => (
-            <button key={c.id} type="button" aria-pressed={c.id === v.id} onClick={() => set({ id: c.id, until: c.id === home ? undefined : later(span) })} className={cn("flex min-h-11 cursor-pointer items-center gap-3 rounded-[12px] px-3 text-start font-semibold hover:bg-fg/6 aria-pressed:bg-sunken", focusRing)}>
-              <span aria-hidden="true" className={cn("size-3 rounded-full", dots[c.tone ?? "muted"])} />{c.label}
+            <button key={c.id} type="button" aria-pressed={c.id === v.id} onClick={() => set({ id: c.id, until: c.id === home ? undefined : later(span) })} className={cn("flex wrap-anywhere min-h-11 cursor-pointer items-center gap-3 rounded-[12px] px-3 text-start font-semibold hover:bg-fg/6 aria-pressed:bg-sunken", focusRing)}>
+              <span aria-hidden="true" className={cn("size-3 shrink-0 rounded-full", dots[c.tone ?? "muted"])} />{c.label}
             </button>
           ))}
         </div>
@@ -122,12 +122,12 @@ export const ContrastCheck = ({ defaultText = "#8a8f98", defaultBack = "#ffffff"
   const ratio = contrastRatio(c.text, c.back), better = readableShade(c.text, c.back);
   return (
     <div data-slot="contrast-check" className={cn(panel, "@container w-full max-w-xl overflow-hidden", className)} {...props}>
-      <div className="grid min-h-36 place-items-center p-6 text-center text-xl font-semibold transition-colors duration-300" style={{ background: c.back, color: c.text }}>{sample}</div>
+      <div className="grid min-h-36 place-items-center p-6 text-center text-xl font-semibold transition-colors duration-300 min-w-0 wrap-anywhere" style={{ background: c.back, color: c.text }}>{sample}</div>
       <div className="flex flex-col gap-5 p-5">
         <div className="grid items-end gap-4 @md:grid-cols-[1fr_auto_1fr]">
           {(["text", "back"] as const).map((k, i) => (
             <div key={k} className={cn("flex flex-col gap-1.5", i && "@md:order-3")}>
-              <label htmlFor={`${id}-${k}`} className="font-semibold">{l[k]}</label>
+              <label htmlFor={`${id}-${k}`} className="font-semibold min-w-0 wrap-anywhere">{l[k]}</label>
               <div className="flex gap-2">
                 <input type="color" aria-label={`${l[k]}, picker`} value={c[k]} onChange={(e) => set({ ...c, [k]: e.target.value })} className={cn("size-11 shrink-0 cursor-pointer rounded-[10px] border-2 border-line bg-surface p-0.5", focusRing)} />
                 <Input id={`${id}-${k}`} value={typed[k]} spellCheck={false} onChange={(e) => type(k, e.target.value)} onBlur={() => setTyped(c)} className="min-w-0 font-mono" />
@@ -139,7 +139,7 @@ export const ContrastCheck = ({ defaultText = "#8a8f98", defaultBack = "#ffffff"
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t-2 border-dashed border-line pt-4">
           <output aria-live="polite" className="font-display text-4xl font-extrabold tabular-nums tracking-[-0.03em]">{(Math.floor(ratio * 100) / 100).toFixed(2)}</output>
           <ul className="m-0 flex min-w-52 flex-1 list-none flex-col gap-1 p-0">
-            {([[l.small, 4.5], [l.large, 3], [l.strict, 7]] as const).map(([name, goal]) => <li key={name} className="flex justify-between gap-4"><span>{name}</span><strong className={ratio >= goal ? "text-success" : "text-danger"}>{ratio >= goal ? l.pass : l.fail}</strong></li>)}
+            {([[l.small, 4.5], [l.large, 3], [l.strict, 7]] as const).map(([name, goal]) => <li key={name} className="flex justify-between gap-4 wrap-anywhere"><span>{name}</span><strong className={ratio >= goal ? "text-success min-w-0 wrap-anywhere" : "text-danger min-w-0 wrap-anywhere"}>{ratio >= goal ? l.pass : l.fail}</strong></li>)}
           </ul>
         </div>
         {better === c.text ? null : <Button size="sm" variant="paper" onClick={() => set({ ...c, text: better })} className="self-start"><span aria-hidden="true" className="size-4 rounded-full border-2 border-line" style={{ background: better }} />{l.fix(better)}</Button>}
@@ -216,7 +216,7 @@ export const ZoomControl = ({ value, defaultValue = 1, onValueChange, stops = [0
   const commit = () => { const n = parseFloat((text ?? "").replace(",", ".")); setText(null); if (n > 0) set(n / 100); };
   const step = (d: number) => set((d > 0 ? stops.find((s) => s > v + 0.001) : [...stops].reverse().find((s) => s < v - 0.001)) ?? v);
   return (
-    <div role="group" aria-label={l.group} data-slot="zoom-control" className={cn("inline-flex items-center gap-1 rounded-sticker border-2 border-line bg-surface p-1 text-fg", className)} {...props}>
+    <div role="group" aria-label={l.group} data-slot="zoom-control" className={cn("inline-flex max-w-full flex-wrap items-center gap-1 rounded-sticker border-2 border-line bg-surface p-1 text-fg", className)} {...props}>
       <Button size="icon" variant="ghost" aria-label={l.out} disabled={v <= low} onClick={() => step(-1)}>−</Button>
       <input
         aria-label={l.level} inputMode="decimal" value={text ?? `${Math.round(v * 100)}%`}
@@ -275,7 +275,7 @@ export const PageRange = ({ total, value, defaultValue, onValueChange, renderPag
     <div data-slot="page-range" className={cn("flex w-full max-w-xl flex-col gap-4 text-fg", className)} {...props}>
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex min-w-48 flex-1 flex-col gap-1.5">
-          <label htmlFor={id} className="font-semibold">{l.field}</label>
+          <label htmlFor={id} className="font-semibold min-w-0 wrap-anywhere">{l.field}</label>
           <Input id={id} value={text ?? pagesText(v)} placeholder={l.hint} aria-invalid={bad || undefined} aria-describedby={bad ? `${id}-e` : undefined}
             onChange={(e) => { setText(e.target.value); const p = parsePages(e.target.value, total); if (p) set(p); }}
             onBlur={() => { if (text === null) return; const ok = parsePages(text, total); setBad(!ok); if (ok) setText(null); }} />
@@ -344,7 +344,7 @@ export const SortBuilder = ({ fields, value, defaultValue = [], onValueChange, l
                 <NativeSelect aria-label={l.field(i + 1)} value={r.id} onChange={(e) => set(v.map((x, k) => (k === i ? { ...x, id: e.target.value } : x)))} className="@max-md:col-span-3">
                   {fields.filter((x) => x.id === r.id || free.includes(x)).map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
                 </NativeSelect>
-                <Button size="sm" variant="paper" aria-label={`${l.order(name)}: ${l.ways[f?.type ?? "text"][r.down ? 1 : 0]}`} onClick={() => set(v.map((x, k) => (k === i ? { ...x, down: !x.down } : x)))} className="h-11">{l.ways[f?.type ?? "text"][r.down ? 1 : 0]}</Button>
+                <Button size="sm" variant="paper" aria-label={`${l.order(name)}: ${l.ways[f?.type ?? "text"][r.down ? 1 : 0]}`} onClick={() => set(v.map((x, k) => (k === i ? { ...x, down: !x.down } : x)))} className="min-h-11">{l.ways[f?.type ?? "text"][r.down ? 1 : 0]}</Button>
                 <Button size="icon" variant="ghost" aria-label={l.up(name)} disabled={!i} onClick={() => { const next = [...v]; next.splice(i - 1, 0, next.splice(i, 1)[0]!); set(next); }}><svg aria-hidden="true" viewBox="0 0 24 24" {...stroke}><path d="M12 19V5M6 11l6-6 6 6" /></svg></Button>
                 <CloseButton aria-label={l.remove(name)} onClick={() => { set(v.filter((_, k) => k !== i)); requestAnimationFrame(() => box.current?.querySelector<HTMLElement>("[data-add]")?.focus()); }} />
               </li>
@@ -391,9 +391,9 @@ export const SlugInput = ({ prefix = "", value, defaultValue = "", onValueChange
   const set = (text: string) => { const s = typedSlug(text); setOwn(s); onValueChange?.(s); };
   return (
     <div data-slot="slug-input" className={cn("flex w-full max-w-md flex-col gap-2 text-fg", className)}>
-      <label htmlFor={id} className="font-semibold">{label}</label>
-      <div dir="ltr" className="flex h-11 items-center rounded-sticker border-2 border-line bg-surface ps-4 transition-colors hover:border-fg-muted focus-within:border-fg">
-        {prefix ? <span className="shrink-0 text-fg-muted">{prefix}</span> : null}
+      <label htmlFor={id} className="font-semibold min-w-0 wrap-anywhere">{label}</label>
+      <div dir="ltr" className="flex min-h-11 items-center rounded-sticker border-2 border-line bg-surface ps-4 transition-colors hover:border-fg-muted focus-within:border-fg">
+        {prefix ? <span className="max-w-1/2 shrink-0 wrap-anywhere py-1 leading-tight text-fg-muted">{prefix}</span> : null}
         <input id={id} value={v} spellCheck={false} autoCapitalize="none" autoComplete="off" aria-describedby={`${id}-s`} aria-invalid={state.is === "taken" || undefined} onChange={(e) => set(e.target.value)} onBlur={() => clean !== v && set(clean)} className="h-full min-w-0 flex-1 bg-transparent pe-3 font-semibold outline-none" {...props} />
         <span aria-hidden="true" className={cn("me-3 grid size-6 shrink-0 place-items-center rounded-full transition-colors", state.is === "free" ? "bg-success text-on-success" : state.is === "taken" ? "bg-danger text-on-danger" : "text-fg-muted")}>
           {state.is === "checking" ? <span className="size-4 animate-spin rounded-full border-2 border-line border-t-fg motion-reduce:animate-none" /> : state.is === "free" ? <svg viewBox="0 0 24 24" className="size-4" {...stroke} strokeWidth={3.4}><path d="m5 13 4 4L19 7" /></svg> : state.is === "taken" ? <svg viewBox="0 0 24 24" className="size-4" {...stroke} strokeWidth={3.4}><path d="M6 6l12 12M18 6 6 18" /></svg> : null}
@@ -441,7 +441,7 @@ export const CouponInput = ({ onApply, onRemove, labels, className, ...props }: 
           if (await save(async () => { const r = await onApply(c); if (typeof r === "string") { worth = r; return; } return r.error; })) { setWon({ code: c, worth }); soon(() => root.current?.querySelector("button")); }
           else box.current?.focus();
         }}>
-          <label htmlFor={id} className="font-semibold">{l.field}</label>
+          <label htmlFor={id} className="font-semibold min-w-0 wrap-anywhere">{l.field}</label>
           <div className="flex gap-2">
             <Input ref={box} id={id} value={code} autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-invalid={Boolean(error) || undefined} onChange={(e) => { setCode(e.target.value); setError(""); }} className="min-w-0 flex-1 font-mono uppercase" />
             <Button type="submit" aria-disabled={busy || undefined} aria-busy={busy || undefined}>{busy ? l.checking : l.apply}</Button>
@@ -487,7 +487,7 @@ export const HistorySteps = ({ steps, at, onAtChange, shortcuts = false, labels,
   return (
     <div role="group" aria-label={l.title} data-slot="history-steps" className={cn(panel, "w-full max-w-xs p-3", className)} {...props}>
       <div className="flex items-center gap-1 border-b-2 border-dashed border-line pb-2 ps-2">
-        <strong className="me-auto font-display text-lg">{l.title}</strong>
+        <strong className="me-auto font-display text-lg min-w-0 wrap-anywhere">{l.title}</strong>
         <Button size="icon" variant="ghost" aria-label={l.undo} aria-disabled={at <= 0 || undefined} onClick={() => go(at - 1)}><svg aria-hidden="true" viewBox="0 0 24 24" {...stroke}><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3" /></svg></Button>
         <Button size="icon" variant="ghost" aria-label={l.redo} aria-disabled={at >= steps.length - 1 || undefined} onClick={() => go(at + 1)}><svg aria-hidden="true" viewBox="0 0 24 24" {...stroke}><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3" /></svg></Button>
       </div>
@@ -550,15 +550,15 @@ export const Rsvp = ({ title, detail, maxGuests = 0, onReply, labels, className,
         <>
           <div role="radiogroup" aria-label={l.ask} onKeyDown={arrows} className="grid grid-cols-3 gap-2">
             {order.map((a) => (
-              <button key={a} type="button" role="radio" data-answer={a} aria-checked={answer === a} tabIndex={answer === a || (!answer && a === "yes") ? 0 : -1} onClick={() => { setAnswer(a); setError(""); }} className={cn("flex min-h-20 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[14px] border-2 px-1 text-center font-semibold leading-tight", focusRing, answer === a ? picked : loose)}>
+              <button key={a} type="button" role="radio" data-answer={a} aria-checked={answer === a} tabIndex={answer === a || (!answer && a === "yes") ? 0 : -1} onClick={() => { setAnswer(a); setError(""); }} className={cn("flex min-h-20 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[14px] border-2 px-1 text-center font-semibold leading-tight min-w-0 wrap-anywhere", focusRing, answer === a ? picked : loose)}>
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" {...stroke}>{a === "yes" ? <path d="m5 13 4 4L19 7" /> : a === "no" ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 12q4-6 8 0t8 0" />}</svg>{l[a]}
               </button>
             ))}
           </div>
           {maxGuests && answer && answer !== "no" ? (
-            <div role="group" aria-label={l.guests} className="flex items-center justify-between gap-3"><span className="font-semibold">{l.guests}</span><span className="flex items-center gap-1"><Button size="icon" variant="ghost" aria-label={l.fewer} disabled={!guests} onClick={() => setGuests(guests - 1)}>−</Button><span aria-live="polite" className="w-8 text-center font-display text-lg font-bold tabular-nums">{guests}</span><Button size="icon" variant="ghost" aria-label={l.more} disabled={guests >= maxGuests} onClick={() => setGuests(guests + 1)}>+</Button></span></div>
+            <div role="group" aria-label={l.guests} className="flex items-center justify-between gap-3"><span className="font-semibold min-w-0 wrap-anywhere">{l.guests}</span><span className="flex items-center gap-1"><Button size="icon" variant="ghost" aria-label={l.fewer} disabled={!guests} onClick={() => setGuests(guests - 1)}>−</Button><span aria-live="polite" className="w-8 text-center font-display text-lg font-bold tabular-nums">{guests}</span><Button size="icon" variant="ghost" aria-label={l.more} disabled={guests >= maxGuests} onClick={() => setGuests(guests + 1)}>+</Button></span></div>
           ) : null}
-          <div className="flex flex-col gap-1.5"><label htmlFor={id} className="font-semibold">{l.note}</label><Input id={id} value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} /></div>
+          <div className="flex flex-col gap-1.5"><label htmlFor={id} className="font-semibold min-w-0 wrap-anywhere">{l.note}</label><Input id={id} value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} /></div>
           <Problem>{error}</Problem>
           <Button type="submit" aria-disabled={busy || undefined} aria-busy={busy || undefined}>{busy ? l.sending : l.send}</Button>
         </>

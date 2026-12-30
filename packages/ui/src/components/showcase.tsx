@@ -53,7 +53,7 @@ export const DeviceFrame = ({ device = "phone", url = "yaykit.dev", className, c
 export interface BentoGridProps extends ComponentProps<"div"> {}
 
 /** BentoGrid — a 4-column grid of mixed-size tiles. Give children BentoTile with a span. */
-export const BentoGrid = ({ className, ...props }: BentoGridProps) => <div data-slot="bento-grid" className={cn("grid auto-rows-[11rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4", className)} {...props} />;
+export const BentoGrid = ({ className, ...props }: BentoGridProps) => <div data-slot="bento-grid" className={cn("grid auto-rows-[minmax(11rem,auto)] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4", className)} {...props} />;
 
 export interface BentoTileProps extends ComponentProps<"div"> {
   /** Columns × rows on large screens. */
@@ -78,9 +78,9 @@ export interface LogoCloudProps extends Omit<ComponentProps<"section">, "title">
 /** LogoCloud — "trusted by" logos as a tidy grid or a slow moving strip. */
 export const LogoCloud = ({ logos, title = "Trusted by small shops everywhere", variant = "grid", className, ...props }: LogoCloudProps) => {
   const item = (l: LogoCloudProps["logos"][number]) => (
-    <span className="flex h-12 items-center justify-center gap-2 whitespace-nowrap px-4 font-display text-lg font-extrabold text-fg-muted grayscale transition-[filter,color] hover:text-fg hover:grayscale-0">
+    <span className="flex min-h-12 items-center justify-center gap-2 px-1 text-center font-display text-base sm:text-lg font-extrabold text-fg-muted grayscale transition-[filter,color] hover:text-fg hover:grayscale-0 max-w-full wrap-break-word">
       {l.logo ?? null}
-      {l.name}
+      <span className="min-w-0">{l.name}</span>
     </span>
   );
   return (
@@ -91,7 +91,7 @@ export const LogoCloud = ({ logos, title = "Trusted by small shops everywhere", 
           {logos.map((l) => <Fragment key={l.name}>{item(l)}</Fragment>)}
         </Marquee>
       ) : (
-        <ul className="m-0 grid w-full list-none grid-cols-2 gap-2 p-0 sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="m-0 grid w-full list-none grid-cols-2 gap-2 p-0 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
           {logos.map((l) => <li key={l.name}>{item(l)}</li>)}
         </ul>
       )}

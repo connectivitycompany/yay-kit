@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Fragment, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { npmPackages, REPO_URL } from "@/lib/site";
 import type { NavGroup, NavItem } from "@/lib/nav";
-import { animatedIconNames, Button, cn, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@yaykit/ui";
+import { Button, cn, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@yaykit/ui";
 import { NavPicture } from "./nav-picture";
 
 type PlainLink = { href: string; label: string };
@@ -57,19 +57,20 @@ export const NavMenu = ({ label, items, parts }: NavGroup) => {
     next?.[Math.min(columns[at]!.indexOf(document.activeElement as HTMLElement), next.length - 1)]?.focus();
   };
 
-  const row = ({ href, label: name, body, picture, count = href === "/icons" ? animatedIconNames.length : undefined }: NavItem) => (
+  const row = ({ href, label: name, body, picture, count }: NavItem) => (
     <DropdownMenuItem key={href} className="group/item relative items-center gap-3 p-2.5 data-highlighted:bg-transparent [&_svg]:size-5" asChild>
       <Link href={href} aria-current={isUnder(path, href) ? "page" : undefined}>
-        <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-fg/6 text-primary transition-[background-color,color] duration-300 group-data-highlighted/item:bg-primary group-data-highlighted/item:text-on-primary">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-fg/6 text-primary transition-[background-color] duration-300 group-data-highlighted/item:bg-primary/15">
           <NavPicture name={picture} />
         </span>
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="flex items-baseline gap-2 whitespace-nowrap font-display font-bold">
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="flex items-baseline gap-2 whitespace-nowrap font-display font-bold transition-colors duration-300 group-data-highlighted/item:text-[color-mix(in_oklab,var(--yay-color-primary)_84%,var(--yay-color-fg))]">
             {name}
             {count ? <span className="text-xs font-semibold tabular-nums text-fg-muted">{count}</span> : null}
           </span>
           <span className="text-[0.82rem] leading-snug text-fg-muted">{body}</span>
         </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="me-1 size-4! shrink-0 text-primary opacity-0 transition-opacity duration-300 group-data-highlighted/item:opacity-100 rtl:-scale-x-100"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </Link>
     </DropdownMenuItem>
   );
@@ -96,7 +97,7 @@ export const NavMenu = ({ label, items, parts }: NavGroup) => {
         <span
           aria-hidden="true"
           data-slot="nav-spot"
-          className={cn("pointer-events-none absolute left-0 top-0 rounded-[12px] bg-fg/6 motion-reduce:transition-none", spot.glide ? "transition-[translate,width,height,opacity] duration-300 ease-settle" : "transition-opacity duration-300")}
+          className={cn("pointer-events-none absolute left-0 top-0 rounded-[12px] bg-primary/7 motion-reduce:transition-none", spot.glide ? "transition-[translate,width,height,opacity] duration-300 ease-settle" : "transition-opacity duration-300")}
           style={{ translate: `${spot.x}px ${spot.y}px`, width: spot.width, height: spot.height, opacity: spot.shown ? 1 : 0 }}
         />
         {parts

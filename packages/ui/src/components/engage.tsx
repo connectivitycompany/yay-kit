@@ -271,7 +271,7 @@ export const FeedbackButton = ({ onSend, kinds = feedbackKinds, floating = false
             {kinds.length > 1 ? (
               <RadioGroupPrimitive.Root aria-label={l.kind} value={kind} onValueChange={setKind} onKeyDown={selectFocusedRadioOnArrow} className="flex flex-wrap gap-2">
                 {kinds.map((k) => (
-                  <RadioGroupPrimitive.Item key={k.id} value={k.id} className={cn("h-9 rounded-pill border-2 border-line bg-surface px-3.5 text-sm font-semibold text-fg-muted hover:border-fg-muted/60 data-[state=checked]:border-fg data-[state=checked]:bg-fg data-[state=checked]:text-surface", ring)}>{k.label}</RadioGroupPrimitive.Item>
+                  <RadioGroupPrimitive.Item key={k.id} value={k.id} className={cn("min-h-9 max-w-full wrap-anywhere rounded-[min(var(--yay-radius-pill),1.375rem)] border-2 border-line bg-surface px-3.5 py-1 text-sm font-semibold text-fg-muted hover:border-fg-muted/60 data-[state=checked]:border-fg data-[state=checked]:bg-fg data-[state=checked]:text-surface", ring)}>{k.label}</RadioGroupPrimitive.Item>
                 ))}
               </RadioGroupPrimitive.Root>
             ) : null}
@@ -294,7 +294,7 @@ export const FeedbackButton = ({ onSend, kinds = feedbackKinds, floating = false
                     <button type="button" aria-label={l.remove} onClick={() => setImage(null)} className={cn("grid size-8 shrink-0 place-items-center rounded-full text-fg-muted hover:bg-fg/8 hover:text-fg", ring)}><CloseIcon aria-hidden="true" className="size-4" /></button>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => file.current?.click()} className={cn("w-fit rounded-[6px] text-sm font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-primary", ring)}>{l.attach}</button>
+                  <button type="button" onClick={() => file.current?.click()} className={cn("w-fit max-w-full wrap-anywhere rounded-[6px] text-start text-sm font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-primary", ring)}>{l.attach}</button>
                 )}
               </>
             ) : null}
@@ -536,7 +536,7 @@ export const ScratchCard = ({ children, cover = "Scratch here", revealLabel = "S
           className={cn("absolute inset-0 size-full cursor-grab touch-none font-display text-on-accent transition-opacity duration-500 active:cursor-grabbing motion-reduce:transition-none", open && "pointer-events-none opacity-0")}
         />
       </div>
-      <button type="button" disabled={open} aria-hidden={open || undefined} onClick={() => { byButton.current = true; reveal(); }} className={cn("rounded-[6px] text-sm font-semibold text-fg-muted underline decoration-line decoration-2 underline-offset-4 hover:text-fg", ring, open && "invisible")}>{revealLabel}</button>
+      <button type="button" disabled={open} aria-hidden={open || undefined} onClick={() => { byButton.current = true; reveal(); }} className={cn("rounded-[6px] text-sm font-semibold text-fg-muted underline decoration-line decoration-2 underline-offset-4 hover:text-fg min-w-0 wrap-anywhere", ring, open && "invisible")}>{revealLabel}</button>
       <span role="status" className="sr-only">{open && !defaultRevealed ? revealedLabel : ""}</span>
     </div>
   );
@@ -670,7 +670,7 @@ export const GiftCardForm = ({ brand, amounts = [25, 50, 100], min = 10, max = 5
   const value = pick === "other" ? (other.trim() && Number.isFinite(typed) ? Math.round(typed * 100) / 100 : 0) : Number(pick);
   const ok = pick !== "other" || (value >= min && value <= max);
   const shown = money(ok ? value : 0);
-  const chip = cn("h-11 rounded-[12px] border-2 border-line bg-surface px-4 font-display font-extrabold tabular-nums hover:border-fg-muted/60 data-[state=checked]:border-fg data-[state=checked]:bg-fg data-[state=checked]:text-surface", ring);
+  const chip = cn("min-h-11 rounded-[12px] border-2 border-line bg-surface px-4 font-display font-extrabold tabular-nums hover:border-fg-muted/60 data-[state=checked]:border-fg data-[state=checked]:bg-fg data-[state=checked]:text-surface py-1 min-w-0 wrap-anywhere", ring);
 
   return (
     <form
@@ -694,7 +694,7 @@ export const GiftCardForm = ({ brand, amounts = [25, 50, 100], min = 10, max = 5
         </div>
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2.5">
-            <span id={`${id}-a`} className="font-display text-sm font-bold">{l.amount}</span>
+            <span id={`${id}-a`} className="font-display text-sm font-bold min-w-0 wrap-anywhere">{l.amount}</span>
             <RadioGroupPrimitive.Root aria-labelledby={`${id}-a`} value={pick} onValueChange={(v) => { setPick(v); setWrong(false); }} onKeyDown={selectFocusedRadioOnArrow} className="flex flex-wrap gap-2">
               {amounts.map((a) => <RadioGroupPrimitive.Item key={a} value={String(a)} className={chip}>{money(a)}</RadioGroupPrimitive.Item>)}
               {max > 0 ? <RadioGroupPrimitive.Item value="other" className={chip}>{l.other}</RadioGroupPrimitive.Item> : null}
@@ -707,7 +707,7 @@ export const GiftCardForm = ({ brand, amounts = [25, 50, 100], min = 10, max = 5
           </div>
           {designs.length > 1 ? (
             <div className="flex flex-col gap-2.5">
-              <span id={`${id}-d`} className="font-display text-sm font-bold">{l.design}</span>
+              <span id={`${id}-d`} className="font-display text-sm font-bold min-w-0 wrap-anywhere">{l.design}</span>
               <RadioGroupPrimitive.Root aria-labelledby={`${id}-d`} value={designId} onValueChange={setDesign} onKeyDown={selectFocusedRadioOnArrow} className="grid grid-cols-4 gap-2.5">
                 {designs.map((d) => (
                   <RadioGroupPrimitive.Item key={d.id} value={d.id} className={cn("group flex flex-col gap-1.5 rounded-[12px] text-sm font-semibold", ring)}>

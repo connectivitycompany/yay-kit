@@ -77,7 +77,7 @@ export const VariantPicker = ({ options, variants, value, defaultValue = {}, onV
         const picked = o.values.find((x) => x.id === choice[o.id]);
         return (
           <fieldset key={o.id} className="m-0 min-w-0 border-0 p-0">
-            <legend className="mb-2.5 p-0"><span className="font-display font-bold">{o.label}</span>{picked ? <span className="text-fg-muted">{" "}{picked.label}</span> : null}</legend>
+            <legend className="mb-2.5 p-0"><span className="font-display font-bold min-w-0 wrap-anywhere">{o.label}</span>{picked ? <span className="text-fg-muted">{" "}{picked.label}</span> : null}</legend>
             <div className="flex flex-wrap gap-2.5">
               {o.values.map((x) => {
                 const ok = open(o.id, x.id), on = choice[o.id] === x.id;
@@ -156,7 +156,7 @@ export const PriceRange = ({ prices, value, defaultValue, onValueChange, currenc
   const count = prices.filter((p) => p >= a && p <= b).length;
   return (
     <div role="group" aria-label={l.title} data-slot="price-range" className={cn("flex w-full max-w-sm flex-col gap-4 text-fg", className)} {...props}>
-      <div className="flex items-baseline justify-between gap-3"><span className="font-display font-bold">{l.title}</span><span role="status" className="text-fg-muted tabular-nums">{l.count(count)}</span></div>
+      <div className="flex items-baseline justify-between gap-3"><span className="font-display font-bold min-w-0 wrap-anywhere">{l.title}</span><span role="status" className="text-fg-muted tabular-nums min-w-0 wrap-anywhere">{l.count(count)}</span></div>
       <div>
         <div aria-hidden="true" className="flex h-20 items-end gap-px px-3.5">
           {heights.map((h, i) => {
@@ -210,7 +210,7 @@ export const TipPicker = ({ amount, percents = [10, 15, 20], onTipChange, curren
           {["none", ...percents.map(String), "other"].map((p) => (
             <label key={p} className={cn("relative grid min-h-16 cursor-pointer content-center justify-items-center rounded-sticker border-2 px-2 text-center", ring, pick === p ? "border-primary bg-primary text-on-primary" : "border-line bg-surface")}>
               <input type="radio" name={uid} checked={pick === p} onChange={() => choose(p)} className="absolute inset-0 cursor-pointer opacity-0" />
-              <span className="font-display font-bold">{p === "none" ? l.none : p === "other" ? l.other : `${p}%`}</span>
+              <span className="font-display font-bold min-w-0 wrap-anywhere">{p === "none" ? l.none : p === "other" ? l.other : `${p}%`}</span>
               {p === "none" || p === "other" ? null : <span className="text-sm tabular-nums" suppressHydrationWarning>{money(tipFor(p))}</span>}
             </label>
           ))}

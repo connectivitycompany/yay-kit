@@ -101,7 +101,7 @@ export const OpeningHours = ({ value, defaultValue = nineToFive, onValueChange, 
           const room = last ? end(last) + 60 < 1440 : false;
           return (
             <li key={d} className="grid gap-x-4 gap-y-3 border-b-2 border-dashed border-line py-4 last:border-0 @lg:grid-cols-[11rem_1fr]">
-              <label className="flex h-11 items-center gap-3 font-display font-bold">
+              <label className="flex min-h-11 items-center gap-3 font-display font-bold">
                 <Switch
                   aria-label={l.open(day)}
                   checked={spans.length > 0}
@@ -110,17 +110,17 @@ export const OpeningHours = ({ value, defaultValue = nineToFive, onValueChange, 
                     setDay(d, on ? (kept.current[d]?.length ? kept.current[d]! : [{ from: "09:00", to: "17:00" }]) : []);
                   }}
                 />
-                <span className="first-letter:uppercase">{day}</span>
+                <span className="first-letter:uppercase min-w-0 wrap-anywhere">{day}</span>
               </label>
               {spans.length ? (
                 <div className="flex min-w-0 flex-col gap-2">
                   {spans.map((s, i) => (
                     <div key={i} className="flex flex-wrap items-center gap-2">
                       <TimeBox locale={locale} aria-label={l.from(day, i + 1)} aria-invalid={(clash && i > 0) || undefined} className="min-w-0 flex-1 basis-20 @sm:w-36 @sm:flex-none" value={s.from} onValueChange={(t) => setDay(d, spans.map((x, k) => (k === i ? { ...x, from: t } : x)))} />
-                      <span className="text-fg-muted">{l.until}</span>
+                      <span className="text-fg-muted min-w-0 wrap-anywhere">{l.until}</span>
                       <TimeBox locale={locale} aria-label={l.to(day, i + 1)} className="min-w-0 flex-1 basis-20 @sm:w-36 @sm:flex-none" value={s.to} onValueChange={(t) => setDay(d, spans.map((x, k) => (k === i ? { ...x, to: t } : x)))} />
                       {i > 0 ? <CloseButton aria-label={l.remove(day, i + 1)} onClick={() => setDay(d, spans.filter((_, k) => k !== i))} /> : null}
-                      {mins(s.to) <= mins(s.from) ? <span className="text-sm text-fg-muted">{l.overnight}</span> : null}
+                      {mins(s.to) <= mins(s.from) ? <span className="text-sm text-fg-muted min-w-0 wrap-anywhere">{l.overnight}</span> : null}
                     </div>
                   ))}
                   {clash ? <p role="alert" className="m-0 text-sm font-semibold text-danger">{l.overlap}</p> : null}
@@ -129,7 +129,7 @@ export const OpeningHours = ({ value, defaultValue = nineToFive, onValueChange, 
                     <Button size="sm" variant="ghost" aria-label={l.copyFrom(day)} onClick={() => { set(Object.fromEntries(Array.from({ length: 7 }, (_, k) => [k, v[k]?.length ? spans.map((s) => ({ ...s })) : []]))); setSaid(l.copied(day)); }}>{l.copy}</Button>
                   </div>
                 </div>
-              ) : <span className="flex min-h-11 items-center text-fg-muted">{l.closed}</span>}
+              ) : <span className="flex min-h-11 items-center text-fg-muted min-w-0 wrap-anywhere">{l.closed}</span>}
             </li>
           );
         })}

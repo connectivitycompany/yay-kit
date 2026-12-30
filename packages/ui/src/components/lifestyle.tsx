@@ -59,7 +59,7 @@ export const IngredientList = ({ ingredients, servings, minServings = 1, maxServ
         <h3 id={id} className="m-0 font-display text-lg font-extrabold">{title}</h3>
         <div role="group" aria-label="Servings" className="flex items-center gap-2">
           <button type="button" className={btn} aria-label="Fewer servings" disabled={count <= minServings} onClick={() => step(-1)}>−</button>
-          <span className="min-w-[5.5rem] text-center text-sm font-semibold tabular-nums" aria-live="polite">{count} {count === 1 ? "serving" : "servings"}</span>
+          <span className="min-w-[5.5rem] text-center text-sm font-semibold tabular-nums min-w-0 wrap-anywhere" aria-live="polite">{count} {count === 1 ? "serving" : "servings"}</span>
           <button type="button" className={btn} aria-label="More servings" disabled={count >= maxServings} onClick={() => step(1)}>+</button>
         </div>
       </div>
@@ -70,10 +70,10 @@ export const IngredientList = ({ ingredients, servings, minServings = 1, maxServ
             <li key={g.id} className="border-b-2 border-dashed border-line last:border-0">
               <label className="flex cursor-pointer items-start gap-3 py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus">
                 <input type="checkbox" checked={on} onChange={() => setHave((h) => (on ? h.filter((x) => x !== g.id) : [...h, g.id]))} className="mt-1 size-4 shrink-0 accent-[var(--yay-color-success)]" />
-                <span className={cn("flex-1", on && "text-fg-muted line-through decoration-2")}>
-                  {g.amount !== undefined ? <><span className="font-semibold tabular-nums">{formatAmount(g.amount * k, locale)}{g.unit ? ` ${g.unit}` : ""}</span>{" "}</> : null}
+                <span className={cn("flex-1 min-w-0 wrap-anywhere", on && "text-fg-muted line-through decoration-2")}>
+                  {g.amount !== undefined ? <><span className="font-semibold tabular-nums min-w-0 wrap-anywhere">{formatAmount(g.amount * k, locale)}{g.unit ? ` ${g.unit}` : ""}</span>{" "}</> : null}
                   {g.name}
-                  {g.note ? <span className="text-fg-muted">, {g.note}</span> : null}
+                  {g.note ? <span className="text-fg-muted min-w-0 wrap-anywhere">, {g.note}</span> : null}
                 </span>
               </label>
             </li>
@@ -142,7 +142,7 @@ export const HabitGrid = ({ habits, onToggle, end, days = 7, title = "Habits", l
             <tr>
               <th scope="col" className="sr-only">Habit</th>
               {cols.map((d) => (
-                <th key={isoDay(d)} scope="col" abbr={long.format(d)} className={cn("w-9 px-0 text-center text-xs font-semibold", isoDay(d) === today ? "text-fg" : "text-fg-muted")}>
+                <th key={isoDay(d)} scope="col" abbr={long.format(d)} className={cn("w-9 px-0 text-center text-xs font-semibold", isoDay(d) === today ? "text-fg" : "text-fg-muted min-w-0 wrap-anywhere")}>
                   <span aria-hidden="true" className="block">{short.format(d)}</span>
                   <span aria-hidden="true" className={cn("block tabular-nums", isoDay(d) === today && "mx-auto w-6 rounded-pill bg-fg text-surface")}>{num.format(d)}</span>
                   <span className="sr-only">{long.format(d)}</span>
@@ -179,7 +179,7 @@ export const HabitGrid = ({ habits, onToggle, end, days = 7, title = "Habits", l
                     );
                   })}
                   <td className="text-center text-sm font-semibold tabular-nums">
-                    {streak ? <><span aria-hidden="true">🔥</span>{streak}{" "}<span className="sr-only">days in a row</span></> : <span className="text-fg-muted">–<span className="sr-only">no streak</span></span>}
+                    {streak ? <><span aria-hidden="true">🔥</span>{streak}{" "}<span className="sr-only">days in a row</span></> : <span className="text-fg-muted min-w-0 wrap-anywhere">–<span className="sr-only">no streak</span></span>}
                   </td>
                 </tr>
               );
@@ -239,7 +239,7 @@ export const BoardingPass = ({ kind = "flight", carrier, from, to, passenger, pa
         <div className="flex items-center justify-between gap-2">
           <p className="m-0 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.08em]"><span aria-hidden="true">{kindIcon[kind]}</span>{carrier}</p>
           {status ? (
-            <span className={cn("rounded-pill px-2.5 py-0.5 text-xs font-bold", statusTone[status.tone])}>
+            <span className={cn("rounded-[min(var(--yay-radius-pill),0.875rem)] px-2.5 py-0.5 text-xs font-bold min-w-0 wrap-anywhere", statusTone[status.tone])}>
               <span aria-hidden="true">{statusMark[status.tone]} </span>{status.label}
             </span>
           ) : null}

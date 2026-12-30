@@ -73,10 +73,10 @@ export const PricingTable = ({ plans, billing, onBillingChange, onSelect, featur
               onClick={() => onBillingChange(b)}
               onKeyDown={(e) => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) { e.preventDefault(); const nb = b === "month" ? "year" : "month"; onBillingChange(nb); (e.currentTarget.parentElement?.querySelector(`[data-b=${nb}]`) as HTMLElement | null)?.focus(); } }}
               data-b={b}
-              className="flex items-center gap-1.5 rounded-pill px-3.5 py-1.5 text-sm font-bold outline-none aria-checked:bg-surface aria-checked:shadow-sticker focus-visible:outline-2 focus-visible:outline-focus"
+              className="flex items-center gap-1.5 rounded-[min(var(--yay-radius-pill),1.375rem)] px-3.5 py-1.5 text-sm font-bold outline-none aria-checked:bg-surface aria-checked:shadow-sticker focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere"
             >
               {b === "month" ? "Monthly" : "Yearly"}
-              {b === "year" && yearlyNote ? <span className="rounded-pill bg-success px-1.5 text-[11px] text-on-success">{yearlyNote}</span> : null}
+              {b === "year" && yearlyNote ? <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] bg-success px-1.5 text-[11px] text-on-success min-w-0 wrap-anywhere">{yearlyNote}</span> : null}
             </button>
           ))}
         </div>
@@ -87,17 +87,17 @@ export const PricingTable = ({ plans, billing, onBillingChange, onSelect, featur
           const isCur = current === p.id;
           return (
             <li key={p.id} className={cn("relative flex flex-col gap-4 rounded-card border-2 p-5", p.featured ? "border-edge bg-surface shadow-sticker-lift lg:-translate-y-2" : "border-line bg-surface")}>
-              {p.badge ? <span className="absolute -top-3 start-5 rounded-pill border-2 border-edge bg-accent px-2.5 py-0.5 text-xs font-extrabold text-on-accent">{p.badge}</span> : null}
+              {p.badge ? <span className="absolute -top-3 start-5 rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 border-edge bg-accent px-2.5 py-0.5 text-xs font-extrabold text-on-accent min-w-0 wrap-anywhere">{p.badge}</span> : null}
               <div>
                 <h3 className="m-0 font-display text-lg font-extrabold">{p.name}</h3>
                 {p.description ? <p className="m-0 mt-1 text-sm text-fg-muted">{p.description}</p> : null}
               </div>
-              <p className="m-0 flex items-baseline gap-1">
+              <p className="m-0 flex flex-wrap items-baseline gap-x-1">
                 {per === null ? (
                   <span className="font-display text-3xl font-extrabold">Custom</span>
                 ) : (
                   <>
-                    <span className="font-display text-4xl font-extrabold tabular-nums">{per === 0 ? "Free" : money(per, currency, locale)}</span>
+                    <span className="max-w-full shrink-0 wrap-anywhere font-display text-4xl font-extrabold tabular-nums">{per === 0 ? "Free" : money(per, currency, locale)}</span>
                     {per ? <span className="text-sm text-fg-muted">/ month{billing === "year" ? ", billed yearly" : ""}</span> : null}
                   </>
                 )}
@@ -107,7 +107,7 @@ export const PricingTable = ({ plans, billing, onBillingChange, onSelect, featur
               </Button>
               {p.highlights?.length ? (
                 <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
-                  {p.highlights.map((h) => <li key={h} className="flex gap-2"><CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />{h}</li>)}
+                  {p.highlights.map((h) => <li key={h} className="flex gap-2 min-w-0 wrap-anywhere"><CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />{h}</li>)}
                 </ul>
               ) : null}
             </li>
@@ -256,7 +256,7 @@ export const ProductCard = ({ name, image, imageAlt = "", price, compareAt, curr
       <div className="relative aspect-square overflow-hidden bg-sunken">
         {typeof image === "string" ? <img src={image} alt={imageAlt} className="size-full object-cover" /> : image}
         {badge || sale || soldOut ? (
-          <span className={cn("absolute start-2 top-2 rounded-pill border-2 border-edge px-2 py-0.5 text-xs font-extrabold", soldOut ? "bg-fg text-surface" : sale ? "bg-primary text-on-primary" : "bg-accent text-on-accent")}>
+          <span className={cn("absolute start-2 top-2 rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 border-edge px-2 py-0.5 text-xs font-extrabold min-w-0 wrap-anywhere", soldOut ? "bg-fg text-surface" : sale ? "bg-primary text-on-primary" : "bg-accent text-on-accent")}>
             {soldOut ? "Sold out" : badge ?? `−${off}%`}
           </span>
         ) : null}
@@ -373,7 +373,7 @@ export const CartSummary = ({ lines, onQtyChange, onRemove, onCheckout, currency
                 </div>
                 <div className="flex items-center gap-2">
                   <QuantityStepper size="sm" label={`Quantity of ${l.name}`} value={l.qty} max={l.max} onValueChange={(q) => { onQtyChange(l.id, q); setSaid(`${l.name}: ${q}.`); }} onRemove={() => { onRemove(l.id); setSaid(`${l.name} removed.`); }} />
-                  {l.qty > 1 ? <span className="text-xs text-fg-muted">{m(l.price)} each</span> : null}
+                  {l.qty > 1 ? <span className="text-xs text-fg-muted min-w-0 wrap-anywhere">{m(l.price)} each</span> : null}
                 </div>
               </div>
             </li>
@@ -397,10 +397,10 @@ export const CartSummary = ({ lines, onQtyChange, onRemove, onCheckout, currency
           </p>
         ) : (
           <form onSubmit={apply} className="flex flex-col gap-1">
-            <div className="flex gap-2">
+            <div className="flex gap-2 min-w-0 wrap-anywhere">
               <label htmlFor={`${id}-code`} className="sr-only">Discount code</label>
               <input id={`${id}-code`} value={code} onChange={(e) => { setCode(e.target.value); setErr(""); }} placeholder="Discount code" aria-invalid={!!err} aria-describedby={err ? `${id}-err` : undefined} autoCapitalize="characters" className="h-10 min-w-0 flex-1 rounded-[12px] border-2 border-line bg-surface px-3 font-mono text-sm uppercase outline-none placeholder:font-sans placeholder:normal-case focus-visible:border-fg aria-invalid:border-danger" />
-              <Button type="submit" size="sm" variant="paper" className="h-10">Apply</Button>
+              <Button type="submit" size="sm" variant="paper" className="min-h-10">Apply</Button>
             </div>
             {err ? <p id={`${id}-err`} role="alert" className="m-0 text-sm font-semibold text-danger">{err}</p> : null}
           </form>

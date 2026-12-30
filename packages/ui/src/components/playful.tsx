@@ -91,7 +91,7 @@ export const Knob = ({ label, value, defaultValue, onValueChange, min = 0, max =
         <span aria-hidden="true" className="absolute inset-[13%]" style={{ rotate: `${turn}deg` }}><span className="absolute left-1/2 top-[9%] h-[27%] w-[9%] -translate-x-1/2 rounded-full bg-primary" /></span>
       </div>
       <span aria-hidden="true" className="font-display text-xl font-extrabold tabular-nums tracking-[-0.03em]">{format(v)}</span>
-      <span id={id} className="whitespace-nowrap text-sm font-semibold text-fg-muted">{label}</span>
+      <span id={id} className="text-sm font-semibold text-fg-muted min-w-0 wrap-anywhere">{label}</span>
     </div>
   );
 };
@@ -569,7 +569,7 @@ export const MagnetWords = ({ words, onPoemChange, label = "Fridge door", help =
         data-word={i}
         aria-pressed={Boolean(s)}
         aria-describedby={`${id}-h`}
-        className={cn("touch-none select-none rounded-[5px] border-0 bg-[#fffdf7] px-3 py-2 font-body text-base font-semibold leading-tight text-[#1c1b1a] shadow-[0_0_0_1px_rgb(var(--yay-shadow-ink)/0.12),0_2px_0_rgb(var(--yay-shadow-ink)/0.25)]", focusRing, "focus-visible:outline-offset-2", held === i ? "z-10 cursor-grabbing shadow-sticker-lift" : "cursor-grab", s && "absolute")}
+        className={cn("touch-none select-none rounded-[5px] border-0 bg-[#fffdf7] px-3 py-2 font-body text-base font-semibold leading-tight text-[#1c1b1a] shadow-[0_0_0_1px_rgb(var(--yay-shadow-ink)/0.12),0_2px_0_rgb(var(--yay-shadow-ink)/0.25)] min-w-0 wrap-anywhere", focusRing, "focus-visible:outline-offset-2", held === i ? "z-10 cursor-grabbing shadow-sticker-lift" : "cursor-grab", s && "absolute")}
         style={{ rotate: `${((i * 37) % 7) - 3}deg`, ...(s ? { left: s.x, top: s.y } : null) }}
         onPointerDown={(e) => {
           if (e.button) return;

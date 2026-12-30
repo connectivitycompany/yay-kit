@@ -65,7 +65,7 @@ export const TimeSlotPicker = ({ slots, value, onValueChange, label, locale: loc
             )}
           >
             {show(s.time)}
-            {s.note ? <span className={cn("text-[11px] font-semibold", on ? "opacity-90" : "text-fg-muted")}>{s.note}</span> : null}
+            {s.note ? <span className={cn("text-[11px] font-semibold min-w-0 wrap-anywhere", on ? "opacity-90" : "text-fg-muted")}>{s.note}</span> : null}
           </button>
         );
       })}

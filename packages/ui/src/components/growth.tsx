@@ -58,7 +58,7 @@ export const UpgradePrompt = ({ title, description, features = [], action, secon
         {features.length ? (
           <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm font-semibold">
             {features.map((f) => (
-              <li key={f} className="flex items-start gap-2.5"><CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />{f}</li>
+              <li key={f} className="flex items-start gap-2.5 min-w-0 wrap-anywhere"><CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />{f}</li>
             ))}
           </ul>
         ) : null}
@@ -242,7 +242,7 @@ export const ReferralCard = ({ title, description, url, youGet, theyGet, friends
         <dl className="m-0 grid grid-cols-2 rounded-[14px] bg-accent text-on-accent">
           {[[l.youGet, youGet], [l.theyGet, theyGet]].map(([k, v], i) => (
             <div key={i} className={cn("flex min-w-0 flex-col gap-0.5 px-4 py-3.5", i === 1 && "border-s-2 border-dashed border-on-accent/40")}>
-              <dt className="text-sm font-semibold">{k}</dt>
+              <dt className="text-sm font-semibold min-w-0 wrap-anywhere">{k}</dt>
               <dd className="m-0 font-display text-lg font-extrabold leading-tight tracking-[-0.02em] @sm:text-2xl">{v}</dd>
             </div>
           ))}
@@ -520,7 +520,7 @@ export const SavingsCalculator = ({ title, description, inputs, calculate, curre
             return (
               <div key={i.id} className="flex flex-col gap-1">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span id={`${id}-${i.id}`} className="text-sm font-semibold">{i.label}</span>
+                  <span id={`${id}-${i.id}`} className="text-sm font-semibold min-w-0 wrap-anywhere">{i.label}</span>
                   <span className="shrink-0 font-display text-lg font-extrabold tabular-nums">{text}</span>
                 </div>
                 <Slider aria-labelledby={`${id}-${i.id}`} min={i.min} max={i.max} step={i.step ?? 1} value={[values[i.id]!]} onValueChange={([v]) => setValues((x) => ({ ...x, [i.id]: v! }))} getValueText={() => text} />

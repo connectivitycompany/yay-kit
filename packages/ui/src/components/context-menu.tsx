@@ -24,7 +24,7 @@ export const ContextMenuRadioGroup = MenuPrimitive.RadioGroup;
 export const ContextMenuTrigger = ({ className, ...props }: ComponentProps<typeof MenuPrimitive.Trigger>) => (
   <MenuPrimitive.Trigger
     data-slot="context-menu-trigger"
-    className={cn("select-none [-webkit-touch-callout:none] data-[state=open]:outline-3 data-[state=open]:outline-dashed data-[state=open]:outline-offset-4 data-[state=open]:outline-line", className)}
+    className={cn("select-none [-webkit-touch-callout:none] data-[state=open]:outline-3 data-[state=open]:outline-dashed data-[state=open]:outline-offset-4 data-[state=open]:outline-line min-w-0 wrap-anywhere", className)}
     {...props}
   />
 );

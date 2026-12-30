@@ -4,13 +4,15 @@
  * runs instantly in the browser with no server round trip.
  */
 import { guides } from "./guides";
+import { howTos } from "./how-tos";
 import { catalog } from "./catalog";
 import { emailCatalog } from "./email-catalog";
+import { helperAliases, helperCatalog, isHook } from "./helpers";
 import { screenAliases, screenCatalog } from "./screens";
 import { sectionAliases, sectionCatalog } from "./sections";
 import { templateCatalog } from "./templates";
 
-export type SearchKind = "Primitive" | "Section" | "Screen" | "Email" | "Template" | "Page";
+export type SearchKind = "Primitive" | "Helper" | "Section" | "Screen" | "Email" | "Template" | "Page";
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -322,6 +324,23 @@ export const ALIASES: Record<string, string[]> = {
   "api-keys": ["tokens", "secret", "developer settings", "revoke"],
   "activity-log": ["audit log", "history", "events", "admin"],
   "repeat-picker": ["recurrence", "rrule", "recurring", "schedule", "cron"],
+  "line-chart": ["line graph", "trend", "time series", "multi-line", "spline"],
+  "waterfall-chart": ["profit and loss", "bridge chart", "p&l", "cash flow"],
+  "candlestick-chart": ["ohlc", "stock chart", "trading", "crypto", "price chart"],
+  "forecast-chart": ["prediction", "projection", "confidence interval", "range"],
+  "live-chart": ["realtime", "real-time", "streaming", "monitor", "cpu"],
+  "mini-charts": ["small multiples", "trellis", "facet", "sparklines"],
+  "dumbbell-chart": ["before after", "range chart", "dot plot", "slope"],
+  "rank-chart": ["bump chart", "ranking", "league table", "standings"],
+  "bullet-chart": ["target", "kpi", "goal", "progress"],
+  "opinion-chart": ["likert", "survey", "diverging bar", "sentiment", "nps"],
+  "sunburst-chart": ["hierarchy", "nested pie", "multi-level pie"],
+  "chord-chart": ["relationships", "network", "flow"],
+  "clock-chart": ["polar", "radial bar", "rose chart", "hours", "24 hours"],
+  "heat-grid": ["heatmap", "heat map", "matrix", "punch card", "correlation"],
+  "cohort-chart": ["retention", "churn", "cohort analysis"],
+  "histogram": ["distribution", "frequency", "bins"],
+  "box-plot": ["box and whisker", "quartiles", "outliers", "distribution"],
   "scatter-chart": ["scatter plot", "bubble chart", "correlation", "trend"],
   "radar-chart": ["spider chart", "skills", "compare"],
   treemap: ["heat map", "budget", "proportions", "hierarchy"],
@@ -370,7 +389,11 @@ export const ALIASES: Record<string, string[]> = {
   token: ["mention", "@mention", "variable", "placeholder", "hashtag", "chip inline"],
   "date-time-input": ["datetime", "date and time", "schedule", "appointment", "when"],
   "form-layout": ["form sections", "settings form", "form grid", "save bar", "form footer"],
-  "donut-chart": ["pie", "pie chart", "doughnut", "share"],
+  "donut-chart": ["pie", "doughnut", "share"],
+  "pie-chart": ["pie", "share", "parts"],
+  "bar-list": ["ranking", "top pages", "leaderboard", "horizontal bar chart"],
+  "bar-segment": ["storage", "stacked bar", "disk usage", "proportion"],
+  "dialog-host": ["confirm", "imperative dialog", "overlay manager", "modal from code", "await", "useConfirm"],
   "radial-rings": ["activity rings", "goal rings", "progress rings"],
   gauge: ["meter", "speedometer", "score"],
   "funnel-chart": ["conversion", "funnel"],
@@ -408,15 +431,17 @@ export const ALIASES: Record<string, string[]> = {
 const buildIndex = (): SearchEntry[] => {
   const entries: SearchEntry[] = [
     ...guides.map((g) => ({ kind: "Page" as const, title: g.label, href: g.href, description: g.body, group: "Site", aliases: [...g.aliases] })),
+    ...howTos.map(({ slug, title, description, aliases }) => ({ kind: "Page" as const, title, href: `/guides/${slug}`, description, group: "Guides", aliases })),
     { kind: "Page", title: "Primitives", href: "/primitives", description: "The sticker album: every primitive.", group: "Site", aliases: ["components", "all components", "all primitives", "album", "library"] },
     { kind: "Page", title: "Sections", href: "/sections", description: "Page parts to copy: openings, prices, contact, footers.", group: "Site", aliases: ["hero", "footer", "blocks", "landing page parts"] },
+    { kind: "Page", title: "Helpers", href: "/helpers", description: "React hooks and small functions, with live examples.", group: "Site", aliases: ["hooks", "react hooks", "utils", "utilities", "functions", "usehooks"] },
     { kind: "Page", title: "UI screens", href: "/ui", description: "App screens to copy: money, health, home, travel, work.", group: "Site", aliases: ["ui", "app screens", "mobile app"] },
     { kind: "Page", title: "Emails", href: "/emails", description: "Invoices, receipts, bookings, reports and more, in your colours.", group: "Site", aliases: ["email templates", "newsletter", "html email"] },
     { kind: "Page", title: "Seasons", href: "/themes#seasons-title", description: "Temporary colours for winter, spring, summer, autumn and launches.", group: "Site", aliases: ["seasonal theme", "christmas", "holiday", "snow", "winter", "confetti"] },
     { kind: "Page", title: "Templates", href: "/templates", description: "Whole sites to start a project from.", group: "Site", aliases: ["starter", "starter kit", "themes"] },
     { kind: "Page", title: "Styles", href: "/themes#styles-title", description: "Eight complete looks: colours, fonts, corners and shadows.", group: "Site", aliases: ["look", "design style", "minimal", "swiss", "editorial", "retro", "pop art", "y2k", "clay", "cyberpunk", "brutalist", "fonts"] },
     { kind: "Page", title: "Themes", href: "/themes", description: "Pick a palette or build your own, with contrast checks.", group: "Site", aliases: ["palette", "colors", "colours", "theme builder", "dark mode"] },
-    { kind: "Page", title: "Home", href: "/", description: "YaYKit — primitives that make you say yay.", group: "Site", aliases: ["start", "intro"] },
+    { kind: "Page", title: "Home", href: "/", description: "YaYKit — components that make you say yay.", group: "Site", aliases: ["start", "intro"] },
   ];
   for (const cat of catalog)
     for (const e of cat.items)
@@ -429,6 +454,9 @@ const buildIndex = (): SearchEntry[] => {
         aliases: [e.slug.replace(/-/g, " "), ...(ALIASES[e.slug] ?? []), ...(e.note ? [e.note] : [])],
         planned: e.status === "planned",
       });
+  for (const cat of helperCatalog)
+    for (const e of cat.items)
+      entries.push({ kind: "Helper", title: e.name, href: `/helpers/${e.slug}`, description: e.description, group: cat.title, aliases: [e.slug.replace(/-/g, " "), isHook(e.name) ? "hook" : "function", ...(helperAliases[e.slug] ?? [])] });
   for (const cat of sectionCatalog)
     for (const e of cat.items)
       entries.push({ kind: "Section", title: e.name, href: `/sections/${e.slug}`, description: e.description, group: cat.title, aliases: ["section", ...(sectionAliases[e.slug] ?? [])] });

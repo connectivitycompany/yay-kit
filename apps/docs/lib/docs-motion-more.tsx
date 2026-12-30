@@ -45,11 +45,11 @@ const backdropLine = "Stops while it is off screen or the tab is hidden, and pai
 const hiddenLine = "Decorative and hidden from screen readers; it never catches clicks meant for your content.";
 
 const Panel = ({ children, title, note, tone = "bg-surface" }: { children: ReactNode; title: string; note: string; tone?: string }) => (
-  <div className={`relative isolate grid h-80 w-full place-items-center overflow-hidden rounded-card border-2 border-line ${tone}`}>
+  <div className={`relative isolate grid min-h-80 w-full place-items-center overflow-hidden py-6 rounded-card border-2 border-line ${tone}`}>
     {children}
     <div className="pointer-events-none relative z-10 flex flex-col items-center gap-2 rounded-card bg-surface/85 px-6 py-4 text-center">
-      <strong className="font-display text-3xl font-extrabold tracking-[-0.03em]">{title}</strong>
-      <span className="text-sm text-fg-muted">{note}</span>
+      <strong className="font-display text-3xl font-extrabold tracking-[-0.03em] max-w-full wrap-anywhere">{title}</strong>
+      <span className="max-w-full wrap-anywhere text-sm text-fg-muted">{note}</span>
     </div>
   </div>
 );
@@ -64,7 +64,7 @@ const NavDemo = () => {
             type="button"
             aria-pressed={tab === t.toLowerCase()}
             onClick={() => setTab(t.toLowerCase())}
-            className="rounded-[12px] px-4 py-2 font-display font-bold outline-none transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus data-active:text-on-accent"
+            className="max-w-full wrap-anywhere rounded-[12px] px-4 py-2 font-display font-bold outline-none transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus data-active:text-on-accent"
           >
             {t}
           </button>
@@ -79,8 +79,8 @@ const CardsDemo = () => (
     {([["bell", "Alerts", "Know when a pack ships."], ["gift", "Gifts", "Send a sheet to a friend."], ["lock", "Privacy", "Your designs stay yours."]] as const).map(([icon, t, d]) => (
       <GlideItem key={t} value={t} data-icon-host="" className="flex flex-col gap-1.5 rounded-[12px] p-4">
         <AnimatedIcon name={icon} className="mb-1 text-primary" />
-        <strong className="font-display text-lg font-extrabold">{t}</strong>
-        <span className="text-sm text-fg-muted">{d}</span>
+        <strong className="wrap-anywhere font-display text-lg font-extrabold">{t}</strong>
+        <span className="wrap-anywhere text-sm text-fg-muted">{d}</span>
       </GlideItem>
     ))}
   </GlideHighlight>
@@ -133,7 +133,7 @@ const ThemeDemo = () => {
   return (
     <div className="flex flex-wrap items-end justify-center gap-6">
       {(["button", "left", "top", "bottom"] as const).map((from) => (
-        <div key={from} className="flex flex-col items-center gap-2 text-sm font-semibold">
+        <div key={from} className="flex max-w-full flex-col items-center gap-2 text-center text-sm font-semibold wrap-anywhere">
           <ThemeWipeButton from={from} dark={dark} label={`Dark mode, from ${from}`} onDarkChange={setSiteTheme} />
           {from}
         </div>
@@ -162,8 +162,8 @@ const BurstAfterDemo = () => {
 
 const IconsDemo = () => (
   <ul className="m-0 grid w-full list-none grid-cols-3 gap-2 p-0 sm:grid-cols-6">
-    {animatedIconNames.map((n) => (
-      <li key={n} data-icon-host="" className="flex flex-col items-center gap-2 rounded-[12px] border-2 border-line bg-surface px-2 py-4 text-xs font-semibold text-fg-muted">
+    {animatedIconNames.slice(-48).map((n) => (
+      <li key={n} data-icon-host="" className="flex flex-col items-center gap-2 min-w-0 text-center wrap-anywhere rounded-[12px] border-2 border-line bg-surface px-2 py-4 text-xs font-semibold text-fg-muted">
         <AnimatedIcon name={n} className="size-7 text-fg" />
         {n}
       </li>
@@ -377,7 +377,7 @@ export const motionMoreDocs: Record<string, ComponentDoc> = {
     importLine: `import { Shine } from "@yaykit/ui";`,
     sections: [
       { id: "hover", title: "On hover", code: `<Shine className="rounded-sticker"><Button size="lg">Go gold</Button></Shine>`, render: () => <Shine className="rounded-sticker"><Button size="lg">Go gold</Button></Shine>, motion: true },
-      { id: "loop", title: "Again and again", code: `<Shine play="loop">…</Shine>`, render: () => <Shine play="loop"><div className="grid h-36 w-60 place-items-center rounded-card bg-primary font-display text-2xl font-extrabold text-on-primary">Limited pack</div></Shine>, motion: true },
+      { id: "loop", title: "Again and again", code: `<Shine play="loop">…</Shine>`, render: () => <Shine play="loop"><div className="grid min-h-36 w-60 place-items-center rounded-card bg-primary font-display text-2xl font-extrabold text-on-primary py-1 min-w-0 wrap-anywhere">Limited pack</div></Shine>, motion: true },
     ],
     a11y: [hiddenLine, calmLine],
     props: [
@@ -398,7 +398,7 @@ export const motionMoreDocs: Record<string, ComponentDoc> = {
       ) },
       { id: "row", title: "Sideways", code: `<ScrollFade label="Tags" orientation="horizontal">…</ScrollFade>`, render: () => (
         <ScrollFade label="Tags" orientation="horizontal" className="w-full max-w-sm">
-          <div className="flex gap-2 p-1">{["Animals", "Food", "Space", "Flowers", "Letters", "Travel", "Music", "Sports"].map((t) => <span key={t} className="rounded-pill border-2 border-line bg-surface px-4 py-1.5 font-semibold">{t}</span>)}</div>
+          <div className="flex gap-2 p-1">{["Animals", "Food", "Space", "Flowers", "Letters", "Travel", "Music", "Sports"].map((t) => <span key={t} className="rounded-[min(var(--yay-radius-pill),1.375rem)] border-2 border-line bg-surface px-4 py-1.5 font-semibold">{t}</span>)}</div>
         </ScrollFade>
       ) },
       { id: "both", title: "Both ways at once", code: `<ScrollFade label="Sticker sheet" orientation="both" className="h-64">…</ScrollFade>`, render: () => (
@@ -455,7 +455,7 @@ export const motionMoreDocs: Record<string, ComponentDoc> = {
     sections: [
       { id: "kinds", title: "Click around", code: `<ClickSpark variant="burst">…</ClickSpark>`, render: () => (
         <div className="grid w-full gap-4 sm:grid-cols-3">
-          {(["burst", "ring", "ripple", "cross", "stars"] as const).map((v) => <ClickSpark key={v} variant={v} className="grid h-40 select-none place-items-center rounded-card border-2 border-dashed border-line bg-surface font-display text-lg font-bold">{v}</ClickSpark>)}
+          {(["burst", "ring", "ripple", "cross", "stars"] as const).map((v) => <ClickSpark key={v} variant={v} className="grid min-h-40 select-none place-items-center rounded-card border-2 border-dashed border-line bg-surface font-display text-lg font-bold py-1 min-w-0 wrap-anywhere">{v}</ClickSpark>)}
         </div>
       ), motion: true },
     ],
@@ -479,7 +479,7 @@ export const motionMoreDocs: Record<string, ComponentDoc> = {
   "dot-matrix": {
     importLine: `import { DotMatrix } from "@yaykit/ui";`,
     sections: [
-      { id: "patterns", title: "Four patterns", code: `<DotMatrix pattern="wave" label="Loading" />`, render: () => <div className="flex flex-wrap justify-center gap-10">{(["snake", "wave", "pulse", "heart"] as const).map((p) => <div key={p} className="flex flex-col items-center gap-3 text-sm font-semibold"><DotMatrix pattern={p} label={`Loading, ${p}`} />{p}</div>)}</div>, motion: true },
+      { id: "patterns", title: "Four patterns", code: `<DotMatrix pattern="wave" label="Loading" />`, render: () => <div className="flex flex-wrap justify-center gap-10">{(["snake", "wave", "pulse", "heart"] as const).map((p) => <div key={p} className="flex flex-col items-center gap-3 text-sm font-semibold min-w-0 wrap-anywhere"><DotMatrix pattern={p} label={`Loading, ${p}`} />{p}</div>)}</div>, motion: true },
       { id: "own", title: "Draw your own", description: "Each frame lists the lit cells, 0 to 24 from the top left.", code: `<DotMatrix frames={[[0, 6, 12, 18, 24], [4, 8, 12, 16, 20]]} speed={300} />`, render: () => <DotMatrix frames={[[0, 6, 12, 18, 24], [4, 8, 12, 16, 20]]} speed={300} className="text-success" />, motion: true },
     ],
     a11y: ["A status with a label; the dots are hidden from screen readers.", "Calm mode holds the first frame."],
@@ -509,7 +509,7 @@ export const motionMoreDocs: Record<string, ComponentDoc> = {
 
   "spring-toy": {
     importLine: `import { SpringToy } from "@yaykit/ui";`,
-    sections: [{ id: "drag", title: "Pull and let go", code: `<SpringToy><YourSticker /></SpringToy>`, render: () => <div className="grid h-56 place-items-center"><SpringToy><div className="grid size-24 place-items-center rounded-full border-[4px] border-[#fff] bg-accent font-display text-xl font-extrabold text-on-accent shadow-sticker">Yay!</div></SpringToy></div>, motion: true }],
+    sections: [{ id: "drag", title: "Pull and let go", code: `<SpringToy><YourSticker /></SpringToy>`, render: () => <div className="grid h-56 place-items-center"><SpringToy><div className="grid min-h-24 w-24 place-items-center rounded-full border-[4px] p-2 text-center border-[#fff] bg-accent font-display text-xl font-extrabold text-on-accent shadow-sticker min-w-0 wrap-anywhere">Yay!</div></SpringToy></div>, motion: true }],
     a11y: ["A toy: don't hide anything behind it, it does nothing from the keyboard.", "In calm mode it returns home at once, without the wobble."],
     props: [
       { name: "stiffness", type: "number", default: "180", description: "Higher snaps back faster." },
@@ -520,7 +520,7 @@ export const motionMoreDocs: Record<string, ComponentDoc> = {
   "animated-icon": {
     importLine: `import { AnimatedIcon } from "@yaykit/ui";`,
     sections: [
-      { id: "all", title: "All icons", description: "Hover one to see it act.", code: `<AnimatedIcon name="bell" />`, render: () => <IconsDemo />, motion: true },
+      { id: "all", title: "A few of them", description: "Hover one to see it act. The Icons page has them all, with search.", code: `<AnimatedIcon name="bell" />`, render: () => <IconsDemo />, motion: true },
       { id: "button", title: "Inside a button", description: "Hovering or focusing the button plays its icon. Add data-icon-host to do the same with any other box.", code: `<Button><AnimatedIcon name="cart" /> Add to cart</Button>`, render: () => <><Button><AnimatedIcon name="cart" /> Add to cart</Button><Button variant="paper"><AnimatedIcon name="download" /> Download</Button></>, motion: true },
       { id: "playing", title: "Keep playing", code: `<AnimatedIcon name="refresh" playing label="Syncing" />`, render: () => <AnimatedIcon name="refresh" playing label="Syncing" className="size-10 text-primary" />, motion: true },
       { id: "filled", title: "Filled", description: "A light tint of the icon's color inside the lines. Icons made only of lines, like plus, stay as they are.", code: `<AnimatedIcon name="heart" filled />`, render: () => <>{(["heart", "bell", "mail", "gift", "rocket"] as const).map((n) => <AnimatedIcon key={n} name={n} filled className="size-10 text-primary" />)}</>, motion: true },

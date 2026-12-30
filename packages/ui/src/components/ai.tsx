@@ -163,7 +163,7 @@ export const SuggestionChips = ({ suggestions, onSelect, label = "Suggestions", 
         key={s}
         type="button"
         onClick={() => onSelect(s)}
-        className={cn("rounded-pill border-2 border-line bg-surface px-3.5 py-1.5 text-sm font-semibold transition-[border-color,background-color] hover:border-fg-muted/60 hover:bg-sunken", focusRing)}
+        className={cn("rounded-[min(var(--yay-radius-pill),1.375rem)] border-2 border-line bg-surface px-3.5 py-1.5 text-sm font-semibold transition-[border-color,background-color] hover:border-fg-muted/60 hover:bg-sunken min-w-0 wrap-anywhere", focusRing)}
       >
         {s}
       </button>
@@ -191,7 +191,7 @@ export const ToolCallCard = ({ name, status, input, output, icon, className, ...
     <summary className={cn("flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 [&::-webkit-details-marker]:hidden", focusRing)}>
       <span aria-hidden="true" className="grid size-8 place-items-center rounded-[10px] bg-sky text-ink [&_svg]:size-4">{icon ?? "⚙"}</span>
       <span className="min-w-0 flex-1 truncate font-mono text-sm font-bold">{name}</span>
-      <span className={cn("rounded-pill px-2 py-0.5 text-xs font-bold", statusTone[status])}>
+      <span className={cn("shrink-0 rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-0.5 text-xs font-bold", statusTone[status])}>
         {status === "running" ? <span aria-hidden="true" className="me-1 inline-block size-1.5 animate-yay-breathe rounded-full bg-current align-middle motion-reduce:animate-none" /> : null}
         {statusCopy[status]}
       </span>
@@ -199,13 +199,13 @@ export const ToolCallCard = ({ name, status, input, output, icon, className, ...
     <div className="grid gap-2 border-t-2 border-dashed border-line p-3 text-xs">
       {input !== undefined ? (
         <div>
-          <p className="m-0 mb-1 font-bold text-fg-muted">Input</p>
+          <p className="m-0 mb-1 font-bold text-fg-muted min-w-0 wrap-anywhere">Input</p>
           <ScrollPre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(input)}</ScrollPre>
         </div>
       ) : null}
       {output !== undefined ? (
         <div>
-          <p className="m-0 mb-1 font-bold text-fg-muted">Result</p>
+          <p className="m-0 mb-1 font-bold text-fg-muted min-w-0 wrap-anywhere">Result</p>
           <ScrollPre className="m-0 overflow-x-auto rounded-[10px] bg-sunken p-2 font-mono">{show(output)}</ScrollPre>
         </div>
       ) : null}

@@ -151,7 +151,7 @@ export const FileUpload = ({
           id={controlProps.id}
           className={buttonVariants({ variant: "paper", size: "sm" })}
         >
-          <span id={browseId}>{browseLabel}</span>
+          <span id={browseId} className="min-w-0 wrap-anywhere">{browseLabel}</span>
         </button>
         <input
           ref={inputRef}

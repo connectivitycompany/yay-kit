@@ -18,7 +18,7 @@ const Zoom = () => {
   const [zoom, setZoom] = useState(1);
   return (
     <div className="flex w-full max-w-lg flex-col items-center gap-4">
-      <div className="grid h-56 w-full place-items-center overflow-hidden rounded-card border-2 border-line bg-sunken"><div className="grid h-24 w-40 place-items-center rounded-[10px] bg-primary font-display text-2xl font-extrabold text-on-primary transition-[scale] duration-200 motion-reduce:transition-none" style={{ scale: zoom }}>Poster</div></div>
+      <div className="grid min-h-56 w-full place-items-center overflow-hidden rounded-card border-2 border-line bg-sunken"><div className="grid min-h-24 w-40 place-items-center p-2 text-center wrap-anywhere rounded-[10px] bg-primary font-display text-2xl font-extrabold text-on-primary transition-[scale] duration-200 motion-reduce:transition-none" style={{ scale: zoom }}>Poster</div></div>
       <ZoomControl value={zoom} onValueChange={setZoom} onFit={() => 1.75} />
     </div>
   );
@@ -37,7 +37,7 @@ const steps: HistoryStep[] = [{ id: "a", label: "Opened the file", note: "14:02"
 const looks = [{ bg: "#d8d2c4", y: 0 }, { bg: "#2f6fa8", y: 0 }, { bg: "#2f6fa8", y: 46 }, { bg: "#c2571a", y: 46 }];
 const History = () => {
   const [at, setAt] = useState(3), l = looks[at]!;
-  return <div className="flex w-full max-w-2xl flex-wrap items-center justify-center gap-6"><HistorySteps steps={steps} at={at} onAtChange={setAt} /><div className="h-44 w-60 rounded-card p-5 transition-colors duration-300" style={{ background: l.bg }}><strong className="block font-display text-2xl font-extrabold transition-[translate,color] duration-300 motion-reduce:transition-none" style={{ translate: `0 ${l.y}px`, color: at ? "#fff" : "#23201d" }}>Hello, poster</strong></div></div>;
+  return <div className="flex w-full max-w-2xl flex-wrap items-center justify-center gap-6"><HistorySteps steps={steps} at={at} onAtChange={setAt} /><div className="min-h-44 w-60 wrap-anywhere rounded-card p-5 pb-16 transition-colors duration-300" style={{ background: l.bg }}><strong className="block font-display text-2xl font-extrabold transition-[translate,color] duration-300 motion-reduce:transition-none" style={{ translate: `0 ${l.y}px`, color: at ? "#fff" : "#23201d" }}>Hello, poster</strong></div></div>;
 };
 const checkSlug = async (slug: string) => { await pause(500); return ["bakery", "shop", "yay"].includes(slug) ? `${slug}-lisbon` : (true as const); };
 const applyCoupon = async (code: string) => { await pause(600); return code === "YAY10" ? "10% off" : { error: "That code doesn't work. Try YAY10." }; };
@@ -167,7 +167,7 @@ export const handyDocs: Record<string, ComponentDoc> = {
   },
   matchbox: {
     importLine: from("Matchbox"),
-    sections: [{ id: "sparks", title: "Push it open", code: `<Matchbox title="Three Sparks" note="40 ideas">\n  Start with the smallest one.\n</Matchbox>`, render: () => <Matchbox title="Three Sparks" note="40 ideas"><strong className="font-display text-xl">Idea no. 1</strong><p className="m-0 mt-1">Start with the smallest one that would still make you smile.</p></Matchbox> }],
+    sections: [{ id: "sparks", title: "Push it open", code: `<Matchbox title="Three Sparks" note="40 ideas">\n  Start with the smallest one.\n</Matchbox>`, render: () => <Matchbox title="Three Sparks" note="40 ideas"><strong className="font-display text-xl min-w-0 wrap-anywhere">Idea no. 1</strong><p className="m-0 mt-1 min-w-0 wrap-anywhere">Start with the smallest one that would still make you smile.</p></Matchbox> }],
     a11y: ["A button that says whether the box is open.", "Links in the tray can't be reached while it's shut."],
     props: [{ name: "title / note", type: "ReactNode", description: "Printed on the sleeve." }, { name: "children", type: "ReactNode", description: "In the tray. Keep it short." }, { name: "defaultOpen", type: "boolean", default: "false", description: "Start open." }, { name: "onOpenChange", type: "(open) => void", description: "Opened or closed." }],
   },

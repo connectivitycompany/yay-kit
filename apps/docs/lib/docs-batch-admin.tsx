@@ -37,7 +37,7 @@ const TourDemo = () => {
   const [open, setOpen] = useState(false);
   return (
     <div className="flex w-full max-w-lg flex-col gap-3">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button onClick={() => setOpen(true)}>Take the tour</Button>
         <Button id="demo-tour-new" variant="paper">+ New project</Button>
       </div>

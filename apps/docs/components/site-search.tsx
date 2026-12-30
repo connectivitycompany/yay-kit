@@ -8,6 +8,7 @@ import { search, suggestions, type SearchEntry } from "@/lib/search";
 
 const kindTone: Record<SearchEntry["kind"], string> = {
   Primitive: "bg-accent text-on-accent",
+  Helper: "bg-fg text-canvas",
   Section: "bg-success text-on-success",
   Screen: "bg-fg text-canvas",
   Email: "bg-sunken text-fg border-2 border-line",
@@ -69,7 +70,7 @@ export const SiteSearch = ({ compact = false }: { compact?: boolean }) => {
           type="button"
           onClick={() => setOpen(true)}
           aria-keyshortcuts="Meta+K Control+K /"
-          aria-label="Search primitives, sections, screens and templates"
+          aria-label="Search primitives, helpers, sections and templates"
           title={`Search everything (${isMac ? "⌘K" : "Ctrl K"})`}
           className={cn(
             "grid size-10 shrink-0 place-items-center rounded-sticker border-2 border-line bg-surface text-fg outline-none",
@@ -98,7 +99,7 @@ export const SiteSearch = ({ compact = false }: { compact?: boolean }) => {
         </svg>
         <span className="sr-only md:hidden">Search</span>
         <span className="hidden flex-1 text-start md:inline">Search…</span>
-        <span className="sr-only"> primitives, sections, screens and templates</span>
+        <span className="sr-only"> primitives, helpers, sections and templates</span>
         <Kbd size="sm" aria-hidden="true" className="hidden md:inline-flex">{isMac ? "⌘K" : "Ctrl K"}</Kbd>
       </button>
       )}
@@ -116,7 +117,7 @@ export const SiteSearch = ({ compact = false }: { compact?: boolean }) => {
         onSearchChange={setQuery}
         filter={() => true}
       >
-        <CommandInput placeholder="Search primitives, sections, screens and templates…" />
+        <CommandInput placeholder="Search primitives, helpers, sections and templates…" />
         <CommandList className="max-h-[min(60dvh,26rem)]">
           {query.trim() ? (
             <>

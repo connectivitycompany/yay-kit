@@ -146,7 +146,7 @@ export const ColorPickerPanel = ({
 
       {/* hex box */}
       <div className="flex items-center gap-2">
-        <label htmlFor={hexId} className="font-display text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">
+        <label htmlFor={hexId} className="font-display text-xs font-bold uppercase tracking-[0.08em] text-fg-muted min-w-0 wrap-anywhere">
           {labels?.hex ?? "Hex"}
         </label>
         <input
@@ -236,7 +236,7 @@ export const ColorPicker = ({
           )}
         >
           <span aria-hidden="true" className="size-8 shrink-0 rounded-[9px] border-[3px] border-edge shadow-sticker" style={{ background: hex }} />
-          <span className="font-mono text-sm uppercase">{hex}</span>
+          <span className="min-w-0 truncate font-mono text-sm uppercase">{hex}</span>
           <span className="sr-only">, {describeColor(hex)}</span>
         </button>
       </PopoverTrigger>

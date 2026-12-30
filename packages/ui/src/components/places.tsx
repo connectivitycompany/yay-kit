@@ -119,7 +119,7 @@ export const PinMap = ({ pins, label, selected, onSelect, highlighted, route, ro
                 className={cn(
                   "absolute -translate-x-1/2 -translate-y-full whitespace-nowrap font-display font-extrabold shadow-[0_2px_6px_rgb(0_0_0/0.18)] outline-none transition-transform duration-150 motion-reduce:transition-none disabled:cursor-default focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus",
                   "after:absolute after:start-1/2 after:top-full after:-translate-x-1/2 after:border-x-[5px] after:border-t-[6px] after:border-x-transparent after:content-['']",
-                  tone === "price" && "rounded-pill border-2 px-2.5 py-0.5 text-sm",
+                  tone === "price" && "rounded-[min(var(--yay-radius-pill),1rem)] border-2 px-2.5 py-0.5 text-sm",
                   tone === "price" && (on ? "border-fg bg-fg text-canvas after:border-t-fg" : "border-line bg-surface text-fg after:border-t-surface"),
                   tone === "place" && "grid size-9 place-items-center rounded-full border-2 border-surface bg-primary text-base text-on-primary after:border-t-primary",
                   tone === "home" && "grid size-9 place-items-center rounded-full border-2 border-surface bg-fg text-base text-canvas after:border-t-fg",
@@ -129,7 +129,7 @@ export const PinMap = ({ pins, label, selected, onSelect, highlighted, route, ro
                 )}
               >
                 {tone === "courier" ? <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-[var(--yay-color-warning,var(--yay-color-accent))] opacity-30 motion-reduce:hidden" /> : null}
-                <span className="relative">{p.label}</span>
+                <span className="relative min-w-0 wrap-anywhere">{p.label}</span>
               </button>
             </li>
           );
@@ -378,7 +378,7 @@ export const AmountInput = ({ value, onValueChange, label, currency = "EUR", loc
 
   return (
     <div data-slot="amount-input" className={cn("flex flex-col items-center gap-3", className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-fg-muted">{label}</label>
+      <label htmlFor={id} className="text-sm font-semibold text-fg-muted min-w-0 wrap-anywhere">{label}</label>
       <div className={cn("flex max-w-full items-baseline justify-center gap-1 font-display font-extrabold", over ? "text-danger" : "text-fg")}>
         {before ? <span aria-hidden="true" className="text-3xl">{symbol}</span> : null}
         <input
@@ -410,7 +410,7 @@ export const AmountInput = ({ value, onValueChange, label, currency = "EUR", loc
       {quick?.length ? (
         <div className="flex flex-wrap justify-center gap-2">
           {quick.map((q) => (
-            <button key={q} type="button" onClick={() => { setText(String(q).replace(".", dec)); last.current = q; onValueChange(q); }} className="rounded-pill border-2 border-line px-3 py-1 text-sm font-semibold outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">
+            <button key={q} type="button" onClick={() => { setText(String(q).replace(".", dec)); last.current = q; onValueChange(q); }} className="rounded-[min(var(--yay-radius-pill),1rem)] border-2 border-line px-3 py-1 text-sm font-semibold outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">
               {money(q)}
             </button>
           ))}

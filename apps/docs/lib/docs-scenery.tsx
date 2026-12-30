@@ -10,11 +10,11 @@ const a11y = [
 ];
 
 const Panel = ({ children, title, note, low }: { children: ReactNode; title: string; note: string; low?: boolean }) => (
-  <div className={`relative isolate grid h-96 w-full justify-items-center overflow-hidden rounded-card border-2 border-line bg-surface ${low ? "items-start pt-10" : "items-center"}`}>
+  <div className={`relative isolate grid min-h-96 w-full justify-items-center overflow-hidden rounded-card border-2 border-line bg-surface ${low ? "items-start pt-10" : "items-center"}`}>
     {children}
-    <div className="pointer-events-none relative z-10 mx-4 flex flex-col items-center gap-2 rounded-card bg-surface/85 px-6 py-4 text-center">
-      <strong className="font-display text-3xl font-extrabold tracking-[-0.03em]">{title}</strong>
-      <span className="text-sm text-fg-muted">{note}</span>
+    <div className="pointer-events-none relative z-10 mx-4 flex min-w-0 flex-col items-center gap-2 rounded-card bg-surface/85 px-6 py-4 text-center">
+      <strong className="font-display text-3xl font-extrabold tracking-[-0.03em] max-w-full wrap-anywhere">{title}</strong>
+      <span className="max-w-full wrap-anywhere text-sm text-fg-muted">{note}</span>
     </div>
   </div>
 );

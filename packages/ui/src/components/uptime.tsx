@@ -64,7 +64,7 @@ export const UptimeBars = ({ name, days, locale: localeProp, className, ...props
           {name}
           <span className="sr-only">: {healthLabel[today?.status ?? "up"]} today</span>
         </h3>
-        <span className="text-sm tabular-nums text-fg-muted">{pct}% uptime</span>
+        <span className="text-sm tabular-nums text-fg-muted min-w-0 wrap-anywhere">{pct}% uptime</span>
       </div>
       <div
         role="img"
@@ -157,7 +157,7 @@ export const IncidentTimeline = ({ incidents, title = "Incidents", locale: local
               <li key={inc.id} className={cn("rounded-[calc(16px*var(--yay-radius-scale,1))] border-2 border-s-[6px] p-4", done ? "border-line bg-surface" : impactCls[inc.impact])}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h4 className="m-0 font-semibold">{inc.title}</h4>
-                  <span className="text-xs font-bold uppercase tracking-[0.06em] text-fg-muted">{done ? "Resolved" : `${inc.impact} impact`}</span>
+                  <span className="text-xs font-bold uppercase tracking-[0.06em] text-fg-muted min-w-0 wrap-anywhere">{done ? "Resolved" : `${inc.impact} impact`}</span>
                 </div>
                 <ol className="m-0 mt-3 flex list-none flex-col gap-3 border-s-2 border-dashed border-line p-0 ps-4">
                   {latest.map((u, i) => (

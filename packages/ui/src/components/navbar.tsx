@@ -36,7 +36,7 @@ export const FloatingNavbar = ({ autoHide = true, className, children, ...props 
       className={cn("fixed inset-x-0 top-3 z-40 flex justify-center px-4 transition-[translate] duration-300 ease-[var(--yay-ease-settle)] data-hidden:-translate-y-[150%] motion-reduce:transition-none", className)}
       {...props}
     >
-      <div className={cn("flex w-full max-w-4xl items-center gap-2 rounded-pill border-[3px] border-edge bg-surface/90 p-1.5 ps-4 backdrop-blur transition-shadow", scrolled ? "shadow-sticker-lift" : "shadow-sticker")}>{children}</div>
+      <div className={cn("flex w-full max-w-4xl flex-wrap items-center gap-2 rounded-[2rem] border-[3px] border-edge bg-surface/90 p-1.5 ps-4 backdrop-blur transition-shadow", scrolled ? "shadow-sticker-lift" : "shadow-sticker")}>{children}</div>
     </header>
   );
 };

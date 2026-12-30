@@ -7,6 +7,10 @@
  */
 const batches: { version: string; pieces: string[] }[] = [
   {
+    version: "0.6.0",
+    pieces: ["/primitives/dialog-host", "/primitives/line-chart", "/primitives/waterfall-chart", "/primitives/candlestick-chart", "/primitives/forecast-chart", "/primitives/live-chart", "/primitives/mini-charts", "/primitives/dumbbell-chart", "/primitives/rank-chart", "/primitives/bullet-chart", "/primitives/opinion-chart", "/primitives/sunburst-chart", "/primitives/chord-chart", "/primitives/clock-chart", "/primitives/heat-grid", "/primitives/cohort-chart", "/primitives/histogram", "/primitives/box-plot", "/primitives/bar-list", "/primitives/bar-segment", "/primitives/pie-chart"],
+  },
+  {
     version: "0.5.0",
     pieces: [
       "/primitives/bank-card", "/primitives/live-card-form", "/primitives/card-wallet", "/primitives/pay-sheet", "/primitives/express-checkout", "/primitives/tap-to-pay", "/primitives/voice-orb", "/primitives/dictation-bar", "/primitives/agent-plan", "/primitives/agent-crew", "/primitives/picture-maker", "/primitives/source-list", "/primitives/answer-actions", "/primitives/prompt-blanks", "/primitives/assistant-dock", "/primitives/sure-text", "/primitives/memory-list", "/primitives/tone-pad",
@@ -58,7 +62,10 @@ const batches: { version: string; pieces: string[] }[] = [
   },
 ];
 
-const newest = new Set(batches[0]?.pieces);
+/** Whole pages that are new. Take them out with the release after. */
+const newPages = ["/helpers", "/guides", "/figma"];
+
+const newest = new Set([...(batches[0]?.pieces ?? []), ...newPages]);
 
 /** Takes the piece's page, e.g. "/primitives/waitlist", "/sections/…", "/ui/…" or "/templates/…". */
 export const isNew = (href: string) => newest.has(href);

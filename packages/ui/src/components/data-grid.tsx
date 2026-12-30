@@ -214,7 +214,7 @@ export const DataGrid = ({ columns, rows, onRowsChange, label, readOnly, onAddRo
                     ) : col.type === "checkbox" ? (
                       <span role="img" aria-label={v ? "Yes" : "No"} className={cn("inline-grid size-4 place-items-center rounded-[4px] border-2 text-[10px] font-bold", v ? "border-success bg-success text-on-success" : "border-line")}>{v ? "✓" : ""}</span>
                     ) : col.type === "select" && v ? (
-                      <span className={cn("rounded-pill px-2 py-0.5 text-xs font-semibold", chipTone[(col.options?.indexOf(String(v)) ?? 0) % chipTone.length])}>{String(v)}</span>
+                      <span className={cn("rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-0.5 text-xs font-semibold", chipTone[(col.options?.indexOf(String(v)) ?? 0) % chipTone.length])}>{String(v)}</span>
                     ) : (
                       show(v, col.type ?? "text", locale)
                     )}
@@ -226,7 +226,7 @@ export const DataGrid = ({ columns, rows, onRowsChange, label, readOnly, onAddRo
         </div>
       </div>
       {onAddRow && !readOnly ? (
-        <button type="button" onClick={() => { onAddRow(); setTimeout(() => focusCell(rows.length, 0), 30); }} className="self-start rounded-pill px-3 py-1.5 text-sm font-semibold text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus">
+        <button type="button" onClick={() => { onAddRow(); setTimeout(() => focusCell(rows.length, 0), 30); }} className="self-start rounded-[min(var(--yay-radius-pill),1.375rem)] px-3 py-1.5 text-sm font-semibold text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">
           + New row
         </button>
       ) : null}

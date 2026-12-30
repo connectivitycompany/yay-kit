@@ -63,10 +63,11 @@ const readFileSandboxes = async (dir: string, file: string) => {
     }
     const decl = st.type === "ExportNamedDeclaration" ? (st.declaration as Node) : st;
     if (decl?.type === "VariableDeclaration") {
+      // one part for `const a = 1, b = 2`, so using both doesn't copy the line twice
+      const part = { node: decl, code: text(decl), needs: names(decl) };
       for (const d of decl.declarations as Node[]) {
         const id = d.id as Node;
         if (st.type === "ExportNamedDeclaration" && /Docs$/.test(id.name as string)) docs = d.init as Node;
-        const part = { node: decl, code: text(decl), needs: names(decl) };
         for (const n of id.type === "Identifier" ? [id.name as string] : names(id)) parts.set(n, part);
       }
     } else if (decl?.id) parts.set((decl.id as Node).name as string, { node: decl, code: text(decl), needs: names(decl) });
@@ -107,9 +108,9 @@ const readFileSandboxes = async (dir: string, file: string) => {
       ...(/\bReact\./.test(whole) ? [`import type * as React from "react";`] : []),
       ...[...imports].map(([from, list]) => `import { ${[...list].sort().join(", ")} } from "${from}";`),
     ];
-    const b = body(render);
+    const b = body(render), name = seen.has("LiveDemo") ? "Example" : "LiveDemo";
     const inner = b.type === "BlockStatement" ? reindent(text(b), 0) : `(\n  ${reindent(text(b), 2)}\n)`;
-    const code = [lines.join("\n"), ...helpers, ...consts, `const LiveDemo = () => ${inner};\n\nexport default LiveDemo;`].filter(Boolean).join("\n\n");
+    const code = [lines.join("\n"), ...helpers, ...consts, `const ${name} = () => ${inner};\n\nexport default ${name};`].filter(Boolean).join("\n\n");
     return { code, locals: [...imports.keys()].filter((f) => f.startsWith("./")) };
   };
 

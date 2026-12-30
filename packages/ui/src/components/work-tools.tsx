@@ -64,12 +64,12 @@ export const UploadQueue = ({ uploads, onCancel, onRetry, onPauseToggle, onClear
   const btn = "grid size-8 shrink-0 place-items-center rounded-full text-sm outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus";
   return (
     <section aria-labelledby={id} data-slot="upload-queue" className={cn("flex flex-col gap-2 rounded-card border-2 border-line bg-surface p-3 text-fg", className)} {...props}>
-      <div className="flex items-center gap-2 px-1">
-        <h3 id={id} className="m-0 flex-1 text-sm font-bold">{title}</h3>
-        <span role="status" className="text-xs text-fg-muted">
+      <div className="flex flex-wrap items-center gap-2 px-1">
+        <h3 id={id} className="m-0 flex-1 basis-24 text-sm font-bold">{title}</h3>
+        <span role="status" className="text-xs text-fg-muted max-w-full wrap-anywhere">
           {active ? `${active} uploading · ` : ""}{done} of {uploads.length} done{failed ? ` · ${failed} failed` : ""}
         </span>
-        {onClearDone && done ? <button type="button" onClick={onClearDone} className="rounded-pill px-2 py-0.5 text-xs font-semibold outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">Clear done</button> : null}
+        {onClearDone && done ? <button type="button" onClick={onClearDone} className="rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-0.5 text-xs font-semibold outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">Clear done</button> : null}
       </div>
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {uploads.map((u) => (
@@ -78,14 +78,14 @@ export const UploadQueue = ({ uploads, onCancel, onRetry, onPauseToggle, onClear
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <span className="flex items-baseline gap-2">
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold">{u.name}</span>
-                <span className={cn("shrink-0 text-xs", u.status === "error" ? "font-semibold text-danger" : u.status === "done" ? "text-success" : "text-fg-muted")}>
+                <span className={cn("shrink-0 text-xs max-w-full wrap-anywhere", u.status === "error" ? "font-semibold text-danger" : u.status === "done" ? "text-success" : "text-fg-muted")}>
                   {u.status === "done" ? "✓ " : u.status === "error" ? "! " : ""}{statusWord[u.status]}
                 </span>
               </span>
               {u.status === "error" ? (
                 <span className="text-xs text-danger">{u.error ?? "Something went wrong."}</span>
               ) : u.status === "done" ? (
-                <span className="text-xs text-fg-muted">{formatBytes(u.size, locale)}</span>
+                <span className="text-xs text-fg-muted max-w-full wrap-anywhere">{formatBytes(u.size, locale)}</span>
               ) : (
                 <>
                   <div

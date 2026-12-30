@@ -2,7 +2,7 @@ import { ChartGallery } from "@/components/chart-gallery";
 import { CodeView } from "@/components/demo-block";
 import { GuidePage, GuideSection, guideMetadata } from "@/components/guide-page";
 
-export const metadata = guideMetadata("Charts", "React charts without a chart library: lines, bars, scatter, radar, treemap, world map and more, with keyboard and tables.", "/charts");
+export const metadata = guideMetadata("Charts", "React charts without a chart library: lines, bars, candlesticks, heat maps, forecasts and more, with keyboard and tables.", "/charts");
 
 const ChartsPage = () => (
   <GuidePage wide href="/charts" label="Charts" title="Start with the question" lead="Point at any chart, or focus it and use the arrow keys. They wear your palette's colours and need no chart library.">

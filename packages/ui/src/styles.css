@@ -23,6 +23,30 @@
   }
 }
 
+/* ---- long text ----
+   A word that is wider than its box breaks instead of sticking out. It has no weight, so any class wins. */
+@layer base {
+  :where([data-slot]) {
+    overflow-wrap: break-word;
+  }
+  /* running text may also be squeezed by what stands next to it; short labels keep their words whole */
+  :where([data-slot]) :where(p, h1, h2, h3, h4, h5, h6, dt, dd, blockquote, figcaption, summary, legend, li:not([class*="flex"])),
+  :where([data-slot$="title"], [data-slot$="description"], [data-slot$="label"]) {
+    overflow-wrap: anywhere;
+  }
+  :where([data-slot]) :where(table, button, nav) :where(*) {
+    overflow-wrap: break-word;
+  }
+  /* an icon keeps its size next to a long label */
+  :where([data-slot], [data-slot] *) > :where(svg[class*="size-"]) {
+    flex-shrink: 0;
+  }
+  /* text for screen readers stays inside the line it follows, or it would stretch the page */
+  :where(.truncate:has(.sr-only)) {
+    position: relative;
+  }
+}
+
 /* a menu or dialog used with a mouse gives focus back without a ring; the next key press brings it back */
 [data-quiet-focus]:focus-visible {
   outline: none !important;
@@ -811,6 +835,11 @@
   .yay-icon [data-move="shift"] { --act: yay-i-shift; }
   .yay-icon [data-move="blink"] { --act: yay-i-blink; --len: 380ms; }
   .yay-icon [data-move="twinkle"] { --act: yay-i-twinkle; }
+  .yay-icon [data-move="back"] { --act: yay-i-back; }
+  .yay-icon [data-move="shake"] { --act: yay-i-shake; }
+  .yay-icon [data-move="flip"] { --act: yay-i-flip; --len: 700ms; }
+  .yay-icon [data-move="fade"] { --act: yay-i-fade; --len: 700ms; }
+  .yay-icon [data-move="wind"] { --act: yay-i-wind; --len: 800ms; }
 
   /* ---- calm mode ---- */
   [data-motion="reduce"] [data-fx] {
@@ -884,6 +913,11 @@
 @keyframes yay-i-unlock { 35%, 65% { rotate: 24deg; translate: 0 -1.5px; } }
 @keyframes yay-i-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 @keyframes yay-i-nudge { 45% { translate: 4px 0; } }
+@keyframes yay-i-back { 45% { translate: -4px 0; } }
+@keyframes yay-i-shake { 20%, 60% { translate: -1.5px 0; } 40%, 80% { translate: 1.5px 0; } }
+@keyframes yay-i-flip { 50% { scale: -1 1; } }
+@keyframes yay-i-fade { 45% { opacity: 0.15; } }
+@keyframes yay-i-wind { to { rotate: -360deg; } }
 @keyframes yay-i-shift { 45% { translate: -2px -2px; } }
 @keyframes yay-i-blink { 50% { scale: 1 0.1; } }
 @keyframes yay-i-twinkle { 40% { scale: 0; rotate: 45deg; } 75% { scale: 1.25; } }

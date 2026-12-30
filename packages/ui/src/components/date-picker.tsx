@@ -118,7 +118,7 @@ export const DatePicker = (props: DatePickerProps) => {
             className,
           )}
         >
-          <span className={cn("truncate", shown ? "text-fg" : "text-fg-muted")}>
+          <span className={cn("min-w-0 truncate", shown ? "text-fg" : "text-fg-muted")}>
             {shown ?? placeholder ?? (mode === "range" ? "Pick dates" : "Pick a date")}
           </span>
           <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-[9px] border-2 border-edge bg-accent text-on-accent shadow-sticker">
@@ -152,7 +152,7 @@ export const DatePicker = (props: DatePickerProps) => {
                           aria-pressed={on}
                           onClick={() => handleChange(p.range())}
                           className={cn(
-                            "w-full rounded-[10px] px-2.5 py-1.5 text-start text-sm font-semibold transition-[background-color,rotate] duration-(--yay-duration-base) ease-pop",
+                            "w-full wrap-anywhere rounded-[10px] px-2.5 py-1.5 text-start text-sm font-semibold transition-[background-color,rotate] duration-(--yay-duration-base) ease-pop",
                             "hover:bg-fg/6 aria-pressed:-rotate-1 aria-pressed:bg-accent aria-pressed:text-on-accent",
                             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
                           )}

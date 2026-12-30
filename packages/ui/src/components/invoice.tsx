@@ -69,7 +69,7 @@ export const InvoiceStatusBadge = ({ status, className }: { status: InvoiceStatu
   const s = statusStyle[status];
   const icon = { paid: "✓", overdue: "!", failed: "✕", refunded: "↺", void: "–", draft: "○", sent: "→", viewed: "◉" }[status];
   return (
-    <span data-slot="invoice-status" data-status={status} className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill border-2 px-2.5 py-0.5 text-xs font-bold", s.cls, className)}>
+    <span data-slot="invoice-status" data-status={status} className={cn("inline-flex items-center gap-1.5 max-w-full shrink-0 wrap-anywhere in-[table]:wrap-break-word rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 px-2.5 py-0.5 text-xs font-bold", s.cls, className)}>
       <span aria-hidden="true">{icon}</span>
       {s.label}
     </span>
@@ -149,9 +149,9 @@ export const InvoiceView = ({
         <div className="flex flex-col items-end gap-2 text-end">
           {status ? <InvoiceStatusBadge status={status} /> : null}
           <dl className="m-0 grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-sm">
-            <dt className="text-fg-muted">Issued</dt>
+            <dt className="text-fg-muted min-w-0 wrap-anywhere">Issued</dt>
             <dd className="m-0 tabular-nums">{date.format(issued)}</dd>
-            <dt className="text-fg-muted">Due</dt>
+            <dt className="text-fg-muted min-w-0 wrap-anywhere">Due</dt>
             <dd className="m-0 font-semibold tabular-nums">{date.format(due)}</dd>
           </dl>
         </div>
@@ -195,21 +195,21 @@ export const InvoiceView = ({
 
       <div className="flex flex-wrap items-start justify-between gap-8">
         <div className="flex max-w-sm flex-col gap-3 text-sm">
-          {paymentInfo ? <div><p className="m-0 mb-1 font-semibold">How to pay</p><div className="text-fg-muted">{paymentInfo}</div></div> : null}
-          {notes ? <div><p className="m-0 mb-1 font-semibold">Notes</p><div className="text-fg-muted">{notes}</div></div> : null}
+          {paymentInfo ? <div><p className="m-0 mb-1 font-semibold">How to pay</p><div className="text-fg-muted min-w-0 wrap-anywhere">{paymentInfo}</div></div> : null}
+          {notes ? <div><p className="m-0 mb-1 font-semibold">Notes</p><div className="text-fg-muted min-w-0 wrap-anywhere">{notes}</div></div> : null}
         </div>
         <dl className="m-0 grid min-w-64 grid-cols-[1fr_auto] gap-x-6 gap-y-2 text-sm">
-          <dt className="text-fg-muted">Subtotal</dt>
+          <dt className="text-fg-muted min-w-0 wrap-anywhere">Subtotal</dt>
           <dd className="m-0 text-end tabular-nums">{money.format(t.subtotal)}</dd>
           {t.discount ? (
             <>
-              <dt className="text-fg-muted">Discount ({discountPercent}%)</dt>
+              <dt className="text-fg-muted min-w-0 wrap-anywhere">Discount ({discountPercent}%)</dt>
               <dd className="m-0 text-end tabular-nums">−{money.format(t.discount)}</dd>
             </>
           ) : null}
           {t.taxByRate.map((x) => (
             <Fragment key={x.rate}>
-              <dt className="text-fg-muted">Tax {x.rate}%</dt>
+              <dt className="text-fg-muted min-w-0 wrap-anywhere">Tax {x.rate}%</dt>
               <dd className="m-0 text-end tabular-nums">{money.format(x.amount)}</dd>
             </Fragment>
           ))}
@@ -332,11 +332,11 @@ export const LineItemsEditor = ({ lines, onLinesChange, currency = "USD", locale
         ))}
       </ul>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => add()} className="inline-flex h-9 items-center gap-1.5 rounded-pill border-2 border-dashed border-line px-3.5 text-sm font-semibold outline-none hover:border-fg-muted/60 focus-visible:outline-2 focus-visible:outline-focus">
+        <button type="button" onClick={() => add()} className="inline-flex min-h-9 items-center gap-1.5 rounded-[min(var(--yay-radius-pill),1.375rem)] border-2 border-dashed border-line px-3.5 text-sm font-semibold outline-none hover:border-fg-muted/60 focus-visible:outline-2 focus-visible:outline-focus py-1 max-w-full wrap-anywhere">
           + Add a line
         </button>
         {presets.map((p) => (
-          <button key={p.description} type="button" onClick={() => add(p)} className="inline-flex h-9 items-center rounded-pill bg-sunken px-3.5 text-sm font-semibold outline-none hover:bg-line focus-visible:outline-2 focus-visible:outline-focus">
+          <button key={p.description} type="button" onClick={() => add(p)} className="inline-flex min-h-9 items-center rounded-[min(var(--yay-radius-pill),1.375rem)] bg-sunken px-3.5 text-sm font-semibold outline-none hover:bg-line focus-visible:outline-2 focus-visible:outline-focus py-1 max-w-full wrap-anywhere">
             + {p.description}
           </button>
         ))}

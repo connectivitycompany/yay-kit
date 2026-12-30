@@ -123,7 +123,7 @@ export const VoiceNote = ({ src, peaks, label = "Voice message", className, ...p
           setRate(next);
           if (audio.current) audio.current.playbackRate = next;
         }}
-        className={cn("shrink-0 rounded-pill bg-sunken px-2 py-0.5 font-mono text-xs font-bold", focusRing)}
+        className={cn("shrink-0 rounded-[min(var(--yay-radius-pill),0.875rem)] bg-sunken px-2 py-0.5 font-mono text-xs font-bold", focusRing)}
       >
         {rate}×
       </button>

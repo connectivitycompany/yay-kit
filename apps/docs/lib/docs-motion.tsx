@@ -33,7 +33,7 @@ import type { ComponentDoc } from "./doc-types";
 const calmLine = "Calm mode (the OS “reduce motion” setting, or data-motion=\"reduce\" on a parent): no movement, finished state shown.";
 
 const Tile = ({ children, tone = "bg-surface" }: { children: ReactNode; tone?: string }) => (
-  <div className={`grid h-24 w-36 place-items-center rounded-card border-[4px] border-[#fff] font-display text-lg font-extrabold shadow-sticker ${tone}`}>{children}</div>
+  <div className={`grid min-h-24 w-36 place-items-center p-2 text-center wrap-anywhere rounded-card border-[4px] border-[#fff] font-display text-lg font-extrabold shadow-sticker ${tone}`}>{children}</div>
 );
 
 const RevealDemo = () => {
@@ -63,7 +63,7 @@ const PageTransitionDemo = () => {
     <div className="flex w-full max-w-md flex-col items-center gap-4">
       <SegmentedControl aria-label="Page" value={page} onValueChange={(next) => { const order = Object.keys(pages); setBack(order.indexOf(next) < order.indexOf(page)); setPage(next); }} options={Object.entries(pages).map(([value, p]) => ({ value, label: p.title }))} />
       <PageTransition id={page} effect={effect} back={back} className="w-full">
-        <div className={`grid h-40 place-items-center rounded-card border-[5px] border-[#fff] font-display text-4xl font-extrabold shadow-sticker-lift ${pages[page]!.tone}`}>{pages[page]!.title}</div>
+        <div className={`grid min-h-40 place-items-center p-4 text-center wrap-anywhere rounded-card border-[5px] border-[#fff] font-display text-4xl font-extrabold shadow-sticker-lift ${pages[page]!.tone}`}>{pages[page]!.title}</div>
       </PageTransition>
       <SegmentedControl aria-label="Effect" size="sm" value={effect} onValueChange={(v) => setEffect(v as typeof effect)} options={["slap", "slide", "fade", "blur", "zoom"].map((v) => ({ value: v, label: v }))} />
     </div>
@@ -322,7 +322,7 @@ withViewTransition(() => setTab("packs"));`,
         render: () => (
           <FlipCard
             className="h-56 w-72"
-            front={<div className="grid size-full place-items-center bg-accent font-display text-5xl font-extrabold text-on-accent">HOLO</div>}
+            front={<div className="grid size-full place-items-center bg-accent p-4 text-center font-display text-5xl font-extrabold text-on-accent min-w-0 wrap-anywhere">HOLO</div>}
             back={
               <div className="flex size-full flex-col justify-center gap-1 p-6">
                 <p className="m-0 font-display text-lg font-extrabold">Backing paper</p>
@@ -355,9 +355,9 @@ withViewTransition(() => setTab("packs"));`,
             className="w-72"
             label="Featured packs"
             cards={[["Holo cats", "bg-primary text-on-primary", "🐱"], ["Vinyl suns", "bg-accent text-on-accent", "☀️"], ["Fern pack", "bg-success text-on-success", "🌿"], ["Night stars", "bg-ink text-[#fff]", "⭐"]].map(([t, c, e]) => (
-              <div key={t} className={`flex h-72 flex-col justify-between rounded-card border-[5px] border-[#fff] p-5 shadow-sticker-lift ${c}`}>
-                <span className="text-6xl">{e}</span>
-                <span className="font-display text-2xl font-extrabold">{t}</span>
+              <div key={t} className={`flex min-h-72 flex-col justify-between rounded-card border-[5px] border-[#fff] p-5 shadow-sticker-lift ${c}`}>
+                <span className="text-6xl min-w-0 wrap-anywhere">{e}</span>
+                <span className="font-display text-2xl font-extrabold min-w-0 wrap-anywhere">{t}</span>
               </div>
             ))}
           />
@@ -563,9 +563,9 @@ withViewTransition(() => setTab("packs"));`,
   <h1 className="relative">…</h1>
 </section>`,
         render: () => (
-          <div className="relative grid h-64 w-full place-items-center overflow-hidden rounded-card border-[5px] border-[#fff] shadow-sticker-lift">
+          <div className="relative grid min-h-64 w-full place-items-center overflow-hidden p-6 text-center rounded-card border-[5px] border-[#fff] shadow-sticker-lift">
             <HoloFoil className="absolute inset-0" />
-            <p className="relative m-0 font-display text-5xl font-extrabold tracking-[-0.04em] text-ink">Holo week ✦</p>
+            <p className="relative m-0 font-display text-5xl font-extrabold tracking-[-0.04em] text-ink min-w-0 wrap-anywhere">Holo week ✦</p>
           </div>
         ),
         motion: true,
@@ -586,9 +586,9 @@ withViewTransition(() => setTab("packs"));`,
         title: "Printed dots",
         code: `<Halftone className="absolute inset-0 text-primary/40" dot={2} gap={16} />`,
         render: () => (
-          <div className="relative grid h-64 w-full place-items-center overflow-hidden rounded-card border-2 border-line bg-surface">
+          <div className="relative grid min-h-64 w-full place-items-center overflow-hidden p-6 text-center rounded-card border-2 border-line bg-surface">
             <Halftone className="absolute inset-0 text-primary/45" dot={2.2} gap={16} />
-            <p className="relative m-0 font-display text-4xl font-extrabold">Riso vibes</p>
+            <p className="relative m-0 font-display text-4xl font-extrabold min-w-0 wrap-anywhere">Riso vibes</p>
           </div>
         ),
         motion: true,
@@ -609,9 +609,9 @@ withViewTransition(() => setTab("packs"));`,
         title: "Floating stickers",
         code: `<StickerField className="absolute inset-0" count={18} />`,
         render: () => (
-          <div className="relative grid h-72 w-full place-items-center overflow-hidden rounded-card border-2 border-line bg-sunken">
+          <div className="relative grid min-h-72 w-full place-items-center overflow-hidden p-6 text-center rounded-card border-2 border-line bg-sunken">
             <StickerField className="absolute inset-0" count={20} />
-            <p className="relative m-0 rounded-pill bg-surface px-5 py-2 font-display text-2xl font-extrabold shadow-sticker">Join the club</p>
+            <p className="relative m-0 rounded-[min(var(--yay-radius-pill),1.75rem)] bg-surface px-5 py-2 font-display text-2xl font-extrabold shadow-sticker min-w-0 wrap-anywhere">Join the club</p>
           </div>
         ),
         motion: true,
@@ -633,9 +633,9 @@ withViewTransition(() => setTab("packs"));`,
         description: "Move the pointer across it.",
         code: `<CuttingMat className="absolute inset-0 text-fg/15" cell={28} warp={18} />`,
         render: () => (
-          <div className="relative grid h-72 w-full place-items-center overflow-hidden rounded-card border-2 border-line bg-success/15">
+          <div className="relative grid min-h-72 w-full place-items-center overflow-hidden p-6 text-center rounded-card border-2 border-line bg-success/15">
             <CuttingMat className="absolute inset-0 text-fg/20" />
-            <p className="relative m-0 font-display text-3xl font-extrabold">Cut here ✂</p>
+            <p className="relative m-0 font-display text-3xl font-extrabold min-w-0 wrap-anywhere">Cut here ✂</p>
           </div>
         ),
         motion: true,

@@ -563,7 +563,7 @@ export const CursorLabel = ({ label, sticker = true, className, children, ...pro
         </span>
       ) : null}
       <span ref={tag} aria-hidden="true" className={fade}>
-        <span className="ms-5 mt-5 block w-max rounded-pill border-2 border-edge bg-primary px-3 py-1 font-display text-sm font-bold text-on-primary shadow-sticker">{label}</span>
+        <span className="ms-5 mt-5 block w-max rounded-[min(var(--yay-radius-pill),1rem)] border-2 border-edge bg-primary px-3 py-1 font-display text-sm font-bold text-on-primary shadow-sticker">{label}</span>
       </span>
     </div>
   );

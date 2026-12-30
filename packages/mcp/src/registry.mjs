@@ -18,13 +18,14 @@ export const loadRegistry = async (source = process.env.YAYKIT_REGISTRY || DEFAU
 
 export const norm = (s) => String(s ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
 
-/** Rank primitives, sections, screens and templates for a query. */
+/** Rank primitives, helpers, sections, screens and templates for a query. */
 export const search = (reg, query, kind = "all", limit = 12) => {
   const q = norm(query);
   if (!q) return [];
   const words = q.split(" ");
   const pools = [
     ["primitive", reg.components ?? []],
+    ["helper", reg.helpers ?? []],
     ["section", reg.sections ?? []],
     ["screen", reg.screens ?? []],
     ["template", reg.templates ?? []],
@@ -85,6 +86,27 @@ export const primitiveText = (c, base = "https://yaykit.co") => [
   "",
   `Docs: ${base}${c.url}`,
 ].join("\n");
+
+/** A hook or a plain function: how to import it, an example, and its own file when that can be copied. */
+export const helperText = (reg, h, base = "https://yaykit.co") => {
+  const own = (h.sourceFiles ?? []).find((f) => new RegExp(`export const ${h.name}\\b`).test(reg.sources?.[f] ?? ""));
+  return [
+    `# ${h.name}`,
+    h.description,
+    "",
+    "```tsx",
+    h.importLine,
+    "```",
+    "",
+    "## Example",
+    "```tsx",
+    h.example.trim(),
+    "```",
+    ...(own ? ["", `## Source (${own})`, ...(h.sourceFiles.length > 1 ? [`It also imports: ${h.sourceFiles.filter((f) => f !== own).join(", ")}`] : []), "```tsx", reg.sources[own].trim(), "```"] : []),
+    "",
+    `Live: ${base}${h.url}`,
+  ].join("\n");
+};
 
 export const templateText = (t, file, base = "https://yaykit.co") => {
   if (file) {
@@ -183,6 +205,9 @@ export const suggest = (reg, description) => {
   const lookup = new Map();
   for (const [k, items] of [["primitive", reg.components ?? []], ["section", reg.sections ?? []], ["screen", reg.screens ?? []], ["template", reg.templates ?? []]])
     for (const it of items) lookup.set(`${k}:${it.slug}`, it);
+  // helpers are looked for on their own, so they never push out the bigger pieces
+  const pieces = { ...reg, helpers: [] };
+  for (const h of reg.helpers ?? []) lookup.set(`helper:${h.slug}`, h);
   const tally = new Map();
   const add = (hits, weight, why) => {
     for (const h of hits) {
@@ -200,10 +225,12 @@ export const suggest = (reg, description) => {
       tally.set(key, cur);
     }
   };
-  add(search(reg, description, "all", 20), 1.5, "the whole description");
+  add(search(pieces, description, "all", 20), 1.5, "the whole description");
+  add(search(reg, description, "helper", 6), 1.5, "the whole description");
   for (let i = 0; i < words.length; i++) {
-    add(search(reg, words[i], "all", 6), 1, words[i]);
-    if (words[i + 1]) add(search(reg, `${words[i]} ${words[i + 1]}`, "all", 4), 1.2, `${words[i]} ${words[i + 1]}`);
+    add(search(pieces, words[i], "all", 6), 1, words[i]);
+    add(search(reg, words[i], "helper", 3), 1, words[i]);
+    if (words[i + 1]) add(search(pieces, `${words[i]} ${words[i + 1]}`, "all", 4), 1.2, `${words[i]} ${words[i + 1]}`);
   }
   // synonyms the docs site uses ("toc" → outline, "pie" → donut chart…)
   const d = ` ${norm(description)} `;
@@ -219,7 +246,7 @@ export const suggest = (reg, description) => {
   }
   const all = [...tally.values()].sort((a, b) => b.score - a.score);
   const pick = (k, n) => all.filter((x) => x.kind === k).slice(0, n);
-  return { templates: pick("template", 2), screens: pick("screen", 3), sections: pick("section", 4), primitives: pick("primitive", 8) };
+  return { templates: pick("template", 2), screens: pick("screen", 3), sections: pick("section", 4), primitives: pick("primitive", 8), helpers: pick("helper", 4) };
 };
 
 export const suggestText = (reg, description) => {
@@ -231,13 +258,14 @@ export const suggestText = (reg, description) => {
   if (s.screens.length) out.push("## App screens", ...s.screens.map(line), "");
   if (s.sections.length) out.push("## Page sections", ...s.sections.map(line), "");
   if (s.primitives.length) out.push("## Primitives", ...s.primitives.map(line), "");
-  out.push("Fetch details with get_template, get_screen, get_section or get_primitive.");
+  if (s.helpers.length) out.push("## Hooks and functions", ...s.helpers.map(line), "");
+  out.push("Fetch details with get_template, get_screen, get_section, get_primitive or get_helper.");
   return out.join("\n");
 };
 
 /** Props a primitive must have to be accessible, as alternatives ("one of"). */
 const RULES = {
-  Chart: [["title"]], DonutChart: [["title"]], RadialRings: [["title"]], Gauge: [["title"]], FunnelChart: [["title"]], SankeyChart: [["title"]],
+  Chart: [["title"]], DonutChart: [["title"]], PieChart: [["title"]], LineChart: [["title"]], WaterfallChart: [["title"]], CandlestickChart: [["title"]], ForecastChart: [["title"]], LiveChart: [["title"]], MiniCharts: [["title"]], DumbbellChart: [["title"]], RankChart: [["title"]], BulletChart: [["title"]], OpinionChart: [["title"]], SunburstChart: [["title"]], ChordChart: [["title"]], ClockChart: [["title"]], HeatGrid: [["title"]], CohortChart: [["title"]], Histogram: [["title"]], BoxPlot: [["title"]], BarList: [["title"]], BarSegment: [["title"]], RadialRings: [["title"]], Gauge: [["title"]], FunnelChart: [["title"]], SankeyChart: [["title"]],
   Sparkline: [["label"]], DataTable: [["caption"]], VideoPlayer: [["title"]], BottomSheetContent: [["title"]],
   Kanban: [["label"]], ExpandableTabs: [["label"]], HoverMembers: [["label"]], CoverflowCarousel: [["label"]], InfiniteCanvas: [["label"]], KnockoutBracket: [["label"]], MessageScroller: [["label"]],
   Image: [["alt"]], AvatarImage: [["alt"]],

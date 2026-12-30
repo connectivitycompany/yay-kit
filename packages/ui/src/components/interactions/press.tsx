@@ -222,7 +222,7 @@ export const HoldToConfirm = ({ onConfirm, duration = 1200, hint = "Press and ho
       }}
       onContextMenu={(e) => e.preventDefault()}
       className={cn(
-        "relative isolate inline-flex h-12 select-none items-center justify-center overflow-hidden rounded-[14px] border-[3px] border-edge px-6 font-display font-extrabold shadow-sticker touch-none",
+        "relative isolate inline-flex min-h-12 max-w-full select-none items-center justify-center overflow-hidden rounded-[14px] border-[3px] border-edge px-6 py-1 font-display font-extrabold shadow-sticker touch-none",
         tone === "danger" ? "bg-surface text-danger" : "bg-surface text-fg",
         focusRing,
         className,
@@ -230,7 +230,7 @@ export const HoldToConfirm = ({ onConfirm, duration = 1200, hint = "Press and ho
       {...props}
     >
       <span aria-hidden="true" className={cn("absolute inset-y-0 start-0 -z-10", tone === "danger" ? "bg-danger" : "bg-primary")} style={{ width: `${p * 100}%` }} />
-      <span className={cn("transition-colors", p > 0.5 && "text-[#fff]")}>{p >= 1 ? "✓" : children}</span>
+      <span className={cn("transition-colors min-w-0 wrap-anywhere", p > 0.5 && "text-[#fff]")}>{p >= 1 ? "✓" : children}</span>
     </button>
     <span id={hintId} className="sr-only">{hint}</span>
     </>
@@ -254,7 +254,7 @@ export const GenerateButton = ({ status = "idle", workingLabel = "Generating…"
     aria-busy={status === "working" || undefined}
     disabled={disabled || status === "working"}
     className={cn(
-      "relative isolate inline-flex h-12 items-center gap-2 overflow-hidden rounded-[14px] border-[3px] border-edge bg-ink px-6 font-display font-extrabold text-[#fff] shadow-sticker",
+      "relative isolate inline-flex min-h-12 items-center gap-2 overflow-hidden rounded-[14px] border-[3px] border-edge bg-ink px-6 font-display font-extrabold text-[#fff] shadow-sticker py-1 max-w-full wrap-anywhere",
       "disabled:cursor-progress data-[status=done]:bg-success data-[status=done]:text-on-success",
       focusRing,
       className,
@@ -262,10 +262,10 @@ export const GenerateButton = ({ status = "idle", workingLabel = "Generating…"
     {...props}
   >
     {status === "working" ? <span aria-hidden="true" className="yay-holo-sheen yay-holo-anim absolute inset-0 -z-10 opacity-60" /> : null}
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={cn("size-5", status === "working" && "animate-yay-breathe")} fill="currentColor">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={cn("size-5 shrink-0", status === "working" && "animate-yay-breathe")} fill="currentColor">
       <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6L22.5 17.5l-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z" />
     </svg>
-    <span key={status} className={cn(status === "done" && "animate-yay-stamp")}>
+    <span key={status} className={cn("min-w-0", status === "done" && "animate-yay-stamp")}>
       {status === "working" ? workingLabel : status === "done" ? doneLabel : children}
     </span>
     <span className="sr-only" role="status">{status === "working" ? workingLabel : status === "done" ? doneLabel : ""}</span>

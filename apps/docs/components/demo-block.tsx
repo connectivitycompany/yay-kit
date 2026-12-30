@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { CodeWords } from "./code-words";
 import { MAIN, loadSandbox, type Files } from "@/lib/sandbox";
 import { LiveEditor } from "./live-editor";
 import { FrameLoader } from "./live-frame";
@@ -46,7 +47,7 @@ export const DemoBlock = ({
           <span aria-hidden="true" className="text-fg-muted opacity-0 transition-opacity group-hover:opacity-100">#</span>
         </a>
       </h2>
-      {description ? <p className="mt-1.5 max-w-[65ch] leading-relaxed text-fg-muted">{description}</p> : null}
+      {description ? <p className="mt-1.5 max-w-[65ch] leading-relaxed text-fg-muted"><CodeWords>{description}</CodeWords></p> : null}
 
       <Tabs defaultValue="preview" className="mt-5 gap-3" onValueChange={(v) => v === "edit" && prepare()}>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -60,7 +61,7 @@ export const DemoBlock = ({
         <TabsContent value="preview">
           {motion ? <MotionStage align={align}>{children}</MotionStage> : (
           <div
-            className={`flex min-h-48 flex-wrap items-center gap-5 [:where(&>*)]:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10 ${align === "center" ? "justify-center" : "justify-start"}`}
+            className={`flex min-h-48 flex-wrap items-center gap-5 wrap-break-word [:where(&>*)]:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10 ${align === "center" ? "justify-center" : "justify-start"}`}
           >
             {children}
           </div>
@@ -82,7 +83,7 @@ export const CodeView = ({ code }: { code: string }) => {
 };
 
 const stageCls =
-  "flex min-h-48 flex-wrap items-center gap-5 [:where(&>*)]:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10";
+  "flex min-h-48 flex-wrap items-center gap-5 wrap-break-word [:where(&>*)]:max-w-full rounded-card border-(length:--yay-edge-width) border-edge bg-sunken bg-[linear-gradient(to_right,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--yay-shadow-ink)/0.05)_1px,transparent_1px)] bg-size-[24px_24px] p-8 shadow-sticker sm:p-10";
 
 const MotionStage = ({ children, align }: { children: ReactNode; align: "center" | "start" }) => {
   const [run, setRun] = useState(0);

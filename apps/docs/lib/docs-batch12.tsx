@@ -66,9 +66,9 @@ const TransferDemo = () => {
 const BottomNavDemo = () => {
   const [tab, setTab] = useState("home");
   return (
-    <div className="flex h-[26rem] w-80 flex-col overflow-hidden rounded-[34px] border-[6px] border-edge bg-canvas shadow-sticker-lift">
+    <div className="flex min-h-[26rem] w-80 max-w-full flex-col overflow-hidden rounded-[34px] border-[6px] border-edge bg-canvas shadow-sticker-lift">
       <div className="grid flex-1 place-items-center p-6 text-center">
-        <p className="font-display text-3xl font-extrabold capitalize">{tab}</p>
+        <p className="min-w-0 wrap-anywhere font-display text-3xl font-extrabold capitalize">{tab}</p>
       </div>
       <BottomNavigation
         value={tab}

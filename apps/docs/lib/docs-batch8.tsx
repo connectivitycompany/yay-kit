@@ -49,7 +49,7 @@ const PickerDemo = () => {
           <ColorPicker value={color} onValueChange={setColor} />
         </Field>
         <div className="grid h-24 place-items-center rounded-[20px] border-[4px] border-edge font-display text-2xl font-extrabold shadow-sticker-lift" style={{ background: color }}>
-          <span className="rounded-[8px] bg-surface px-2 text-fg">yay</span>
+          <span className="max-w-full wrap-anywhere rounded-[8px] bg-surface px-2 text-fg">yay</span>
         </div>
       </div>
     </div>
@@ -88,7 +88,7 @@ export const batch8Docs: Record<string, ComponentDoc> = {
         render: () => (
           <div className="flex items-center gap-3">
             <Rating readOnly value={4} size="sm" />
-            <span className="text-sm text-fg-muted">4.0 · 2,014 reviews</span>
+            <span className="text-sm text-fg-muted min-w-0 wrap-anywhere">4.0 · 2,014 reviews</span>
           </div>
         ),
       },

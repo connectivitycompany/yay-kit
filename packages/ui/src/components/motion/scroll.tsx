@@ -187,7 +187,7 @@ export const ScrollStory = ({ steps, renderVisual, label, className, ...props }:
           >
             <span className="grid size-9 place-items-center rounded-full border-[3px] border-edge bg-primary font-display font-extrabold text-on-primary shadow-sticker">{i + 1}</span>
             <h3 className="m-0 font-display text-2xl font-extrabold tracking-[-0.03em]">{s.title}</h3>
-            {s.body ? <div className="max-w-[42ch] text-fg-muted">{s.body}</div> : null}
+            {s.body ? <div className="max-w-[42ch] text-fg-muted min-w-0 wrap-anywhere">{s.body}</div> : null}
           </li>
         ))}
       </ol>
@@ -259,7 +259,7 @@ export const StickerBomb = ({ stickers, children, length = 2.6, hint = "Scroll â
         {hint && !calm ? (
           <span
             aria-hidden="true"
-            className="absolute bottom-6 left-1/2 z-30 -translate-x-1/2 rounded-pill border-2 border-edge bg-surface px-3 py-1 font-display text-xs font-bold shadow-sticker transition-opacity duration-300"
+            className="absolute bottom-6 left-1/2 z-30 -translate-x-1/2 rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 border-edge bg-surface px-3 py-1 font-display text-xs font-bold shadow-sticker transition-opacity duration-300"
             style={{ opacity: p < 0.08 ? 1 : 0 }}
           >
             {hint}

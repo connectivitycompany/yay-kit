@@ -130,7 +130,7 @@ export const ItemOptions = ({
           <fieldset key={g.id} className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={`${id}-${g.id}-hint`} aria-invalid={flagged || undefined}>
             <legend className="mb-2 flex w-full items-center justify-between gap-3">
               <span className="font-display text-base font-extrabold">{g.label}</span>{" "}
-              <span id={`${id}-${g.id}-hint`} className={cn("rounded-pill px-2 py-0.5 text-xs font-semibold", flagged ? "bg-danger text-on-danger" : "bg-sunken text-fg-muted")}>
+              <span id={`${id}-${g.id}-hint`} className={cn("rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-0.5 text-xs font-semibold", flagged ? "bg-danger text-on-danger" : "bg-sunken text-fg-muted")}>
                 {g.required ? "Required" : "Optional"}
                 {g.type === "many" && g.max ? ` · up to ${g.max}` : ""}
               </span>
@@ -156,8 +156,8 @@ export const ItemOptions = ({
                     onChange={() => toggle(g, c.id)}
                     className="size-[18px] shrink-0 accent-[var(--yay-color-primary)]"
                   />
-                  <span className="flex-1 font-semibold">{c.label}</span>{" "}
-                  {c.soldOut ? <span className="text-sm text-fg-muted">Sold out</span> : c.price ? <span className="text-sm tabular-nums text-fg-muted">+{money.format(c.price)}</span> : null}
+                  <span className="flex-1 font-semibold min-w-0 wrap-anywhere">{c.label}</span>{" "}
+                  {c.soldOut ? <span className="text-sm text-fg-muted min-w-0 wrap-anywhere">Sold out</span> : c.price ? <span className="text-sm tabular-nums text-fg-muted">+{money.format(c.price)}</span> : null}
                 </label>
               );
             })}
@@ -179,7 +179,7 @@ export const ItemOptions = ({
           <button type="button" aria-label="One more" disabled={qty >= maxQuantity} onClick={() => setQty((q) => Math.min(maxQuantity, q + 1))} className={stepBtn}>+</button>
         </div>
         <Button
-          className="flex-1"
+          className="flex-1 basis-48"
           size="lg"
           aria-describedby={missing.length && tried ? `${id}-missing` : undefined}
           onClick={() => {
@@ -269,7 +269,7 @@ export const OrderTracker = ({ steps, current, status = "active", headline, labe
                 {state === "done" ? "✓" : state === "stopped" ? "✕" : (s.icon ?? i + 1)}
               </span>
               <div className={cn("min-w-0", !horizontal && "pt-1")}>
-                <p className={cn("m-0 font-semibold", state === "later" && "text-fg-muted")}>
+                <p className={cn("m-0 font-semibold", horizontal && "max-sm:text-xs", state === "later" && "text-fg-muted")}>
                   {s.label}
                   <span className="sr-only">{state === "done" ? " (done)" : state === "now" ? " (now)" : state === "stopped" ? " (stopped)" : ""}</span>
                 </p>

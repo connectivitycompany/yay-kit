@@ -140,7 +140,7 @@ export const ConfettiButton = ({ confettiOptions, onClick, variant = "sunny", si
 
 export const stampVariants = cva(
   [
-    "relative inline-flex select-none items-center justify-center rounded-[10px] border-[3px] px-3 py-1",
+    "relative inline-flex max-w-full select-none items-center justify-center text-center wrap-anywhere rounded-[10px] border-[3px] px-3 py-1 max-w-full wrap-anywhere",
     "font-display font-extrabold uppercase tracking-[0.12em]",
     // inner second ring, like a real rubber stamp
     "shadow-[inset_0_0_0_2px_currentColor] outline-2 outline-offset-2 outline-current",

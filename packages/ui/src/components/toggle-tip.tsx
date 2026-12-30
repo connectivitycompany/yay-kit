@@ -47,7 +47,7 @@ export const ToggleTip = ({ content, label = "More info", side = "top", classNam
           // keep focus on the button; the text is announced via the live region
           onOpenAutoFocus={(e) => e.preventDefault()}
           className={cn(
-            "z-50 max-w-64 origin-(--radix-popover-content-transform-origin) rounded-[12px] border-2 border-edge bg-fg px-3 py-2 text-sm leading-snug text-canvas",
+            "z-50 max-w-64 origin-(--radix-popover-content-transform-origin) rounded-[12px] border-2 border-edge bg-fg px-3 py-2 text-sm leading-snug wrap-anywhere text-canvas",
             "shadow-[0_0_0_1px_var(--yay-color-cutline),0_8px_16px_-6px_rgb(var(--yay-shadow-ink)/0.4)]",
             "data-[state=open]:animate-yay-pop-in data-[state=closed]:animate-yay-fade-out motion-reduce:animate-none!",
           )}

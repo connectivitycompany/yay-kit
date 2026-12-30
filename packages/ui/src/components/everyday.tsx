@@ -43,13 +43,13 @@ export const ReviewSummary = ({ counts, value = null, onValueChange, title = "Re
   const one = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
     <section aria-labelledby={id} data-slot="review-summary" className={cn("flex flex-col gap-4 text-fg sm:flex-row sm:items-center sm:gap-8", className)} {...props}>
-      <div className="flex shrink-0 flex-col items-start gap-1 sm:items-center">
+      <div className="flex max-w-full shrink-0 flex-col items-start gap-1 sm:max-w-1/2 sm:items-center sm:text-center">
         <h3 id={id} className="sr-only">{title}</h3>
         <p className="m-0 font-display text-5xl font-extrabold leading-none tracking-[-0.03em] tabular-nums">{one.format(avg)}</p>
         <p className="m-0 text-lg text-accent" role="img" aria-label={`${one.format(avg)} out of 5 stars`}>
           <span aria-hidden="true">{"★".repeat(Math.round(avg))}<span className="text-line">{"★".repeat(5 - Math.round(avg))}</span></span>
         </p>
-        <p className="m-0 text-sm text-fg-muted">{n.format(total)} {total === 1 ? "review" : "reviews"}</p>
+        <p className="m-0 text-sm text-fg-muted min-w-0 wrap-anywhere">{n.format(total)} {total === 1 ? "review" : "reviews"}</p>
       </div>
       <ul className="m-0 flex w-full list-none flex-col gap-1 p-0">
         {[5, 4, 3, 2, 1].map((s) => {
@@ -245,7 +245,7 @@ export const ExpenseSplit = ({ people, expenses, currency = "USD", locale, onSet
     <section aria-labelledby={id} data-slot="expense-split" className={cn("flex flex-col gap-4 text-fg", className)} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <h3 id={id} className="m-0 font-display text-lg font-extrabold">{title}</h3>
-        <p className="m-0 text-sm text-fg-muted">{money(total)} spent</p>
+        <p className="m-0 text-sm text-fg-muted min-w-0 wrap-anywhere">{money(total)} spent</p>
       </div>
       <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
         {people.map((p) => {
@@ -254,7 +254,7 @@ export const ExpenseSplit = ({ people, expenses, currency = "USD", locale, onSet
           return (
             <li key={p.id} className="flex items-center gap-3 rounded-[calc(14px*var(--yay-radius-scale,1))] border-2 border-line bg-surface px-3 py-2">
               <Avatar size="sm" aria-hidden="true"><AvatarFallback tone={p.tone}>{p.initials}</AvatarFallback></Avatar>
-              <span className="flex-1 font-semibold">{p.name}</span>
+              <span className="flex-1 font-semibold min-w-0 wrap-anywhere">{p.name}</span>
               <span className={cn("text-sm font-semibold tabular-nums", v > 0.005 ? "text-success" : v < -0.005 ? "text-danger" : "text-fg-muted")}>
                 <span className="sr-only">{state} </span>
                 <span aria-hidden="true">{v > 0.005 ? "+" : v < -0.005 ? "−" : ""}</span>
@@ -270,7 +270,7 @@ export const ExpenseSplit = ({ people, expenses, currency = "USD", locale, onSet
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {plan.map((s) => (
               <li key={`${s.from}-${s.to}`} className="flex flex-wrap items-center gap-2 rounded-[calc(14px*var(--yay-radius-scale,1))] bg-sunken px-3 py-2 text-sm">
-                <span className="flex-1">
+                <span className="flex-1 min-w-0 wrap-anywhere">
                   <strong>{who(s.from).name}</strong> pays <strong>{who(s.to).name}</strong>{" "}
                   <span className="font-display text-base font-extrabold tabular-nums">{money(s.amount)}</span>
                 </span>
@@ -279,7 +279,7 @@ export const ExpenseSplit = ({ people, expenses, currency = "USD", locale, onSet
             ))}
           </ul>
         ) : (
-          <p className="m-0 text-sm text-fg-muted">Everyone is settled up. 🎉</p>
+          <p className="m-0 text-sm text-fg-muted min-w-0 wrap-anywhere">Everyone is settled up. 🎉</p>
         )}
       </div>
     </section>
@@ -321,7 +321,7 @@ export const LessonList = ({ modules, value, onValueChange, title = "Course", cl
   return (
     <nav aria-label={title} data-slot="lesson-list" className={cn("flex flex-col gap-4 text-fg", className)} {...props}>
       <div className="flex flex-col gap-1.5">
-        <p className="m-0 flex justify-between text-sm font-semibold"><span>{title}</span><span className="tabular-nums">{pct}% done</span></p>
+        <p className="m-0 flex justify-between text-sm font-semibold wrap-anywhere"><span className="min-w-0">{title}</span><span className="shrink-0 ps-3 tabular-nums">{pct}% done</span></p>
         <div role="progressbar" aria-label={`${title} progress`} aria-valuemin={0} aria-valuemax={all.length} aria-valuenow={done} aria-valuetext={`${done} of ${all.length} lessons done`} className="h-2 overflow-hidden rounded-pill bg-sunken">
           <div className="h-full rounded-pill bg-success" style={{ width: `${pct}%` }} />
         </div>
@@ -331,7 +331,7 @@ export const LessonList = ({ modules, value, onValueChange, title = "Course", cl
         return (
           <section key={m.id} aria-labelledby={`${m.id}-h`} className="flex flex-col gap-1">
             <h3 id={`${m.id}-h`} className="m-0 flex items-baseline justify-between gap-2 text-sm font-bold">
-              <span>{mi + 1}. {m.title}</span>
+              <span className="min-w-0 wrap-anywhere">{mi + 1}. {m.title}</span>
               <span className="shrink-0 font-semibold text-fg-muted tabular-nums">{md}/{m.lessons.length}</span>
             </h3>
             <ol className="m-0 flex list-none flex-col p-0">
@@ -445,9 +445,9 @@ export const Quiz = ({ questions, title = "Quiz", onFinish, className, ...props 
   const right = pick === q.answer;
   return (
     <section aria-labelledby={id} data-slot="quiz" className={cn("flex flex-col gap-4 rounded-card border-2 border-line bg-surface p-5 text-fg", className)} {...props}>
-      <div className="flex items-center justify-between gap-2 text-sm font-semibold text-fg-muted">
+      <div className="flex items-center justify-between gap-2 text-sm font-semibold text-fg-muted wrap-anywhere">
         <span>{title}</span>
-        <span className="tabular-nums">Question {i + 1} of {questions.length}</span>
+        <span className="tabular-nums min-w-0 wrap-anywhere">Question {i + 1} of {questions.length}</span>
       </div>
       <h3 id={id} ref={headRef} tabIndex={-1} className="m-0 font-display text-xl font-extrabold outline-none">{q.question}</h3>
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" disabled={checked}>
@@ -464,7 +464,7 @@ export const Quiz = ({ questions, title = "Quiz", onFinish, className, ...props 
               )}
             >
               <input type="radio" name={`${id}-${q.id}`} checked={pick === oi} onChange={() => setPick(oi)} className="size-4 accent-[var(--yay-color-primary)]" />
-              <span className="flex-1">{o}</span>
+              <span className="flex-1 min-w-0 wrap-anywhere">{o}</span>
               {isAnswer ? <span className="text-sm font-bold text-success"><span aria-hidden="true">✓ </span>Right answer</span> : null}
               {isWrongPick ? <span className="text-sm font-bold text-danger"><span aria-hidden="true">✕ </span>Your answer</span> : null}
             </label>
@@ -546,14 +546,14 @@ export const ContactCard = ({ name, initials, tone, role, company, phone, email,
     setHref(url);
     return () => URL.revokeObjectURL(url);
   }, [card]);
-  const row = "flex items-center gap-3 rounded-[calc(12px*var(--yay-radius-scale,1))] px-2 py-1.5 text-sm no-underline outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus";
+  const row = "flex items-center gap-3 rounded-[calc(12px*var(--yay-radius-scale,1))] px-2 py-1.5 text-sm no-underline outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus wrap-anywhere";
   return (
     <article aria-label={`${name}'s contact card`} data-slot="contact-card" className={cn("flex w-full max-w-sm flex-col gap-4 rounded-card border-2 border-line bg-surface p-5 text-fg", className)} {...props}>
       <div className="flex items-center gap-3">
         <Avatar size="lg" aria-hidden="true"><AvatarFallback tone={tone}>{initials}</AvatarFallback></Avatar>
         <div className="min-w-0">
           <h3 className="m-0 font-display text-xl font-extrabold">{name}</h3>
-          {role || company ? <p className="m-0 text-sm text-fg-muted">{[role, company].filter(Boolean).join(" · ")}</p> : null}
+          {role || company ? <p className="m-0 text-sm text-fg-muted min-w-0 wrap-anywhere">{[role, company].filter(Boolean).join(" · ")}</p> : null}
         </div>
       </div>
       <ul className="m-0 flex list-none flex-col p-0">
@@ -567,7 +567,7 @@ export const ContactCard = ({ name, initials, tone, role, company, phone, email,
         href={href ?? undefined}
         download={`${name.replace(/[^\w]+/g, "-").toLowerCase()}.vcf`}
         aria-disabled={!href || undefined}
-        className="inline-flex items-center justify-center gap-2 rounded-pill bg-primary px-4 py-2.5 font-semibold text-on-primary no-underline outline-none hover:bg-primary-hover focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="inline-flex items-center justify-center gap-2 rounded-[min(var(--yay-radius-pill),1.375rem)] bg-primary px-4 py-2.5 font-semibold text-on-primary no-underline outline-none hover:bg-primary-hover focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus max-w-full wrap-anywhere"
       >
         <span aria-hidden="true">＋</span>Save contact
       </a>

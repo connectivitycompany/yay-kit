@@ -51,10 +51,10 @@ export const SwipeActions = ({ children, actions, className, ...props }: SwipeAc
               a.onSelect();
               setOpen(false);
             }}
-            className={cn("flex w-20 flex-col items-center justify-center gap-1 text-xs font-bold [&_svg]:size-5", tone[a.tone ?? "neutral"], focusRing, "focus-visible:-outline-offset-4")}
+            className={cn("flex w-20 flex-col items-center justify-center gap-1 text-xs font-bold [&_svg]:size-5 min-w-0 wrap-anywhere", tone[a.tone ?? "neutral"], focusRing, "focus-visible:-outline-offset-4")}
           >
             {a.icon}
-            {a.label}
+            <span className="line-clamp-2 max-w-full">{a.label}</span>
           </button>
         ))}
       </div>
@@ -120,7 +120,7 @@ export const TodoTower = ({ items, onItemsChange, label = "To-do", placeholder =
         }}
       >
         <input aria-label={`New ${label.toLowerCase()}`} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={placeholder} className={cn("h-11 min-w-0 flex-1 rounded-sticker border-2 border-line bg-surface px-3", focusRing)} />
-        <button type="submit" className={cn("h-11 rounded-sticker border-[3px] border-edge bg-primary px-4 font-display font-extrabold text-on-primary shadow-sticker", focusRing)}>Add</button>
+        <button type="submit" className={cn("min-h-11 rounded-sticker border-[3px] border-edge bg-primary px-4 font-display font-extrabold text-on-primary shadow-sticker py-1 min-w-0 wrap-anywhere", focusRing)}>Add</button>
       </form>
       <ul aria-label={label} className="m-0 flex list-none flex-col-reverse p-0">
         {open
@@ -137,7 +137,7 @@ export const TodoTower = ({ items, onItemsChange, label = "To-do", placeholder =
                 )}
                 style={{ rotate: peeling === it.id ? undefined : `${((idx * 37) % 7) - 3}deg`, zIndex: i }}
               >
-                <label className={cn("flex cursor-pointer items-center gap-3 rounded-[14px] border-[3px] border-[#fff] px-4 py-3 font-semibold shadow-sticker", towerTones[idx % towerTones.length])}>
+                <label className={cn("flex cursor-pointer items-center gap-3 rounded-[14px] border-[3px] border-[#fff] px-4 py-3 font-semibold shadow-sticker min-w-0 wrap-anywhere", towerTones[idx % towerTones.length])}>
                   <input
                     type="checkbox"
                     className="size-5 accent-[var(--yay-color-fg)]"

@@ -45,7 +45,7 @@ export const AccordionTrigger = ({
     <AccordionPrimitive.Trigger
       data-slot="accordion-trigger"
       className={cn(
-        "group flex flex-1 items-center justify-between gap-4 rounded-[15px] px-5 py-4 text-start",
+        "group flex flex-1 items-center justify-between gap-4 rounded-[15px] px-5 py-4 text-start min-w-0 wrap-anywhere",
         "font-display text-[1.05rem] font-bold leading-snug",
         "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
         "disabled:cursor-not-allowed",

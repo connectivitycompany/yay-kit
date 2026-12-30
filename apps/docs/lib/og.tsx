@@ -109,13 +109,13 @@ export const HomeOg = ({ count }: { count: number }) => (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 0 0 80px", width: 680, gap: 22 }}>
       <Brand size={64} />
       <div style={{ display: "flex", fontFamily: "Bricolage", fontSize: 92, lineHeight: 0.95, letterSpacing: -4 }}>
-        Primitives that make you say yay
+        Components that make you say yay
       </div>
       <div style={{ display: "flex", fontSize: 30, color: BRAND.muted, lineHeight: 1.3 }}>
         A free, open-source React UI kit for Next.js, Vite and more.
       </div>
       <div style={{ display: "flex", gap: 10, marginTop: 6, width: 640 }}>
-        {[`${count}+ primitives`, "Accessible", "Open source"].map((t, i) => (
+        {[`${count}+ components`, "Accessible", "Open source"].map((t, i) => (
           <span
             key={t}
             style={{

@@ -6,10 +6,11 @@ import { GuidePage, GuideRows, GuideSection, guideMetadata } from "@/components/
 export const metadata = guideMetadata("Command line", "Find YaYKit primitives and copy their source, or a whole template, into your project from the terminal.", "/cli");
 
 const commands = [
-  ["search date picker", "Find primitives, sections, screens and templates in plain words."],
+  ["search date picker", "Find primitives, helpers, sections, screens and templates in plain words."],
   ["list", "Every category. Add a name, like list Forms, to see what's in it."],
   ["show date-picker", "Import line, props, examples and accessibility notes."],
   ["add gauge", "Copy a primitive's source, and the files it uses, into components/yaykit."],
+  ["add useDebounce", "Copy a hook or function the same way."],
   ["section live-receipt", "Copy a page section into components/sections."],
   ["screen fuse-box", "Copy an app screen into components/screens."],
   ["template dashboard", "Copy a whole site into app/dashboard."],

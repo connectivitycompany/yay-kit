@@ -85,7 +85,7 @@ export const NavigationMenuList = ({ className, ...props }: ComponentProps<typeo
   <NavPrimitive.List
     data-slot="navigation-menu-list"
     className={cn(
-      "flex list-none items-center gap-1 rounded-[16px] border-(length:--yay-edge-width) border-edge bg-surface p-1 shadow-sticker",
+      "flex max-w-full list-none flex-wrap items-center gap-1 rounded-[16px] border-(length:--yay-edge-width) border-edge bg-surface p-1 shadow-sticker",
       className,
     )}
     {...props}
@@ -95,7 +95,7 @@ export const NavigationMenuList = ({ className, ...props }: ComponentProps<typeo
 export const NavigationMenuItem = NavPrimitive.Item;
 
 const triggerClasses = cn(
-  "group inline-flex h-10 select-none items-center gap-1.5 rounded-[11px] px-3.5 font-display text-sm font-bold text-fg",
+  "group inline-flex min-h-10 select-none items-center gap-1.5 rounded-[11px] px-3.5 font-display text-sm font-bold text-fg py-1 max-w-full wrap-anywhere",
   "transition-[background-color,rotate] duration-300",
   "hover:bg-fg/6 data-[state=open]:-rotate-[1.5deg] data-[state=open]:bg-accent data-[state=open]:text-on-accent motion-reduce:data-[state=open]:rotate-0",
   "data-[active]:bg-fg/8",

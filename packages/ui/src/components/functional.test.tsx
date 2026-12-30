@@ -4,7 +4,7 @@ import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../test/axe";
 import { DurationInput, OpeningHours, durationText, isOpenAt, parseDuration, type WeekHours } from "./hours";
-import { readTime } from "./time-box";
+import { parseTime } from "./time-box";
 import { ColumnMapper, ConditionBuilder, guessColumns, matchConditions, type ConditionField } from "./rules";
 import { SessionTimeout, ShortcutRecorder, SignedInDevices, UnsavedBar } from "./safety";
 
@@ -105,9 +105,9 @@ describe("OpeningHours", () => {
 
 describe("the time list", () => {
   it("reads times the way people type them", () => {
-    expect(["9", "930", "9:30", "9.30 pm", "12am", "21", "1:05 p.m.", "2130"].map((t) => readTime(t))).toEqual(["09:00", "09:30", "09:30", "21:30", "00:00", "21:00", "13:05", "21:30"]);
-    expect(["", "soon", "25", "9:75", "13pm"].map((t) => readTime(t))).toEqual([null, null, null, null, null]);
-    expect(readTime("3:00 م", "م")).toBe("15:00");
+    expect(["9", "930", "9:30", "9.30 pm", "12am", "21", "1:05 p.m.", "2130"].map((t) => parseTime(t))).toEqual(["09:00", "09:30", "09:30", "21:30", "00:00", "21:00", "13:05", "21:30"]);
+    expect(["", "soon", "25", "9:75", "13pm"].map((t) => parseTime(t))).toEqual([null, null, null, null, null]);
+    expect(parseTime("3:00 م", "م")).toBe("15:00");
   });
   it("opens on click, picks with mouse or arrows, and Escape changes nothing", async () => {
     const user = userEvent.setup(), change = vi.fn();

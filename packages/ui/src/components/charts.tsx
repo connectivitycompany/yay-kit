@@ -8,6 +8,7 @@ import {
   useState,
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { cn } from "../lib/cn";
@@ -30,6 +31,48 @@ export const useFmt = (locale: string | undefined, opts?: Intl.NumberFormatOptio
   return useMemo(() => new Intl.NumberFormat(l, opts), [l, opts]);
 };
 
+/** Round steps that cover the data, e.g. 0, 20, 40, 60. */
+export const ticks = (min: number, max: number, want = 5) => {
+  if (min === max) {
+    min -= Math.abs(min) * 0.1 || 1;
+    max += Math.abs(max) * 0.1 || 1;
+  }
+  const raw = (max - min) / want, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p;
+  const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  const out: number[] = [];
+  for (let i = Math.floor(min / step); i <= Math.ceil(max / step - 1e-9); i++) out.push(Number((i * step).toPrecision(12)));
+  return out;
+};
+
+/** What every chart takes. */
+export interface ChartBase extends Omit<ComponentProps<"figure">, "title"> {
+  /** Names the chart, on screen and for screen readers. */
+  title: string;
+  description?: ReactNode;
+  valueFormat?: Intl.NumberFormatOptions;
+  locale?: string;
+  showTableToggle?: boolean;
+}
+
+/** A lighter step of a colour that also works on a dark page. */
+export const tint = (c: string, percent: number, on = "var(--yay-color-surface)") => `color-mix(in oklab, ${c} ${Math.round(percent)}%, ${on})`;
+
+/** The numbers beside the grid: 25K instead of 25,000, unless shortening makes two of them look the same. */
+export const axisTexts = (grid: number[], locale: string, valueFormat?: Intl.NumberFormatOptions) => {
+  const write = (more?: Intl.NumberFormatOptions) => grid.map((t) => new Intl.NumberFormat(locale, { ...valueFormat, ...more }).format(t));
+  const all = [...(Math.max(...grid.map(Math.abs)) >= 10000 ? [write({ notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 2 })] : []), write({ minimumFractionDigits: 0 }), write({ minimumFractionDigits: 0, maximumFractionDigits: 4 })];
+  return all.find((texts) => new Set(texts).size === grid.length) ?? all[all.length - 1]!;
+};
+
+/** Cuts a label that's wider than its place. The whole name stays in the tooltip and the table. */
+export const cut = (text: string, px: number) => {
+  const fits = Math.floor(px / 7);
+  return text.length <= fits ? text : `${text.slice(0, Math.max(1, fits - 1)).trimEnd()}…`;
+};
+
+/** How wide a column of labels gets. */
+export const labelWidth = (labels: string[], most: number) => Math.min(most, Math.max(0, ...labels.map((l) => l.length)) * 7.4 + 14);
+
 /** Keyboard + pointer "which item is active" for item charts. */
 export const useActive = (n: number) => {
   const [active, setActive] = useState<number | null>(null);
@@ -46,7 +89,7 @@ export const useActive = (n: number) => {
     else return;
     e.preventDefault();
   };
-  return { active, setActive, svgProps: { tabIndex: 0, onKeyDown, onBlur: () => setActive(null), onPointerLeave: () => setActive(null) } };
+  return { active, setActive, svgProps: { tabIndex: 0, onKeyDown, onBlur: () => setActive(null), onPointerLeave: (e: ReactPointerEvent) => e.pointerType !== "touch" && setActive(null) } };
 };
 
 export const useWidth = (initial = 480) => {
@@ -67,14 +110,18 @@ export const useWidth = (initial = 480) => {
 interface FrameProps extends Omit<ComponentProps<"figure">, "title"> {
   title: string;
   description?: ReactNode;
-  legend?: { label: string; color: string; value?: string }[];
+  legend?: { label: string; color: string; value?: string; look?: "line" | "dashed" | "ring" | "dot" }[];
   table: { head: string[]; rows: (string | number)[][] };
   readout?: ReactNode;
+  /** Where the readout points, in pixels from the top left. Without it, it stays in the corner. */
+  at?: { x: number; y: number };
+  /** For a readout with a name and a number on each row. */
+  roomy?: boolean;
   showTableToggle?: boolean;
   slot: string;
 }
 
-export const ChartFrame = ({ title, description, legend, table, readout, showTableToggle = true, slot, className, children, ...props }: FrameProps) => {
+export const ChartFrame = ({ title, description, legend, table, readout, at, roomy, showTableToggle = true, slot, className, children, ...props }: FrameProps) => {
   const id = useId();
   const [open, setOpen] = useState(false);
   const tbl = (
@@ -97,7 +144,7 @@ export const ChartFrame = ({ title, description, legend, table, readout, showTab
       </figcaption>
       <div className="relative">
         {children}
-        <div role="status" aria-live="polite" className={cn("pointer-events-none absolute end-0 top-0 z-10 yay-popup rounded-[12px] border-2 border-edge bg-surface px-3 py-2 text-sm shadow-sticker-lift transition-opacity", readout ? "opacity-100" : "opacity-0")}>
+        <div role="status" aria-live="polite" style={at ? { left: roomy ? `clamp(7rem, ${at.x}px, 100% - 7rem)` : `clamp(5.5rem, ${at.x}px, 100% - 5.5rem)`, top: at.y } : undefined} className={cn("pointer-events-none absolute z-10 yay-popup w-max", roomy ? "max-w-56" : "max-w-44", at ? cn("-translate-x-1/2", at.y < 84 ? "translate-y-3.5" : "-translate-y-[calc(100%+14px)]") : "end-0 top-0", "rounded-[12px] border-2 border-edge bg-surface px-3 py-2 text-sm shadow-sticker-lift", readout ? "opacity-100 transition-opacity" : "opacity-0")}>
           {readout}
         </div>
       </div>
@@ -105,8 +152,12 @@ export const ChartFrame = ({ title, description, legend, table, readout, showTab
         <ul aria-label="Legend" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm">
           {legend.map((l) => (
             <li key={l.label} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className="size-3 rounded-[3px]" style={{ background: l.color }} />
-              <span className="text-fg-muted">{l.label}</span>
+              {l.look === "line" || l.look === "dashed" ? (
+                <span aria-hidden="true" className="w-4 border-t-[3px]" style={{ borderColor: l.color, borderStyle: l.look === "line" ? "solid" : "dashed" }} />
+              ) : (
+                <span aria-hidden="true" className={cn("size-3", l.look === "ring" ? "rounded-full border-2" : l.look === "dot" ? "rounded-full" : "rounded-[3px]")} style={l.look === "ring" ? { borderColor: l.color } : { background: l.color }} />
+              )}
+              <span className="min-w-0 wrap-anywhere text-fg-muted">{l.label}</span>
               {l.value ? <span suppressHydrationWarning className="font-semibold tabular-nums">{l.value}</span> : null}
             </li>
           ))}

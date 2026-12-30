@@ -105,7 +105,7 @@ export const MeetingPlanner = ({ people, day, value, defaultValue, onValueChange
           const c = hourComfort(new Date(start + half * 18e5), p.zone);
           return (
             <div key={p.id} className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3"><span className="min-w-0 font-display font-bold">{p.name}</span><span className={cn("shrink-0 tabular-nums", c ? "" : "text-danger")} suppressHydrationWarning>{time(p)}, {l.comfort[c]}</span></div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3"><span className="min-w-0 font-display font-bold">{p.name}</span><span className={cn("shrink-0 tabular-nums max-w-full wrap-anywhere", c ? "" : "text-danger")} suppressHydrationWarning>{time(p)}, {l.comfort[c]}</span></div>
               <div className="relative flex gap-px">
                 {Array.from({ length: 24 }, (_, h) => <span key={h} className={cn("h-8 flex-1 first:rounded-s-[7px] last:rounded-e-[7px]", fill[hourComfort(new Date(start + h * 36e5), p.zone)])} />)}
                 <span className="absolute -inset-y-1 w-1.5 -translate-x-1/2 rounded-full bg-fg ring-2 ring-surface" style={{ left: `${((half + 0.5) / 48) * 100}%` }} />
@@ -314,7 +314,7 @@ export const FindReplace = ({ value, onValueChange, defaultQuery = "", labels, c
   const step = (d: number) => { setSaid(""); if (hits.length) setAt((now + d + hits.length) % hits.length); };
   const one = () => { const h = hits[now]; if (!h) return; onValueChange(value.slice(0, h[0]) + swap + value.slice(h[1])); setSaid(l.replaced(1)); const again = findMatches(swap, query, opt).length; setAt(now + again); };
   const all = () => { if (!hits.length) return; let out = "", from = 0; for (const [a, b] of hits) { out += value.slice(from, a) + swap; from = b; } onValueChange(out + value.slice(from)); setAt(0); setSaid(l.replaced(hits.length)); };
-  const flag = (k: keyof FindOptions, name: string) => <label className="flex min-h-9 cursor-pointer items-center gap-2 font-semibold"><input type="checkbox" checked={Boolean(opt[k])} onChange={(e) => { setOpt({ ...opt, [k]: e.target.checked }); setAt(0); setSaid(""); }} className={cn("size-5 accent-(--yay-color-primary)", focusRing)} />{name}</label>;
+  const flag = (k: keyof FindOptions, name: string) => <label className="flex min-h-9 cursor-pointer items-center gap-2 font-semibold min-w-0 wrap-anywhere"><input type="checkbox" checked={Boolean(opt[k])} onChange={(e) => { setOpt({ ...opt, [k]: e.target.checked }); setAt(0); setSaid(""); }} className={cn("size-5 accent-(--yay-color-primary)", focusRing)} />{name}</label>;
   const arrow = (d: 1 | -1) => <Button size="icon" variant="paper" aria-label={d > 0 ? l.next : l.previous} aria-disabled={!hits.length || undefined} onClick={() => step(d)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d={d > 0 ? "m6 9 6 6 6-6" : "m6 15 6-6 6 6"} /></svg></Button>;
   return (
     <div data-slot="find-replace" className={cn(panel, "@container flex w-full max-w-2xl flex-col gap-4 p-5", className)} {...props}>
@@ -324,7 +324,7 @@ export const FindReplace = ({ value, onValueChange, defaultQuery = "", labels, c
         <label className="flex min-w-0 flex-col gap-1.5 font-semibold">{l.replace}<Input value={swap} onChange={(e) => setSwap(e.target.value)} /></label>
         <div className="flex flex-wrap gap-2"><Button variant="paper" aria-disabled={!hits.length || undefined} onClick={one}>{l.one}</Button><Button aria-disabled={!hits.length || undefined} onClick={all}>{l.all}</Button></div>
       </div>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">{flag("matchCase", l.matchCase)}{flag("wholeWord", l.wholeWord)}<span role="status" className="ms-auto text-fg-muted tabular-nums">{[said, query ? (hits.length ? l.count(now + 1, hits.length) : l.none) : ""].filter(Boolean).join(". ")}</span></div>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">{flag("matchCase", l.matchCase)}{flag("wholeWord", l.wholeWord)}<span role="status" className="ms-auto text-fg-muted tabular-nums min-w-0 wrap-anywhere">{[said, query ? (hits.length ? l.count(now + 1, hits.length) : l.none) : ""].filter(Boolean).join(". ")}</span></div>
       <div ref={view} role="region" aria-label={l.text} tabIndex={0} className={cn("relative max-h-64 overflow-y-auto whitespace-pre-wrap rounded-[12px] bg-sunken p-4 leading-relaxed", focusRing)}>
         {hits.map(([a, b], i) => <Fragment key={i}>{value.slice(i ? hits[i - 1]![1] : 0, a)}<mark data-now={i === now || undefined} className={cn("rounded-[4px] px-0.5", i === now ? "bg-primary text-on-primary" : "bg-[color-mix(in_oklab,var(--yay-color-primary)_24%,var(--yay-color-surface))] text-fg")}>{value.slice(a, b)}</mark></Fragment>)}
         {value.slice(hits.length ? hits[hits.length - 1]![1] : 0)}

@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   transpilePackages: ["@yaykit/ui", "@yaykit/tokens"],
   reactStrictMode: true,
+  // Next adds fixes for browsers older than the ones Tailwind CSS 4 runs in. Ours keeps the one that's still useful.
+  turbopack: { resolveAlias: { "../build/polyfills/polyfill-module": "./lib/browser-fixes.js" } },
   // these pages used to live under /components
   redirects: async () => [
     { source: "/components", destination: "/primitives", permanent: true },

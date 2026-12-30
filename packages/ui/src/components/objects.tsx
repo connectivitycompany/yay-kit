@@ -81,10 +81,10 @@ export const Matchbox = ({ title, note, label = "Matchbox", defaultOpen = false,
   return (
     <div data-slot="matchbox" className={cn("relative w-full max-w-72 pt-1 text-[#2a211b]", className)} {...props}>
       <div className="relative h-44">
-        <div id={id} inert={!open} className={cn("absolute inset-x-2 top-1 h-40 rounded-b-[6px] border-4 border-[#d9c4a0] bg-[#fffaf0] p-4 shadow-[inset_0_6px_12px_rgb(80_50_20/0.25)] transition-[translate] duration-500 ease-settle motion-reduce:transition-none", open && "translate-y-32")}>{children}</div>
+        <div id={id} inert={!open} className={cn("absolute inset-x-2 top-1 h-40 rounded-b-[6px] border-4 border-[#d9c4a0] overflow-auto wrap-anywhere bg-[#fffaf0] p-4 shadow-[inset_0_6px_12px_rgb(80_50_20/0.25)] transition-[translate] duration-500 ease-settle motion-reduce:transition-none", open && "translate-y-32")}>{children}</div>
         <button type="button" aria-expanded={open} aria-controls={id} aria-label={label} onClick={() => { setOpen(!open); onOpenChange?.(!open); }} className={cn("absolute inset-0 cursor-pointer overflow-hidden rounded-[8px] bg-[#f2b632] shadow-sticker", focusRing)}>
           <span aria-hidden="true" className="absolute inset-3 rounded-[4px] border-3 border-[#b7381f]" />
-          <span className="absolute inset-x-6 top-6 bottom-10 grid place-content-center gap-1 text-center"><span className="font-display text-3xl font-extrabold leading-none tracking-[-0.03em] text-[#b7381f]">{title}</span>{note ? <span className="font-semibold">{note}</span> : null}</span>
+          <span className="absolute inset-x-6 top-6 bottom-10 grid place-content-center gap-1 text-center"><span className="font-display text-3xl font-extrabold leading-none tracking-[-0.03em] text-[#b7381f] line-clamp-3 min-w-0 wrap-anywhere">{title}</span>{note ? <span className="font-semibold line-clamp-2 min-w-0 wrap-anywhere">{note}</span> : null}</span>
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-6 bg-[#4a2f27] bg-[radial-gradient(#6d4a3e_1px,transparent_1.4px)] bg-size-[5px_5px]" />
         </button>
       </div>
@@ -121,7 +121,7 @@ export const PictureReel = ({ pictures, label = "Picture viewer", leverLabel = "
         </div>
       </div>
       <button type="button" aria-label={leverLabel} onClick={() => go(1)} className={cn("absolute -end-2 top-[34%] h-24 w-8 cursor-pointer rounded-[10px] border-2 border-[#1d1513] bg-[#f4f0e8] shadow-sticker transition-[translate,background-color] duration-300 hover:bg-white motion-reduce:transition-none", focusRing, down && "translate-y-5")} />
-      <p aria-live="polite" className="m-0 mt-4 text-center text-lg font-semibold">{now.caption} <span className="font-normal text-fg-muted tabular-nums">{i + 1}/{n}</span></p>
+      <p aria-live="polite" className="m-0 mt-4 text-center text-lg font-semibold">{now.caption} <span className="font-normal text-fg-muted tabular-nums min-w-0 wrap-anywhere">{i + 1}/{n}</span></p>
     </div>
   );
 };
@@ -159,9 +159,9 @@ export const RotaryDial = ({ value, defaultValue = "", onValueChange, maxLength 
   const angle = (e: ReactPointerEvent) => { const r = disc.current!.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI; };
   const ms = mode === "held" || mode === "rest" ? 0 : 160 + a * 1.1;
   return (
-    <div role="group" aria-label={l.dial} data-slot="rotary-dial" className={cn("flex w-fit flex-col items-center gap-5 text-fg", className)} {...props}
+    <div role="group" aria-label={l.dial} data-slot="rotary-dial" className={cn("flex w-fit max-w-full flex-col items-center gap-5 text-fg", className)} {...props}
       onKeyDown={(e) => { if (/^\d$/.test(e.key)) { e.preventDefault(); void spin(Number(e.key)); } else if (e.key === "Backspace") put(typed.current.slice(0, -1)); }}>
-      <div className="flex min-h-12 items-center gap-2"><output aria-label={l.number} aria-live="polite" className={cn("font-display text-2xl font-extrabold tabular-nums tracking-wide", !v && "font-normal tracking-normal text-fg-muted")}>{v || l.empty}</output>{v ? <Button size="icon" variant="ghost" aria-label={l.back} onClick={() => put(v.slice(0, -1))}>←</Button> : null}</div>
+      <div className="flex min-h-12 items-center gap-2"><output aria-label={l.number} aria-live="polite" className={cn("min-w-0 wrap-anywhere font-display text-2xl font-extrabold tabular-nums tracking-wide", !v && "font-normal tracking-normal text-fg-muted")}>{v || l.empty}</output>{v ? <Button size="icon" variant="ghost" aria-label={l.back} onClick={() => put(v.slice(0, -1))}>←</Button> : null}</div>
       <div className="relative size-72 rounded-full bg-[#25201d] shadow-sticker">
         {digits.map((d, k) => <span key={d} aria-hidden="true" className="absolute left-1/2 top-1/2 grid size-11 place-items-center font-display text-xl font-extrabold text-[#fff6e3]" style={{ translate: `calc(-50% + ${Math.cos((holes(k) * Math.PI) / 180) * 106}px) calc(-50% + ${Math.sin((holes(k) * Math.PI) / 180) * 106}px)` }}>{d}</span>)}
         <div ref={disc} className="absolute inset-0 rounded-full" style={{ rotate: `${a}deg`, transition: ms ? `rotate ${ms}ms ${mode === "back" ? "linear" : "cubic-bezier(.4,.1,.4,1)"}` : "none" }}>
@@ -349,7 +349,7 @@ export const WaxSeal = ({ mark, sealed, defaultSealed = false, onSealedChange, c
     stamp.current?.animate?.({ translate: ["0 -90px", "0 -90px", "0 -6px", "0 -6px", "0 -90px"], opacity: [0, 1, 1, 1, 0], offset: [0, 0.3, 0.55, 0.7, 1] }, { duration: 900, easing: "ease-in-out" });
   };
   return (
-    <button type="button" data-slot="wax-seal" aria-pressed={on} onClick={(e) => { onClick?.(e); if (!e.defaultPrevented) press(); }} className={cn("group/seal inline-flex cursor-pointer flex-col items-center gap-2 rounded-card p-2 font-semibold text-fg", focusRing, className)} {...props}>
+    <button type="button" data-slot="wax-seal" aria-pressed={on} onClick={(e) => { onClick?.(e); if (!e.defaultPrevented) press(); }} className={cn("group/seal inline-flex max-w-full cursor-pointer flex-col items-center gap-2 rounded-card p-2 font-semibold text-fg wrap-anywhere", focusRing, className)} {...props}>
       <span aria-hidden="true" className="relative grid size-28 place-items-center">
         <span className={cn("absolute inset-3 rounded-full border-3 border-dashed border-line group-hover/seal:border-fg-muted", on && "opacity-0")} />
         <svg ref={wax} viewBox="0 0 120 112" className={cn("absolute inset-0 size-full transition-opacity duration-200", !on && "opacity-0")}>
@@ -358,7 +358,7 @@ export const WaxSeal = ({ mark, sealed, defaultSealed = false, onSealedChange, c
         <span className={cn("relative font-display text-3xl font-extrabold tracking-[-0.04em] transition-[opacity,color] duration-300", on ? "text-white/85 [text-shadow:0_-1.5px_0_rgb(0_0_0/0.4)]" : "text-fg-muted")}>{mark}</span>
         <span ref={stamp} className="absolute bottom-6 h-24 w-14 opacity-0"><svg viewBox="0 0 56 96" className="size-full"><path d="M20 4h16a8 8 0 0 1 8 8c0 12-8 16-8 30v26H20V42c0-14-8-18-8-30a8 8 0 0 1 8-8z" fill="#7a4526" /><rect x="6" y="68" width="44" height="22" rx="5" fill="#dcae4d" /></svg></span>
       </span>
-      <span>{on ? l.sealed : l.seal}</span>
+      <span className="max-w-full wrap-anywhere">{on ? l.sealed : l.seal}</span>
     </button>
   );
 };

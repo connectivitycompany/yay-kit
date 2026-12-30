@@ -20,7 +20,7 @@ export const Kbd = ({ className, size = "md", ...props }: KbdProps) => (
             "[&_svg]:size-3",
           ]
         : [
-            "h-7 min-w-7 gap-1 rounded-[8px] px-1.5 text-[0.78rem] text-fg",
+            "min-h-7 min-w-7 gap-1 rounded-[8px] px-1.5 text-[0.78rem] text-fg py-1 max-w-full wrap-anywhere",
             "border-2 border-b-4 border-line bg-surface",
             "shadow-[0_0_0_1px_var(--yay-color-cutline),0_2px_3px_-1px_rgb(var(--yay-shadow-ink)/0.25)]",
             "[&_svg]:size-3.5",

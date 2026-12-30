@@ -11,6 +11,8 @@ const project = (title: string, files: Files, full: boolean): Files => {
   const attrs = [`data-theme="${look.theme ?? "light"}"`, palette && `data-palette="${palette}"`, look.style && `data-style="${look.style}"`, look.season && `data-season="${look.season}"`, look.look && `data-look="${look.look}"`].filter(Boolean).join(" ");
   const worn = designStyles.find((s) => s.id === look.look);
   const fonts: readonly string[] = worn ? worn.fonts.map(([, slug]) => slug) : shapes.find((s) => s.id === (look.style ?? "sticker"))!.fonts;
+  // only when it's used, so the other demos also run on versions from before it
+  const asks = Object.values(files).some((code) => !code.includes("<DialogHost") && /\b(ask|openDialog)\b[^;]*from "@yaykit\/ui"/.test(code));
   return {
     "package.json": JSON.stringify(
       {
@@ -29,7 +31,7 @@ const project = (title: string, files: Files, full: boolean): Files => {
     "tsconfig.json": JSON.stringify({ compilerOptions: { target: "ES2022", lib: ["ES2023", "DOM", "DOM.Iterable"], module: "ESNext", moduleResolution: "bundler", jsx: "react-jsx", strict: true, noEmit: true, skipLibCheck: true, allowImportingTsExtensions: true }, include: ["src"] }, null, 2),
     "index.html": `<!doctype html>\n<html lang="en" ${attrs}>\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <title>YaYKit | ${title}</title>\n  </head>\n  <body>\n    <div id="root"></div>\n    <script type="module" src="/src/main.tsx"></script>\n  </body>\n</html>\n`,
     "src/index.css": `${fonts.flatMap((f) => fontWeights(f).map((w) => `@import "@fontsource/${f}/${w}.css";\n`)).join("")}@import "tailwindcss";\n@import "@yaykit/tokens/tokens.css";\n@import "@yaykit/tokens/themes.css";\n@import "@yaykit/tokens/colors.css";\n${worn ? `@import "@yaykit/tokens/looks.css";\n` : ""}@import "@yaykit/ui/styles.css";\n@source "../node_modules/@yaykit/ui/dist";\n\n@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));\n\nbody {\n  min-height: 100dvh;\n  background: var(--yay-color-canvas);\n  color: var(--yay-color-fg);\n  font-family: var(--yay-font-body-stack);\n}\n`,
-    "src/main.tsx": `import { createRoot } from "react-dom/client";\nimport { Toaster } from "@yaykit/ui";\nimport Demo from "./Demo";\nimport "./index.css";\n\ncreateRoot(document.getElementById("root")!).render(\n  <>\n    ${full ? "<Demo />" : `<main className="flex min-h-dvh flex-wrap items-center justify-center gap-5 p-8 [:where(&>*)]:max-w-full">\n      <Demo />\n    </main>`}\n    <Toaster />\n  </>,\n);\n`,
+    "src/main.tsx": `import { createRoot } from "react-dom/client";\nimport { ${asks ? "DialogHost, " : ""}Toaster } from "@yaykit/ui";\nimport Demo from "./Demo";\nimport "./index.css";\n\ncreateRoot(document.getElementById("root")!).render(\n  <>\n    ${full ? "<Demo />" : `<main className="flex min-h-dvh flex-wrap items-center justify-center gap-5 p-8 [:where(&>*)]:max-w-full">\n      <Demo />\n    </main>`}\n    <Toaster />\n${asks ? "    <DialogHost />\n" : ""}  </>,\n);\n`,
     ...files,
   };
 };

@@ -156,7 +156,7 @@ export const Kanban = ({ columns, onColumnsChange, renderCard, label, className,
           <h3 id={`${col.id}-h`} className="m-0 flex items-center gap-2 px-1 font-display text-sm font-extrabold">
             <span aria-hidden="true" className={cn("size-3 rounded-full border-2 border-edge", tones[ci % tones.length])} />
             {col.title}
-            <span className="ms-auto rounded-pill bg-surface px-2 text-xs tabular-nums text-fg-muted">{col.cards.length}</span>
+            <span className="ms-auto rounded-[min(var(--yay-radius-pill),0.875rem)] bg-surface px-2 text-xs tabular-nums text-fg-muted">{col.cards.length}</span>
           </h3>
           <ul className="m-0 flex min-h-16 list-none flex-col gap-2 p-0">
             {col.cards.map((card) => {

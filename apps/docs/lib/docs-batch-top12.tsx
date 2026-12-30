@@ -53,7 +53,7 @@ const FilterDemo = () => {
           { id: "tag", label: "Tag", options: ["bug", "feature", "perf"].map((t) => ({ value: t, label: t, count: count("tag", t) })) },
         ]} />
       <ul className="m-0 flex list-none flex-col divide-y divide-line rounded-card border-2 border-line p-0 text-sm">
-        {hits.map((r) => <li key={r.name} className="flex justify-between gap-2 px-3 py-2"><span className="font-semibold">{r.name}</span><span className="text-fg-muted">{r.status} · {r.owner}</span></li>)}
+        {hits.map((r) => <li key={r.name} className="flex justify-between gap-2 px-3 py-2"><span className="min-w-0 wrap-anywhere font-semibold">{r.name}</span><span className="min-w-0 wrap-break-word text-fg-muted">{r.status} · {r.owner}</span></li>)}
         {hits.length === 0 ? <li className="px-3 py-6 text-center text-fg-muted">Nothing matches these filters.</li> : null}
       </ul>
     </div>
@@ -212,7 +212,7 @@ const CropDemo = () => {
       <ImageCropper src={src} onCropChange={setArea} className="w-72" />
       <div className="flex flex-col items-center gap-2">
         <Button size="sm" onClick={async () => area && setOut(await cropImage(src, area, 160))}>Save photo</Button>
-        {out ? <img src={out} alt="Cropped preview" className="size-24 rounded-full border-2 border-edge" /> : <span className="grid size-24 place-items-center rounded-full border-2 border-dashed border-line text-xs text-fg-muted">Preview</span>}
+        {out ? <img src={out} alt="Cropped preview" className="size-24 rounded-full border-2 border-edge" /> : <span className="grid min-h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-dashed border-line p-2 text-center text-xs wrap-anywhere text-fg-muted">Preview</span>}
         {area ? <code className="text-[11px] text-fg-muted">{area.width}×{area.height} at {area.x},{area.y}</code> : null}
       </div>
     </div>

@@ -65,7 +65,7 @@ export const AvatarFallback = ({ className, tone = "sunny", ...props }: AvatarFa
   <AvatarPrimitive.Fallback
     data-slot="avatar-fallback"
     className={cn(
-      "flex size-full items-center justify-center font-display font-extrabold uppercase tracking-tight",
+      "flex size-full items-center justify-center overflow-hidden whitespace-nowrap font-display font-extrabold uppercase tracking-tight",
       toneClass[tone],
       className,
     )}

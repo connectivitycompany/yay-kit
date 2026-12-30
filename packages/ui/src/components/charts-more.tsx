@@ -11,7 +11,7 @@ import {
 } from "react";
 import { cn } from "../lib/cn";
 import { WORLD_DOT, WORLD_HEIGHT, project, worldDots } from "../lib/world";
-import { ChartFrame, Readout, color, focusSvg, useActive, useFmt, useWidth } from "./charts";
+import { ChartFrame, Readout, color, focusSvg, ticks, useActive, useFmt, useWidth } from "./charts";
 import { useLocale } from "./i18n";
 
 /** Scatter, Radar, Treemap and World map. Same rules as the other charts: a legend, a table and arrow keys. */
@@ -23,19 +23,6 @@ interface Base extends Omit<ComponentProps<"figure">, "title"> {
   locale?: string;
   showTableToggle?: boolean;
 }
-
-/** Round steps that cover the data, e.g. 0, 20, 40, 60. */
-const ticks = (min: number, max: number, want = 5) => {
-  if (min === max) {
-    min -= Math.abs(min) * 0.1 || 1;
-    max += Math.abs(max) * 0.1 || 1;
-  }
-  const raw = (max - min) / want, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p;
-  const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
-  const out: number[] = [];
-  for (let i = Math.floor(min / step); i <= Math.ceil(max / step - 1e-9); i++) out.push(Number((i * step).toPrecision(12)));
-  return out;
-};
 
 /* ---- ScatterChart ------------------------------------------------------------ */
 
@@ -181,7 +168,7 @@ export const RadarChart = ({ axes, series: raw, max, title, description, valueFo
       readout={active === null ? null : (
         <span className="flex flex-col gap-0.5">
           <span className="font-display font-extrabold">{axes[active]}</span>
-          {series.map((s, i) => <span key={s.label} className="flex items-center gap-1.5"><span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: color(i) }} /><span className="text-fg-muted">{s.label}</span> <strong className="tabular-nums">{fmt.format(s.values[active] ?? 0)}</strong></span>)}
+          {series.map((s, i) => <span key={s.label} className="flex items-center gap-1.5"><span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: color(i) }} /><span className="min-w-0 wrap-anywhere text-fg-muted">{s.label}</span> <strong className="tabular-nums">{fmt.format(s.values[active] ?? 0)}</strong></span>)}
         </span>
       )}
       {...props}

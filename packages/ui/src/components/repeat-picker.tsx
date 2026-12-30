@@ -153,7 +153,7 @@ export const RepeatPicker = ({ start, value, defaultValue, onValueChange, previe
   const dates = preview ? repeatDates(v, start, preview) : [];
   const many = new Intl.PluralRules(locale).select(whole(v.every)) === "one" ? 0 : 1;
   const legend = "font-display text-sm font-bold";
-  const option = "flex min-h-11 items-center gap-3";
+  const option = "flex min-h-11 min-w-0 items-center gap-3 wrap-anywhere";
   const listFormat = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
   return (
@@ -190,7 +190,7 @@ export const RepeatPicker = ({ start, value, defaultValue, onValueChange, previe
             className="grid grid-cols-7 gap-1 sm:gap-1.5"
           >
             {Array.from({ length: 7 }, (_, i) => (i + weekStartsOn) % 7).map((d) => (
-              <ToggleGroupPrimitive.Item key={d} value={String(d)} aria-label={weekday(d, "long")} className="h-11 min-w-0 rounded-[12px] border-2 border-line bg-surface font-display text-xs font-bold tracking-[-0.03em] outline-none sm:text-sm hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-on-primary">
+              <ToggleGroupPrimitive.Item key={d} value={String(d)} aria-label={weekday(d, "long")} className="min-h-11 min-w-0 rounded-[12px] border-2 border-line bg-surface font-display text-xs font-bold tracking-[-0.03em] outline-none sm:text-sm hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-on-primary py-1 wrap-anywhere">
                 {weekday(d, "short").replace(".", "").slice(0, 3)}
               </ToggleGroupPrimitive.Item>
             ))}
@@ -229,7 +229,7 @@ export const RepeatPicker = ({ start, value, defaultValue, onValueChange, previe
       {preview ? (
         <div className="flex flex-col gap-2 rounded-[14px] bg-sunken p-4">
           <span className={legend}>{l.next}</span>
-          <ol aria-live="polite" className="m-0 grid list-none gap-x-4 gap-y-1 p-0 tabular-nums sm:grid-cols-2">
+          <ol aria-live="polite" className="m-0 grid list-none gap-x-4 gap-y-1 p-0 tabular-nums sm:grid-cols-2 wrap-anywhere">
             {dates.map((d) => <li key={d.getTime()} suppressHydrationWarning>{listFormat.format(d)}</li>)}
           </ol>
         </div>

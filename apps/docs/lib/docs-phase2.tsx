@@ -125,7 +125,7 @@ export const phase2Docs: Record<string, ComponentDoc> = {
   },
   "media-expand": {
     importLine: `import { MediaExpand } from "@yaykit/ui";`,
-    sections: [{ id: "expand", title: "Grow to full screen", description: "Scroll down slowly.", code: `<MediaExpand media={<img src="/studio.jpg" alt="" />} title={<h2>Inside the studio</h2>} />`, render: () => <MediaExpand className="w-full" media={<Img src={art("#3fc1a0", "#1d1a2b", "the studio")} />} title={<h3 className="m-0 font-display text-5xl font-extrabold tracking-[-0.04em] text-[#fff] drop-shadow-lg">Inside the studio</h3>} />, motion: true, align: "start" }],
+    sections: [{ id: "expand", title: "Grow to full screen", description: "Scroll down slowly.", code: `<MediaExpand media={<img src="/studio.jpg" alt="" />} title={<h2>Inside the studio</h2>} />`, render: () => <MediaExpand className="w-full" media={<Img src={art("#3fc1a0", "#1d1a2b", "the studio")} />} title={<h3 className="m-0 font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] text-[#fff] drop-shadow-lg min-w-0 wrap-anywhere">Inside the studio</h3>} />, motion: true, align: "start" }],
     a11y: ["The title is real text over the picture.", "Calm mode: a normal large picture, no pinning."],
     props: [
       { name: "media", type: "ReactNode", description: "Image or video." },
@@ -169,8 +169,8 @@ export const phase2Docs: Record<string, ComponentDoc> = {
         render: () => (
           <>
             <FloatingNavbar>
-              <span className="font-display font-extrabold">Holo Studio</span>
-              <nav aria-label="Demo" className="ms-auto flex gap-1">
+              <span className="font-display font-extrabold min-w-0 wrap-anywhere">Holo Studio</span>
+              <nav aria-label="Demo" className="ms-auto flex max-w-full flex-wrap justify-end gap-1">
                 <Button variant="ghost" size="sm">Packs</Button>
                 <Button size="sm">Start</Button>
               </nav>
@@ -328,10 +328,10 @@ export const phase2Docs: Record<string, ComponentDoc> = {
         code: `<BentoGrid>\n  <BentoTile size="2x2" tone="tomato">…</BentoTile>\n  <BentoTile>…</BentoTile>\n</BentoGrid>`,
         render: () => (
           <BentoGrid className="w-full">
-            <BentoTile size="2x2" tone="tomato"><h3 className="m-0 font-display text-3xl font-extrabold">Any shape</h3><p className="m-0 mt-auto">We cut around your art.</p></BentoTile>
-            <BentoTile tone="sunny"><h3 className="m-0 font-display text-xl font-extrabold">Holo</h3></BentoTile>
-            <BentoTile><h3 className="m-0 font-display text-xl font-extrabold">3 days</h3><p className="m-0 mt-auto text-sm text-fg-muted">To your door</p></BentoTile>
-            <BentoTile size="2x1" tone="mint"><h3 className="m-0 font-display text-xl font-extrabold">Free reprints</h3></BentoTile>
+            <BentoTile size="2x2" tone="tomato"><h3 className="m-0 font-display text-3xl font-extrabold min-w-0 wrap-anywhere">Any shape</h3><p className="m-0 mt-auto">We cut around your art.</p></BentoTile>
+            <BentoTile tone="sunny"><h3 className="m-0 font-display text-xl font-extrabold min-w-0 wrap-anywhere">Holo</h3></BentoTile>
+            <BentoTile><h3 className="m-0 font-display text-xl font-extrabold min-w-0 wrap-anywhere">3 days</h3><p className="m-0 mt-auto text-sm text-fg-muted min-w-0 wrap-anywhere">To your door</p></BentoTile>
+            <BentoTile size="2x1" tone="mint"><h3 className="m-0 font-display text-xl font-extrabold min-w-0 wrap-anywhere">Free reprints</h3></BentoTile>
           </BentoGrid>
         ),
         align: "start",

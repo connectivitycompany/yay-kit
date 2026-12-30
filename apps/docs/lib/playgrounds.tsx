@@ -161,7 +161,7 @@ export const playgrounds: Record<string, PlaygroundSpec> = {
     ],
     render: (v) => (
       <DynamicIsland label={s(v, "label")}>
-        <p className="m-0 flex items-center gap-2 px-4 py-2 text-sm font-bold"><span className="size-2 shrink-0 rounded-full bg-accent" />{s(v, "text") || "…"}</p>
+        <p className="m-0 flex items-center gap-2 px-4 py-2 text-sm font-bold min-w-0 wrap-anywhere"><span className="size-2 shrink-0 rounded-full bg-accent" />{s(v, "text") || "…"}</p>
       </DynamicIsland>
     ),
     code: (v) => `<DynamicIsland${attrs([["label", v.label, "Activity"]])}>\n  <p>${v.text}</p>\n</DynamicIsland>`,
@@ -233,7 +233,7 @@ export const playgrounds: Record<string, PlaygroundSpec> = {
       { name: "peel", type: "toggle", default: true },
     ],
     render: (v) => (
-      <Sticker shape={s(v, "shape") as "rounded"} edge={s(v, "edge") as "thick"} tilt={s(v, "tilt") as "none"} peel={b(v, "peel")} className="grid min-h-24 min-w-24 place-items-center bg-primary px-6 py-4 font-display text-2xl font-extrabold text-on-primary">
+      <Sticker shape={s(v, "shape") as "rounded"} edge={s(v, "edge") as "thick"} tilt={s(v, "tilt") as "none"} peel={b(v, "peel")} className="grid min-h-24 min-w-24 place-items-center bg-primary px-6 py-4 font-display text-2xl font-extrabold text-on-primary min-w-0 wrap-anywhere">
         yay!
       </Sticker>
     ),
@@ -344,7 +344,7 @@ export const playgrounds: Record<string, PlaygroundSpec> = {
     ],
     render: (v) => (
       <Reveal key={JSON.stringify(v)} effect={s(v, "effect") as RevealEffect} delay={n(v, "delay")}>
-        <div className="grid h-24 w-40 place-items-center rounded-card border-[4px] border-[#fff] bg-primary font-display text-xl font-extrabold text-on-primary shadow-sticker">{s(v, "effect")}</div>
+        <div className="grid min-h-24 w-40 place-items-center rounded-card border-[4px] border-[#fff] bg-primary font-display text-xl font-extrabold text-on-primary shadow-sticker py-1 min-w-0 wrap-anywhere">{s(v, "effect")}</div>
       </Reveal>
     ),
     code: (v) => `<Reveal${attrs([["effect", v.effect, "slap"], ["delay", v.delay, 0]])}>…</Reveal>`,
@@ -356,7 +356,7 @@ export const playgrounds: Record<string, PlaygroundSpec> = {
     ],
     render: (v) => (
       <HoloCard tilt={n(v, "tilt")} shine={n(v, "shine")} className="w-56">
-        <div className="grid h-40 place-items-center bg-primary text-6xl">🐱</div>
+        <div className="grid h-40 place-items-center bg-primary text-6xl min-w-0 wrap-anywhere">🐱</div>
         <p className="m-0 p-4 font-display font-extrabold">Holo cats</p>
       </HoloCard>
     ),

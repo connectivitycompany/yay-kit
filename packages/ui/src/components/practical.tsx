@@ -210,19 +210,19 @@ export const OverflowList = ({ children, max, moreLabel = (n) => `+${n} more`, g
     <div ref={ref} data-slot="overflow-list" className={cn("relative w-full min-w-0", className)} {...props}>
       {/* off-screen copy used only for measuring; clipped so it never widens the page */}
       <div aria-hidden="true" inert className="pointer-events-none invisible absolute start-0 top-0 size-0 overflow-hidden">
-        <div ref={measure} className="flex w-max whitespace-nowrap" style={{ gap }}>
+        <div ref={measure} className="flex w-max" style={{ gap }}>
         {items.map((c, i) => (
           <div key={i} className="shrink-0">{c}</div>
         ))}
           <div className="shrink-0"><MoreButton tabIndex={-1}>{moreLabel(88)}</MoreButton></div>
         </div>
       </div>
-      <ul className="m-0 flex list-none items-center p-0" style={{ gap }}>
+      <ul className={cn("m-0 flex list-none items-center p-0", (shown <= 1 || max !== undefined) && "flex-wrap")} style={{ gap }}>
         {items.slice(0, shown).map((c, i) => (
-          <li key={i} className="shrink-0">{c}</li>
+          <li key={i} className="max-w-full shrink-0">{c}</li>
         ))}
         {hidden.length ? (
-          <li className="shrink-0">
+          <li className="max-w-full shrink-0">
             <Popover>
               <PopoverTrigger asChild>
                 <MoreButton>{moreLabel(hidden.length)}</MoreButton>
@@ -246,7 +246,7 @@ const MoreButton = ({ className, ...props }: ComponentProps<"button">) => (
   <button
     type="button"
     className={cn(
-      "inline-flex h-8 items-center whitespace-nowrap rounded-pill border-2 border-dashed border-line bg-surface px-3 text-sm font-bold text-fg",
+      "inline-flex min-h-8 items-center rounded-[min(var(--yay-radius-pill),1rem)] border-2 border-dashed border-line bg-surface px-3 py-0.5 text-start text-sm font-bold text-fg max-w-full wrap-anywhere",
       "outline-none hover:border-edge hover:bg-sunken focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
       className,
     )}
@@ -591,14 +591,14 @@ export const CitationList = ({ sources, className, ...props }: CitationListProps
         <span className="sr-only">{i + 1}. </span>
         <span className="min-w-0">
           {s.url ? (
-            <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-primary decoration-2 underline-offset-2">
+            <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-primary decoration-2 underline-offset-2 min-w-0 wrap-anywhere">
               {s.title}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (
             <span className="font-semibold">{s.title}</span>
           )}
-          {s.site ?? hostOf(s.url) ? <span className="text-fg-muted"> · {s.site ?? hostOf(s.url)}</span> : null}
+          {s.site ?? hostOf(s.url) ? <span className="text-fg-muted min-w-0 wrap-anywhere"> · {s.site ?? hostOf(s.url)}</span> : null}
         </span>
       </li>
     ))}
@@ -672,7 +672,7 @@ export const Timestamp = ({ date, format = "relative", locale: localeProp, live 
       title={full}
       // time zones differ between server and browser; the browser's wins
       suppressHydrationWarning
-      className={cn("tabular-nums", className)}
+      className={cn("tabular-nums min-w-0 wrap-anywhere", className)}
       {...props}
     >
       {text}
@@ -707,15 +707,15 @@ export const Token = ({ kind = "plain", onRemove, removeLabel, className, childr
       data-slot="token"
       data-kind={kind}
       className={cn(
-        "mx-0.5 inline-flex items-baseline gap-1 whitespace-nowrap rounded-[7px] border-2 border-edge/80 px-1.5 py-px align-baseline text-[0.92em] font-semibold leading-[1.3] [box-decoration-break:clone]",
+        "mx-0.5 inline-flex items-baseline gap-1 rounded-[7px] border-2 border-edge/80 px-1.5 py-px align-baseline text-[0.92em] font-semibold leading-[1.3] [box-decoration-break:clone] max-w-full wrap-anywhere",
         k.cls,
         className,
       )}
       {...props}
     >
-      {kind === "variable" ? <span aria-hidden="true" className="text-fg-muted">{"{"}</span> : k.prefix ? <span aria-hidden="true" className="opacity-70">{k.prefix}</span> : null}
+      {kind === "variable" ? <span aria-hidden="true" className="text-fg-muted min-w-0 wrap-anywhere">{"{"}</span> : k.prefix ? <span aria-hidden="true" className="opacity-70">{k.prefix}</span> : null}
       {children}
-      {kind === "variable" ? <span aria-hidden="true" className="text-fg-muted">{"}"}</span> : null}
+      {kind === "variable" ? <span aria-hidden="true" className="text-fg-muted min-w-0 wrap-anywhere">{"}"}</span> : null}
       {onRemove ? (
         <button
           type="button"
@@ -857,14 +857,14 @@ export const FormActions = ({ note, sticky = false, className, children, ...prop
   <div
     data-slot="form-actions"
     className={cn(
-      "flex flex-col-reverse gap-3 pt-6 sm:flex-row sm:items-center",
+      "flex flex-col-reverse gap-3 pt-6 sm:flex-row sm:flex-wrap sm:items-center",
       sticky && "sticky bottom-0 z-10 -mx-4 border-t-2 border-dashed border-line bg-surface/95 px-4 pb-4 backdrop-blur-sm",
       className,
     )}
     {...props}
   >
-    {note ? <p className="text-sm text-fg-muted sm:me-auto">{note}</p> : <span className="hidden sm:block sm:me-auto" />}
-    <div className="flex flex-col-reverse gap-3 sm:flex-row">{children}</div>
+    {note ? <p className="text-sm text-fg-muted sm:me-auto sm:min-w-0 sm:flex-1">{note}</p> : <span className="hidden sm:block sm:me-auto" />}
+    <div className="flex min-w-0 max-w-full flex-col-reverse gap-3 sm:flex-row sm:flex-wrap">{children}</div>
   </div>
 );
 
@@ -1025,9 +1025,9 @@ export const PowerSearch = ({
         {chips.length ? (
           <ul aria-label="Active filters" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
             {chips.map((c, i) => (
-              <li key={`${c.key}:${c.value}`} className="inline-flex h-7 items-center gap-1 rounded-[8px] border-2 border-edge bg-accent ps-2 pe-1 text-sm text-on-accent shadow-sticker">
-                <span className="opacity-75">{c.key}:</span>
-                <span className="font-bold">{c.value}</span>
+              <li key={`${c.key}:${c.value}`} className="inline-flex min-h-7 max-w-full items-center gap-1 rounded-[8px] border-2 border-edge bg-accent ps-2 pe-1 text-sm text-on-accent shadow-sticker">
+                <span className="opacity-75 min-w-0 wrap-anywhere">{c.key}:</span>
+                <span className="font-bold min-w-0 wrap-anywhere">{c.value}</span>
                 <button
                   type="button"
                   aria-label={`Remove filter ${c.key}: ${c.value}`}
@@ -1089,7 +1089,7 @@ export const PowerSearch = ({
             className="flex cursor-pointer items-center justify-between gap-3 rounded-[10px] px-3 py-2 text-sm aria-selected:bg-sunken"
           >
             <span className="font-mono font-bold">{s.text}</span>
-            {s.hint ? <span className="text-fg-muted">{s.hint}</span> : null}
+            {s.hint ? <span className="text-fg-muted min-w-0 wrap-anywhere">{s.hint}</span> : null}
           </li>
         ))}
       </ul>

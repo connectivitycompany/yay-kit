@@ -81,7 +81,7 @@ const SwapDemo = () => {
         <p className="m-0 font-display text-3xl font-extrabold tabular-nums">{x.amount}</p>
         <p className="m-0 text-sm text-fg-muted tabular-nums">{x.fiat}</p>
       </div>
-      <span className={`rounded-pill px-3 py-1 font-display font-extrabold ${x.tone}`}>{x.coin}</span>
+      <span className={`min-w-0 wrap-anywhere rounded-[min(var(--yay-radius-pill),0.875rem)] px-3 py-1 font-display font-extrabold ${x.tone}`}>{x.coin}</span>
     </div>
   );
   return <SwapPanel top={row(top, "You pay")} bottom={row(bottom, "You receive")} onSwap={() => setFlip((f) => !f)} />;

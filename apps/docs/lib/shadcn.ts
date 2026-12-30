@@ -1,6 +1,8 @@
 import ui from "../../../packages/ui/package.json";
 import { allEntries } from "./catalog";
 import { docsBySlug } from "./doc-text";
+import { helperSource } from "./helper-source";
+import { allHelpers, isHook } from "./helpers";
 import { SITE_URL } from "./site";
 import { readSources } from "./ui-source";
 
@@ -34,7 +36,7 @@ const importedFrom = (importLine: string, owner: Record<string, string>) => {
 };
 
 /** One primitive as a shadcn registry item, or null when it has no source of its own. */
-export const shadcnItem = async (slug: string) => {
+const shadcnItem = async (slug: string) => {
   const entry = allEntries.find((e) => e.slug === slug && e.status === "ready");
   const importLine = (await docs())[slug]?.importLine;
   if (!entry || !importLine) return null;
@@ -60,14 +62,37 @@ export const shadcnItem = async (slug: string) => {
   };
 };
 
+/** A hook or function as a registry item. It brings no styles and no package, only its own small files. */
+const helperItem = async (slug: string) => {
+  const entry = allHelpers.find((e) => e.slug === slug);
+  if (!entry) return null;
+  const { copies, files, importLine } = await helperSource(slug, entry.name);
+  if (!copies) return null;
+  const { code, owner } = await sources();
+  const typeOf = (path: string) => (path.startsWith("hooks/") ? "registry:hook" : "registry:lib");
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: slug,
+    type: isHook(entry.name) ? "registry:hook" : "registry:lib",
+    title: entry.name,
+    description: entry.description,
+    dependencies: PEERS.filter(([name]) => files.some((path) => code[path]!.includes(`from "${name}"`))).map(([name, range]) => `${name}@${range}`),
+    files: files.map((path) => ({ path: `${FOLDER}/${path}`, type: typeOf(path), target: `${FOLDER}/${path}`, content: code[path]! })),
+    docs: `${importedFrom(importLine, owner)}\n\nAn example: ${SITE_URL}/helpers/${slug}`,
+  };
+};
+
+/** A primitive or a helper. */
+export const registryItem = async (slug: string) => (await shadcnItem(slug)) ?? helperItem(slug);
+
 export const shadcnSlugs = async () => {
-  const items = await Promise.all(allEntries.map(async ({ slug }) => ((await shadcnItem(slug)) ? slug : null)));
+  const items = await Promise.all([...allEntries, ...allHelpers].map(async ({ slug }) => ((await registryItem(slug)) ? slug : null)));
   return items.filter((slug) => slug !== null);
 };
 
 /** The list of everything, for tools that browse a registry. */
 export const shadcnIndex = async () => {
-  const items = await Promise.all((await shadcnSlugs()).map(shadcnItem));
+  const items = await Promise.all((await shadcnSlugs()).map(registryItem));
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "yaykit",

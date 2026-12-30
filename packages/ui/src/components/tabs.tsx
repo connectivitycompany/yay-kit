@@ -21,9 +21,9 @@ export const TabsList = ({ className, ...props }: ComponentProps<typeof TabsPrim
   <TabsPrimitive.List
     data-slot="tabs-list"
     className={cn(
-      "relative inline-flex w-fit max-w-full items-center gap-1 rounded-[18px] bg-sunken p-1.5",
+      "relative inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-[18px] bg-sunken p-1.5",
       "shadow-[inset_0_2px_4px_rgb(var(--yay-shadow-ink)/0.1)]",
-      "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+      "data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch",
       className,
     )}
     {...props}
@@ -37,7 +37,7 @@ export const TabsTrigger = ({
   <TabsPrimitive.Trigger
     data-slot="tabs-trigger"
     className={cn(
-      "inline-flex h-10 select-none items-center justify-center gap-2 whitespace-nowrap px-4",
+      "inline-flex min-h-10 max-w-full shrink-0 select-none items-center justify-center gap-2 px-4 py-1 text-center leading-tight wrap-anywhere in-[table]:wrap-break-word",
       "rounded-[12px] border-[3px] border-transparent",
       "font-display text-[0.95rem] font-bold text-fg-muted",
       "transition-[background-color,color,rotate,box-shadow,border-color] duration-(--yay-duration-base) ease-pop",

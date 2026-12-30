@@ -54,7 +54,7 @@ export const SegmentedControl = ({
       orientation="horizontal"
       loop
       className={cn(
-        "relative grid w-fit rounded-[16px] bg-sunken p-1",
+        "relative grid w-fit max-w-full shrink-0 rounded-[16px] bg-sunken p-1",
         "shadow-[inset_0_2px_4px_rgb(var(--yay-shadow-ink)/0.1)]",
         className,
       )}
@@ -86,14 +86,16 @@ export const SegmentedControl = ({
           value={o.value}
           disabled={o.disabled}
           className={cn(
-            "relative z-10 flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[12px] font-display font-bold text-fg-muted",
-            size === "sm" ? "h-8 px-3 text-sm" : "h-10 px-4 text-[0.95rem]",
+            "relative z-10 flex items-center justify-center gap-1.5 text-center leading-tight rounded-[12px] font-display font-bold text-fg-muted",
+            size === "sm" ? "min-h-8 px-3 max-sm:px-1 py-1 text-sm" : "min-h-10 px-4 max-sm:px-1 py-1 text-[0.95rem] max-sm:text-sm",
             "transition-colors duration-300 hover:text-fg data-[state=checked]:text-fg",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-1 focus-visible:outline-focus",
-            "disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
+            "disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0",
+            typeof o.label === "string" ? "wrap-break-word" : "wrap-anywhere",
+            options.length > 3 && "max-sm:text-xs",
           )}
         >
-          {o.label}
+          {typeof o.label === "string" ? <span className="min-w-0">{o.label}</span> : o.label}
         </RadioGroupPrimitive.Item>
       ))}
     </RadioGroupPrimitive.Root>

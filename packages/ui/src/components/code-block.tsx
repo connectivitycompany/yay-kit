@@ -96,12 +96,14 @@ export const CodeBlock = ({
         </figcaption>
       ) : null}
       <div className="relative overflow-hidden rounded-card border-(length:--yay-edge-width) border-edge bg-[#1d1a2b] text-[#fff6e9] shadow-sticker">
+        {/* a long first line fades out before the button instead of running under it */}
+        <span aria-hidden="true" className="pointer-events-none absolute end-0 top-0 z-[5] h-14 w-32 bg-linear-to-l from-[#1d1a2b] from-70% to-transparent rtl:bg-linear-to-r" />
         <button
           type="button"
           onClick={handleCopy}
           aria-label={copied ? copiedLabel : copyLabel}
           className={cn(
-            "absolute end-3 top-3 z-10 inline-flex h-8 items-center gap-1.5 rounded-[10px] border-2 border-edge px-2.5 font-display text-xs font-bold shadow-sticker",
+            "absolute end-3 top-3 z-10 inline-flex min-h-8 items-center gap-1.5 rounded-[10px] border-2 border-edge px-2.5 font-display text-xs font-bold shadow-sticker py-1 max-w-full wrap-anywhere",
             "transition-[background-color,rotate,scale] duration-(--yay-duration-base) ease-pop active:scale-95",
             copied ? "rotate-3 bg-success text-on-success" : "bg-accent text-on-accent hover:bg-accent-hover",
             "outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-[#ffd866]",

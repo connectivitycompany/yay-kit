@@ -19,7 +19,7 @@ const SoundsDemo = () => {
   const [on, setOn] = useState(false);
   return (
     <div className="flex w-full flex-col items-center gap-6">
-      <label className="flex items-center gap-3 font-display font-extrabold">
+      <label className="flex max-w-full items-center gap-3 wrap-anywhere font-display font-extrabold">
         <Switch checked={on} onCheckedChange={setOn} />
         <svg viewBox="0 0 24 24" className={on ? "size-6 text-success" : "size-6 text-fg-muted"} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fillOpacity="0.18" />

@@ -5,9 +5,9 @@ import { cn } from "../lib/cn";
 /** Badge — a tiny sticker slapped on at a slight angle. */
 export const badgeVariants = cva(
   [
-    "inline-flex w-fit items-center gap-1 whitespace-nowrap",
+    "inline-flex w-fit max-w-full shrink-0 items-center gap-1 wrap-anywhere in-[table]:wrap-break-word",
     "font-display text-xs font-bold uppercase tracking-[0.06em]",
-    "h-6 px-2.5 rounded-pill border-2 border-edge",
+    "h-fit min-h-6 px-2.5 rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 border-edge",
     "shadow-[0_0_0_1px_var(--yay-color-cutline),0_3px_6px_-3px_rgb(var(--yay-shadow-ink)/0.35)]",
     "[&_svg]:size-3.5",
   ],

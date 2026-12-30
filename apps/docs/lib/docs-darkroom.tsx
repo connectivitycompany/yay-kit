@@ -61,7 +61,7 @@ export const darkroomDocs: Record<string, ComponentDoc> = {
     importLine: from("BrokenPane"),
     sections: [{ id: "shop", title: "In case of emergency", description: "Three knocks and it goes.", code: `<BrokenPane sign="Break glass for cake" knocks={3}>
   <Cake />
-</BrokenPane>`, render: () => <BrokenPane onBreak={() => toast("Mind your fingers")} sign={<strong className="font-display text-2xl font-extrabold tracking-[-0.03em]">Break glass for cake</strong>} className="h-64 w-full max-w-md bg-accent text-on-accent"><div className="grid size-full place-content-center justify-items-center gap-1 text-center"><strong className="font-display text-4xl font-extrabold tracking-[-0.03em]">CAKE20</strong><span className="text-lg">20% off anything with icing.</span></div></BrokenPane> }],
+</BrokenPane>`, render: () => <BrokenPane onBreak={() => toast("Mind your fingers")} sign={<strong className="font-display text-2xl font-extrabold tracking-[-0.03em]">Break glass for cake</strong>} className="h-64 w-full max-w-md bg-accent text-on-accent"><div className="grid size-full place-content-center justify-items-center gap-1 text-center"><strong className="font-display text-4xl font-extrabold tracking-[-0.03em] min-w-0 wrap-anywhere">CAKE20</strong><span className="text-lg min-w-0 wrap-anywhere">20% off anything with icing.</span></div></BrokenPane> }],
     a11y: ["The glass is a button. What's behind it can't be reached until it breaks.", "Break it from the keyboard and focus moves inside.", "With reduced motion the glass is simply gone."],
     props: [{ name: "children", type: "ReactNode", description: "Behind the glass." }, { name: "sign", type: "ReactNode", description: "Painted on it." }, { name: "knocks", type: "number", default: "3", description: "Knocks before it goes." }, { name: "onBreak", type: "() => void", description: "After the last knock." }, { name: "label", type: "string", description: "For screen readers." }],
   },
@@ -83,7 +83,7 @@ export const darkroomDocs: Record<string, ComponentDoc> = {
     importLine: from("JellyText"),
     sections: [
       { id: "poke", title: "Poke it", description: "Run your pointer along the letters.", code: `<JellyText>Raspberry</JellyText>`, render: () => <JellyText className="font-display text-5xl font-extrabold tracking-[-0.03em] text-primary sm:text-7xl">Raspberry</JellyText>, motion: true },
-      { id: "soft", title: "Not quite set", code: `<JellyText wobble={0.9}>Needs an hour</JellyText>`, render: () => <JellyText wobble={0.9} className="font-display text-4xl font-extrabold tracking-[-0.03em]">Needs an hour</JellyText>, motion: true },
+      { id: "soft", title: "Not quite set", code: `<JellyText wobble={0.9}>Needs an hour</JellyText>`, render: () => <JellyText wobble={0.9} className="font-display text-4xl font-extrabold tracking-[-0.03em] min-w-0 wrap-anywhere">Needs an hour</JellyText>, motion: true },
     ],
     a11y: ["Read as whole words, not letter by letter.", "Letters keep still with reduced motion."],
     props: [{ name: "children", type: "string", description: "The words." }, { name: "wobble", type: "number", default: "0.5", description: "From 0, set hard, to 1, barely holding together." }],

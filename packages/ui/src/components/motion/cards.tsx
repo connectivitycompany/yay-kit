@@ -99,10 +99,10 @@ export const FlipCard = ({ front, back, flipped: flippedProp, defaultFlipped = f
   return (
     <div data-slot="flip-card" data-state={flipped ? "back" : "front"} className={cn("relative [perspective:1200px]", className)} {...props}>
       <div className="yay-flip-inner relative size-full" style={{ rotate: flipped ? "y 180deg" : "y 0deg" }}>
-        <div className={cn(face, "bg-surface")} inert={flipped || undefined} aria-hidden={flipped || undefined}>
+        <div className={cn(face, "bg-surface wrap-anywhere")} inert={flipped || undefined} aria-hidden={flipped || undefined}>
           {front}
         </div>
-        <div className={cn(face, "bg-sunken [rotate:y_180deg]")} inert={!flipped || undefined} aria-hidden={!flipped || undefined}>
+        <div className={cn(face, "wrap-anywhere bg-sunken [rotate:y_180deg]")} inert={!flipped || undefined} aria-hidden={!flipped || undefined}>
           {back}
         </div>
       </div>
@@ -224,7 +224,7 @@ export const CardStack = ({ cards, label, labels: l, className, ...props }: Card
         <button type="button" onClick={() => go(-1)} aria-label={labels.previous} className={stackBtn}>
           <svg viewBox="0 0 24 24" className="size-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
         </button>
-        <span aria-live="polite" className="min-w-20 text-center font-display text-sm font-bold tabular-nums">{labels.position(top + 1, n)}</span>
+        <span aria-live="polite" className="min-w-20 text-center font-display text-sm font-bold tabular-nums min-w-0 wrap-anywhere">{labels.position(top + 1, n)}</span>
         <button type="button" onClick={() => flingAway(1)} aria-label={labels.next} className={stackBtn}>
           <svg viewBox="0 0 24 24" className="size-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
         </button>
@@ -258,7 +258,7 @@ export const PeelButton = ({ under = "sunny", tone = "tomato", className, childr
     {...props}
   >
     <span aria-hidden="true" className="col-start-1 row-start-1">{children}</span>
-    <span className={cn("yay-peel-top col-start-1 row-start-1 grid size-full place-items-center rounded-[14px] border-[3px] border-[#fff] px-6", toneBg[tone])}>
+    <span className={cn("yay-peel-top col-start-1 row-start-1 grid size-full place-items-center rounded-[14px] border-[3px] border-[#fff] px-6 min-w-0 wrap-anywhere", toneBg[tone])}>
       {children}
     </span>
     <span aria-hidden="true" className="yay-peel-flap pointer-events-none absolute bottom-0 end-0 rounded-tl-[12px] bg-[linear-gradient(135deg,#fff_45%,#e8dccb_100%)] shadow-[-3px_-3px_6px_rgb(0_0_0/0.18)] rtl:rounded-tl-none rtl:rounded-tr-[12px]" />

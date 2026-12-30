@@ -74,8 +74,8 @@ const slides = [
   { bg: "bg-sky text-ink", t: "Sticker swaps", s: "Trade doubles with friends." },
 ];
 const Slide = ({ s }: { s: (typeof slides)[number] }) => (
-  <div className={`grid h-48 place-content-center rounded-card p-6 text-center ${s.bg}`}>
-    <p className="font-display text-3xl font-extrabold">{s.t}</p>
+  <div className={`grid min-h-48 content-center rounded-card p-6 text-center wrap-break-word max-sm:p-3 ${s.bg}`}>
+    <p className="font-display text-xl font-extrabold sm:text-3xl">{s.t}</p>
     <p className="mt-1 font-medium opacity-90">{s.s}</p>
   </div>
 );

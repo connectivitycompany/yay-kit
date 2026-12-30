@@ -7,7 +7,7 @@
 Two ways to bring [YaYKit](https://yaykit.co) into a project:
 
 - **[AI assistants](#ai-assistants):** Claude, Cursor, VS Code, Codex and others find, add and check YaYKit code for you.
-- **[Command line](#command-line):** copy primitives, sections, screens and whole sites from your terminal.
+- **[Command line](#command-line):** copy primitives, helpers, sections, screens and whole sites from your terminal.
 
 ## AI assistants
 
@@ -58,11 +58,12 @@ All tools are read-only.
 
 | Tool | What it does |
 | --- | --- |
-| `search` | Find primitives, sections, screens and templates in plain words. |
-| `suggest` | Describe a screen; get the templates, screens, sections and primitives to build it. |
+| `search` | Find primitives, helpers, sections, screens and templates in plain words. |
+| `suggest` | Describe a screen; get the templates, screens, sections, primitives and helpers to build it. |
 | `browse` | List everything in a category. |
 | `get_primitive` | Import line, examples and accessibility notes. |
 | `get_primitive_source` | A primitive's own code; helper files one at a time with `file`. |
+| `get_helper` | A React hook or a small function: import line, example and code. |
 | `get_section` | One part of a page, like prices or a footer, as a single file. |
 | `get_screen` | One working app screen, like a budget or a timetable, as a single file. |
 | `get_template` | A whole site: the file list, then each file with `file`. |
@@ -80,6 +81,7 @@ The same package copies YaYKit into a project from your terminal:
 | `npx -y @yaykit/mcp list` | Every category; add a name to list one. |
 | `npx -y @yaykit/mcp show date-picker` | Import line, props, examples and accessibility notes. |
 | `npx -y @yaykit/mcp add gauge` | Copy a primitive's source into `components/yaykit`. |
+| `npx -y @yaykit/mcp add useDebounce` | Copy a hook or function the same way. |
 | `npx -y @yaykit/mcp section live-receipt` | Copy a page section into `components/sections`. |
 | `npx -y @yaykit/mcp screen fuse-box` | Copy an app screen into `components/screens`. |
 | `npx -y @yaykit/mcp template dashboard` | Copy a whole site into `app/dashboard`. |

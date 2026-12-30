@@ -70,10 +70,10 @@ export const InlineSuggestion = ({ original, suggestion, label, onAccept, onReje
     <section aria-labelledby={id} aria-busy={busy || undefined} data-slot="inline-suggestion" className={cn("flex flex-col gap-3 rounded-card border-2 border-primary/50 bg-surface p-4 shadow-sm", className)} {...props}>
       <header className="flex flex-wrap items-center gap-2">
         <h3 id={id} className="m-0 flex items-center gap-1.5 text-sm font-bold"><span aria-hidden="true">✨</span>Suggestion · {label}</h3>
-        <span className="text-xs text-fg-muted">{busy ? "Writing…" : `${removed} words out, ${added} in`}</span>
+        <span className="text-xs text-fg-muted min-w-0 wrap-anywhere">{busy ? "Writing…" : `${removed} words out, ${added} in`}</span>
         <div role="group" aria-label="Show" className="ms-auto flex rounded-pill bg-sunken p-0.5 text-xs font-semibold">
           {(["changes", "clean"] as const).map((v) => (
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className="rounded-pill px-2.5 py-0.5 outline-none aria-pressed:bg-surface aria-pressed:shadow-sm focus-visible:outline-2 focus-visible:outline-focus">
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className="rounded-[min(var(--yay-radius-pill),0.875rem)] px-2.5 py-0.5 outline-none aria-pressed:bg-surface aria-pressed:shadow-sm focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">
               {v === "changes" ? "Changes" : "Result"}
             </button>
           ))}
@@ -153,8 +153,8 @@ export const ResponsePanel = ({ model, settings, text, streaming = false, error,
     <article aria-labelledby={id} data-slot="response-panel" data-best={best || undefined} className={cn("flex min-w-0 flex-col rounded-card border-2 bg-surface", best ? "border-primary shadow-[0_0_0_3px_color-mix(in_oklab,var(--yay-color-primary)_25%,transparent)]" : "border-line", className)} {...props}>
       <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5">
         <h3 id={id} className="m-0 text-sm font-bold">{model}</h3>
-        {settings ? <span className="text-xs text-fg-muted">{settings}</span> : null}
-        {best ? <span className="ms-auto rounded-pill bg-primary px-2 py-0.5 text-xs font-bold text-on-primary">★ Best</span> : null}
+        {settings ? <span className="text-xs text-fg-muted min-w-0 wrap-anywhere">{settings}</span> : null}
+        {best ? <span className="ms-auto rounded-[min(var(--yay-radius-pill),0.875rem)] bg-primary px-2 py-0.5 text-xs font-bold text-on-primary">★ Best</span> : null}
       </header>
       <div className="min-h-32 flex-1 px-4 py-3 text-sm leading-relaxed">
         {error ? (
@@ -215,15 +215,15 @@ export const TokenMeter = ({ parts, limit, label = "Context used", locale, class
   const id = useId();
   return (
     <div data-slot="token-meter" data-state={state} className={cn("flex flex-col gap-1.5 text-xs", className)} {...props}>
-      <div className="flex justify-between gap-2">
-        <span id={id} className="font-semibold">{label}</span>
-        <span className={cn("tabular-nums", state === "over" ? "font-bold text-danger" : "text-fg-muted")}>{n(used)} / {n(limit)} tokens{state === "over" ? " · over the limit" : state === "near" ? " · nearly full" : ""}</span>
+      <div className="flex flex-wrap justify-between gap-x-2">
+        <span id={id} className="max-w-full wrap-anywhere font-semibold">{label}</span>
+        <span className={cn("max-w-full wrap-anywhere tabular-nums", state === "over" ? "font-bold text-danger" : "text-fg-muted")}>{n(used)} / {n(limit)} tokens{state === "over" ? " · over the limit" : state === "near" ? " · nearly full" : ""}</span>
       </div>
       <div role="meter" aria-labelledby={id} aria-valuemin={0} aria-valuemax={limit} aria-valuenow={Math.min(used, limit)} aria-valuetext={`${n(used)} of ${n(limit)} tokens, ${pct}%${state === "over" ? ", over the limit" : ""}`} className={cn("flex h-2.5 gap-[2px] overflow-hidden rounded-pill bg-sunken", state === "over" && "outline outline-2 outline-danger")}>
         {parts.map((p, i) => <span key={p.label} className={cn("h-full first:rounded-s-pill", partTone[i % partTone.length])} style={{ width: `${Math.min(100, (p.tokens / limit) * 100)}%` }} />)}
       </div>
       <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-0.5 p-0 text-fg-muted">
-        {parts.map((p, i) => <li key={p.label} className="flex items-center gap-1"><span aria-hidden="true" className={cn("size-2 rounded-full", partTone[i % partTone.length])} />{p.label} {n(p.tokens)}</li>)}
+        {parts.map((p, i) => <li key={p.label} className="flex items-center gap-1 min-w-0 wrap-anywhere"><span aria-hidden="true" className={cn("size-2 rounded-full", partTone[i % partTone.length])} />{p.label} {n(p.tokens)}</li>)}
       </ul>
     </div>
   );
@@ -264,7 +264,7 @@ export const SourcePassage = ({ title, location, text, quote, index, icon = "�
       <header className="flex items-start gap-3">
         <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-sunken text-lg">{icon}</span>
         <div className="flex min-w-0 flex-1 flex-col">
-          <h3 id={id} className="m-0 text-sm font-bold">{index !== undefined ? <span className="me-1.5 rounded-pill bg-accent px-1.5 text-xs text-on-accent">{index}</span> : null}{title}</h3>
+          <h3 id={id} className="m-0 text-sm font-bold">{index !== undefined ? <span className="me-1.5 rounded-[min(var(--yay-radius-pill),0.875rem)] bg-accent px-1.5 text-xs text-on-accent">{index}</span> : null}{title}</h3>
           {location ? <p className="m-0 text-xs text-fg-muted">{location}</p> : null}
         </div>
       </header>

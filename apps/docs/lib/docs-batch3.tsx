@@ -42,7 +42,7 @@ const LiveProgress = () => {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <div className="flex justify-between font-display text-sm font-bold">
-        <span id="up-label">Uploading stickers</span>
+        <span id="up-label" className="min-w-0 wrap-anywhere">Uploading stickers</span>
         <span className="tabular-nums text-fg-muted">{value}%</span>
       </div>
       <Progress aria-labelledby="up-label" value={value} />
@@ -55,7 +55,7 @@ const PriceRange = () => {
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <div className="flex justify-between font-display text-sm font-bold">
-        <span>Price</span>
+        <span className="min-w-0 wrap-anywhere">Price</span>
         <span className="tabular-nums text-fg-muted">
           ${range[0]} – ${range[1]}
         </span>
@@ -69,7 +69,7 @@ const VolumeSlider = () => {
   const [v, setV] = useState([40]);
   return (
     <div className="flex w-full max-w-sm items-center gap-4">
-      <Label id="vol-label" className="shrink-0">Volume</Label>
+      <Label id="vol-label" className="max-w-1/2 shrink-0 wrap-anywhere">Volume</Label>
       <Slider value={v} onValueChange={setV} aria-label="Volume" step={10} />
       <span className="w-8 text-end font-display font-bold tabular-nums text-fg-muted">{v[0]}</span>
     </div>
@@ -452,7 +452,7 @@ export const batch3Docs: Record<string, ComponentDoc> = {
         title: "Vertical",
         code: `<Separator orientation="vertical" />`,
         render: () => (
-          <div className="flex h-8 items-center gap-4 font-display font-bold">
+          <div className="flex h-8 items-center gap-4 font-display font-bold wrap-anywhere">
             <span>Packs</span>
             <Separator orientation="vertical" />
             <span>Stickers</span>

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { guides } from "@/lib/guides";
+import { howToGroups } from "@/lib/how-tos";
 import { NPM_URL, REPO_URL } from "@/lib/site";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@yaykit/ui";
 import { SiteHeader } from "@/components/site-header";
@@ -153,6 +154,13 @@ const GettingStartedPage = () => (
             </TabsContent>
           ))}
         </Tabs>
+        <p className="m-0 text-fg-muted">
+          Want every step, from an empty folder? There are guides for{" "}
+          {howToGroups[0]!.items.map(({ slug, title }, i, all) => (
+            <span key={slug}>{i ? (i === all.length - 1 ? " and " : ", ") : ""}<Link href={`/guides/${slug}`} prefetch={false} className={linkClass}>{title}</Link></span>
+          ))}
+          .
+        </p>
         <p className="m-0 text-sm text-fg-muted">
           The <code className="font-mono">@source</code> path is relative to the CSS file. In a monorepo, point it at wherever{" "}
           <code className="font-mono">node_modules/@yaykit/ui</code> ends up.
@@ -192,7 +200,7 @@ const GettingStartedPage = () => (
             </div>
           ))}
         </dl>
-        <p className="m-0 text-fg-muted">Something looks off in yours? <a href={`${REPO_URL}/issues`} target="_blank" rel="noreferrer" className={linkClass}>Tell us on GitHub<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+        <p className="m-0 text-fg-muted">Something looks off in yours? <Link href="/support" className={linkClass}>Write to us</Link> or <a href={`${REPO_URL}/issues`} target="_blank" rel="noreferrer" className={linkClass}>tell us on GitHub<span className="sr-only"> (opens in a new tab)</span></a>.</p>
       </section>
 
       <section className="flex flex-col gap-3" aria-labelledby="next">

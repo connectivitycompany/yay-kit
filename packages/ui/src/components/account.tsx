@@ -77,7 +77,7 @@ export const PasswordStrength = ({ value, personal, showChecks = true, className
       {showChecks ? (
         <ul aria-label="Password tips" className="m-0 grid list-none gap-x-4 gap-y-1 p-0 text-xs sm:grid-cols-2">
           {r.checks.map((c) => (
-            <li key={c.id} className={cn("flex items-center gap-1.5", c.met ? "text-fg" : "text-fg-muted")}>
+            <li key={c.id} className={cn("flex items-center gap-1.5 min-w-0 wrap-anywhere", c.met ? "text-fg" : "text-fg-muted")}>
               <span aria-hidden="true" className={cn("grid size-4 place-items-center rounded-full text-[10px] font-bold", c.met ? "bg-success text-on-success" : "border border-line")}>{c.met ? "✓" : ""}</span>
               {c.label}<span className="sr-only">{c.met ? " — done" : " — not yet"}</span>
             </li>
@@ -175,11 +175,11 @@ export const LoginForm = ({ mode = "sign-in", onModeChange, onSubmit, providers 
       </div>
       {!up ? (
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor={`${id}-rem`} className="flex items-center gap-2 text-sm font-medium">
+          <label htmlFor={`${id}-rem`} className="flex items-center gap-2 text-sm font-medium min-w-0 wrap-anywhere">
             <Checkbox id={`${id}-rem`} checked={v.remember} onCheckedChange={(c) => setV({ ...v, remember: c === true })} className="size-5" />
             Remember me
           </label>
-          {onForgot ? <button type="button" onClick={onForgot} className="text-sm font-semibold underline-offset-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus">Forgot password?</button> : null}
+          {onForgot ? <button type="button" onClick={onForgot} className="text-sm font-semibold underline-offset-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">Forgot password?</button> : null}
         </div>
       ) : null}
       <Button type="submit" size="lg" aria-busy={busy || undefined} disabled={busy}>
@@ -292,7 +292,7 @@ export const TwoFactorSetup = ({ secret, issuer, account, onVerify, backupCodes,
               const a = document.createElement("a"); a.href = url; a.download = `${issuer.toLowerCase().replace(/\W+/g, "-")}-backup-codes.txt`; a.click(); URL.revokeObjectURL(url);
             }}>Download .txt</Button>
           </div>
-          <label htmlFor={`${uid}-saved`} className="flex items-center gap-2 text-sm font-medium">
+          <label htmlFor={`${uid}-saved`} className="flex items-center gap-2 text-sm font-medium min-w-0 wrap-anywhere">
             <Checkbox id={`${uid}-saved`} checked={saved} onCheckedChange={(c) => setSaved(c === true)} className="size-5" />
             I've saved my backup codes
           </label>
@@ -431,7 +431,7 @@ export const ImageCropper = ({ src, aspect = 1, shape = "circle", onCropChange, 
         <button type="button" aria-label="Zoom in" onClick={() => zoomBy(0.25)} disabled={zoom >= maxZoom} className="grid size-8 place-items-center rounded-full text-lg font-bold outline-none hover:bg-sunken disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-focus">+</button>
       </div>
       <p id={`${id}-z`} className="sr-only">Zoom {Math.round(zoom * 100)}%</p>
-      <button type="button" onClick={() => { setZoom(1); setC(null); }} className="self-start text-sm font-semibold underline-offset-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus">Reset</button>
+      <button type="button" onClick={() => { setZoom(1); setC(null); }} className="self-start text-sm font-semibold underline-offset-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">Reset</button>
     </div>
   );
 };

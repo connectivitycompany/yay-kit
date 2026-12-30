@@ -10,7 +10,7 @@ import { CloseIcon } from "../lib/icons";
 
 export const tagVariants = cva(
   [
-    "inline-flex w-fit max-w-full items-center gap-1.5 rounded-pill border-2 border-edge font-semibold",
+    "inline-flex w-fit max-w-full items-center gap-1.5 rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 border-edge font-semibold",
     "shadow-[0_0_0_1px_var(--yay-color-cutline),0_3px_6px_-3px_rgb(var(--yay-shadow-ink)/0.35)]",
     "[&_svg]:size-3.5 [&_svg]:shrink-0",
   ],
@@ -47,7 +47,7 @@ export const Tag = ({ className, tone, size, onRemove, removeLabel, children, ..
       className={cn(tagVariants({ tone, size }), onRemove && "pe-1", className)}
       {...props}
     >
-      <span className="truncate">{children}</span>
+      <span className="truncate min-w-0">{children}</span>
       {onRemove ? (
         <button
           type="button"

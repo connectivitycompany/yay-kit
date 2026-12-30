@@ -104,7 +104,7 @@ const ActionBarDemo = () => {
         {items.map((it) => (
           <li key={it} className="flex items-center gap-3 rounded-[14px] border-2 border-line bg-surface px-3 py-2">
             <Checkbox id={`ab-${it}`} checked={sel.includes(it)} onCheckedChange={(v) => setSel((s) => (v ? [...s, it] : s.filter((x) => x !== it)))} />
-            <label htmlFor={`ab-${it}`} className="font-display font-bold">{it}</label>
+            <label htmlFor={`ab-${it}`} className="min-w-0 wrap-anywhere font-display font-bold">{it}</label>
           </li>
         ))}
       </ul>
@@ -145,13 +145,13 @@ export const batch10Docs: Record<string, ComponentDoc> = {
 <Sticker shape="circle" edge="thin">…</Sticker>`,
         render: () => (
           <Flex gap={8} align="center" wrap justify="center">
-            <Sticker tilt="left" peel className="bg-primary px-7 pb-5 pt-4 font-display text-3xl font-extrabold tracking-[-0.03em] text-on-primary">yay!</Sticker>
+            <Sticker tilt="left" peel className="bg-primary px-7 pb-5 pt-4 font-display text-3xl font-extrabold tracking-[-0.03em] text-on-primary min-w-0 wrap-anywhere">yay!</Sticker>
             <Sticker shape="circle" peel className="grid size-28 place-items-center bg-accent text-on-accent">
               <svg viewBox="0 0 24 24" className="size-12" fill="currentColor" aria-hidden="true">
                 <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
               </svg>
             </Sticker>
-            <Sticker shape="pill" tilt="right" edge="thin" className="bg-success px-5 py-2 font-display font-extrabold text-on-success">fresh</Sticker>
+            <Sticker shape="pill" tilt="right" edge="thin" className="bg-success px-5 py-2 font-display font-extrabold text-on-success min-w-0 wrap-anywhere">fresh</Sticker>
             <Sticker peel tilt="right" className="w-48">
               <div aria-hidden="true" className="grid h-20 place-items-center rounded-t-[16px] bg-[linear-gradient(135deg,var(--yay-color-accent),var(--yay-color-primary))] text-3xl">🌿</div>
               <div className="flex flex-col gap-0.5 p-4">

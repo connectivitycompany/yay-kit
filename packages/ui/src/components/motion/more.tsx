@@ -278,7 +278,7 @@ export const SlideTabs = ({ tabs, label, value, defaultValue = tabs[0]?.value, o
             <GlideItem key={t.value} value={t.value} asChild>
               <TabsPrimitive.Trigger
                 value={t.value}
-                className="h-10 rounded-[12px] px-4 font-display text-[0.95rem] font-bold text-fg-muted outline-none transition-colors duration-300 hover:text-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus data-[state=active]:text-fg"
+                className="min-h-10 max-w-full wrap-anywhere rounded-[12px] px-4 py-1 font-display text-[0.95rem] font-bold text-fg-muted outline-none transition-colors duration-300 hover:text-fg focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus data-[state=active]:text-fg"
               >
                 {t.label}
               </TabsPrimitive.Trigger>
@@ -296,7 +296,7 @@ export const SlideTabs = ({ tabs, label, value, defaultValue = tabs[0]?.value, o
               forceMount
               inert={i !== at}
               data-fx=""
-              className={cn("w-full shrink-0 rounded-[14px] outline-none transition-opacity duration-300 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus", i !== at && "opacity-0")}
+              className={cn("w-full shrink-0 wrap-anywhere rounded-[14px] outline-none transition-opacity duration-300 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus", i !== at && "opacity-0")}
             >
               {t.content}
             </TabsPrimitive.Content>
@@ -457,7 +457,7 @@ export const LinkPreview = ({ href, image, preview, title, description, delay = 
         href={href}
         {...tab}
         data-slot="link-preview"
-        className={cn("rounded-[4px] font-semibold text-fg underline decoration-dashed decoration-2 underline-offset-4 outline-none hover:decoration-solid focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus", className)}
+        className={cn("rounded-[4px] font-semibold text-fg underline decoration-dashed decoration-2 underline-offset-4 outline-none hover:decoration-solid focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus min-w-0 wrap-anywhere", className)}
         {...props}
       >
         {children}

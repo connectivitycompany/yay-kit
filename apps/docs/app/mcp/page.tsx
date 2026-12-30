@@ -35,6 +35,7 @@ const tools = [
   ["suggest", "Describe a screen (“settings page with a save bar”) and get the templates, screens, sections and primitives to build it from."],
   ["get_primitive", "The import line, examples and accessibility notes for one primitive."],
   ["get_primitive_source", "A primitive's own code (and its helper files, one at a time), for projects that want to own the code."],
+  ["get_helper", "A React hook or a small function: how to import it, an example and its code."],
   ["get_section", "One part of a page, like prices or a footer, as a single file."],
   ["get_screen", "One working app screen, like a budget or a timetable, as a single file."],
   ["get_template", "A whole site: the file list, then each file's code."],

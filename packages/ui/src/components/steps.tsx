@@ -94,11 +94,11 @@ export const Steps = ({
               marker
             )}
             <span className={cn("flex min-w-0 flex-col gap-0.5", vertical ? "pt-1.5" : "px-2")}>
-              <span className={cn("font-display text-sm font-extrabold leading-tight", state === "upcoming" && "text-fg-muted")}>
+              <span className={cn("font-display text-sm font-extrabold leading-tight min-w-0 wrap-anywhere", state === "upcoming" && "text-fg-muted")}>
                 {step.title}
                 {state === "done" ? <span className="sr-only"> ({completedLabel})</span> : null}
               </span>
-              {step.description ? <span className="text-xs leading-snug text-fg-muted">{step.description}</span> : null}
+              {step.description ? <span className="text-xs leading-snug text-fg-muted min-w-0 wrap-anywhere">{step.description}</span> : null}
             </span>
           </li>
         );

@@ -47,7 +47,7 @@ export const VideoTile = ({ name, initials, tone, muted, cameraOff, speaking, ha
         <Avatar aria-hidden="true" className="size-14 text-lg sm:size-20 sm:text-2xl"><AvatarFallback tone={tone}>{initials}</AvatarFallback></Avatar>
       ) : null}
       {handRaised ? <span aria-hidden="true" className="absolute start-3 top-3 grid size-8 place-items-center rounded-full bg-[var(--yay-color-warning,var(--yay-color-accent))] text-base">✋</span> : null}
-      <figcaption aria-hidden="true" className="absolute bottom-2 start-2 flex max-w-[calc(100%-1rem)] items-center gap-1.5 rounded-pill bg-black/55 px-2.5 py-1 text-xs font-semibold backdrop-blur-sm">
+      <figcaption aria-hidden="true" className="absolute bottom-2 start-2 flex max-w-[calc(100%-1rem)] items-center gap-1.5 rounded-[min(var(--yay-radius-pill),0.875rem)] bg-black/55 px-2.5 py-1 text-xs font-semibold backdrop-blur-sm">
         {muted ? (
           <svg viewBox="0 0 24 24" className="size-3.5 shrink-0 text-[#ff8a7a]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.7M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11.3 5.5M12 18v3M3 3l18 18" /></svg>
         ) : speaking ? (
@@ -149,7 +149,7 @@ export const CallControls = ({ state, onToggle, onLeave, controls = ["mic", "cam
         onClick={onLeave}
         className={cn(btn, "whitespace-nowrap bg-danger px-5 text-base text-on-danger hover:brightness-110")}
       >
-        <span className="flex items-center gap-1.5"><span aria-hidden="true">📞</span>Leave</span>
+        <span className="flex items-center gap-1.5 min-w-0 wrap-anywhere"><span aria-hidden="true">📞</span>Leave</span>
       </button>
     </div>
   );

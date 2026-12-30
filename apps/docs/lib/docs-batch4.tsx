@@ -10,6 +10,7 @@ import {
   AlertDialogFooter,
   AlertDialogTitle,
   AlertDialogTrigger,
+  ask,
   Avatar,
   AvatarFallback,
   Button,
@@ -18,6 +19,11 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHost,
+  DialogTitle,
   Drawer,
   DrawerClose,
   DrawerContent,
@@ -39,6 +45,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
+  openDialog,
 } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
@@ -57,11 +64,11 @@ const Star = () => (
 const FavouriteToggle = () => {
   const [on, setOn] = useState(false);
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center justify-center gap-4">
       <Toggle pressed={on} onPressedChange={setOn}>
         <Star /> {on ? "Saved" : "Save"}
       </Toggle>
-      <span className="font-display text-sm font-bold text-fg-muted">aria-pressed = {String(on)}</span>
+      <span className="max-w-full wrap-anywhere font-display text-sm font-bold text-fg-muted">aria-pressed = {String(on)}</span>
     </div>
   );
 };
@@ -157,6 +164,43 @@ const QuantityDemo = () => {
     </div>
   );
 };
+
+const AskDemo = () => (
+  <>
+    <DialogHost />
+    <Button
+      onClick={async () => {
+        const sure = await ask({ title: "Delete “Summer stickers”?", description: "All 12 stickers go with it.", action: "Delete", cancel: "Keep it", tone: "danger" });
+        toast(sure ? "Pack deleted" : "Nothing happened");
+      }}
+    >
+      Delete pack
+    </Button>
+  </>
+);
+
+const OpenDemo = () => (
+  <>
+    <DialogHost />
+    <Button
+      onClick={async () => {
+        const size = await openDialog<string>((close) => (
+          <DialogContent>
+            <DialogTitle>Which size?</DialogTitle>
+            <DialogDescription>You can change it until we print.</DialogDescription>
+            <DialogFooter>
+              <Button variant="paper" onClick={() => close("Small")}>Small</Button>
+              <Button onClick={() => close("Large")}>Large</Button>
+            </DialogFooter>
+          </DialogContent>
+        ));
+        toast(size ? `${size} it is` : "No size picked");
+      }}
+    >
+      Pick a size
+    </Button>
+  </>
+);
 
 export const batch4Docs: Record<string, ComponentDoc> = {
   toggle: {
@@ -376,6 +420,56 @@ export const batch4Docs: Record<string, ComponentDoc> = {
     ],
   },
 
+  "dialog-host": {
+    importLine: `import { ask, DialogHost, openDialog } from "@yaykit/ui";`,
+    sections: [
+      {
+        id: "ask",
+        title: "Ask a question",
+        description: "Put the host in your layout once. `ask` is true only when they press the action.",
+        code: `// once, in your layout
+<DialogHost />
+
+// anywhere in your client code
+const remove = async () => {
+  const sure = await ask({
+    title: "Delete “Summer stickers”?",
+    description: "All 12 stickers go with it.",
+    action: "Delete",
+    cancel: "Keep it",
+    tone: "danger",
+  });
+  toast(sure ? "Pack deleted" : "Nothing happened");
+};`,
+        render: () => <AskDemo />,
+      },
+      {
+        id: "open",
+        title: "Open your own dialog",
+        description: "You get back what you pass to `close`, or undefined when it's dismissed. A DrawerContent works too.",
+        code: `const pick = async () => {
+  const size = await openDialog<string>((close) => (
+    <DialogContent>
+      <DialogTitle>Which size?</DialogTitle>
+      <DialogDescription>You can change it until we print.</DialogDescription>
+      <DialogFooter>
+        <Button variant="paper" onClick={() => close("Small")}>Small</Button>
+        <Button onClick={() => close("Large")}>Large</Button>
+      </DialogFooter>
+    </DialogContent>
+  ));
+  toast(size ? \`\${size} it is\` : "No size picked");
+};`,
+        render: () => <OpenDemo />,
+      },
+    ],
+    a11y: ["The same dialogs as Dialog and Alert Dialog: focus stays inside, Escape closes, and focus goes back to where it was.", "A question starts on the button that says no."],
+    props: [
+      { name: "ask(options)", type: "Promise<boolean>", description: "`title`, `description`, `action`, `cancel`, and `tone`: \"warning\" or \"danger\"." },
+      { name: "openDialog(render)", type: "Promise<T | undefined>", description: "`render` gets a `close(value)` function and returns a DialogContent or DrawerContent." },
+      { name: "<DialogHost />", type: "component", description: "Shows them. Without one, both calls fail with a clear error." },
+    ],
+  },
   "alert-dialog": {
     importLine: `import {
   AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogTitle,

@@ -34,7 +34,7 @@ const Unlock = () => {
       >
         <div className="grid h-full auto-rows-fr grid-cols-2 gap-x-4 gap-y-8 rounded-card border-2 border-line bg-surface p-5 sm:grid-cols-4">
           {[["Bookings", "148"], ["Regulars", "62%"], ["Per visit", "$45"], ["Busiest day", "Friday"], ["No-shows", "3"], ["New people", "27"], ["Quietest day", "Tuesday"], ["Income", "$6,660"], ["Free hours", "14"], ["Waiting", "5"], ["Rating", "4.9"], ["Moved", "8"]].map(([k, v]) => (
-            <Stat key={k}><StatLabel>{k}</StatLabel><StatValue>{v}</StatValue></Stat>
+            <Stat key={k}><StatLabel>{k}</StatLabel><StatValue className="text-2xl">{v}</StatValue></Stat>
           ))}
         </div>
       </UpgradePrompt>

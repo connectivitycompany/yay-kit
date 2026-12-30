@@ -911,13 +911,13 @@ export const BreakpointIndicator = ({ breakpoints = twBreakpoints, showInProduct
       data-slot="breakpoint-indicator"
       className={cn(
         inline ? "relative inline-flex" : "fixed bottom-3 start-3 z-[90] flex",
-        "items-center gap-2 rounded-pill border-2 border-edge bg-[#1d1a2b] py-1 ps-1 pe-3 font-mono text-xs font-bold text-[#fff6e9] shadow-sticker",
+        "items-center gap-2 rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 border-edge bg-[#1d1a2b] py-1 ps-1 pe-3 font-mono text-xs font-bold text-[#fff6e9] shadow-sticker",
         className,
       )}
       {...props}
     >
-      <span className="rounded-pill bg-accent px-2 py-0.5 text-on-accent">{name}</span>
-      <span className="tabular-nums">{w}px</span>
+      <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] bg-accent px-2 py-0.5 text-on-accent min-w-0 wrap-anywhere">{name}</span>
+      <span className="tabular-nums min-w-0 wrap-anywhere">{w}px</span>
     </div>
   );
 };

@@ -65,10 +65,10 @@ const CardBody = ({
     ) : null}
     <span className="flex min-w-0 flex-1 flex-col gap-1">
       <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <span id={titleId} className="font-display text-base font-extrabold leading-tight">{title}</span>
-        {meta ? <span className="font-display text-sm font-bold text-fg-muted">{meta}</span> : null}
+        <span id={titleId} className="font-display text-base font-extrabold leading-tight min-w-0 wrap-anywhere">{title}</span>
+        {meta ? <span className="font-display text-sm font-bold text-fg-muted min-w-0 wrap-anywhere">{meta}</span> : null}
       </span>
-      {description ? <span id={descId} className="text-sm leading-snug text-fg-muted">{description}</span> : null}
+      {description ? <span id={descId} className="text-sm leading-snug text-fg-muted min-w-0 wrap-anywhere">{description}</span> : null}
     </span>
   </>
 );

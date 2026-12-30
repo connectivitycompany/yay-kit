@@ -13,7 +13,7 @@ import { usePortalContainer } from "./utilities";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Reads "9", "930", "9:30", "9.30 pm" or "21". Gives "HH:mm", or null if it isn't a time. */
-export const readTime = (text: string, pm = "pm"): string | null => {
+export const parseTime = (text: string, pm = "pm"): string | null => {
   const t = text.trim().toLowerCase().replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0));
   const m = /^\D*?(\d{1,2})(?:\s*[:.h]\s*(\d{2})|(\d{2}))?(?!\d)(.*)$/.exec(t);
   if (!m) return null;
@@ -51,7 +51,7 @@ export const TimeBox = ({ value, onValueChange, locale, every = 30, className, "
   const close = () => { setOpen(false); setActive(-1); };
   const choose = (t: string) => { setText(null); close(); if (t !== value) onValueChange(t); };
   const commit = () => {
-    const t = text === null ? null : readTime(text, pm);
+    const t = text === null ? null : parseTime(text, pm);
     setText(null);
     close();
     if (t && t !== value) onValueChange(t);

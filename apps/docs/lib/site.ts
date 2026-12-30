@@ -10,14 +10,14 @@ export const npmPackages = [
   { href: "https://www.npmjs.com/package/@yaykit/tokens", label: "@yaykit/tokens", body: "Colours, shapes and styles." },
   { href: "https://www.npmjs.com/package/@yaykit/mcp", label: "@yaykit/mcp", body: "Command line and AI server." },
 ];
-/** The browser tab on the homepage. Every other page reads "YaYKit | Page name". */
-export const HOME_TITLE = `${SITE_NAME} | Primitives`;
+/** The browser tab, search results and shared links for the homepage. Every other page reads "YaYKit | Page name". */
+export const HOME_TITLE = `${SITE_NAME} | UI that makes people say yay`;
 
 export const SITE_DESCRIPTION =
-  "A free, open-source React UI kit: 500 accessible primitives, ready-made sections, app screens and 60+ Next.js templates.";
+  "A free, open-source React UI kit: 500+ accessible components, ready-made sections, app screens and 60+ Next.js templates.";
 
 export const COMPONENTS_DESCRIPTION =
-  "Browse 500 React primitives, from buttons and forms to charts and editors. Live demos, code and accessibility notes.";
+  "Browse 500+ React primitives, from buttons and forms to charts and editors. Live demos, code and accessibility notes.";
 
 export const TEMPLATES_DESCRIPTION =
   "60+ free Next.js templates: shops, dashboards, booking, courses and landing pages. Try the live demo, copy the folder.";

@@ -184,8 +184,8 @@ export const ImageCompare = ({ before, after, beforeLabel = "Before", afterLabel
       <div className="absolute inset-0 [&>*]:block [&>*]:size-full" style={{ clipPath: `inset(0 ${100 - p}% 0 0)` }}>
         {before}
       </div>
-      <span aria-hidden="true" className="absolute start-3 top-3 rounded-pill bg-ink/80 px-2 py-0.5 text-xs font-bold text-[#fff]">{beforeLabel}</span>
-      <span aria-hidden="true" className="absolute end-3 top-3 rounded-pill bg-ink/80 px-2 py-0.5 text-xs font-bold text-[#fff]">{afterLabel}</span>
+      <span aria-hidden="true" className="absolute start-3 top-3 rounded-[min(var(--yay-radius-pill),0.875rem)] bg-ink/80 px-2 py-0.5 text-xs font-bold text-[#fff]">{beforeLabel}</span>
+      <span aria-hidden="true" className="absolute end-3 top-3 rounded-[min(var(--yay-radius-pill),0.875rem)] bg-ink/80 px-2 py-0.5 text-xs font-bold text-[#fff]">{afterLabel}</span>
       <div aria-hidden="true" className="absolute inset-y-0 w-1 -translate-x-1/2 bg-[#fff] shadow-[0_0_0_1px_rgb(0_0_0/0.15)]" style={{ left: `${p}%` }} />
       <span
         role="slider"
@@ -268,7 +268,7 @@ export const TimeScrubber = ({ duration, value: valueProp, defaultValue = 0, onV
           {clock(value)}
         </span>
       </div>
-      <div className="flex justify-between font-mono text-xs text-fg-muted">
+      <div className="flex justify-between font-mono text-xs text-fg-muted wrap-anywhere">
         <span>{clock(value)}</span>
         <span>{markers.filter((m) => m.time <= value).at(-1)?.label ?? ""}</span>
         <span>{clock(duration)}</span>
@@ -307,7 +307,7 @@ export const MoodSlider = ({ value: valueProp, defaultValue = 2, onValueChange, 
   const fi = Math.round((value / Math.max(1, max)) * (faces.length - 1));
   return (
     <div data-slot="mood-slider" className={cn("flex w-full max-w-sm flex-col items-center gap-3", className)}>
-      <label htmlFor={inputId} className="font-display font-extrabold">{label}</label>
+      <label htmlFor={inputId} className="font-display font-extrabold min-w-0 wrap-anywhere">{label}</label>
       <span aria-hidden="true" className={cn("grid size-20 place-items-center rounded-full border-[4px] border-[#fff] shadow-sticker-lift transition-[background-color,rotate] duration-300", faceTone[fi])} style={{ rotate: `${(fi - 2) * 6}deg` }}>
         <svg viewBox="0 0 24 24" className="size-14" fill="none" stroke="#1d1a2b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="9" cy="10" r="1.1" fill="#1d1a2b" />
@@ -390,13 +390,13 @@ export const SignaturePad = ({ onValueChange, label = "Signature", height = 180,
 
   return (
     <div data-slot="signature-pad" className={cn("flex w-full max-w-lg flex-col gap-2", className)} {...props}>
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-display font-extrabold">{label}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-display font-extrabold min-w-0 wrap-anywhere">{label}</span>
         <div className="flex gap-1">
           {typed === null ? (
             <>
-              <button type="button" disabled={!count} onClick={() => (strokes.current.pop(), setCount((n) => n - 1), redraw(), emit())} className={cn("rounded-pill px-3 py-1 text-sm font-semibold hover:bg-fg/6 disabled:opacity-40", focusRing)}>Undo</button>
-              <button type="button" disabled={!count} onClick={() => ((strokes.current = []), setCount(0), redraw(), emit())} className={cn("rounded-pill px-3 py-1 text-sm font-semibold hover:bg-fg/6 disabled:opacity-40", focusRing)}>Clear</button>
+              <button type="button" disabled={!count} onClick={() => (strokes.current.pop(), setCount((n) => n - 1), redraw(), emit())} className={cn("rounded-[min(var(--yay-radius-pill),1rem)] px-3 py-1 text-sm font-semibold shrink-0 hover:bg-fg/6 disabled:opacity-40", focusRing)}>Undo</button>
+              <button type="button" disabled={!count} onClick={() => ((strokes.current = []), setCount(0), redraw(), emit())} className={cn("rounded-[min(var(--yay-radius-pill),1rem)] px-3 py-1 text-sm font-semibold shrink-0 hover:bg-fg/6 disabled:opacity-40", focusRing)}>Clear</button>
             </>
           ) : null}
           <button
@@ -406,7 +406,7 @@ export const SignaturePad = ({ onValueChange, label = "Signature", height = 180,
               setTyped(next);
               onValueChange?.({ image: null, typed: next });
             }}
-            className={cn("rounded-pill px-3 py-1 text-sm font-semibold underline decoration-primary decoration-2 underline-offset-2", focusRing)}
+            className={cn("rounded-[min(var(--yay-radius-pill),1rem)] px-3 py-1 text-sm font-semibold underline decoration-primary decoration-2 underline-offset-2", focusRing)}
           >
             {typed === null ? "Type it instead" : "Draw instead"}
           </button>

@@ -3,21 +3,21 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { browseText, checkText, find, itemsOf, PIECE_DIR, primitiveText, search, setupText } from "./registry.mjs";
+import { browseText, checkText, find, helperText, itemsOf, PIECE_DIR, primitiveText, search, setupText } from "./registry.mjs";
 
 export const HELP = `YaYKit on the command line
 
   npx -y @yaykit/mcp <command>
 
 Look things up
-  search <words>          Find primitives, sections, screens and templates in plain words
+  search <words>          Find primitives, helpers, sections, screens and templates
   list [category]         Every category, or everything in one
-  list sections           Every page section (or list screens, list templates)
-  show <slug>             Import line, props, examples and accessibility notes
+  list sections           Every page section (or list helpers, list screens, list templates)
+  show <slug>             A primitive or helper: import line, examples and notes
   setup                   How to install YaYKit in a project
 
 Copy into your project
-  add <slug...>           Copy primitives' source into components/yaykit
+  add <slug...>           Copy primitives' or helpers' source into components/yaykit
   section <slug...>       Copy page sections into components/sections
   screen <slug...>        Copy app screens into components/screens
   template <slug>         Copy a whole site into app/<slug>
@@ -34,6 +34,9 @@ Options
   --help                  This text
 
 With no command it starts the MCP server for AI assistants.`;
+
+/** Helpers go by their slug or by the name you import. */
+const findHelper = (reg, name) => itemsOf(reg, "helper").find((h) => h.slug === name || h.name === name);
 
 const PEERS = ["radix-ui", "class-variance-authority", "tailwind-merge", "clsx"];
 
@@ -120,7 +123,7 @@ export const run = async (argv, { registry, log = console.log }) => {
       return hits.length ? 0 : 1;
     }
     case "list":
-      if (rest.length === 1 && ["sections", "screens", "templates"].includes(rest[0])) {
+      if (rest.length === 1 && ["helpers", "sections", "screens", "templates"].includes(rest[0])) {
         const kind = rest[0].slice(0, -1);
         const items = itemsOf(await registry(), kind);
         log(items.map((x) => `${x.slug.padEnd(24)} ${x.category.padEnd(20)} ${x.description}`).join("\n"));
@@ -131,6 +134,11 @@ export const run = async (argv, { registry, log = console.log }) => {
     case "show": {
       if (!rest[0]) return need("primitive");
       const reg = await registry();
+      const helper = findHelper(reg, rest[0]);
+      if (helper) {
+        log(helperText(reg, helper));
+        return 0;
+      }
       const c = find(reg, "primitive", rest[0]);
       if (!c) return missing(reg, "primitive", rest[0]);
       log(primitiveText(c));
@@ -144,7 +152,7 @@ export const run = async (argv, { registry, log = console.log }) => {
       const reg = await registry();
       const paths = new Set();
       for (const slug of rest) {
-        const c = find(reg, "primitive", slug);
+        const c = find(reg, "primitive", slug) ?? findHelper(reg, slug);
         if (!c) return missing(reg, "primitive", slug);
         for (const f of c.sourceFiles ?? []) if (reg.sources?.[f] !== undefined) paths.add(f);
       }
@@ -157,13 +165,20 @@ export const run = async (argv, { registry, log = console.log }) => {
       afterKept(kept);
       const own = [...paths].map((p) => reg.sources[p]).join("\n");
       const peers = PEERS.filter((p) => own.includes(`"${p}"`));
+      // helpers have no looks of their own, so there's nothing more to set up
+      const looks = rest.some((slug) => find(reg, "primitive", slug));
+      if (!looks && !peers.length) return 0;
       log(
         [
           "",
           "To make it work:",
           ...(peers.length ? [`- Install what it imports: npm install ${peers.join(" ")}`] : []),
-          "- Keep the YaYKit styles in your global CSS (colours and animations): npm install @yaykit/ui @yaykit/tokens, then see `setup`.",
-          `- Tailwind has to see ${dir}. It does by itself, unless your project turns automatic sources off.`,
+          ...(looks
+            ? [
+                "- Keep the YaYKit styles in your global CSS (colours and animations): npm install @yaykit/ui @yaykit/tokens, then see `setup`.",
+                `- Tailwind has to see ${dir}. It does by itself, unless your project turns automatic sources off.`,
+              ]
+            : []),
         ].join("\n"),
       );
       return 0;

@@ -68,16 +68,16 @@ export const LogViewer = ({ lines, title = "Logs", live = false, paused = false,
       <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2">
         <h3 id={id} className="m-0 flex items-center gap-2 text-sm font-bold">
           {title}
-          {live ? <span className={cn("flex items-center gap-1 rounded-pill px-2 text-[11px]", paused ? "bg-white/10" : "bg-[#c6f432] text-[#141615]")}><span aria-hidden="true" className={cn("size-1.5 rounded-full", paused ? "bg-white/60" : "animate-pulse bg-[#141615] motion-reduce:animate-none")} />{paused ? "Paused" : "Live"}</span> : null}
+          {live ? <span className={cn("flex items-center gap-1 rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 text-[11px]", paused ? "bg-white/10" : "bg-[#c6f432] text-[#141615]")}><span aria-hidden="true" className={cn("size-1.5 rounded-full", paused ? "bg-white/60" : "animate-pulse bg-[#141615] motion-reduce:animate-none")} />{paused ? "Paused" : "Live"}</span> : null}
         </h3>
-        <div role="group" aria-label="Show levels" className="flex gap-1">
+        <div role="group" aria-label="Show levels" className="flex flex-wrap gap-1">
           {(Object.keys(levelLook) as LogLevel[]).map((lv) => (
             <button
               key={lv}
               type="button"
               aria-pressed={levels.includes(lv)}
               onClick={() => setLevels((ls) => (ls.includes(lv) ? ls.filter((x) => x !== lv) : [...ls, lv]))}
-              className="rounded-pill border border-white/20 px-2 py-0.5 text-xs font-semibold text-white/60 outline-none aria-pressed:border-white/60 aria-pressed:bg-white/10 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-[#c6f432]"
+              className="rounded-[min(var(--yay-radius-pill),0.875rem)] border border-white/20 px-2 py-0.5 text-xs font-semibold text-white/60 outline-none aria-pressed:border-white/60 aria-pressed:bg-white/10 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-[#c6f432]"
             >
               {levelLook[lv].label}{lv === "error" && errors ? ` (${errors})` : ""}
             </button>
@@ -86,7 +86,7 @@ export const LogViewer = ({ lines, title = "Logs", live = false, paused = false,
         <label className="sr-only" htmlFor={`${id}-q`}>Search logs</label>
         <input id={`${id}-q`} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="ms-auto h-8 w-40 rounded-[8px] border border-white/20 bg-transparent px-2 text-xs text-white outline-none placeholder:text-white/40 focus-visible:border-[#c6f432]" />
         {onPausedChange ? (
-          <button type="button" onClick={() => onPausedChange(!paused)} className="h-8 rounded-[8px] border border-white/20 px-2.5 text-xs font-semibold outline-none hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#c6f432]">
+          <button type="button" onClick={() => onPausedChange(!paused)} className="min-h-8 rounded-[8px] border border-white/20 px-2.5 text-xs font-semibold outline-none hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#c6f432]">
             {paused ? "▶ Resume" : "⏸ Pause"}
           </button>
         ) : null}
@@ -178,7 +178,7 @@ export const OrderTicket = ({ number, items, placed, where, note, warnAfter = 8,
       <header className={cn("flex items-center gap-2 px-4 py-2.5", head)}>
         <span className="font-display text-2xl font-extrabold tabular-nums">#{number}</span>
         <span className="min-w-0 flex-1 truncate text-sm font-semibold">{where}</span>
-        <span className="text-sm font-bold tabular-nums">{state === "late" ? "⚠ Late · " : ""}{mins} min</span>
+        <span className="text-sm font-bold tabular-nums min-w-0 wrap-anywhere">{state === "late" ? "⚠ Late · " : ""}{mins} min</span>
       </header>
       {note ? <p className="m-0 border-b border-line bg-sunken px-4 py-2 text-sm font-semibold">📝 {note}</p> : null}
       <ul className="m-0 flex list-none flex-col p-0">
@@ -187,8 +187,8 @@ export const OrderTicket = ({ number, items, placed, where, note, warnAfter = 8,
             <button type="button" aria-pressed={!!it.done} disabled={!onToggleItem} onClick={() => onToggleItem?.(i)} className="flex w-full gap-3 px-4 py-2.5 text-start outline-none hover:bg-sunken/50 disabled:cursor-default focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
               <span className={cn("font-display text-lg font-extrabold tabular-nums", it.done && "text-fg-muted line-through")}>{it.qty}×</span>
               <span className="flex flex-col">
-                <span className={cn("text-lg font-semibold leading-tight", it.done && "text-fg-muted line-through")}>{it.name}</span>
-                {it.mods?.map((m) => <span key={m} className="text-sm font-semibold text-danger">→ {m}</span>)}
+                <span className={cn("text-lg font-semibold leading-tight min-w-0 wrap-anywhere", it.done && "text-fg-muted line-through")}>{it.name}</span>
+                {it.mods?.map((m) => <span key={m} className="text-sm font-semibold text-danger min-w-0 wrap-anywhere">→ {m}</span>)}
               </span>
               {it.done ? <span className="ms-auto self-center text-success"><span aria-hidden="true">✓</span><span className="sr-only">done</span></span> : null}
             </button>

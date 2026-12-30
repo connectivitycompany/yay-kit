@@ -190,7 +190,7 @@ const CommandPaletteDemo = () => {
     <>
       <Button variant="paper" onClick={() => setOpen(true)}>
         Open command menu
-        <KbdGroup className="ms-1"><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+        <KbdGroup className="ms-1 shrink-0"><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder="Type a command or search…" />
@@ -588,7 +588,7 @@ useCommandShortcut(() => setOpen((o) => !o));
   <main>…</main>
 </SkipNavContent>`,
         render: () => (
-          <div tabIndex={-1} className="grid h-32 w-full max-w-md place-items-center rounded-card border-2 border-dashed border-line text-center text-fg-muted outline-none">
+          <div tabIndex={-1} className="grid min-h-32 w-full max-w-md place-items-center rounded-card border-2 border-dashed border-line text-center text-fg-muted outline-none py-1 wrap-anywhere">
             <span>Click here, then press <Kbd>Tab</Kbd></span>
             <SkipNavLink contentId="props">Skip to the props table</SkipNavLink>
           </div>

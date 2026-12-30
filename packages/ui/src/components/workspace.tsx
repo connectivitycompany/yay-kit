@@ -91,7 +91,7 @@ export const MessageRow = ({ author, at, continued = false, edited, reactions, o
                 ))}
               </span>
             ) : null}
-            <span className="font-semibold text-primary">{replies.count} {replies.count === 1 ? "reply" : "replies"}</span>
+            <span className="font-semibold text-primary min-w-0 wrap-anywhere">{replies.count} {replies.count === 1 ? "reply" : "replies"}</span>
             {replies.last ? <span className="text-xs text-fg-muted">Last <Timestamp date={replies.last} locale={locale} /></span> : null}
           </button>
         ) : null}
@@ -284,7 +284,7 @@ export const ApprovalCard = ({ action, agent = "The agent", description, details
       <div className="flex flex-wrap items-center gap-2">
         <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-sunken text-sm">✋</span>
         <p className="m-0 text-sm text-fg-muted">{agent} wants to:</p>
-        <span className={cn("ms-auto rounded-pill px-2 py-0.5 text-xs font-bold", riskTone[risk])}>{riskCopy[risk]}</span>
+        <span className={cn("ms-auto rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-0.5 text-xs font-bold min-w-0 wrap-anywhere", riskTone[risk])}>{riskCopy[risk]}</span>
       </div>
       <h3 id={id} className="m-0 font-display text-lg font-extrabold">{action}</h3>
       {description ? <div className="text-sm text-fg-muted">{description}</div> : null}
@@ -293,7 +293,7 @@ export const ApprovalCard = ({ action, agent = "The agent", description, details
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" onClick={() => onApprove?.(always)}>Approve</Button>
           <Button size="sm" variant="paper" onClick={onDeny}>Deny</Button>
-          <label className="ms-auto flex cursor-pointer items-center gap-2 text-sm">
+          <label className="ms-auto flex cursor-pointer items-center gap-2 text-sm min-w-0 wrap-anywhere">
             <input type="checkbox" checked={always} onChange={(e) => setAlways(e.target.checked)} className="size-4 accent-[var(--yay-color-primary)]" />
             Always allow this
           </label>
@@ -424,7 +424,7 @@ export const GanttChart = ({ tasks, from, days, onTaskClick, title = "Timeline",
       </div>
       {groups.length > 1 && groups[0] ? (
         <ul aria-label="Legend" className="m-0 flex list-none flex-wrap gap-3 p-0 text-xs text-fg-muted">
-          {groups.map((g, i) => <li key={g} className="flex items-center gap-1.5"><span className={cn("size-3 rounded-[3px]", groupTone[i % groupTone.length])} />{g}</li>)}
+          {groups.map((g, i) => <li key={g} className="flex items-center gap-1.5 min-w-0 wrap-anywhere"><span className={cn("size-3 rounded-[3px]", groupTone[i % groupTone.length])} />{g}</li>)}
         </ul>
       ) : null}
     </section>

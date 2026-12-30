@@ -59,7 +59,7 @@ export const CheckboxMatrix = ({ rows, columns, value, onValueChange, caption, r
             <tr key={r.id} className="border-b border-line last:border-0 hover:bg-sunken/40">
               <th scope="row" className="sticky start-0 bg-surface px-4 py-3 text-start font-normal">
                 <span className="block font-semibold">{r.label}</span>
-                {r.description ? <span className="block text-xs text-fg-muted">{r.description}</span> : null}
+                {r.description ? <span className="block text-xs text-fg-muted min-w-0 wrap-anywhere">{r.description}</span> : null}
               </th>
               {columns.map((c) => {
                 const locked = isLocked?.(r.id, c.id) ?? false;
@@ -128,7 +128,7 @@ export const PlanPicker = ({ plans, value, onValueChange, interval, onIntervalCh
   return (
     <fieldset data-slot="plan-picker" className={cn("m-0 flex min-w-0 flex-col gap-4 border-0 p-0 text-fg", className)} {...props}>
       <legend className="sr-only">{legend}</legend>
-      <div role="radiogroup" aria-label="Billing" className="inline-flex self-start rounded-pill bg-sunken p-1">
+      <div role="radiogroup" aria-label="Billing" className="inline-flex max-w-full self-start rounded-pill bg-sunken p-1">
         {(["monthly", "yearly"] as const).map((i) => (
           <button
             key={i}
@@ -144,10 +144,10 @@ export const PlanPicker = ({ plans, value, onValueChange, interval, onIntervalCh
               }
             }}
             tabIndex={interval === i ? 0 : -1}
-            className="rounded-pill px-4 py-1.5 text-sm font-semibold outline-none aria-checked:bg-surface aria-checked:shadow-sticker focus-visible:outline-2 focus-visible:outline-focus"
+            className="rounded-[min(var(--yay-radius-pill),1.375rem)] px-4 py-1.5 text-sm font-semibold outline-none aria-checked:bg-surface aria-checked:shadow-sticker focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere"
           >
             {i === "monthly" ? "Monthly" : "Yearly"}
-            {i === "yearly" && save > 0 ? <>{" "}<span className="ms-1.5 rounded-pill bg-success px-1.5 text-xs text-on-success">Save {save}%</span></> : null}
+            {i === "yearly" && save > 0 ? <>{" "}<span className="ms-1.5 inline-block max-w-full wrap-anywhere rounded-[min(var(--yay-radius-pill),0.875rem)] bg-success px-1.5 text-xs text-on-success">Save {save}%</span></> : null}
           </button>
         ))}
       </div>
@@ -165,19 +165,19 @@ export const PlanPicker = ({ plans, value, onValueChange, interval, onIntervalCh
             >
               <input type="radio" name={name} value={p.id} checked={on} onChange={() => onValueChange(p.id)} className="sr-only" />
               <span className="flex items-center gap-2">
-                <span className="font-display text-lg font-extrabold">{p.name}</span>
-                {p.popular ? <span className="rounded-pill bg-accent px-2 py-0.5 text-xs font-bold text-on-accent">Popular</span> : null}
-                {current === p.id ? <span className="rounded-pill bg-sunken px-2 py-0.5 text-xs font-bold">Current</span> : null}
+                <span className="font-display text-lg font-extrabold min-w-0 wrap-anywhere">{p.name}</span>
+                {p.popular ? <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] bg-accent px-2 py-0.5 text-xs font-bold text-on-accent min-w-0 wrap-anywhere">Popular</span> : null}
+                {current === p.id ? <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] bg-sunken px-2 py-0.5 text-xs font-bold min-w-0 wrap-anywhere">Current</span> : null}
                 <span aria-hidden="true" className={cn("ms-auto grid size-5 place-items-center rounded-full border-2 text-[10px] font-bold", on ? "border-fg bg-fg text-surface" : "border-line")}>{on ? "✓" : ""}</span>
               </span>
               <span>
-                <span className="font-display text-3xl font-extrabold tabular-nums">{per ? money(per) : "Free"}</span>
-                {per ? <span className="text-sm text-fg-muted"> / month</span> : null}
-                {per && interval === "yearly" ? <span className="block text-xs text-fg-muted">{money(per * 12)} billed yearly</span> : null}
+                <span className="font-display text-3xl font-extrabold tabular-nums min-w-0 wrap-anywhere">{per ? money(per) : "Free"}</span>
+                {per ? <span className="text-sm text-fg-muted min-w-0 wrap-anywhere"> / month</span> : null}
+                {per && interval === "yearly" ? <span className="block text-xs text-fg-muted min-w-0 wrap-anywhere">{money(per * 12)} billed yearly</span> : null}
               </span>
-              {p.description ? <span className="text-sm text-fg-muted">{p.description}</span> : null}
+              {p.description ? <span className="text-sm text-fg-muted min-w-0 wrap-anywhere">{p.description}</span> : null}
               <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-sm">
-                {p.features.map((f) => <li key={f} className="flex gap-2"><span aria-hidden="true" className="text-success">✓</span>{f}</li>)}
+                {p.features.map((f) => <li key={f} className="flex gap-2 min-w-0 wrap-anywhere"><span aria-hidden="true" className="text-success">✓</span>{f}</li>)}
               </ul>
             </label>
           );

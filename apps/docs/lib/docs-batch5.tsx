@@ -505,7 +505,7 @@ export const batch5Docs: Record<string, ComponentDoc> = {
           <div className="flex items-center gap-3">
             <Avatar><AvatarFallback tone="sky">GM</AvatarFallback></Avatar>
             <div className="flex flex-col">
-              <span className="font-display font-bold">Gor M.</span>
+              <span className="font-display font-bold min-w-0 wrap-anywhere">Gor M.</span>
               <Status tone="online" size="sm" pulse>Online now</Status>
             </div>
           </div>

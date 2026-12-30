@@ -51,7 +51,7 @@ const BackstagePass = () => {
         </div>
 
         <div className="grid w-full grid-cols-2 gap-3">
-          <Button size="lg" onClick={() => setBack((b) => !b)}>Turn it over</Button>
+          <Button size="lg" className="px-4" onClick={() => setBack((b) => !b)}>Turn it over</Button>
           <Button size="lg" variant="paper" aria-expanded={editing} onClick={() => setEditing((e) => !e)}>{editing ? "Done" : "Edit"}</Button>
         </div>
 

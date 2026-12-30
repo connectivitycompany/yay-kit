@@ -308,7 +308,7 @@ export const PaymentMethods = ({ methods, defaultId, onDefault, onRemove, onAdd,
             return (
               <div key={m.id} className="flex flex-wrap items-center gap-x-3.5 gap-y-1 border-b-2 border-dashed border-line py-4 last:border-0">
                 <RadioGroupItem value={m.id} id={`${id}-${m.id}`} disabled={!onDefault || when?.state === "expired"} aria-describedby={when ? `${id}-${m.id}-w` : undefined} />
-                <label htmlFor={`${id}-${m.id}`} className="flex min-w-[min(12.5rem,70%)] flex-1 items-center gap-3.5">
+                <label htmlFor={`${id}-${m.id}`} className="flex min-w-[min(12.5rem,70%)] flex-1 items-center gap-3.5 wrap-anywhere">
                   <BrandMark brand={m.brand ?? "unknown"} className="max-[22rem]:hidden" />
                   <span className="flex min-w-0 flex-col">
                     <span className="font-semibold leading-snug">{title(m)}</span>
@@ -411,15 +411,15 @@ export const PlanUsage = ({ title, meters, resets, warnAt = 0.8, action, labels,
           return (
             <li key={m.id} data-state={state} className="flex flex-col gap-2">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <span id={`${id}-${m.id}`} className="font-semibold">{m.label}</span>
-                <span className="tabular-nums text-fg-muted">{amount}</span>
+                <span id={`${id}-${m.id}`} className="font-semibold min-w-0 wrap-anywhere">{m.label}</span>
+                <span className="tabular-nums text-fg-muted min-w-0 wrap-anywhere">{amount}</span>
               </div>
               {m.limit === undefined ? null : (
                 <div role="meter" aria-labelledby={`${id}-${m.id}`} aria-valuemin={0} aria-valuemax={m.limit} aria-valuenow={Math.min(m.used, m.limit)} aria-valuetext={`${amount}. ${note}`} className="h-3 overflow-hidden rounded-full bg-sunken">
                   <div className={cn("h-full rounded-full transition-[width] duration-500 ease-settle motion-reduce:transition-none", state === "over" || state === "full" ? "bg-danger" : state === "near" ? "bg-accent" : "bg-primary")} style={{ width: `${Math.min(100, share * 100)}%` }} />
                 </div>
               )}
-              {note ? <span className={cn("text-sm", state === "over" || state === "full" ? "font-semibold text-danger" : state === "near" ? "font-semibold" : "text-fg-muted")}>{note}</span> : null}
+              {note ? <span className={cn("text-sm", state === "over" || state === "full" ? "font-semibold text-danger" : state === "near" ? "font-semibold min-w-0 wrap-anywhere" : "text-fg-muted")}>{note}</span> : null}
             </li>
           );
         })}

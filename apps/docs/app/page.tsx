@@ -65,14 +65,14 @@ const chipTilt = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
 const chipInk = ["text-primary", "text-accent", "text-success"];
 
 const promises = [
-  { title: "Accessible", body: "Keyboard paths, visible focus and contrast checked on every primitive.", tilt: "left" as const, href: "/primitives/field", cta: "See it in Field" },
+  { title: "Accessible", body: "Keyboard paths, visible focus and contrast checked on every component.", tilt: "left" as const, href: "/primitives/field", cta: "See it in Field" },
   { title: "Global", body: "Logical CSS and RTL support, so it works in every language.", tilt: "none" as const, href: "/primitives/direction-provider", cta: "See Direction Provider" },
-  { title: "Yours", body: "Copy any primitive or template into your project and change anything. MIT licensed.", tilt: "right" as const, href: "/templates", cta: "Copy a template" },
+  { title: "Yours", body: "Copy any component or template into your project and change anything. MIT licensed.", tilt: "right" as const, href: "/templates", cta: "Copy a template" },
 ];
 
 const Count = ({ value, label }: { value: number | string; label: string }) => (
-  <div className="flex flex-col items-center gap-1 px-4 py-2">
-    <span className="font-display text-4xl font-semibold tracking-[-0.03em] tabular-nums sm:text-5xl">{value}</span>
+  <div className="flex flex-col items-center gap-0.5 px-4 py-1">
+    <span className="font-display text-4xl font-semibold tracking-[-0.03em] tabular-nums">{value}</span>
     <span className="text-sm text-fg-muted">{label}</span>
   </div>
 );
@@ -84,12 +84,12 @@ const Home = () => {
       <SiteHeader />
       <main className="mx-auto w-full max-w-7xl flex-1 px-5 sm:px-8">
         <JsonLd data={structuredData} />
-        <section aria-labelledby="hero-title" className="flex flex-col items-center gap-6 pb-14 pt-10 text-center sm:gap-8 sm:pb-20 sm:pt-24">
+        <section aria-labelledby="hero-title" className="flex flex-col items-center gap-5 pb-10 pt-8 text-center sm:gap-6 sm:pb-12 sm:pt-16">
           <h1
             id="hero-title"
             className="m-0 max-w-[12em] font-display text-[clamp(2.75rem,7.5vw,5.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-balance"
           >
-            Primitives that make people say{" "}
+            Components that make people say{" "}
             <span className="hero-word">
               <span className="sr-only">yay.</span>
               <span aria-hidden="true" className="hero-word-stack">
@@ -102,26 +102,30 @@ const Home = () => {
             </span>
           </h1>
           <p className="home-rise m-0 max-w-[34em] text-lg leading-relaxed text-fg-muted text-pretty sm:text-xl" style={stagger(1)}>
-            Accessible primitives and templates for shops, dashboards, bookings and AI apps.{" "}
+            Accessible components and templates for shops, dashboards, bookings and AI apps.{" "}
             <span className="text-fg">Ready for every language, and yours to change.</span>
           </p>
-          <div className="home-rise flex w-full flex-col items-center gap-5" style={stagger(2)}>
+          <div className="home-rise flex w-full flex-col items-center gap-4" style={stagger(2)}>
             <InstallCommand variant="hero" pkg="@yaykit/ui @yaykit/tokens" />
             <Button size="lg" asChild>
               <Link href="/getting-started">
                 Start building <span aria-hidden="true">→</span>
               </Link>
             </Button>
+            <p className="m-0 text-fg-muted">
+              Stuck while installing?{" "}
+              <Link href="/support" className="rounded-[4px] font-semibold text-fg underline decoration-primary decoration-2 underline-offset-4">Write to us</Link>
+            </p>
           </div>
         </section>
 
-        <section aria-label="What's in the kit" className="grid grid-cols-3 divide-line border-y border-line py-6 sm:divide-x rtl:divide-x-reverse">
-          <Count value={counts.ready} label="primitives" />
+        <section aria-label="What's in the kit" className="grid grid-cols-3 divide-line border-y border-line py-3 sm:divide-x rtl:divide-x-reverse">
+          <Count value={counts.ready} label="components" />
           <Count value={allTemplates.length} label="templates" />
           <Count value={palettes} label="palettes" />
         </section>
 
-        <div className="mt-6 flex items-center gap-2 rounded-[22px] border-2 border-dashed border-line bg-sunken/60 py-1 ps-2 pe-2 sm:gap-3 sm:ps-3">
+        <div className="mt-4 flex items-center gap-2 rounded-[22px] border-2 border-dashed border-line bg-sunken/60 py-1 ps-2 pe-2 sm:gap-3 sm:ps-3">
           <span className="relative z-10 hidden shrink-0 -rotate-3 items-center gap-1.5 rounded-[12px] border-2 border-edge bg-primary px-3 py-1.5 font-display text-sm font-bold text-on-primary shadow-sticker sm:inline-flex">
             <Star className="size-3.5" />
             It can do
@@ -141,14 +145,14 @@ const Home = () => {
           </Marquee>
         </div>
 
-        <section aria-labelledby="inside" className="flex flex-col gap-8 py-20">
+        <section aria-labelledby="inside" className="flex flex-col gap-6 py-12 sm:py-14">
           <div className="flex flex-col items-center gap-2 text-center">
             <p className="m-0 font-mono text-xs font-bold uppercase tracking-[0.22em] text-primary">What&apos;s inside</p>
             <h2 id="inside" className="m-0 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Everything for a real product</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <BlurIn order={0} className="grid sm:col-span-2">
-              <BentoCard eyebrow="Primitives" title="The album" caption="Buttons to calendars, charts, invoices and seat maps — with docs and live examples." href="/primitives">
+              <BentoCard eyebrow="Components" title="The album" caption="Buttons to calendars, charts, invoices and seat maps — with docs and live examples." href="/primitives">
                 <AlbumPreview />
               </BentoCard>
             </BlurIn>
@@ -172,8 +176,8 @@ const Home = () => {
           </div>
         </section>
 
-        <section id="sheet" aria-labelledby="sheet-title" className="scroll-mt-8 pb-16">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b-2 border-dashed border-line pb-6">
+        <section id="sheet" aria-labelledby="sheet-title" className="scroll-mt-8 pb-8">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b-2 border-dashed border-line pb-4">
             <h2 id="sheet-title" className="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
               A few of them, live
             </h2>
@@ -229,8 +233,8 @@ const Home = () => {
           </SheetGrid>
         </section>
 
-        <section aria-labelledby="closing" className="flex flex-col gap-10 pb-24">
-          <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
+        <section aria-labelledby="closing" className="flex flex-col gap-6 pb-12 sm:pb-14">
+          <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
             {promises.map((item, i) => (
               <li key={item.title} className="flex">
                 <BlurIn order={i} className="flex flex-1">
@@ -253,7 +257,7 @@ const Home = () => {
           </ul>
 
           <div className="relative isolate overflow-hidden rounded-[28px] border-2 border-edge bg-primary p-2 [--spark-mint:#a8ecd9] [--spark-pink:#ffa8c5] [--spark-sun:#ffd95a] dark:[--spark-mint:#1f6f6c] dark:[--spark-pink:#9c2f4f] dark:[--spark-sun:#2b3a00] text-on-primary shadow-sticker sm:p-4">
-            <div className="relative grid items-center gap-10 rounded-[20px] border-2 border-dashed border-on-primary/30 px-3 pt-12 pb-16 sm:px-10 [&>*]:min-w-0 sm:py-14 lg:grid-cols-[1.5fr_1fr] lg:gap-10 lg:px-14">
+            <div className="relative grid items-center gap-8 rounded-[20px] border-2 border-dashed border-on-primary/30 px-3 pt-10 pb-14 sm:px-10 [&>*]:min-w-0 sm:py-10 lg:grid-cols-[1.5fr_1fr] lg:gap-10 lg:px-14">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute end-5 top-5 hidden rotate-[10deg] rounded-full border-2 border-edge bg-accent px-3.5 py-1.5 font-display text-sm font-bold text-on-accent shadow-sticker select-none sm:block"
@@ -278,7 +282,7 @@ const Home = () => {
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <Button size="lg" variant="paper" asChild>
-                    <Link href="/primitives">Browse primitives <span aria-hidden="true">→</span></Link>
+                    <Link href="/primitives">Browse components <span aria-hidden="true">→</span></Link>
                   </Button>
                   <Link
                     href="/templates"
@@ -299,7 +303,7 @@ const Home = () => {
         </section>
       </main>
 
-      <footer className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[calc(80rem-4rem)] flex-col gap-10 border-t-2 border-dashed border-line py-12 text-sm text-fg-muted sm:w-[calc(100%-4rem)] lg:flex-row lg:justify-between">
+      <footer className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[calc(80rem-4rem)] flex-col gap-8 border-t-2 border-dashed border-line py-9 text-sm text-fg-muted sm:w-[calc(100%-4rem)] lg:flex-row lg:justify-between">
         <div className="flex flex-col gap-1">
           <span className="font-display text-base font-bold text-fg">Say yay. ✦</span>
           <span>Free and open source · MIT licensed</span>

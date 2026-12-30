@@ -14,6 +14,24 @@ const words = (e: unknown) => (e instanceof Error ? e.message : String(e)).split
 
 const tick = makeTick();
 
+type Run = (require: (name: string) => unknown, exports: Record<string, unknown>, tick: unknown) => void;
+
+/**
+ * In a sealed frame the browser hides what goes wrong later (after a click, in a promise) in code made by our own
+ * scripts, which count as coming from elsewhere there. An inline script has no such limit.
+ */
+const evaluate = (code: string): Run => {
+  new Function(code); // finds typing mistakes, with their message
+  const holder = window as unknown as { __yay?: Run };
+  const script = document.createElement("script");
+  script.textContent = `window.__yay = function (require, exports, __tick) {${code}\n}`;
+  document.head.append(script);
+  script.remove();
+  const run = holder.__yay!;
+  delete holder.__yay;
+  return run;
+};
+
 /** Turns the files into a component. `import` reaches React, the kit and the files next to it, nothing else. */
 const load = (files: Files): ComponentType => {
   const done: Record<string, Record<string, unknown>> = {};
@@ -29,7 +47,7 @@ const load = (files: Files): ComponentType => {
       if (local) return file(local);
       throw new Error(`Only "react" and "@yaykit/ui" can be imported here, not "${name}".`);
     };
-    new Function("require", "exports", "__tick", guardLoops(code))(need, exports, tick);
+    evaluate(guardLoops(code))(need, exports, tick);
     return exports;
   };
   const main = file(MAIN).default;
@@ -112,15 +130,18 @@ export const Runner = ({ css }: { css: string }) => {
       }
     };
     const oops = (e: ErrorEvent) => say({ yay: "error", message: words(e.error ?? e.message) });
+    const refused = (e: PromiseRejectionEvent) => say({ yay: "error", message: words(e.reason) });
     const size = new ResizeObserver(() => box.current && say({ yay: "size", height: box.current.scrollHeight }));
     size.observe(box.current!);
     window.addEventListener("message", hear);
     window.addEventListener("error", oops);
+    window.addEventListener("unhandledrejection", refused);
     say({ yay: "ready" });
     return () => {
       size.disconnect();
       window.removeEventListener("message", hear);
       window.removeEventListener("error", oops);
+      window.removeEventListener("unhandledrejection", refused);
       style.remove();
     };
   }, [css]);
@@ -133,6 +154,8 @@ export const Runner = ({ css }: { css: string }) => {
           <Ran box={box} />
         </Catch>
       ) : null}
+      {/* the examples expect what a real layout has; toasts come from the site's own */}
+      <kit.DialogHost />
     </div>
   );
 };

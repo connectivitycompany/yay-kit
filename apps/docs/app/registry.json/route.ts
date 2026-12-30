@@ -4,6 +4,8 @@ import { catalog } from "@/lib/catalog";
 import { templateCatalog, templateInfo } from "@/lib/templates";
 import { screenAliases, screenCatalog, screenDemo } from "@/lib/screens";
 import { sectionAliases, sectionCatalog, sectionDemo } from "@/lib/sections";
+import { helperSource } from "@/lib/helper-source";
+import { helperAliases, helperCatalog } from "@/lib/helpers";
 import { ALIASES } from "@/lib/search";
 import { docsBySlug } from "@/lib/doc-text";
 import { readSources, uiSrc } from "@/lib/ui-source";
@@ -63,6 +65,14 @@ export const GET = async () => {
       ...(docs[e.slug] ?? { examples: [], a11y: [], props: [] }),
       sourceFiles: sourceFor(docs[e.slug]?.importLine),
     })),
+  );
+  const helpers = await Promise.all(
+    helperCatalog.flatMap((cat) =>
+      cat.items.map(async ({ slug, name, description }) => {
+        const { importLine, usage, copies } = await helperSource(slug, name);
+        return { slug, name, description, category: cat.title, url: `/helpers/${slug}`, aliases: helperAliases[slug] ?? [], importLine, example: usage, sourceFiles: copies ? sourceFor(importLine) : [] };
+      }),
+    ),
   );
   const templates = await Promise.all(
     templateCatalog.flatMap((cat) =>
@@ -126,6 +136,7 @@ export const GET = async () => {
     // the key stays "components" so already-installed versions of @yaykit/mcp keep working
     components,
     sources: Object.fromEntries([...used].sort().map((f) => [f, code[f]!])),
+    helpers,
     sections,
     screens,
     templates,

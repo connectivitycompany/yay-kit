@@ -170,7 +170,7 @@ const Side = ({
           }
         />
         <h3 id={`${id}-t`} className="m-0 flex-1 font-display text-sm font-bold">{title}</h3>
-        <span className="text-xs tabular-nums text-fg-muted">{labels.selected(nChecked, items.length)}</span>
+        <span className="text-xs tabular-nums text-fg-muted min-w-0 wrap-anywhere">{labels.selected(nChecked, items.length)}</span>
       </header>
       {searchable ? (
         <div className="border-b-2 border-dashed border-line p-2">

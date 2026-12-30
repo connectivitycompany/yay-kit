@@ -142,7 +142,7 @@ export const MultiSelect = ({
         >
           <ul aria-label="Selected" className="contents">
             {value.map((v) => (
-              <li key={v} className="flex items-center gap-1 rounded-pill border-2 border-edge bg-accent py-0.5 ps-2.5 pe-0.5 text-sm font-semibold text-on-accent">
+              <li key={v} className="flex items-center gap-1 rounded-[min(var(--yay-radius-pill),1rem)] border-2 border-edge bg-accent py-0.5 ps-2.5 pe-0.5 text-sm font-semibold text-on-accent min-w-0 wrap-anywhere">
                 {labelOf(v)}
                 <button type="button" aria-label={removeLabel(labelOf(v))} onClick={(e) => { e.stopPropagation(); remove(v); }} className="grid size-5 place-items-center rounded-full outline-none hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-focus">
                   <CloseIcon className="size-3" />
@@ -270,13 +270,13 @@ const FacetMenu = ({ facet, picked, onToggle, onClear, locale }: { facet: Facet;
           type="button"
           aria-label={picked.length ? `${facet.label}, ${picked.length} selected` : facet.label}
           className={cn(
-            "flex h-9 items-center gap-1.5 rounded-pill border-2 px-3 text-sm font-semibold outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus",
+            "flex min-h-9 items-center gap-1.5 rounded-[min(var(--yay-radius-pill),1.375rem)] border-2 px-3 text-sm font-semibold outline-none focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus py-1 min-w-0 wrap-anywhere",
             picked.length ? "border-edge bg-accent text-on-accent" : "border-dashed border-line text-fg hover:border-fg-muted",
           )}
         >
           {picked.length ? null : <span aria-hidden="true">+</span>}
           {facet.label}{" "}
-          {picked.length ? <span className="rounded-pill bg-fg px-1.5 text-xs text-surface">{picked.length}</span> : null}
+          {picked.length ? <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] bg-fg px-1.5 text-xs text-surface">{picked.length}</span> : null}
           <ChevronDownIcon aria-hidden="true" className="size-3.5" />
         </button>
       </PopoverTrigger>
@@ -290,7 +290,7 @@ const FacetMenu = ({ facet, picked, onToggle, onClear, locale }: { facet: Facet;
             {shown.map((o) => (
               <label key={o.value} htmlFor={`${id}-${o.value}`} className="flex cursor-pointer items-center gap-2.5 rounded-[10px] px-2 py-1.5 text-sm hover:bg-sunken">
                 <Checkbox id={`${id}-${o.value}`} checked={picked.includes(o.value)} onCheckedChange={() => onToggle(o.value)} className="size-5" />
-                <span className="flex-1">{o.label}</span>
+                <span className="min-w-0 flex-1 wrap-anywhere">{o.label}</span>
                 {o.count !== undefined ? <span className="text-xs tabular-nums text-fg-muted">{fmt.format(o.count)}</span> : null}
               </label>
             ))}
@@ -333,15 +333,15 @@ export const FilterBar = ({ facets, value, onValueChange, search, onSearchChange
         <div className="flex flex-wrap items-center gap-1.5">
           <ul aria-label="Active filters" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
             {active.map((a) => (
-              <li key={`${a.facet.id}:${a.value}`} className="flex items-center gap-1 rounded-pill bg-sunken py-0.5 ps-2.5 pe-0.5 text-xs font-semibold">
-                <span className="text-fg-muted">{a.facet.label}:</span> {a.label}
+              <li key={`${a.facet.id}:${a.value}`} className="flex items-center gap-1 rounded-[min(var(--yay-radius-pill),0.875rem)] bg-sunken py-0.5 ps-2.5 pe-0.5 text-xs font-semibold min-w-0 wrap-anywhere">
+                <span className="text-fg-muted min-w-0 wrap-anywhere">{a.facet.label}:</span> {a.label}
                 <button type="button" aria-label={`Remove ${a.facet.label}: ${a.label}`} onClick={() => toggle(a.facet.id, a.value)} className="grid size-5 place-items-center rounded-full outline-none hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-focus">
                   <CloseIcon className="size-3" />
                 </button>
               </li>
             ))}
           </ul>
-          <button type="button" onClick={() => { onValueChange(Object.fromEntries(facets.map((f) => [f.id, []]))); onSearchChange?.(""); }} className="rounded-pill px-2 py-0.5 text-xs font-bold underline-offset-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus">
+          <button type="button" onClick={() => { onValueChange(Object.fromEntries(facets.map((f) => [f.id, []]))); onSearchChange?.(""); }} className="max-w-full wrap-anywhere rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-0.5 text-xs font-bold underline-offset-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus">
             Clear all
           </button>
         </div>
@@ -373,7 +373,7 @@ const walk = (data: unknown, path: JPath, out: JPath[]) => {
 };
 
 const JsonValue = ({ v }: { v: unknown }) => {
-  if (v === null) return <span className="text-fg-muted">null</span>;
+  if (v === null) return <span className="text-fg-muted min-w-0 wrap-anywhere">null</span>;
   if (typeof v === "string") return <span className="break-all text-success">&quot;{v}&quot;</span>;
   if (typeof v === "number") return <span className="text-[color-mix(in_oklab,var(--color-sky)_60%,var(--color-fg))]">{String(v)}</span>;
   if (typeof v === "boolean") return <span className="text-berry">{String(v)}</span>;
@@ -423,8 +423,8 @@ export const JsonViewer = ({ data, label = "JSON", defaultExpandDepth = 1, copya
     <section aria-labelledby={id} data-slot="json-viewer" className={cn("flex min-w-0 flex-col overflow-hidden rounded-card border-2 border-line bg-surface", className)} {...props}>
       <div className="flex flex-wrap items-center gap-1.5 border-b-2 border-line bg-sunken px-3 py-1.5">
         <h3 id={id} className="m-0 me-auto font-display text-sm font-bold">{label}</h3>
-        <button type="button" onClick={() => setOpen(new Set(all))} className="rounded-pill px-2 py-1 text-xs font-semibold outline-none hover:bg-fg/8 focus-visible:outline-2 focus-visible:outline-focus">Expand all</button>
-        <button type="button" onClick={() => setOpen(new Set())} className="rounded-pill px-2 py-1 text-xs font-semibold outline-none hover:bg-fg/8 focus-visible:outline-2 focus-visible:outline-focus">Collapse all</button>
+        <button type="button" onClick={() => setOpen(new Set(all))} className="rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-1 text-xs font-semibold outline-none hover:bg-fg/8 focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">Expand all</button>
+        <button type="button" onClick={() => setOpen(new Set())} className="rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-1 text-xs font-semibold outline-none hover:bg-fg/8 focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">Collapse all</button>
         {copyable ? <ClipboardButton value={JSON.stringify(data, null, 2)} copyLabel="Copy JSON" /> : null}
       </div>
       <ul className="m-0 max-h-[28rem] list-none overflow-auto py-3 pe-3 ps-7 font-mono text-[13px] leading-6">{node(null, data, "$", true)}</ul>
@@ -553,7 +553,7 @@ export const EmojiPicker = ({ onSelect, recent = [], categories = EMOJI_CATEGORI
         )}
       </div>
       <div aria-hidden="true" className="flex h-10 items-center gap-2 border-t-2 border-line px-3 text-sm">
-        {hover ? <><span className="text-xl">{hover.char}</span><span className="truncate font-semibold capitalize">{hover.name}</span></> : <span className="text-fg-muted">Pick an emoji</span>}
+        {hover ? <><span className="text-xl">{hover.char}</span><span className="truncate font-semibold capitalize">{hover.name}</span></> : <span className="text-fg-muted min-w-0 wrap-anywhere">Pick an emoji</span>}
       </div>
     </div>
   );
@@ -607,7 +607,7 @@ export const ModelPicker = ({ models, value, onValueChange, label = "Model", cla
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button type="button" data-slot="model-picker" aria-label={`${label}: ${cur?.name ?? "none"}`} className={cn("flex h-10 items-center gap-2 rounded-pill border-2 border-line bg-surface ps-3 pe-2 text-sm font-semibold text-fg outline-none hover:border-fg-muted focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus data-[state=open]:border-fg", className)}>
+        <button type="button" data-slot="model-picker" aria-label={`${label}: ${cur?.name ?? "none"}`} className={cn("flex min-h-10 items-center gap-2 rounded-[min(var(--yay-radius-pill),1.375rem)] border-2 border-line bg-surface ps-3 pe-2 text-sm font-semibold text-fg outline-none hover:border-fg-muted focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus data-[state=open]:border-fg py-1 min-w-0 wrap-anywhere", className)}>
           <span aria-hidden="true">✦</span>
           {cur?.name ?? "Pick a model"}
           <ChevronDownIcon aria-hidden="true" className="size-4 text-fg-muted" />
@@ -621,7 +621,7 @@ export const ModelPicker = ({ models, value, onValueChange, label = "Model", cla
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="flex items-center gap-2">
                   <span className="font-bold">{m.name}</span>
-                  {m.badge ? <span className="rounded-pill border border-current px-1.5 text-[10px] font-bold uppercase tracking-wide">{m.badge}</span> : null}
+                  {m.badge ? <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] border border-current px-1.5 text-[10px] font-bold uppercase tracking-wide">{m.badge}</span> : null}
                   {m.provider ? <span className="ms-auto text-xs opacity-70">{m.provider}</span> : null}
                 </span>
                 {m.description ? <span className="text-xs leading-snug opacity-80">{m.description}</span> : null}
@@ -676,12 +676,12 @@ export const WorkspaceSwitcher = ({ workspaces, value, onValueChange, onCreate, 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button type="button" data-slot="workspace-switcher" aria-label={compact ? `Workspace: ${cur?.name}` : undefined} className={cn("flex min-w-0 items-center gap-2.5 rounded-[14px] p-1.5 text-start outline-none hover:bg-sunken focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus data-[state=open]:bg-sunken", !compact && "w-full pe-2.5", className)}>
+        <button type="button" data-slot="workspace-switcher" aria-label={compact ? `Workspace: ${cur?.name}` : undefined} className={cn("flex min-w-0 max-w-full items-center gap-2.5 rounded-[14px] p-1.5 text-start outline-none hover:bg-sunken focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus data-[state=open]:bg-sunken", !compact && "w-full pe-2.5", className)}>
           {cur ? <WsMark w={cur} size="size-9" /> : null}
           {!compact && cur ? (
             <>
               <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                <span className="truncate text-sm font-bold">{cur.name}{cur.plan ? <span className="sr-only">,&nbsp;</span> : null}</span>
+                <span className="truncate text-sm font-bold min-w-0">{cur.name}{cur.plan ? <span className="sr-only">,&nbsp;</span> : null}</span>
                 {cur.plan ? <span className="truncate text-xs text-fg-muted">{cur.plan}</span> : null}
               </span>
               <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
@@ -696,7 +696,7 @@ export const WorkspaceSwitcher = ({ workspaces, value, onValueChange, onCreate, 
             <DropdownMenuRadioItem key={w.id} value={w.id} aria-label={w.unread ? `${w.name}, ${w.unread} unread` : w.name}>
               <WsMark w={w} size="size-6" />
               <span className="min-w-0 flex-1 truncate">{w.name}</span>{" "}
-              {w.unread ? <span className="rounded-pill bg-primary px-1.5 text-xs font-bold text-on-primary">{w.unread}</span> : null}
+              {w.unread ? <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] bg-primary px-1.5 text-xs font-bold text-on-primary">{w.unread}</span> : null}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>

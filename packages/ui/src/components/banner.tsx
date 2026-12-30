@@ -72,7 +72,7 @@ export const Banner = ({
         </span>
       ) : null}
       <p className="m-0 min-w-0 font-semibold text-pretty">{children}</p>
-      {action ? <div className="shrink-0">{action}</div> : null}
+      {action ? <div className="max-w-full shrink-0 wrap-anywhere">{action}</div> : null}
       {dismissible ? (
         <button
           type="button"

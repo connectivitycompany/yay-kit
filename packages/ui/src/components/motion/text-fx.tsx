@@ -113,9 +113,9 @@ export const GradientText = ({ colors = themeColors, duration = 12, glow = false
 /* ---- HighlighterText --------------------------------------------------------- */
 
 const penTone = {
-  sunny: "[--pen:var(--yay-color-accent)] [--pen-ink:var(--yay-color-on-accent)]",
-  tomato: "[--pen:var(--yay-color-primary)] [--pen-ink:var(--yay-color-on-primary)]",
-  mint: "[--pen:var(--yay-color-success)] [--pen-ink:var(--yay-color-on-success)]",
+  sunny: "[--pen:var(--yay-color-accent)] [--pen-ink:var(--yay-color-on-accent)] min-w-0 wrap-anywhere",
+  tomato: "[--pen:var(--yay-color-primary)] [--pen-ink:var(--yay-color-on-primary)] min-w-0 wrap-anywhere",
+  mint: "[--pen:var(--yay-color-success)] [--pen-ink:var(--yay-color-on-success)] min-w-0 wrap-anywhere",
 };
 
 export interface HighlighterTextProps extends ComponentProps<"mark"> {

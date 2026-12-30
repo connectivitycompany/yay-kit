@@ -238,7 +238,7 @@ export const PaySheet = ({ merchant, lines = [], total, cards, defaultCard, onPa
         </fieldset>
       ) : (
         <div className="flex flex-col gap-2">
-        <span className="text-sm font-semibold text-fg-muted">{l.payWith}</span>
+        <span className="text-sm font-semibold text-fg-muted min-w-0 wrap-anywhere">{l.payWith}</span>
         <div className="flex items-center gap-3 rounded-[14px] bg-sunken p-3">
           {mini(card)}
           {nameOf(card)}
@@ -326,7 +326,7 @@ export const TapToPay = ({ amount, status = "ready", merchant, labels, className
   const words = { ...tapWords, ...labels }, over = status === "paid" || status === "failed";
   return (
     <div data-slot="tap-to-pay" data-status={status} className={cn("flex w-full max-w-[17rem] flex-col items-center gap-5 rounded-[36px] border-[6px] border-[#1f1b24] bg-canvas px-5 pb-8 pt-7 text-center text-fg shadow-sticker dark:border-line", className)} {...props}>
-      <div className="flex flex-col gap-1">{merchant ? <span className="text-sm font-semibold text-fg-muted">{merchant}</span> : null}<strong className="font-display text-4xl font-extrabold tracking-[-0.03em] tabular-nums">{amount}</strong></div>
+      <div className="flex flex-col gap-1">{merchant ? <span className="text-sm font-semibold text-fg-muted min-w-0 wrap-anywhere">{merchant}</span> : null}<strong className="font-display text-4xl font-extrabold tracking-[-0.03em] tabular-nums">{amount}</strong></div>
       <div aria-hidden="true" className="relative grid size-40 place-items-center">
         {over ? null : [0, 1, 2].map((i) => <span key={i} className="yay-tap-wave absolute inset-0 rounded-full border-[3px] border-primary" style={{ "--at": i, "--speed": status === "reading" ? 0.5 : 1 } as CSSProperties} />)}
         <span className={cn("relative grid size-24 place-items-center rounded-full transition-colors duration-300", status === "paid" ? "bg-success text-on-success" : status === "failed" ? "bg-danger text-on-danger" : "bg-primary text-on-primary")}>

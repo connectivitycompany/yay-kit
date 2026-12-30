@@ -13,7 +13,8 @@ YaYKit is a React 19 + Tailwind CSS 4 kit: primitives from `@yaykit/ui`, colours
 2. Look things up instead of guessing names or props. Use the YaYKit MCP tools if they're connected (`suggest`, `search`, `get_primitive`). Otherwise use the command line:
    - `npx -y @yaykit/mcp search date picker`
    - `npx -y @yaykit/mcp show date-picker` for the import line, props, examples and accessibility notes
-3. Start from the biggest ready piece. For a whole screen, look for a template first, then an app screen or page sections (one file each), then compose primitives.
+3. Before writing a hook or a small function yourself (debounce, storage, dates, prices, forms), search for a helper: they come from `@yaykit/ui` too (`get_helper`, or `show useDebounce`). For a yes or no question, `await ask({ title })` with one `<DialogHost />` in the layout.
+4. Start from the biggest ready piece. For a whole screen, look for a template first, then an app screen or page sections (one file each), then compose primitives.
 
 ## Writing it
 

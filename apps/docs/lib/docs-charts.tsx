@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Card, DonutChart, FunnelChart, Gauge, RadarChart, RadialRings, SankeyChart, ScatterChart, Slider, Sparkline, Stat, StatLabel, StatValue, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Treemap, WorldMap } from "@yaykit/ui";
+import { BarList, BarSegment, Card, DonutChart, FunnelChart, Gauge, PieChart, RadarChart, RadialRings, SankeyChart, ScatterChart, Slider, Sparkline, Stat, StatLabel, StatValue, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Treemap, WorldMap } from "@yaykit/ui";
 import type { ComponentDoc } from "./doc-types";
 
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
@@ -49,7 +49,11 @@ const MapDemo = () => (
   <WorldMap title="Orders by country" description="Last 12 months" valueLabel="Orders" values={{ NL: 1840, DE: 1210, FR: 640, GB: 980, US: 1420, CA: 310, AM: 160, JP: 270, AU: 190, BR: 85, SE: 220, ES: 340, IN: 75, ZA: 40 }} markers={[{ lat: 51.92, lng: 4.48, label: "Rotterdam" }, { lat: 35.68, lng: 139.69, label: "Tokyo" }]} />
 );
 
-export { MapDemo, RadarDemo, ScatterDemo, TreemapDemo };
+const gb = { style: "unit", unit: "gigabyte", maximumFractionDigits: 0 } as const;
+const topPages = [{ label: "/pricing", value: 4820 }, { label: "/", value: 9310 }, { label: "/blog/how-we-pack", value: 2140 }, { label: "/shop/mugs", value: 3675 }, { label: "/about", value: 960 }, { label: "/careers", value: 410 }, { label: "/contact", value: 655 }];
+const storage = [{ label: "Photos", value: 38 }, { label: "Videos", value: 21 }, { label: "Files", value: 9 }, { label: "Mail", value: 4 }];
+
+export { gb, MapDemo, RadarDemo, ScatterDemo, storage, topPages, TreemapDemo };
 
 export const chartsDocs: Record<string, ComponentDoc> = {
   "donut-chart": {
@@ -72,6 +76,80 @@ export const chartsDocs: Record<string, ComponentDoc> = {
       { name: "data", type: "{ label; value }[]", description: "Parts; sorted largest first." },
       { name: "title", type: "string", description: "Required — names the chart." },
       { name: "centerLabel", type: "string", default: `"Total"`, description: "Under the total." },
+      { name: "valueFormat / locale", type: "Intl.NumberFormatOptions / string", description: "Formatting." },
+    ],
+  },
+  "pie-chart": {
+    importLine: `import { PieChart } from "@yaykit/ui";`,
+    sections: [
+      {
+        id: "pie",
+        title: "Where orders come from",
+        description: "Best with two or three parts. For more, or for close numbers, a Bar List is easier to read.",
+        code: `<PieChart\n  title="Where orders come from"\n  data={[\n    { label: "Website", value: 640 },\n    { label: "Shop", value: 290 },\n    { label: "Phone", value: 80 },\n  ]}\n/>`,
+        render: () => <div className="w-full max-w-sm"><PieChart title="Where orders come from" data={[{ label: "Website", value: 640 }, { label: "Shop", value: 290 }, { label: "Phone", value: 80 }]} /></div>,
+      },
+    ],
+    a11y: ["An image whose name lists every part and its share.", tableNote],
+    props: [
+      { name: "data", type: "{ label; value }[]", description: "Parts, sorted largest first. After five, the small ones become one." },
+      { name: "title", type: "string", description: "Required. Names the chart." },
+      { name: "otherLabel", type: "string", default: `"Other"`, description: "Name of the part that holds the small ones." },
+      { name: "valueFormat / locale", type: "Intl.NumberFormatOptions / string", description: "Formatting." },
+      { name: "size", type: "number", default: "220", description: "Width in pixels." },
+    ],
+  },
+  "bar-list": {
+    importLine: `import { BarList } from "@yaykit/ui";`,
+    sections: [
+      {
+        id: "pages",
+        title: "Top pages",
+        description: "Sorted for you. The button shows the ones past the limit.",
+        code: `<BarList\n  title="Top pages"\n  valueLabel="Visits"\n  limit={5}\n  data={[\n    { label: "/", value: 9310 },\n    { label: "/pricing", value: 4820 },\n    …\n  ]}\n/>`,
+        render: () => <div className="w-full max-w-md"><BarList title="Top pages" valueLabel="Visits" limit={5} data={topPages} /></div>,
+      },
+      {
+        id: "links",
+        title: "With links and money",
+        code: `<BarList\n  title="Best sellers"\n  valueFormat={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}\n  data={[\n    { label: "Enamel mug", value: 7560, href: "/primitives/product-card" },\n    { label: "Soup bowl", value: 4200, href: "/primitives/product-card" },\n    { label: "Side plate", value: 2310, href: "/primitives/product-card" },\n  ]}\n/>`,
+        render: () => <div className="w-full max-w-md"><BarList title="Best sellers" valueFormat={usd} data={[{ label: "Enamel mug", value: 7560, href: "/primitives/product-card" }, { label: "Soup bowl", value: 4200, href: "/primitives/product-card" }, { label: "Side plate", value: 2310, href: "/primitives/product-card" }]} /></div>,
+      },
+    ],
+    a11y: ["A real ordered list, so names and numbers are read as text and no extra table is needed.", "The bars are decoration."],
+    props: [
+      { name: "data", type: "{ label; value; href?; icon? }[]", description: "The rows. `href` makes the name a link." },
+      { name: "title", type: "string", description: "Required. Names the list." },
+      { name: "limit", type: "number", description: "Show this many, with a button for the others." },
+      { name: "sort", type: "boolean", default: "true", description: "Largest first. Turn it off to keep your order." },
+      { name: "valueLabel", type: "string", description: "What the numbers count." },
+      { name: "valueFormat / locale", type: "Intl.NumberFormatOptions / string", description: "Formatting." },
+      { name: "moreLabel / lessLabel", type: "(hidden: number) => string / string", description: "Words on the button." },
+    ],
+  },
+  "bar-segment": {
+    importLine: `import { BarSegment } from "@yaykit/ui";`,
+    sections: [
+      {
+        id: "storage",
+        title: "What fills the disk",
+        description: "With `max`, the rest of the bar is what's left.",
+        code: `<BarSegment\n  title="Storage"\n  description="100 GB plan"\n  max={100}\n  valueFormat={{ style: "unit", unit: "gigabyte" }}\n  data={[\n    { label: "Photos", value: 38 },\n    { label: "Videos", value: 21 },\n    { label: "Files", value: 9 },\n    { label: "Mail", value: 4 },\n  ]}\n/>`,
+        render: () => <div className="w-full max-w-lg"><BarSegment title="Storage" description="100 GB plan" max={100} valueFormat={gb} data={storage} /></div>,
+      },
+      {
+        id: "whole",
+        title: "Without a limit",
+        code: `<BarSegment title="Time this week" valueFormat={{ style: "unit", unit: "hour" }} data={[{ label: "Making", value: 22 }, { label: "Packing", value: 9 }, { label: "Email", value: 6 }]} />`,
+        render: () => <div className="w-full max-w-lg"><BarSegment title="Time this week" valueFormat={{ style: "unit", unit: "hour" }} data={[{ label: "Making", value: 22 }, { label: "Packing", value: 9 }, { label: "Email", value: 6 }]} /></div>,
+      },
+    ],
+    a11y: ["An image whose name lists every part and its value.", tableNote],
+    props: [
+      { name: "data", type: "{ label; value }[]", description: "Parts, sorted largest first. After five, the small ones become one." },
+      { name: "title", type: "string", description: "Required. Names the chart." },
+      { name: "max", type: "number", description: "The full length, when the parts don't fill it." },
+      { name: "restLabel", type: "string", default: `"Free"`, description: "Name of the empty part." },
       { name: "valueFormat / locale", type: "Intl.NumberFormatOptions / string", description: "Formatting." },
     ],
   },

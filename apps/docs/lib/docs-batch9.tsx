@@ -55,7 +55,7 @@ import {
 import type { ComponentDoc } from "./doc-types";
 
 const Chip = ({ c = "bg-accent text-on-accent", children }: { c?: string; children: ReactNode }) => (
-  <span className={`grid min-h-10 place-items-center rounded-[12px] border-[3px] border-edge px-3 font-display font-extrabold shadow-sticker ${c}`}>{children}</span>
+  <span className={`grid min-h-10 place-items-center rounded-[12px] border-[3px] border-edge min-w-0 max-w-full wrap-anywhere px-3 py-1 text-center font-display font-extrabold shadow-sticker ${c}`}>{children}</span>
 );
 const tones = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-success text-on-success", "bg-surface text-fg"];
 const Star = () => (
@@ -125,7 +125,7 @@ const LocaleDemo = () => {
       />
       <LocaleProvider locale={locale}>
         <div className="grid w-full max-w-md gap-4 rounded-card border-2 border-dashed border-line p-5">
-          <p className="text-sm text-fg-muted">Everything below reads the provider — no locale props.</p>
+          <p className="wrap-anywhere text-sm text-fg-muted">Everything below reads the provider — no locale props.</p>
           <p className="font-display text-2xl font-extrabold">
             <FormatNumber value={1234.5} style="currency" currency="EUR" /> · <FormatByte value={1_500_000} />
           </p>
@@ -189,7 +189,7 @@ export const batch9Docs: Record<string, ComponentDoc> = {
 <Center absolute>…</Center>   // over a positioned parent`,
     () => (
       <div className="relative grid w-full gap-4 sm:grid-cols-2">
-        <Center className="h-40 rounded-card border-2 border-dashed border-line"><Chip>Centred</Chip></Center>
+        <Center className="min-h-40 rounded-card border-2 border-dashed border-line"><Chip>Centred</Chip></Center>
         <div className="relative h-40 rounded-card bg-[linear-gradient(135deg,var(--yay-color-sky),var(--yay-color-success))]"><Center absolute><Chip c="bg-surface text-fg">Absolute</Chip></Center></div>
       </div>
     ),
@@ -222,9 +222,9 @@ export const batch9Docs: Record<string, ComponentDoc> = {
     () => (
       <div className="grid w-full gap-8 sm:grid-cols-2">
         <Stack gap={3} separator className="rounded-card border-2 border-line bg-surface p-4">
-          <span className="font-display font-bold">Smug cats</span>
-          <span className="font-display font-bold">Tiny cacti</span>
-          <span className="font-display font-bold">Pizza party</span>
+          <span className="min-w-0 wrap-anywhere font-display font-bold">Smug cats</span>
+          <span className="min-w-0 wrap-anywhere font-display font-bold">Tiny cacti</span>
+          <span className="min-w-0 wrap-anywhere font-display font-bold">Pizza party</span>
         </Stack>
         <Stack direction="row" gap={3} separator><Chip>A</Chip><Chip c={tones[0]}>B</Chip><Chip c={tones[2]}>C</Chip></Stack>
       </div>
@@ -266,7 +266,7 @@ export const batch9Docs: Record<string, ComponentDoc> = {
     () => (
       <Grid minChildWidth="9rem" gap={4} className="w-full">
         {["Cats", "Foxes", "Cacti", "Pizza", "Tacos", "Words"].map((x, i) => (
-          <Card key={x} tilt={i % 2 ? "right" : "left"} className="items-center p-4 font-display font-extrabold">{x}</Card>
+          <Card key={x} tilt={i % 2 ? "right" : "left"} className="items-center p-4 text-center font-display font-extrabold wrap-anywhere">{x}</Card>
         ))}
       </Grid>
     ),
@@ -316,7 +316,7 @@ export const batch9Docs: Record<string, ComponentDoc> = {
   <Float placement="top-end"><Badge>3</Badge></Float>
 </div>`,
     () => (
-      <Flex gap={8} align="center">
+      <Flex wrap gap={8} align="center" justify="center">
         <div className="relative"><Avatar size="lg"><AvatarFallback tone="sky">GM</AvatarFallback></Avatar><Float placement="top-end" offset="6px"><Badge variant="tomato">3</Badge></Float></div>
         <div className="relative"><Chip c={tones[3]}>Inbox</Chip><Float placement="top-start"><span className="size-3.5 rounded-full border-2 border-edge bg-success" /></Float></div>
         <div className="relative h-16 w-24 rounded-[14px] border-2 border-dashed border-line"><Float placement="bottom-center"><Badge variant="mint">new</Badge></Float></div>

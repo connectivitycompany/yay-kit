@@ -87,7 +87,7 @@ const CommentItem = ({ c, depth, ctx }: { c: Comment; depth: number; ctx: { onRe
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm">
             <span id={nameId} className="font-semibold">{c.author.name}</span>
-            {c.badge ? <span className="rounded-pill bg-sunken px-2 text-xs font-semibold">{c.badge}</span> : null}{" "}
+            {c.badge ? <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] bg-sunken px-2 text-xs font-semibold">{c.badge}</span> : null}{" "}
             <span className="text-xs text-fg-muted"><Timestamp date={c.at} locale={ctx.locale} /></span>
           </p>
           <p className="m-0 whitespace-pre-line break-words">{c.text}</p>
@@ -100,18 +100,18 @@ const CommentItem = ({ c, depth, ctx }: { c: Comment; depth: number; ctx: { onRe
                 setLiked(!liked);
                 ctx.onLikeChange?.(c.id, !liked);
               }}
-              className={cn("flex items-center gap-1 rounded-pill px-2 py-1 font-semibold outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus", liked ? "text-danger" : "text-fg-muted")}
+              className={cn("flex items-center gap-1 rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-1 font-semibold outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus", liked ? "text-danger" : "text-fg-muted")}
             >
               <span aria-hidden="true">{liked ? "♥" : "♡"}</span>
               <span aria-hidden="true" className="tabular-nums">{likes || ""}</span>
             </button>
             {ctx.onReply ? (
-              <button type="button" aria-expanded={replying} onClick={() => setReplying((r) => !r)} className="rounded-pill px-2 py-1 font-semibold text-fg-muted outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">
+              <button type="button" aria-expanded={replying} onClick={() => setReplying((r) => !r)} className="rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-1 font-semibold text-fg-muted outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">
                 Reply{" "}<span className="sr-only">to {c.author.name}</span>
               </button>
             ) : null}
             {kids.length ? (
-              <button type="button" aria-expanded={!collapsed} onClick={() => setCollapsed((v) => !v)} className="rounded-pill px-2 py-1 font-semibold text-fg-muted outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">
+              <button type="button" aria-expanded={!collapsed} onClick={() => setCollapsed((v) => !v)} className="rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-1 font-semibold text-fg-muted outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">
                 {collapsed ? `Show ${countAll(kids)} ${countAll(kids) === 1 ? "reply" : "replies"}` : "Hide replies"}
               </button>
             ) : null}
@@ -221,9 +221,9 @@ export const NotificationCenter = ({ notifications, onRead, onReadAll, onOpen, l
         ) : null}
       </PopoverTrigger>
       <PopoverContent align="end" aria-labelledby={headingId} className="w-[min(22rem,calc(100vw-2rem))] p-0">
-        <div className="flex items-center justify-between gap-2 border-b-2 border-line px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line px-4 py-3">
           <h2 id={headingId} className="m-0 font-display text-base font-extrabold">Notifications</h2>
-          {unread && onReadAll ? <button type="button" onClick={onReadAll} className="text-sm font-semibold underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-focus">Mark all as read</button> : null}
+          {unread && onReadAll ? <button type="button" onClick={onReadAll} className="min-w-0 wrap-anywhere text-sm font-semibold underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-focus">Mark all as read</button> : null}
         </div>
         <div role="tablist" aria-label="Show" className="flex gap-1 px-3 pt-2">
           {(["all", "unread"] as const).map((t) => (
@@ -233,7 +233,7 @@ export const NotificationCenter = ({ notifications, onRead, onReadAll, onOpen, l
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={cn("rounded-pill px-3 py-1 text-sm font-semibold outline-none focus-visible:outline-2 focus-visible:outline-focus", tab === t ? "bg-fg text-surface" : "text-fg-muted hover:bg-sunken")}
+              className={cn("max-w-full wrap-anywhere rounded-[min(var(--yay-radius-pill),1rem)] px-3 py-1 text-sm font-semibold outline-none focus-visible:outline-2 focus-visible:outline-focus", tab === t ? "bg-fg text-surface" : "text-fg-muted hover:bg-sunken")}
             >
               {t === "all" ? "All" : `Unread (${unread})`}
             </button>
@@ -340,14 +340,14 @@ export const Poll = ({ question, options, value: valueProp, onVote, meta, locale
         <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
           <legend className="sr-only">{question}</legend>
           {options.map((o) => (
-            <label key={o.id} className={cn("flex cursor-pointer items-center gap-3 rounded-[calc(12px*var(--yay-radius-scale,1))] border-2 px-3 py-2 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus", picked === o.id ? "border-fg bg-sunken font-semibold" : "border-line hover:border-fg")}>
+            <label key={o.id} className={cn("flex cursor-pointer items-center gap-3 rounded-[calc(12px*var(--yay-radius-scale,1))] border-2 px-3 py-2 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus min-w-0 wrap-anywhere", picked === o.id ? "border-fg bg-sunken font-semibold" : "border-line hover:border-fg")}>
               <input type="radio" name={qid} value={o.id} checked={picked === o.id} onChange={() => setPicked(o.id)} className="size-4 accent-[var(--yay-color-primary)]" />
               {o.label}
             </label>
           ))}
         </fieldset>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-fg-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-fg-muted wrap-anywhere">
         <span role="status">{voted ? `${n.format(total)} votes · thanks for voting` : `${n.format(total)} votes`}{meta ? <> · {meta}</> : null}</span>
         {!voted ? <Button type="submit" size="sm" disabled={!picked}>Vote</Button> : null}
       </div>

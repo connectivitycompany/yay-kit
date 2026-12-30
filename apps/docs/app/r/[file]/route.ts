@@ -1,4 +1,4 @@
-import { shadcnIndex, shadcnItem, shadcnSlugs } from "@/lib/shadcn";
+import { registryItem, shadcnIndex, shadcnSlugs } from "@/lib/shadcn";
 
 /** The shadcn registry: `npx shadcn@latest add https://yaykit.co/r/button.json`. */
 export const dynamic = "force-static";
@@ -8,6 +8,6 @@ export const generateStaticParams = async () => ["registry", ...(await shadcnSlu
 
 export const GET = async (_: Request, { params }: { params: Promise<{ file: string }> }) => {
   const name = (await params).file.replace(/\.json$/, "");
-  const body = name === "registry" ? await shadcnIndex() : await shadcnItem(name);
+  const body = name === "registry" ? await shadcnIndex() : await registryItem(name);
   return body ? Response.json(body) : new Response("Not found", { status: 404 });
 };

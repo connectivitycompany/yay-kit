@@ -1,5 +1,11 @@
 # @yaykit/mcp
 
+## 0.4.0
+
+### Minor Changes
+
+- Your assistant can find the new helpers: `search`, `suggest` and `browse` know them, and `get_helper` gives a hook or function with an example and its code. On the command line, `show useDebounce` and `add useDebounce` work too.
+
 ## 0.3.5
 
 ### Patch Changes

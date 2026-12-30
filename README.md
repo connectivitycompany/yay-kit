@@ -23,7 +23,7 @@ YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 ap
   <tr>
     <td width="50%" valign="top">
       <a href="https://yaykit.co/primitives"><img src=".github/assets/primitives.jpg" alt="Buttons, badges, fields, avatars and tabs from the kit"></a>
-      <h3><a href="https://yaykit.co/primitives">500 primitives</a></h3>
+      <h3><a href="https://yaykit.co/primitives">500+ primitives</a></h3>
       Buttons to calendars, charts, payments and AI, each with live demos, props and accessibility notes.
     </td>
     <td width="50%" valign="top">
@@ -52,12 +52,15 @@ YaYKit is a free, open-source UI kit for Next.js, Vite and any other React 19 ap
     </td>
     <td width="50%" valign="top">
       <a href="https://yaykit.co/icons"><img src=".github/assets/icons.jpg" alt="A grid of pink line icons with a soft fill"></a>
-      <h3><a href="https://yaykit.co/icons">76 animated icons</a></h3>
+      <h3><a href="https://yaykit.co/icons">231 animated icons</a></h3>
       Icons that act out what they mean, in any colour, as lines or softly filled.
     </td>
   </tr>
 </table>
 
+- **Helpers:** [160+ React hooks and small functions](https://yaykit.co/helpers) for storage, timers, dates, prices, forms and color, each with a live example.
+- **Guides:** [step by step](https://yaykit.co/guides) for Next.js, Vite, React Router, TanStack Router, Astro and Storybook, plus forms, testing and theming.
+- **Figma:** [the theme as variables](https://yaykit.co/figma), in light and dark.
 - **Accessible:** built for keyboards and screen readers, and still for people who ask for less motion.
 - **For AI apps too:** [24 primitives](https://yaykit.co/ai) for voice, prompts, agents and answers with sources. They work with any model.
 - **Every language:** right-to-left layouts are built in.

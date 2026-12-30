@@ -12,7 +12,8 @@ const reg = {
     { slug: "button", name: "Button", description: "Press it.", category: "Actions", status: "ready", url: "/primitives/button", sourceFiles: ["components/button.tsx", "lib/cn.ts"] },
     { slug: "badge", name: "Badge", description: "A label.", category: "Data display", status: "ready", url: "/primitives/badge", sourceFiles: ["lib/cn.ts"] },
   ],
-  sources: { "components/button.tsx": 'import { cva } from "class-variance-authority";', "lib/cn.ts": "export const cn = 1;" },
+  sources: { "components/button.tsx": 'import { cva } from "class-variance-authority";', "lib/cn.ts": "export const cn = 1;", "hooks/use-toggle.ts": "export const useToggle = 1;" },
+  helpers: [{ slug: "use-toggle", name: "useToggle", description: "On or off.", category: "State", url: "/helpers/use-toggle", importLine: 'import { useToggle } from "@yaykit/ui";', example: "useToggle();", sourceFiles: ["hooks/use-toggle.ts"] }],
   sections: [{ slug: "live-receipt", name: "Live Receipt", description: "Adds itself up.", category: "Prices", code: "section code" }],
   screens: [{ slug: "fuse-box", name: "Fuse Box", description: "Trips.", category: "Home", code: "screen code" }],
   templates: [{ slug: "shop", name: "Shop", description: "Sell.", files: [{ path: "page.tsx", code: "page" }, { path: "_lib/data.ts", code: "data" }] }],
@@ -44,6 +45,16 @@ test("add copies a primitive with its helpers and says what to install", async (
   assert.equal(r.code, 0);
   assert.equal(await readFile(join(to, "lib/cn.ts"), "utf8"), "export const cn = 1;");
   assert.match(r.out, /npm install class-variance-authority/);
+});
+
+test("helpers go by slug or name, and need no styles", async () => {
+  const to = join(dir, "helpers");
+  const r = await go("add", "useToggle", "--dir", to);
+  assert.equal(r.code, 0);
+  assert.equal(await readFile(join(to, "hooks/use-toggle.ts"), "utf8"), "export const useToggle = 1;");
+  assert.doesNotMatch(r.out, /npm install/);
+  assert.match((await go("show", "use-toggle")).out, /## Source \(hooks\/use-toggle\.ts\)/);
+  assert.match((await go("list", "helpers")).out, /use-toggle +State/);
 });
 
 test("add keeps your edits unless forced", async () => {

@@ -2,18 +2,19 @@
 // (HTTP) endpoint on the docs site, so both always behave the same.
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { browseText, checkText, itemsOf, primitiveSourceText, primitiveText, find, norm, pieceText, search, setupText, suggestText, templateText, themeText } from "./registry.mjs";
+import { browseText, checkText, itemsOf, primitiveSourceText, primitiveText, find, helperText, norm, pieceText, search, setupText, suggestText, templateText, themeText } from "./registry.mjs";
 import { VERSION } from "./version.mjs";
 
 /** Sent to the assistant when it connects: how to use YaYKit well. */
-export const INSTRUCTIONS = `YaYKit is a React/Next.js UI kit (Tailwind 4, "Sticker Pop" style) with primitives, sections (parts of a page, one file each), app screens (one file each) and templates (whole apps).
+export const INSTRUCTIONS = `YaYKit is a React/Next.js UI kit (Tailwind 4, "Sticker Pop" style) with primitives, helpers (React hooks and small functions), sections (parts of a page, one file each), app screens (one file each) and templates (whole apps).
 How to work with it:
 1. For a whole screen or feature, call suggest first; for one thing, call search. Use browse to list a category.
 2. Prefer the biggest ready piece: a template, then an app screen or page sections, then primitives. Copy template, screen and section code as-is, then edit.
 3. Before using a primitive, call get_primitive for its import line, props and accessibility notes. Import from "@yaykit/ui"; only use get_primitive_source when the user wants to own the code.
-4. If the project doesn't have YaYKit yet, follow get_setup.
-5. Every chart, table, carousel and dialog needs its title/label/caption; icon-only buttons need aria-label. Run check_usage on code you wrote before you finish.
-6. To change the look, use get_theme (palettes and CSS variables) instead of hard-coding colours.`;
+4. Before writing a hook or a small function (dates, prices, forms, colours, storage, timers), search for a helper and call get_helper.
+5. If the project doesn't have YaYKit yet, follow get_setup.
+6. Every chart, table, carousel and dialog needs its title/label/caption; icon-only buttons need aria-label. Run check_usage on code you wrote before you finish.
+7. To change the look, use get_theme (palettes and CSS variables) instead of hard-coding colours.`;
 
 /** A ready MCP server with every tool, prompt and resource. */
 export const createServer = (registry, base = "https://yaykit.co") => {
@@ -37,8 +38,8 @@ export const registerTools = (server, registry, base = "https://yaykit.co") => {
     "search",
     {
       title: "Search YaYKit",
-      description: "Find YaYKit primitives, sections (hero, pricing, FAQ, footer…), app screens and templates (whole sites). Understands plain words, e.g. 'date picker', 'invoice', 'dashboard'.",
-      inputSchema: { query: z.string().describe("What you're looking for"), kind: z.enum(["all", "primitive", "section", "screen", "template"]).default("all") },
+      description: "Find YaYKit primitives, helpers (hooks and functions), sections (hero, pricing, FAQ, footer…), app screens and templates (whole sites). Understands plain words, e.g. 'date picker', 'invoice', 'dashboard'.",
+      inputSchema: { query: z.string().describe("What you're looking for"), kind: z.enum(["all", "primitive", "helper", "section", "screen", "template"]).default("all") },
       annotations: { readOnlyHint: true },
     },
     async ({ query, kind }) => {
@@ -52,7 +53,7 @@ export const registerTools = (server, registry, base = "https://yaykit.co") => {
     "suggest",
     {
       title: "Suggest pieces for a screen",
-      description: "Describe a screen or feature in plain words ('settings page with a save bar', 'checkout with address form') and get the templates, screens, sections and primitives to build it from.",
+      description: "Describe a screen or feature in plain words ('settings page with a save bar', 'checkout with address form') and get the templates, screens, sections, primitives and helpers to build it from.",
       inputSchema: { description: z.string().describe("What you want to build") },
       annotations: { readOnlyHint: true },
     },
@@ -64,7 +65,7 @@ export const registerTools = (server, registry, base = "https://yaykit.co") => {
     {
       title: "Browse YaYKit by category",
       description: "List the categories (with counts), or everything in one category, e.g. 'Charts' primitives.",
-      inputSchema: { kind: z.enum(["primitive", "section", "screen", "template"]).default("primitive"), category: z.string().optional().describe("A category name from the list") },
+      inputSchema: { kind: z.enum(["primitive", "helper", "section", "screen", "template"]).default("primitive"), category: z.string().optional().describe("A category name from the list") },
       annotations: { readOnlyHint: true },
     },
     async ({ kind, category }) => text(browseText(await registry(), kind, category)),
@@ -96,6 +97,21 @@ export const registerTools = (server, registry, base = "https://yaykit.co") => {
       const reg = await registry();
       const c = find(reg, "primitive", slug);
       return c ? text(primitiveSourceText(reg, c, file)) : notFound("primitive", slug);
+    },
+  );
+
+  server.registerTool(
+    "get_helper",
+    {
+      title: "Get a YaYKit helper",
+      description: "A React hook (useDebounce, useLocalStorage…) or a small function (formatPrice, slugify…): its import line, an example and its code.",
+      inputSchema: { slug: z.string().describe("Helper slug or name, e.g. 'use-debounce' or 'useDebounce'") },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ slug }) => {
+      const reg = await registry();
+      const h = itemsOf(reg, "helper").find((x) => x.slug === slug || x.name === slug);
+      return h ? text(helperText(reg, h, base)) : notFound("helper", slug);
     },
   );
 
@@ -209,11 +225,12 @@ ${code}
   );
 };
 
-/** Primitives, sections, screens and templates as resources apps can attach to a chat. */
+/** Primitives, helpers, sections, screens and templates as resources apps can attach to a chat. */
 export const registerResources = (server, registry, base = "https://yaykit.co") => {
   const md = (uri, t) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: t }] });
   const kinds = [
     ["primitive", (reg, x) => primitiveText(x, base)],
+    ["helper", (reg, x) => helperText(reg, x, base)],
     ["section", (reg, x) => pieceText("section", x, base)],
     ["screen", (reg, x) => pieceText("screen", x, base)],
     ["template", (reg, x) => templateText(x, undefined, base)],

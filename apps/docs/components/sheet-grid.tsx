@@ -12,7 +12,7 @@ export const SheetGrid = ({ total, children }: { total: number; children: ReactN
       <div
         id={id}
         data-open={open ? "" : undefined}
-        className="home-sheet gap-8 lg:columns-2 [&>*]:mb-8 [&>*]:break-inside-avoid"
+        className="home-sheet gap-5 lg:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid"
       >
         {children}
       </div>

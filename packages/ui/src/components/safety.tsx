@@ -111,7 +111,7 @@ export const ShortcutRecorder = ({ action, value, defaultValue = "", onValueChan
           }}
           className="flex min-h-12 min-w-52 flex-1 items-center justify-between gap-3 rounded-sticker border-2 border-line bg-surface px-3.5 text-start outline-none hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-3 focus-visible:outline-focus data-recording:border-primary data-recording:bg-primary/10"
         >
-          {on ? <><span className="font-semibold">{l.press}</span><span className="text-sm text-fg-muted">{l.hint}</span></> : v ? <KbdGroup>{parts(v).map((k) => <Kbd key={k}>{k}</Kbd>)}</KbdGroup> : <span className="text-fg-muted">{l.empty}</span>}
+          {on ? <><span className="font-semibold">{l.press}</span><span className="text-sm text-fg-muted">{l.hint}</span></> : v ? <KbdGroup>{parts(v).map((k) => <Kbd key={k}>{k}</Kbd>)}</KbdGroup> : <span className="text-fg-muted min-w-0 wrap-anywhere">{l.empty}</span>}
         </button>
         {v && !on ? <Button variant="ghost" aria-label={l.clearName(action)} onClick={() => { set(""); button.current?.focus(); }}>{l.clear}</Button> : null}
       </div>

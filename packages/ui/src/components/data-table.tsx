@@ -222,7 +222,7 @@ export const DataTable = <T,>({
       </Table>
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-fg-muted">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 wrap-anywhere">
           <label htmlFor={`${searchId}-size`}>Rows per page</label>
           <NativeSelect
             id={`${searchId}-size`}
@@ -235,7 +235,7 @@ export const DataTable = <T,>({
           >
             {pageSizes.map((s) => <option key={s} value={s}>{s}</option>)}
           </NativeSelect>
-          <span className="tabular-nums">
+          <span className="tabular-nums min-w-0 wrap-anywhere">
             {sorted.length ? `${(current - 1) * pageSize + 1}–${Math.min(current * pageSize, sorted.length)} of ${sorted.length}` : "0 of 0"}
             {selectable && selected.length ? ` · ${selected.length} selected` : ""}
           </span>

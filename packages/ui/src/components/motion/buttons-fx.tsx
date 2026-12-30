@@ -71,7 +71,7 @@ export const FillButton = ({ fill = "tomato", className, children, ...props }: F
     <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[calc(var(--yay-radius-sticker,14px)-3px)]">
       <span data-fx="" className={cn("yay-fill absolute left-1/2 top-full aspect-square w-[150%] rounded-[42%]", inkOf[fill].bg)} />
     </span>
-    <span className="relative inline-flex items-center gap-2">{children}</span>
+    <span className="relative inline-flex items-center gap-2 max-w-full wrap-anywhere">{children}</span>
   </Button>
 );
 

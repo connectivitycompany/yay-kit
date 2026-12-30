@@ -66,7 +66,7 @@ export const Field = ({
         data-slot="field"
         data-invalid={error ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
-        className={cn("flex flex-col gap-2 data-disabled:opacity-60", className)}
+        className={cn("flex min-w-0 max-w-full flex-col gap-2 data-disabled:opacity-60", className)}
         {...props}
       >
         <Label htmlFor={id} id={`${id}-label`}>

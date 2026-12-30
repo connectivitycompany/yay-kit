@@ -37,7 +37,7 @@ export const Center = ({ inline, absolute, className, ...props }: CenterProps) =
     className={cn(
       inline ? "inline-flex" : "flex",
       "items-center justify-center",
-      absolute && "absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2",
+      absolute && "absolute w-max max-w-full start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2",
       className,
     )}
     {...props}
@@ -180,8 +180,8 @@ export const Group = ({ attached = false, orientation = "horizontal", gap = 2, c
       data-slot="group"
       data-attached={attached ? "" : undefined}
       className={cn(
-        "inline-flex w-fit",
-        h ? "flex-row items-center" : "flex-col",
+        "inline-flex w-fit max-w-full",
+        h ? "flex-row flex-wrap items-center" : "flex-col",
         attached && "*:relative *:hover:z-10 *:focus-visible:z-20",
         attached && h && "*:not-first:-ms-(--yay-edge-width) *:not-first:rounded-s-none *:not-last:rounded-e-none",
         attached && !h && "*:not-first:-mt-(--yay-edge-width) *:not-first:rounded-t-none *:not-last:rounded-b-none",
@@ -210,7 +210,7 @@ export const Float = ({ placement = "top-end", offset = "0px", className, style,
     <span
       data-slot="float"
       // --yay-dir flips the sideways nudge in right-to-left layouts
-      className={cn("absolute z-10 inline-flex [--yay-dir:1] rtl:[--yay-dir:-1]", className)}
+      className={cn("absolute z-10 inline-flex w-max max-w-40 [--yay-dir:1] rtl:[--yay-dir:-1]", className)}
       style={{
         insetBlockStart: v === "top" ? offset : v === "middle" ? "50%" : undefined,
         insetBlockEnd: v === "bottom" ? offset : undefined,

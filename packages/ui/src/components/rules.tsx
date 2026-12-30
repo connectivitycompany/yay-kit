@@ -137,7 +137,7 @@ export const ConditionBuilder = ({ fields, value, defaultValue = { match: "all",
   return (
     <div ref={root} role="group" aria-label={l.title} data-slot="condition-builder" className={cn(panel, "@container flex w-full max-w-3xl flex-col gap-4 p-5", className)} {...props}>
       <div className="flex flex-wrap items-center gap-3">
-        <span id={`${uid}-m`} className="font-display font-bold">{l.match}</span>
+        <span id={`${uid}-m`} className="font-display font-bold min-w-0 wrap-anywhere">{l.match}</span>
         <NativeSelect aria-labelledby={`${uid}-m`} className="w-44" value={v.match} onChange={(e) => set({ ...v, match: e.target.value as ConditionSet["match"] })}>
           <option value="all">{l.all}</option>
           <option value="any">{l.any}</option>
@@ -322,7 +322,7 @@ export const ColumnMapper = ({ columns, rows, fields, onImport, samples = 3, lab
           const at = map[f.id]!, seen = at === null ? [] : rows.slice(0, samples).map((r) => r[at]?.trim() ?? "");
           return (
             <li key={f.id} data-field={f.id} className="grid items-center gap-x-4 gap-y-2 border-b-2 border-dashed border-line py-4 last:border-0 @xl:grid-cols-[1fr_1.2fr_1.5fr]">
-              <label htmlFor={`${uid}-${f.id}`} className="font-display font-bold">{f.label}{f.required ? <span className="ms-2 font-body text-sm font-normal text-fg-muted">{l.required}</span> : null}</label>
+              <label htmlFor={`${uid}-${f.id}`} className="font-display font-bold min-w-0 wrap-anywhere">{f.label}{f.required ? <span className="ms-2 font-body text-sm font-normal text-fg-muted min-w-0 wrap-anywhere">{l.required}</span> : null}</label>
               <NativeSelect id={`${uid}-${f.id}`} aria-label={l.columnFor(f.label)} aria-describedby={`${uid}-${f.id}-s`} value={at ?? ""} onChange={(e) => { setError(""); setPicked({ ...picked, [f.id]: e.target.value === "" ? null : Number(e.target.value) }); }}>
                 <option value="">{l.skip}</option>
                 {columns.map((_, i) => <option key={i} value={i}>{name(i)}</option>)}

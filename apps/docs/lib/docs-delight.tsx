@@ -63,10 +63,10 @@ const IslandDemo = () => {
     <div className="flex w-full flex-col items-center gap-6">
       <DynamicIsland label="Activity">
         {mode === "idle" ? (
-          <div className="flex h-9 w-28 items-center justify-center gap-2 px-3"><span className="size-2 rounded-full bg-success" /><span className="text-xs font-bold">Ready</span></div>
+          <div className="flex min-h-9 min-w-28 items-center justify-center gap-2 px-3 py-2"><span className="size-2 rounded-full bg-success" /><span className="min-w-0 wrap-anywhere text-xs font-bold">Ready</span></div>
         ) : mode === "upload" ? (
           <div className="flex w-72 max-w-full flex-col gap-2 px-5 py-4">
-            <div className="flex items-center justify-between text-sm font-bold"><span>Uploading 12 stickers</span><span className="tabular-nums">{p}%</span></div>
+            <div className="flex items-center justify-between text-sm font-bold"><span className="min-w-0 wrap-anywhere">Uploading 12 stickers</span><span className="tabular-nums">{p}%</span></div>
             <div className="h-2 overflow-hidden rounded-pill bg-white/20"><div className="h-full rounded-pill bg-accent transition-[width]" style={{ width: `${p}%` }} /></div>
           </div>
         ) : mode === "timer" ? (
@@ -311,7 +311,7 @@ export const delightDocs: Record<string, ComponentDoc> = {
   },
   "cursor-trail": {
     importLine: `import { CursorTrail } from "@yaykit/ui";`,
-    sections: [{ id: "trail", title: "Move your pointer here", code: `<CursorTrail stickers={["★", "♥", "✦"]}>…</CursorTrail>`, render: () => <CursorTrail className="grid h-56 w-full place-items-center rounded-[20px] border-[3px] border-dashed border-line"><p className="font-display text-2xl font-extrabold text-fg-muted">Wiggle the mouse ✦</p></CursorTrail> }],
+    sections: [{ id: "trail", title: "Move your pointer here", code: `<CursorTrail stickers={["★", "♥", "✦"]}>…</CursorTrail>`, render: () => <CursorTrail className="grid min-h-56 w-full place-items-center p-4 text-center rounded-[20px] border-[3px] border-dashed border-line"><p className="font-display text-2xl font-extrabold text-fg-muted">Wiggle the mouse ✦</p></CursorTrail> }],
     a11y: ["Decoration only (aria-hidden). Mouse and pen only; off in calm mode."],
     props: [{ name: "stickers", type: "ReactNode[]", description: "What falls off, in turn." }, { name: "spacing", type: "number", default: "48", description: "Pixels between stickers." }],
   },
@@ -355,8 +355,8 @@ export const delightDocs: Record<string, ComponentDoc> = {
               label: f.label,
               content: (
                 <div className={`flex size-full flex-col items-center justify-center gap-3 ${f.bg}`}>
-                  <span className="text-7xl">{f.e}</span>
-                  <span className="rounded-pill border-[3px] border-edge bg-surface px-3 py-1 font-display font-extrabold text-fg">{f.label}</span>
+                  <span className="text-7xl min-w-0 wrap-anywhere">{f.e}</span>
+                  <span className="rounded-[min(var(--yay-radius-pill),0.875rem)] border-[3px] border-edge bg-surface px-3 py-1 font-display font-extrabold text-fg min-w-0 wrap-anywhere">{f.label}</span>
                 </div>
               ),
             }))}

@@ -1,5 +1,7 @@
 import { catalog } from "./catalog";
 import { designStyles } from "./design-styles";
+import { allHelpers } from "./helpers";
+import { iconCount } from "./icon-groups";
 import { emailCatalog } from "./email-catalog";
 import { presets } from "./looks";
 import { allScreens } from "./screens";
@@ -8,7 +10,7 @@ import { npmPackages, REPO_URL } from "./site";
 import { allTemplates } from "./templates";
 
 export type NavPicture =
-  | "sections" | "screens" | "templates" | "emails" | "ai" | "charts" | "backgrounds" | "shaders" | "icons"
+  | "sections" | "screens" | "templates" | "emails" | "ai" | "charts" | "backgrounds" | "shaders" | "helpers" | "support" | "guides" | "figma" | "icons"
   | "themes" | "colors"
   | "start" | "cli" | "mcp" | "skills" | "accessibility" | "changelog";
 
@@ -26,7 +28,7 @@ export const primitivesLink = { href: "/primitives", label: "Primitives" };
 export const navGroups: NavGroup[] = [
   {
     label: "Library",
-    parts: [{ label: "Ready to use", size: 4 }, { label: "Piece by piece", size: 4 }],
+    parts: [{ label: "Ready to use", size: 4 }, { label: "Piece by piece", size: 5 }],
     items: [
       { href: "/sections", label: "Sections", body: "Openings, prices and footers.", picture: "sections", count: allSections.length },
       { href: "/ui", label: "UI screens", body: "Working app screens, one file each.", picture: "screens", count: allScreens.length },
@@ -36,6 +38,7 @@ export const navGroups: NavGroup[] = [
       { href: "/charts", label: "Charts", body: "From lines to a world map.", picture: "charts", count: inCatalog("Charts") },
       { href: "/backgrounds", label: "Backgrounds", body: "Living backdrops for heroes.", picture: "backgrounds", count: inCatalog("Backgrounds") },
       { href: "/shaders", label: "Shaders", body: "Silk, metal, paper and ink.", picture: "shaders", count: inCatalog("Shaders") },
+      { href: "/helpers", label: "Helpers", body: "React hooks and small functions.", picture: "helpers", count: allHelpers.length },
     ],
   },
   {
@@ -43,19 +46,22 @@ export const navGroups: NavGroup[] = [
     items: [
       { href: "/themes", label: "Themes", body: "Styles, palettes and shapes.", picture: "themes", count: designStyles.length + Object.keys(presets).length },
       { href: "/colors", label: "Colors", body: "Every shade, with contrast checks.", picture: "colors" },
-      { href: "/icons", label: "Icons", body: "Animated icons, ready to copy.", picture: "icons" },
+      { href: "/icons", label: "Icons", body: "Animated icons, ready to copy.", picture: "icons", count: iconCount },
     ],
   },
   {
     label: "Docs",
-    parts: [{ label: "Basics", size: 3 }, { label: "Tools", size: 3 }],
+    parts: [{ label: "Basics", size: 5 }, { label: "Tools", size: 4 }],
     items: [
       { href: "/getting-started", label: "Get started", body: "Install it in a few minutes.", picture: "start" },
+      { href: "/guides", label: "Guides", body: "Frameworks, forms, testing.", picture: "guides" },
       { href: "/accessibility", label: "Accessibility", body: "Keyboard, contrast and calm mode.", picture: "accessibility" },
       { href: "/changelog", label: "Changelog", body: "What changed in each release.", picture: "changelog" },
+      { href: "/support", label: "Support", body: "Stuck? Write to us.", picture: "support" },
       { href: "/cli", label: "Command line", body: "Copy code from your terminal.", picture: "cli" },
       { href: "/mcp", label: "MCP", body: "Connect Claude, Cursor or Codex.", picture: "mcp" },
       { href: "/skills", label: "Skills", body: "Teach your AI the YaYKit way.", picture: "skills" },
+      { href: "/figma", label: "Figma", body: "The theme as variables.", picture: "figma" },
     ],
   },
 ];

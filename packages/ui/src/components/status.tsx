@@ -16,7 +16,7 @@ const dotTone = {
   info: "bg-sky",
 } as const;
 
-export const statusVariants = cva("inline-flex items-center gap-2 font-medium text-fg", {
+export const statusVariants = cva("inline-flex items-center gap-2 font-medium text-fg wrap-anywhere", {
   variants: {
     size: { sm: "text-xs", md: "text-sm" },
   },

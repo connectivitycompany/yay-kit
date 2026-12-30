@@ -53,7 +53,7 @@ export const Separator = ({
       <SeparatorPrimitive.Root decorative={decorative} className={cn("h-0 flex-1 border-t-2", line)} {...props} />
       {label ? (
         <>
-          <span className="shrink-0 font-display text-xs font-bold uppercase tracking-[0.12em] text-fg-muted">{label}</span>
+          <span className="shrink-0 font-display text-xs font-bold uppercase tracking-[0.12em] text-fg-muted max-w-full wrap-anywhere">{label}</span>
           <span aria-hidden="true" className={cn("h-0 flex-1 border-t-2", line)} />
         </>
       ) : null}

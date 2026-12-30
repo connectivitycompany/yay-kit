@@ -105,6 +105,6 @@ export const ClipboardInput = ({ value, label, onCopied, className, ...props }: 
       onFocus={(e) => e.currentTarget.select()}
       className="font-mono text-sm"
     />
-    <ClipboardButton value={value} onCopied={onCopied} className="h-8 shrink-0" />
+    <ClipboardButton value={value} onCopied={onCopied} className="min-h-8 max-w-1/2 shrink-0 py-0.5" />
   </InputGroup>
 );

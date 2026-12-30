@@ -49,7 +49,7 @@ export const StatTrend = ({ direction, upIsGood = true, className, children, ...
       data-slot="stat-trend"
       data-direction={direction}
       className={cn(
-        "inline-flex w-fit items-center gap-1 rounded-pill border-2 border-edge px-2 py-0.5 font-display text-xs font-bold",
+        "inline-flex w-fit items-center gap-1 rounded-[min(var(--yay-radius-pill),0.875rem)] border-2 border-edge px-2 py-0.5 font-display text-xs font-bold",
         "shadow-[0_0_0_1px_var(--yay-color-cutline),0_3px_6px_-3px_rgb(var(--yay-shadow-ink)/0.35)]",
         good === null ? "bg-surface text-fg" : good ? "bg-success text-on-success" : "bg-danger text-on-danger",
         direction === "up" ? "-rotate-2" : direction === "down" ? "rotate-2" : "",

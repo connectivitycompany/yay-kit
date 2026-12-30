@@ -51,7 +51,7 @@ const Shred = () => {
 };
 const Neon = () => {
   const [on, setOn] = useState(true);
-  return <div className="flex flex-col items-center gap-5"><NeonSign on={on} faulty={6}>Open late</NeonSign><button type="button" onClick={() => setOn(!on)} className="min-h-11 cursor-pointer rounded-control border-2 border-line bg-surface px-4 font-semibold text-fg outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-dashed focus-visible:outline-focus">{on ? "Switch it off" : "Switch it on"}</button></div>;
+  return <div className="flex flex-col items-center gap-5"><NeonSign on={on} faulty={6}>Open late</NeonSign><button type="button" onClick={() => setOn(!on)} className="min-h-11 max-w-full cursor-pointer wrap-anywhere rounded-control border-2 border-line bg-surface px-4 font-semibold text-fg outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-dashed focus-visible:outline-focus">{on ? "Switch it off" : "Switch it on"}</button></div>;
 };
 
 export const playgroundDocs: Record<string, ComponentDoc> = {

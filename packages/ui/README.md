@@ -4,7 +4,7 @@
 
 **[Live demos](https://yaykit.co)** · **[Get started](https://yaykit.co/getting-started)** · **[Changelog](https://yaykit.co/changelog)** · **[GitHub](https://github.com/connectivitycompany/yay-kit)**
 
-500 accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
+500+ accessible React 19 primitives with a playful sticker look, styled with Tailwind CSS 4.
 Works in Next.js, Vite and any other React 19 app. Right-to-left languages, dark mode and
 keyboard use are built in.
 
@@ -51,6 +51,12 @@ export const Hello = () => (
 Primitives that need the browser are marked `"use client"`, so you can import them straight
 into Next.js server components.
 
+Hooks and functions come from the same place:
+
+```tsx
+import { formatPrice, useLocalStorage } from "@yaykit/ui";
+```
+
 ## With shadcn/ui
 
 In a shadcn/ui project, copy any primitive's source in and it takes on your theme:
@@ -71,11 +77,12 @@ engine. Firefox and real phones haven't had a full test yet.
 | Part | What you get |
 | --- | --- |
 | [Primitives](https://yaykit.co/primitives) | Buttons, forms, menus, calendars, charts, payments, AI and more, each with live demos |
-| [Animated icons](https://yaykit.co/icons) | 76 icons that act out what they mean, in any colour, as lines or softly filled |
+| [Animated icons](https://yaykit.co/icons) | 231 icons that act out what they mean, in any colour, as lines or softly filled |
 | [Shaders](https://yaykit.co/shaders) | 20 live backgrounds, from silk and brushed metal to foil and glitter, in your theme's colours |
+| [Helpers](https://yaykit.co/helpers) | 160+ React hooks and small functions for storage, timers, dates, prices, forms and color |
 | [Backgrounds](https://yaykit.co/backgrounds) | 36 moving backdrops for heroes and sections |
 
-The docs site also has [16 page sections](https://yaykit.co/sections),
+The docs site also has [76 page sections](https://yaykit.co/sections),
 [16 app screens](https://yaykit.co/ui) and [63 templates](https://yaykit.co/templates)
 built with this package. Copy them from the site or your terminal:
 

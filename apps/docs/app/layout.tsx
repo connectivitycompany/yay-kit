@@ -70,6 +70,9 @@ export const viewport: Viewport = {
 
 const themeScript = `(function(){try{var t=localStorage.getItem("yay-theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;var s=localStorage.getItem("yay-style");if(s==="sticker")delete document.documentElement.dataset.style;else if(s==="block"||s==="pebble")document.documentElement.dataset.style=s;var n=localStorage.getItem("yay-season");if(n)document.documentElement.dataset.season=n;var p=localStorage.getItem("yay-palette");if(["sticker","riso","pastel","night-market"].indexOf(p)>-1)localStorage.removeItem("yay-palette");else if(p==="custom"){var c=localStorage.getItem("yay-custom-css");if(c){var st=document.createElement("style");st.id="yay-custom-palette";st.textContent=c;document.head.appendChild(st);document.documentElement.dataset.palette="custom"}}else if(p)document.documentElement.dataset.palette=p;var l=localStorage.getItem("yay-look");if(${JSON.stringify(designStyles.map((s) => s.id))}.indexOf(l)>-1){var d=document.documentElement.dataset;d.look=l;if(d.palette!=="custom")delete d.palette;delete d.style;delete d.season}}catch(e){}})();`;
 
+/** The browser fetches the manifest as soon as it's linked, and the page doesn't need it to show. */
+const manifestScript = `addEventListener("load",function(){setTimeout(function(){var l=document.createElement("link");l.rel="manifest";l.href="/manifest.webmanifest";document.head.appendChild(l)},0)})`;
+
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html
     lang="en"
@@ -82,6 +85,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
     <head>
       {/* inline, not next/script: it must run before first paint to avoid a theme flash */}
       <script id="yay-theme" dangerouslySetInnerHTML={{ __html: themeScript }} />
+      <script id="yay-manifest" dangerouslySetInnerHTML={{ __html: manifestScript }} />
     </head>
     <body>
       {children}

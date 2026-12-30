@@ -83,7 +83,7 @@ export const HuddleCard = ({ title, people, joined = false, onJoinedChange, join
   <section data-slot="huddle-card" className={cn("flex w-full max-w-sm flex-col gap-5 rounded-card border-(length:--yay-edge-width) border-edge bg-surface p-5 shadow-sticker", className)} {...props}>
     <div className="flex items-center justify-between">
       <h3 className="m-0 font-display text-lg font-extrabold">{title}</h3>
-      <span className="flex items-center gap-1.5 text-xs font-bold text-success"><span className="size-2 animate-yay-breathe rounded-full bg-success motion-reduce:animate-none" /> Live</span>
+      <span className="flex items-center gap-1.5 text-xs font-bold text-success min-w-0 wrap-anywhere"><span className="size-2 animate-yay-breathe rounded-full bg-success motion-reduce:animate-none" /> Live</span>
     </div>
     <ul className="m-0 flex list-none flex-wrap justify-center gap-5 p-0">
       {people.map((p) => (
@@ -92,7 +92,7 @@ export const HuddleCard = ({ title, people, joined = false, onJoinedChange, join
             {p.avatar ?? <span className="grid size-16 place-items-center rounded-full border-[3px] border-[#fff] bg-accent font-display text-xl font-extrabold text-on-accent shadow-sticker">{p.name.slice(0, 1)}</span>}
             {p.muted ? <span aria-hidden="true" className="absolute -bottom-1 -end-1 grid size-6 place-items-center rounded-full border-2 border-surface bg-danger text-[10px] text-on-danger">✕</span> : null}
           </span>
-          <span className="text-sm font-semibold">{p.name}</span>
+          <span className="text-sm font-semibold min-w-0 wrap-anywhere">{p.name}</span>
           <span className="sr-only">{[p.speaking && "speaking", p.muted && "muted"].filter(Boolean).join(", ")}</span>
         </li>
       ))}
@@ -101,7 +101,7 @@ export const HuddleCard = ({ title, people, joined = false, onJoinedChange, join
       type="button"
       aria-pressed={joined}
       onClick={() => onJoinedChange?.(!joined)}
-      className={cn("h-12 rounded-pill border-[3px] border-edge font-display font-extrabold shadow-sticker transition-[background-color]", joined ? "bg-danger text-on-danger" : "bg-fg text-canvas", focusRing)}
+      className={cn("min-h-12 rounded-[min(var(--yay-radius-pill),1.75rem)] border-[3px] border-edge font-display font-extrabold shadow-sticker transition-[background-color] py-1 min-w-0 wrap-anywhere", joined ? "bg-danger text-on-danger" : "bg-fg text-canvas", focusRing)}
     >
       {joined ? leaveLabel : joinLabel}
     </button>
@@ -129,7 +129,7 @@ export const FoldingReceipt = ({ title, lines, currency = "USD", locale, totalLa
       <div className="relative z-10 rounded-t-card border-2 border-b-0 border-line bg-surface px-5 pt-5 pb-3">
         <p className="m-0 text-sm text-fg-muted">{title}</p>
         <p className="m-0 font-display text-3xl font-extrabold tabular-nums">{fmt.format(total)}</p>
-        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className={cn("mt-2 text-sm font-bold underline decoration-primary decoration-2 underline-offset-2", focusRing)}>
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className={cn("mt-2 text-sm font-bold underline decoration-primary decoration-2 underline-offset-2 min-w-0 wrap-anywhere", focusRing)}>
           {open ? "Fold it up" : "See the details"}
         </button>
       </div>
@@ -187,11 +187,11 @@ export const ImageAccordion = ({ items, defaultIndex = 0, label = "Gallery", cla
             style={{ flexBasis: 0 }}
           >
             <span className="absolute inset-0 [&>*]:size-full [&>*]:object-cover">{it.media}</span>
-            <span className={cn("absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-4 text-[#fff] transition-opacity duration-300", on ? "opacity-100" : "opacity-0")}>
-              <span className="block font-display text-lg font-extrabold">{it.title}</span>
-              {it.body ? <span className="block text-sm opacity-90">{it.body}</span> : null}
+            <span className={cn("absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-4 text-[#fff] transition-opacity duration-300", on ? "opacity-100" : "min-w-40 opacity-0")}>
+              <span className="line-clamp-3 wrap-break-word font-display text-lg font-extrabold">{it.title}</span>
+              {it.body ? <span className="line-clamp-4 wrap-break-word text-sm opacity-90">{it.body}</span> : null}
             </span>
-            {!on ? <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rotate-180 font-display text-sm font-extrabold text-[#fff] [writing-mode:vertical-rl] drop-shadow">{it.title}</span> : null}
+            {!on ? <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rotate-180 font-display text-sm font-extrabold text-[#fff] [writing-mode:vertical-rl] drop-shadow max-h-[calc(100%-1.5rem)] truncate">{it.title}</span> : null}
           </button>
         );
       })}

@@ -159,7 +159,7 @@ export const InvitePeople = ({ roles, defaultRole, known = [], max = 20, onInvit
       {emails.length ? (
         <ul aria-label={l.added} className="m-0 flex list-none flex-wrap gap-2 p-0">
           {emails.map((email) => (
-            <li key={email} className="flex max-w-full items-center gap-1 rounded-pill bg-sunken ps-3 pe-1 text-sm font-semibold">
+            <li key={email} className="flex max-w-full items-center gap-1 rounded-[min(var(--yay-radius-pill),1rem)] bg-sunken ps-3 pe-1 text-sm font-semibold">
               <span className="truncate py-1.5">{email}</span>
               <button type="button" aria-label={l.remove(email)} onClick={() => { setEmails(emails.filter((x) => x !== email)); input.current?.focus(); }} className={cn("grid size-7 shrink-0 place-items-center rounded-full hover:bg-fg/10", ring)}><CloseIcon className="size-3.5" /></button>
             </li>
@@ -276,7 +276,7 @@ export const ShareDialog = ({ name, people, roles, you, onInvite, onRole, onRemo
         <Problem>{error}</Problem>
         {link && onLinkRole ? (
           <div className="flex flex-col gap-3 rounded-[14px] bg-sunken p-4">
-            <label className="flex flex-wrap items-center justify-between gap-3 font-semibold">
+            <label className="flex flex-wrap items-center justify-between gap-3 font-semibold min-w-0 wrap-anywhere">
               {l.link}
               <NativeSelect className="w-52 font-normal" value={linkRole ?? ""} disabled={busy} onChange={(e) => { const v = e.target.value || null; void save(() => onLinkRole(v)); }}>
                 <option value="">{l.linkOff}</option>
@@ -534,7 +534,7 @@ export const ApiKeys = ({ keys, onCreate, onRevoke, now, labels, locale: localeP
                 <span className="font-semibold">{k.name}</span>
                 <code dir="ltr" className="text-start font-mono text-sm text-fg-muted">{k.hint}</code>
               </span>
-              <span className="flex flex-col text-sm text-fg-muted" suppressHydrationWarning>
+              <span className="flex flex-col text-sm text-fg-muted wrap-anywhere" suppressHydrationWarning>
                 <span>{k.lastUsed ? l.used(ago(new Date(k.lastUsed), now ?? new Date(), locale)) : l.never}</span>
                 <span>{l.created(day(k.created))}</span>
               </span>
@@ -679,7 +679,7 @@ export const ActivityLog = ({ events, onMore, timeZone, labels, locale: localePr
                     <details>
                       <summary className={cn("w-fit cursor-pointer rounded-[6px] text-sm font-semibold text-fg-muted hover:text-fg", ring)}>{l.details}</summary>
                       <dl className="m-0 mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-[12px] bg-sunken p-3.5 text-sm">
-                        {Object.entries(e.details).map(([k, v]) => <Fragment key={k}><dt className="text-fg-muted">{k}</dt><dd className="m-0 break-words font-semibold">{v}</dd></Fragment>)}
+                        {Object.entries(e.details).map(([k, v]) => <Fragment key={k}><dt className="text-fg-muted">{k}</dt><dd className="m-0 break-words font-semibold min-w-0 wrap-anywhere">{v}</dd></Fragment>)}
                       </dl>
                     </details>
                   ) : null}

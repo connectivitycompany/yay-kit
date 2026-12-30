@@ -335,7 +335,7 @@ export const Whiteboard = ({ items, onItemsChange, label, cursors = [], colors =
         <button type="button" aria-label={`Fit to screen, zoom ${Math.round(view.z * 100)}%`} onClick={fit} className="h-10 min-w-14 rounded-[10px] px-1 text-xs font-bold tabular-nums outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-focus">{Math.round(view.z * 100)}%</button>
         <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.2)} className={toolBtn}>+</button>
         <span aria-hidden="true" className="mx-1 h-6 w-px bg-line" />
-        <button type="button" aria-pressed={outline} onClick={() => setOutline((o) => !o)} className="h-10 rounded-[10px] px-3 text-sm font-semibold outline-none hover:bg-sunken aria-pressed:bg-fg aria-pressed:text-surface focus-visible:outline-2 focus-visible:outline-focus">Outline</button>
+        <button type="button" aria-pressed={outline} onClick={() => setOutline((o) => !o)} className="h-10 shrink-0 rounded-[10px] px-3 text-sm font-semibold outline-none hover:bg-sunken aria-pressed:bg-fg aria-pressed:text-surface focus-visible:outline-2 focus-visible:outline-focus">Outline</button>
       </div>
 
       {/* colours for the selected shape */}
@@ -462,7 +462,7 @@ export const Whiteboard = ({ items, onItemsChange, label, cursors = [], colors =
           {cursors.map((c) => (
             <div key={c.id} aria-hidden="true" className="absolute transition-[left,top] duration-700 ease-out motion-reduce:transition-none" style={{ left: c.x, top: c.y }}>
               <svg width="18" height="18" viewBox="0 0 18 18" style={{ color: c.color }}><path d="M1 1l6 15 2.5-6.5L16 7z" fill="currentColor" stroke="white" strokeWidth="1.5" /></svg>
-              <span className="ms-3 rounded-pill px-2 py-0.5 text-[11px] font-bold text-white" style={{ background: c.color }}>{c.name}</span>
+              <span className="ms-3 rounded-[min(var(--yay-radius-pill),0.875rem)] px-2 py-0.5 text-[11px] font-bold text-white" style={{ background: c.color }}>{c.name}</span>
             </div>
           ))}
         </div>

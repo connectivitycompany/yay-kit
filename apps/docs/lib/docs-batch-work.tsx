@@ -54,7 +54,7 @@ const VoteDemo = () => {
   return (
     <div className="flex items-center gap-3 rounded-card border-2 border-line bg-surface p-4">
       <UpvoteButton label="Dark mode for the editor" count={141 + (v ? 1 : 0)} voted={v} onVotedChange={setV} />
-      <span className="font-semibold">Dark mode for the editor</span>
+      <span className="min-w-0 wrap-anywhere font-semibold">Dark mode for the editor</span>
     </div>
   );
 };

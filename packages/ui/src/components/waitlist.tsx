@@ -155,8 +155,8 @@ export const Waitlist = ({ title, description, onJoin, place, count, people, rew
                           {got ? <CheckIcon /> : number(r.friends)}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-3">
-                          <span className="font-semibold">{r.label}</span>
-                          <span className="shrink-0 text-fg-muted">{got ? l.unlocked : l.reward(number(r.friends), r.friends)}</span>
+                          <span className="font-semibold min-w-0 wrap-anywhere">{r.label}</span>
+                          <span className="shrink-0 text-fg-muted max-w-full wrap-anywhere">{got ? l.unlocked : l.reward(number(r.friends), r.friends)}</span>
                         </span>
                       </li>
                     );
@@ -179,7 +179,7 @@ export const Waitlist = ({ title, description, onJoin, place, count, people, rew
             </div>
           </Field>
           {count !== undefined ? (
-            <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-fg-muted">
+            <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-fg-muted wrap-anywhere">
               {people}
               <span>{l.waiting(number(count), count)}</span>
             </div>

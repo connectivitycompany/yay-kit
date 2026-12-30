@@ -34,7 +34,7 @@ export const Menubar = ({ className, ref, value, defaultValue = "", onValueChang
       value={openMenu}
       onValueChange={change}
       className={cn(
-        "flex h-12 w-fit items-center gap-1 rounded-[16px] border-(length:--yay-edge-width) border-edge bg-surface p-1 shadow-sticker",
+        "flex min-h-12 w-fit max-w-full flex-wrap items-center gap-1 rounded-[16px] border-(length:--yay-edge-width) border-edge bg-surface p-1 shadow-sticker",
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ export const MenubarTrigger = ({ className, ...props }: ComponentProps<typeof Me
   <MenubarPrimitive.Trigger
     data-slot="menubar-trigger"
     className={cn(
-      "flex h-full select-none items-center rounded-[11px] px-3 font-display text-sm font-bold outline-none",
+      "flex min-h-8.5 select-none items-center rounded-[11px] px-3 py-1 font-display text-sm font-bold outline-none max-w-full wrap-anywhere",
       "transition-[background-color,rotate] duration-300",
       "hover:bg-fg/6 data-highlighted:bg-fg/6",
       "data-[state=open]:-rotate-[1.5deg] data-[state=open]:bg-accent data-[state=open]:text-on-accent motion-reduce:data-[state=open]:rotate-0",

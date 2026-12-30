@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollBox } from "@/components/scroll-box";
+import { CodeWords } from "./code-words";
 import { actionsFormsDocs } from "@/lib/docs-actions-forms";
 import { displayOverlayDocs } from "@/lib/docs-display-overlays";
 import { batch3Docs } from "@/lib/docs-batch3";
@@ -22,6 +23,7 @@ import { interactionDocs } from "@/lib/docs-interactions";
 import { phase2Docs } from "@/lib/docs-phase2";
 import { soundsDocs } from "@/lib/docs-sounds";
 import { chartsDocs } from "@/lib/docs-charts";
+import { newChartsDocs } from "@/lib/docs-charts-new";
 import { practicalDocs } from "@/lib/docs-practical";
 import { delightDocs } from "@/lib/docs-delight";
 import { calendarDocs } from "@/lib/docs-calendar";
@@ -78,6 +80,7 @@ const docs = {
   ...phase2Docs,
   ...soundsDocs,
   ...chartsDocs,
+  ...newChartsDocs,
   ...practicalDocs,
   ...delightDocs,
   ...calendarDocs,
@@ -149,7 +152,7 @@ export const ComponentDocs = ({ slug }: { slug: string }) => {
               <span aria-hidden="true" className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2 border-edge bg-success text-on-success shadow-sticker">
                 <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               </span>
-              <span>{line}</span>
+              <span><CodeWords>{line}</CodeWords></span>
             </li>
           ))}
         </ul>
@@ -174,7 +177,7 @@ export const ComponentDocs = ({ slug }: { slug: string }) => {
                   <td className="px-5 py-3 font-mono font-semibold text-primary">{p.name}</td>
                   <td className="px-5 py-3 font-mono text-[0.8rem] text-fg-muted">{p.type}</td>
                   <td className="px-5 py-3 font-mono text-[0.8rem]">{p.default ?? "—"}</td>
-                  <td className="px-5 py-3 leading-relaxed">{p.description}</td>
+                  <td className="px-5 py-3 leading-relaxed"><CodeWords>{p.description}</CodeWords></td>
                 </tr>
               ))}
             </tbody>

@@ -1,6 +1,13 @@
 import { useRef } from "react";
 import { focusPanelOnPointerOpen } from "./input-modality";
 
+/** What has focus where the dialog lives. In a shadow root or an iframe, `document` only knows the box around it. */
+const focusedNear = (e: Event) => {
+  const root = e.target && "getRootNode" in e.target ? (e.target as Node).getRootNode() : document;
+  const near = "activeElement" in root ? (root.activeElement as HTMLElement | null) : null;
+  return near ?? (document.activeElement as HTMLElement | null);
+};
+
 type AutoFocusHandler = ((event: Event) => void) | undefined;
 
 /**
@@ -15,8 +22,8 @@ export const useReturnFocus = (onOpenAutoFocus: AutoFocusHandler, onCloseAutoFoc
   return {
     onOpenAutoFocus: (e: Event) => {
       // Runs before Radix moves focus in, so this is still the opener.
-      const a = document.activeElement;
-      opener.current = a instanceof HTMLElement && a !== document.body ? a : null;
+      const a = focusedNear(e);
+      opener.current = a && a !== a.ownerDocument.body ? a : null;
       onOpenAutoFocus?.(e);
       focusPanelOnPointerOpen(e);
     },

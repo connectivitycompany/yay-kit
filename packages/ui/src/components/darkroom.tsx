@@ -90,7 +90,7 @@ export const ContactSheet = ({ pictures, value, defaultValue = [], onValueChange
   return (
     <fieldset data-slot="contact-sheet" className={cn("m-0 w-full min-w-0 max-w-xl rounded-card border-0 bg-[#171413] p-4 text-[#f6efe4] shadow-sticker sm:p-5", className)} {...props}>
       <legend className="float-start mb-3 p-0 font-display text-lg font-bold">{label}</legend>
-      <span role="status" className="float-end text-base tabular-nums text-[#cdbfae]">{countLabel(picked.length, max)}</span>
+      <span role="status" className="float-end text-base tabular-nums text-[#cdbfae] min-w-0 wrap-anywhere">{countLabel(picked.length, max)}</span>
       <div className="clear-both grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-3">
         {pictures.map(({ id, picture, label: name }, i) => {
           const on = picked.includes(id), off = !on && full;
@@ -153,7 +153,7 @@ export const LightTable = ({ pictures, defaultOn = true, labels, className, ...p
         })}
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
-        <button type="button" role="switch" aria-checked={on} onClick={() => setOn(!on)} className={cn("flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-2 font-display text-lg font-bold", focusRing, "focus-visible:outline-[#241f1c]")}>
+        <button type="button" role="switch" aria-checked={on} onClick={() => setOn(!on)} className={cn("flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-2 font-display text-lg font-bold min-w-0 wrap-anywhere", focusRing, "focus-visible:outline-[#241f1c]")}>
           <span aria-hidden="true" className="relative h-8 w-5 rounded-[5px] bg-[#241f1c] p-0.5"><span className={cn("absolute inset-x-0.5 h-3.5 rounded-[3px] transition-[top,background-color] duration-300 motion-reduce:transition-none", on ? "top-0.5 bg-[#ffd34d]" : "top-4 bg-[#8d8b86]")} /></span>{l.light}
         </button>
         <Button variant="paper" onClick={() => setSpots(neat)}>{l.tidy}</Button>
@@ -258,7 +258,7 @@ export const PhotoCube = ({ pictures, size = 220, labels, onSideChange, classNam
       </div>
       <div className="flex items-center gap-3">
         <Button variant="paper" aria-label={l.back} onClick={() => to(q - 1)}><span aria-hidden="true">←</span></Button>
-        <span role="status" className="min-w-32 text-center font-display text-lg font-bold">{sides[side(q)]?.label}</span>
+        <span role="status" className="min-w-32 text-center font-display text-lg font-bold min-w-0 wrap-anywhere">{sides[side(q)]?.label}</span>
         <Button variant="paper" aria-label={l.on} onClick={() => to(q + 1)}><span aria-hidden="true">→</span></Button>
       </div>
     </div>
@@ -409,11 +409,11 @@ export const SnakeGame = ({ size: [w, h] = [15, 11], speed = 190, onEnd, labels,
           {snake.apple >= 0 ? <span className="absolute p-[1%]" style={spot(snake.apple)}><span className="block size-full rounded-full bg-[#b3261e]" /></span> : null}
           {snake.body.map((b, i) => <span key={i} className="absolute p-px" style={spot(b)}><span className={cn("block size-full bg-[#26331a]", i ? "rounded-[3px]" : "rounded-[6px] shadow-[inset_0_0_0_3px_#26331a,inset_0_0_0_9px_#c3d790]")} /></span>)}
         </div>
-        {state !== "on" ? <div className="absolute inset-0 grid place-content-center justify-items-center gap-3 bg-[rgb(195_215_144/0.82)] text-[#26331a]"><strong className="font-display text-3xl font-extrabold tracking-[-0.03em]">{state === "over" ? l.over(score) : l.name}</strong><Button variant="solid" onClick={play}>{state === "over" ? l.again : l.start}</Button></div> : null}
+        {state !== "on" ? <div className="absolute inset-0 grid auto-rows-max [align-content:safe_center] justify-items-center gap-3 overflow-auto p-3 text-center wrap-anywhere bg-[rgb(195_215_144/0.82)] text-[#26331a]"><strong className="font-display text-3xl font-extrabold tracking-[-0.03em]">{state === "over" ? l.over(score) : l.name}</strong><Button variant="solid" onClick={play}>{state === "over" ? l.again : l.start}</Button></div> : null}
       </div>
-      <div className="flex items-center justify-between gap-4">
-        <span role="status" className="whitespace-nowrap font-display text-xl font-bold tabular-nums">{l.score(score)}</span>
-        <div className="grid grid-cols-3 gap-1.5">{pad("ArrowUp", l.up, "↑", "col-start-2")}{pad("ArrowLeft", l.left, "←", "col-start-1 row-start-2")}{pad("ArrowDown", l.down, "↓", "col-start-2 row-start-2")}{pad("ArrowRight", l.right, "→", "col-start-3 row-start-2")}</div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <span role="status" className="min-w-24 flex-1 font-display text-xl font-bold tabular-nums wrap-anywhere">{l.score(score)}</span>
+        <div className="grid shrink-0 grid-cols-3 gap-1.5">{pad("ArrowUp", l.up, "↑", "col-start-2")}{pad("ArrowLeft", l.left, "←", "col-start-1 row-start-2")}{pad("ArrowDown", l.down, "↓", "col-start-2 row-start-2")}{pad("ArrowRight", l.right, "→", "col-start-3 row-start-2")}</div>
       </div>
     </div>
   );

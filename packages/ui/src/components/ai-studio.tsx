@@ -109,7 +109,7 @@ export const DictationBar = ({ listening, level = 0, text, onStart, onStop, onCa
             <span aria-hidden="true" className="shrink-0 font-mono text-sm font-semibold tabular-nums">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span>
             {onCancel ? <button type="button" onClick={onCancel} aria-label={l.cancel} className={quiet}><Icon of="bin" /></button> : null}
           </>
-        ) : <span className="text-fg-muted">{l.idle}</span>}
+        ) : <span className="text-fg-muted min-w-0 wrap-anywhere">{l.idle}</span>}
         <span role="status" className="sr-only">{listening ? l.listening : ""}</span>
       </div>
       {text ? <p className="m-0 px-1 pb-1 leading-relaxed">{text}</p> : null}
@@ -143,7 +143,7 @@ export const AgentPlan = ({ title, steps, started = false, onStart, onStop, labe
   const running = started && steps.some((s) => s.status === "doing");
   return (
     <section aria-labelledby={id} data-slot="agent-plan" className={cn(panel, "flex w-full max-w-lg flex-col gap-3 p-5", className)} {...props}>
-      <header className="flex flex-wrap items-baseline justify-between gap-2"><h3 id={id} className="m-0 font-display text-lg font-extrabold">{title}</h3><span role="status" className="text-sm font-semibold text-fg-muted tabular-nums">{started ? l.progress(done, counted.length) : ""}</span></header>
+      <header className="flex flex-wrap items-baseline justify-between gap-2"><h3 id={id} className="m-0 font-display text-lg font-extrabold">{title}</h3><span role="status" className="text-sm font-semibold text-fg-muted tabular-nums min-w-0 wrap-anywhere">{started ? l.progress(done, counted.length) : ""}</span></header>
       <ol className="m-0 flex list-none flex-col p-0">
         {steps.map((s, i) => {
           const status = started ? (s.status ?? "todo") : "todo", left = !started && out.includes(s.id);
@@ -199,7 +199,7 @@ export const AgentCrew = ({ agents, onOpen, label = "Agents", labels, className,
               </div>
               {a.note ? <p className="m-0 rounded-[12px] bg-sunken px-3 py-2 text-sm">{a.note}</p> : null}
               {a.status === "working" && a.progress !== undefined ? <div role="progressbar" aria-label={a.name} aria-valuenow={Math.round(a.progress)} aria-valuemin={0} aria-valuemax={100} className="h-2 overflow-hidden rounded-full bg-sunken"><div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${clamp(a.progress, 0, 100)}%` }} /></div> : null}
-              <div className="mt-auto flex items-center justify-between gap-2"><span className="text-sm font-semibold">{l[a.status]}</span>{onOpen ? <Button size="sm" variant={needs ? "solid" : "paper"} aria-label={`${needs ? l.answer : l.open}: ${a.name}`} onClick={() => onOpen(a.id)}>{needs ? l.answer : l.open}</Button> : null}</div>
+              <div className="mt-auto flex items-center justify-between gap-2"><span className="text-sm font-semibold min-w-0 wrap-anywhere">{l[a.status]}</span>{onOpen ? <Button size="sm" variant={needs ? "solid" : "paper"} aria-label={`${needs ? l.answer : l.open}: ${a.name}`} onClick={() => onOpen(a.id)}>{needs ? l.answer : l.open}</Button> : null}</div>
             </li>
           );
         })}
@@ -259,7 +259,7 @@ export const PictureMaker = ({ prompt, progress, pictures, count = pictures.leng
         })}
       </div>
       <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
-        <span className="text-sm font-semibold text-fg-muted tabular-nums">{done ? l.ready(pictures.length) : l.making(Math.round(progress))}</span>
+        <span className="text-sm font-semibold text-fg-muted tabular-nums min-w-0 wrap-anywhere">{done ? l.ready(pictures.length) : l.making(Math.round(progress))}</span>
         <span role="status" className="sr-only">{done ? l.ready(pictures.length) : ""}</span>
         {done ? onAgain ? <Button size="sm" variant="paper" onClick={onAgain}><Icon of="again" />{l.again}</Button> : null : onStop ? <Button size="sm" variant="paper" onClick={onStop}>{l.stop}</Button> : null}
       </div>
@@ -283,7 +283,7 @@ const discs = ["bg-primary text-on-primary", "bg-accent text-on-accent", "bg-suc
 /** SourceList — where an answer came from: a small stack that opens into the full list, with the lines that were used. */
 export const SourceList = ({ sources, label = (n) => (n === 1 ? "1 source" : `${n} sources`), newTab = "(opens in a new tab)", className, ...props }: SourceListProps) => (
   <details data-slot="source-list" className={cn("group w-full max-w-lg text-fg", className)} {...props}>
-    <summary className={cn("inline-flex cursor-pointer list-none items-center gap-2.5 rounded-pill border-2 border-line bg-surface py-1 pe-3 ps-1.5 text-sm font-semibold transition-colors hover:bg-sunken [&::-webkit-details-marker]:hidden", focusRing)}>
+    <summary className={cn("inline-flex cursor-pointer list-none items-center gap-2.5 rounded-[min(var(--yay-radius-pill),1rem)] border-2 border-line bg-surface py-1 pe-3 ps-1.5 text-sm font-semibold transition-colors hover:bg-sunken [&::-webkit-details-marker]:hidden", focusRing)}>
       <span aria-hidden="true" className="flex -space-x-2 rtl:space-x-reverse">{sources.slice(0, 4).map((s, i) => <span key={s.id} className={cn("grid size-7 place-items-center rounded-full border-2 border-surface text-xs font-extrabold uppercase", discs[i % 4])}>{s.site.slice(0, 1)}</span>)}</span>
       {label(sources.length)}
       <Icon of="on" className="size-4 rotate-90 transition-transform group-open:-rotate-90" />
@@ -333,7 +333,7 @@ export const AnswerActions = ({ text, onVote, onAgain, version = 1, versions = 1
         {onVote ? <><button type="button" aria-label={l.good} aria-pressed={vote === "good"} className={quiet} onClick={() => cast("good")}><Icon of="up" /></button><button type="button" aria-label={l.bad} aria-pressed={vote === "bad"} className={quiet} onClick={() => cast("bad")}><Icon of="up" className="rotate-180" /></button></> : null}
         {onAgain ? <button type="button" aria-label={l.again} className={quiet} onClick={onAgain}><Icon of="again" /></button> : null}
         {versions > 1 ? (
-          <span className="ms-1 flex items-center text-sm font-semibold tabular-nums">
+          <span className="ms-1 flex items-center text-sm font-semibold tabular-nums min-w-0 wrap-anywhere">
             <button type="button" aria-label={l.previous} disabled={version <= 1} className={quiet} onClick={() => onVersionChange?.(version - 1)}><Icon of="back" className="rtl:rotate-180" /></button>
             {l.version(version, versions)}
             <button type="button" aria-label={l.next} disabled={version >= versions} className={quiet} onClick={() => onVersionChange?.(version + 1)}><Icon of="on" className="rtl:rotate-180" /></button>
@@ -342,7 +342,7 @@ export const AnswerActions = ({ text, onVote, onAgain, version = 1, versions = 1
         <span role="status" className="text-sm text-fg-muted">{copied ? l.copied : reason ? l.thanks : ""}</span>
       </div>
       {vote === "bad" && !reason ? (
-        <div role="group" aria-label={l.why} className="flex animate-yay-fade-in flex-wrap items-center gap-2 motion-reduce:animate-none"><span aria-hidden="true" className="text-sm text-fg-muted">{l.why}</span>{l.reasons.map((r) => <button key={r} type="button" onClick={() => { setReason(r); onVote?.("bad", r); }} className={cn("rounded-pill border-2 border-line bg-surface px-3 py-1 text-sm font-semibold transition-colors hover:bg-sunken", focusRing)}>{r}</button>)}</div>
+        <div role="group" aria-label={l.why} className="flex animate-yay-fade-in flex-wrap items-center gap-2 motion-reduce:animate-none"><span aria-hidden="true" className="text-sm text-fg-muted">{l.why}</span>{l.reasons.map((r) => <button key={r} type="button" onClick={() => { setReason(r); onVote?.("bad", r); }} className={cn("rounded-[min(var(--yay-radius-pill),1rem)] border-2 border-line bg-surface px-3 py-1 text-sm font-semibold transition-colors hover:bg-sunken", focusRing)}>{r}</button>)}</div>
       ) : null}
     </div>
   );
@@ -469,7 +469,7 @@ export const SureText = ({ parts, levels = [0.8, 0.5], labels, className, ...pro
           return k ? <span key={i} role="button" tabIndex={0} aria-expanded={open === i} aria-label={`${p.text.trim()} (${l[k]})`} onClick={() => setOpen(open === i ? null : i)} onKeyDown={(e) => { if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); setOpen(open === i ? null : i); }} className={cn("cursor-pointer box-decoration-clone rounded-[4px] text-start underline underline-offset-[5px] transition-colors hover:bg-sunken aria-expanded:bg-sunken", marks[k], focusRing, "focus-visible:outline-offset-1")}>{p.text}</span> : <span key={i}>{p.text}</span>;
         })}
       </p>
-      <p role="status" className="m-0 min-h-11 rounded-[12px] bg-sunken px-3.5 py-2.5 text-sm">{picked ? <><strong>{l[kind(picked.sure)!]}.</strong> {picked.note ?? `${Math.round((picked.sure ?? 0) * 100)}%`}</> : <span className="text-fg-muted">{l.hint}</span>}</p>
+      <p role="status" className="m-0 min-h-11 rounded-[12px] bg-sunken px-3.5 py-2.5 text-sm">{picked ? <><strong>{l[kind(picked.sure)!]}.</strong> {picked.note ?? `${Math.round((picked.sure ?? 0) * 100)}%`}</> : <span className="text-fg-muted min-w-0 wrap-anywhere">{l.hint}</span>}</p>
     </div>
   );
 };
@@ -500,7 +500,7 @@ export const MemoryList = ({ title = "What I remember", items, onItemsChange, re
     <section ref={root} aria-labelledby={id} data-slot="memory-list" className={cn(panel, "flex w-full max-w-lg flex-col gap-3 p-5", className)} {...props}>
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h3 id={id} className="m-0 font-display text-lg font-extrabold">{title}</h3>
-        {remembering === undefined ? null : <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold">{l.on}<Switch checked={remembering} onCheckedChange={onRememberingChange} /></label>}
+        {remembering === undefined ? null : <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold min-w-0 wrap-anywhere">{l.on}<Switch checked={remembering} onCheckedChange={onRememberingChange} /></label>}
       </header>
       {items.length ? (
         <ul className="m-0 flex list-none flex-col divide-y-2 divide-line p-0">
@@ -566,7 +566,7 @@ export const TonePad = ({ value, defaultValue = { formal: 0.3, long: 0.4 }, onVa
         {axis("formal", l.formal, a)}{axis("long", l.long, b)}
       </div>
       <span aria-hidden="true" className="grid w-full grid-cols-3 text-center text-xs font-semibold text-fg-muted"><span className="text-start">{l.relaxed}</span><span>{l.short}</span><span className="text-end">{l.formalEnd}</span></span>
-      <strong className="font-display font-extrabold">{l.and(a, b)}</strong>
+      <strong className="font-display font-extrabold min-w-0 wrap-anywhere">{l.and(a, b)}</strong>
     </div>
   );
 };

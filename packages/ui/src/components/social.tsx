@@ -272,11 +272,11 @@ export const PostCard = ({ post, onLikeChange, onSaveChange, onComment, onShare,
   const titleId = useId();
 
   return (
-    <article aria-labelledby={titleId} data-slot="post-card" className={cn("flex flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-fg", className)} {...props}>
+    <article aria-labelledby={titleId} data-slot="post-card" className={cn("flex min-w-0 max-w-full flex-col overflow-hidden rounded-card border-2 border-line bg-surface text-fg", className)} {...props}>
       <header className="flex items-center gap-3 px-4 py-3">
         <Avatar size="sm"><AvatarFallback tone={post.author.tone}>{post.author.initials}</AvatarFallback></Avatar>
         <div className="min-w-0 flex-1">
-          <h3 id={titleId} className="m-0 truncate text-sm font-semibold">
+          <h3 id={titleId} className="m-0 truncate text-sm font-semibold min-w-0">
             {post.author.name}
             <span className="sr-only">'s post</span>
           </h3>
@@ -349,7 +349,7 @@ export const PostCard = ({ post, onLikeChange, onSaveChange, onComment, onShare,
             <span className="font-semibold">{post.author.handle ?? post.author.name}</span> {post.text}
           </p>
           {long ? (
-            <button type="button" aria-expanded={expanded} onClick={() => setExpanded((x) => !x)} className="mt-0.5 rounded text-sm font-semibold text-fg-muted outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-focus">
+            <button type="button" aria-expanded={expanded} onClick={() => setExpanded((x) => !x)} className="mt-0.5 rounded text-sm font-semibold text-fg-muted outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-focus min-w-0 wrap-anywhere">
               {expanded ? "less" : "more"}
             </button>
           ) : null}
