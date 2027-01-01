@@ -60,13 +60,13 @@ export const navGroups: NavGroup[] = [
       { href: "/support", label: "Support", body: "Stuck? Write to us.", picture: "support" },
       { href: "/cli", label: "Command line", body: "Copy code from your terminal.", picture: "cli" },
       { href: "/mcp", label: "MCP", body: "Connect Claude, Cursor or Codex.", picture: "mcp" },
-      { href: "/skills", label: "Skills", body: "Teach your AI the YaYKit way.", picture: "skills" },
+      { href: "/skills", label: "Skills", body: "Twelve skills for your AI.", picture: "skills" },
       { href: "/figma", label: "Figma", body: "The theme as variables.", picture: "figma" },
     ],
   },
 ];
 
-export const footerGroups: { label: string; links: { href: string; label: string }[] }[] = [
+export const footerGroups: { label: string; links: { href: string; label: string; version?: string }[] }[] = [
   ...navGroups.map(({ label, items }) => ({
     label,
     links: [...(label === "Library" ? [primitivesLink] : []), ...items.map(({ href, label: text }) => ({ href, label: text }))],

@@ -9,9 +9,9 @@ export const guides = [
   { href: "/shaders", label: "Shaders", body: "Foil, glitter and wet ink, painted live behind your content.", aliases: ["shader", "webgl", "glsl", "background", "foil", "glitter"] },
   { href: "/cli", label: "Command line", body: "Find primitives and copy their code from your terminal.", aliases: ["cli", "terminal", "npx", "add", "copy source"] },
   { href: "/mcp", label: "For AI agents", body: "Connect Claude, Cursor or Codex to YaYKit.", aliases: ["mcp", "ai", "claude", "cursor", "codex", "agent"] },
-  { href: "/skills", label: "Skills", body: "Teach your AI assistant to build the YaYKit way.", aliases: ["skill", "claude code", "ai", "agent skill"] },
+  { href: "/skills", label: "Skills", body: "Twelve skills that make your AI assistant better at web work.", aliases: ["skill", "claude code", "cursor", "codex", "ai", "agent skill", "yay-design", "yay-ui-ux", "yay-review", "yay-a11y", "yay-forms", "yay-speed", "yay-clean", "yay-react", "yay-next", "yay-types", "yay-test", "yay-security", "testing", "typescript", "nextjs", "code review", "clean code"] },
   { href: "/figma", label: "Figma", body: "Colours, corners and text sizes as Figma variables.", aliases: ["design kit", "variables", "design tokens", "tokens json"] },
   { href: "/accessibility", label: "Accessibility", body: "Keyboard, screen readers, contrast and calm mode.", aliases: ["a11y", "reduced motion", "keyboard", "screen reader", "calm mode", "wcag"] },
-  { href: "/changelog", label: "Changelog", body: "What changed in each release, and what's coming next.", aliases: ["releases", "versions", "what's new", "updates"] },
+  { href: "/changelog", label: "Changelog", body: "What changed in each release, and what’s coming next.", aliases: ["releases", "versions", "what’s new", "updates"] },
   { href: "/support", label: "Support", body: "Stuck? Write to us and we’ll help.", aliases: ["help", "contact", "email", "problem", "error", "bug", "not working"] },
 ] as const;

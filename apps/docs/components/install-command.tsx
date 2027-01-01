@@ -57,6 +57,12 @@ const chooseManager = (id: Manager) => {
 
 const useManager = () => useSyncExternalStore(subscribe, readManager, () => DEFAULT_MANAGER);
 
+/** How the chosen manager starts a package once: `npx`, `pnpm dlx`… */
+export const useRunner = () => {
+  const current = useManager();
+  return (managers.find(({ id }) => id === current) ?? managers[0]).run;
+};
+
 /** False until someone picks a manager, so a remembered choice doesn't slide into place on page load. */
 const useTouched = () => useSyncExternalStore(subscribe, () => touched, () => false);
 

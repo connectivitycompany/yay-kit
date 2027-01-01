@@ -4,11 +4,12 @@ export const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
 export const SITE_NAME = "YaYKit";
 export const REPO_URL = "https://github.com/connectivitycompany/yay-kit";
 export const NPM_URL = "https://www.npmjs.com/package/@yaykit/ui";
-/** The packages on npm. The header, the phone menu and the footer list them next to GitHub. */
+/** The packages on npm. The header, the phone menu and the footer list them next to GitHub.
+    The versions come from next.config.ts. */
 export const npmPackages = [
-  { href: NPM_URL, label: "@yaykit/ui", body: "The React primitives." },
-  { href: "https://www.npmjs.com/package/@yaykit/tokens", label: "@yaykit/tokens", body: "Colours, shapes and styles." },
-  { href: "https://www.npmjs.com/package/@yaykit/mcp", label: "@yaykit/mcp", body: "Command line and AI server." },
+  { href: NPM_URL, label: "@yaykit/ui", version: process.env.UI_VERSION, body: "The React primitives." },
+  { href: "https://www.npmjs.com/package/@yaykit/tokens", label: "@yaykit/tokens", version: process.env.TOKENS_VERSION, body: "Colours, shapes and styles." },
+  { href: "https://www.npmjs.com/package/@yaykit/mcp", label: "@yaykit/mcp", version: process.env.MCP_VERSION, body: "Command line and AI server." },
 ];
 /** The browser tab, search results and shared links for the homepage. Every other page reads "YaYKit | Page name". */
 export const HOME_TITLE = `${SITE_NAME} | UI that makes people say yay`;

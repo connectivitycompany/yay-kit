@@ -194,6 +194,13 @@ claude mcp add --transport http yaykit https://yaykit.co/api/mcp
 Setup for the Claude app, Cursor, VS Code and Codex is on the
 [For AI agents](https://yaykit.co/mcp) page.
 
+Or give it our [skills](https://yaykit.co/skills): twelve of them, for design, UI/UX, accessibility, forms, React,
+Next.js, TypeScript, clean code, code review, tests, security and speed. They work with or without YaYKit.
+
+```bash
+npx skills add connectivitycompany/yay-kit --skill '*'
+```
+
 ## Browsers
 
 Every page of the site is tested in Chrome 159 and in the engine of Safari 27, on a Mac. Edge, Brave and

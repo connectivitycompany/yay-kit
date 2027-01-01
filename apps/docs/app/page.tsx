@@ -317,6 +317,7 @@ const Home = () => {
                   <li key={l.href}>
                     <Link href={l.href} prefetch={false} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="rounded-[6px] font-semibold text-fg underline decoration-transparent decoration-2 underline-offset-4 outline-none transition-[text-decoration-color] hover:decoration-primary focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-focus">
                       {l.label}
+                      {l.version ? <span className="ms-1.5 inline-block text-xs font-medium tabular-nums text-fg-muted">{l.version}</span> : null}
                       {l.href.startsWith("http") ? <span className="sr-only"> (opens in a new tab)</span> : null}
                     </Link>
                   </li>

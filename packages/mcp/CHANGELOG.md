@@ -1,5 +1,11 @@
 # @yaykit/mcp
 
+## 0.5.0
+
+### Minor Changes
+
+- Twelve new skills for AI assistants that work with or without YaYKit: yay-design, yay-ui-ux, yay-a11y, yay-forms, yay-react, yay-next, yay-types, yay-clean, yay-review, yay-test, yay-security and yay-speed. `npx -y @yaykit/mcp skills` installs them all with the yaykit skill, and `skill yay-design` only the ones you name. `--dir` is now the folder that holds all skills, so each one gets its own folder inside it.
+
 ## 0.4.0
 
 ### Minor Changes

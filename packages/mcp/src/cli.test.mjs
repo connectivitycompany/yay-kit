@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { run, writeFiles } from "./cli.mjs";
+import { run, skillNames, writeFiles } from "./cli.mjs";
 
 const reg = {
   install: { packages: ["@yaykit/ui"], css: [] },
@@ -78,10 +78,35 @@ test("never writes outside the folder", async () => {
     await assert.rejects(writeFiles([{ path, code: "x" }], { dir: join(dir, "safe"), log() {} }), /Refusing/);
 });
 
+test("skills: all of them, some of them, and each with a name and a description that says when", async () => {
+  const names = await skillNames();
+  assert.deepEqual(names, ["yaykit", "yay-a11y", "yay-clean", "yay-design", "yay-forms", "yay-next", "yay-react", "yay-review", "yay-security", "yay-speed", "yay-test", "yay-types", "yay-ui-ux"]);
+  const all = join(dir, "skills-all");
+  assert.equal((await go("skills", "--dir", all)).code, 0);
+  for (const name of names) {
+    const [, head, body] = (await readFile(join(all, name, "SKILL.md"), "utf8")).match(/^---\n([\s\S]+?)\n---\n([\s\S]+)$/);
+    const [first, second, ...more] = head.split("\n");
+    assert.equal(first, `name: ${name}`);
+    assert.match(second, /^description: .+ Use when /);
+    assert.equal(more.length, 0);
+    const description = second.slice("description: ".length);
+    assert.ok(description.length <= 1024 && !/: | #/.test(description), `${name}: the description has to stay plain YAML`);
+    assert.match(body, /^\n# /);
+  }
+  const some = join(dir, "skills-some");
+  assert.equal((await go("skill", "design", "yay-review", "--dir", some)).code, 0);
+  assert.deepEqual((await readdir(some)).sort(), ["yay-design", "yay-review"]);
+  const wrong = await go("skill", "desing", "--dir", some);
+  assert.equal(wrong.code, 1);
+  assert.match(wrong.out, /No skill called "desing".*yay-design/);
+  assert.match(await go("skills", "--dry-run", "--dir", join(dir, "none")).then((r) => r.out), /would add/);
+  assert.equal(await readdir(join(dir, "none")).catch(() => null), null);
+});
+
 test("skill, wrong names, unknown commands and bad options", async () => {
   const to = join(dir, "skill");
   assert.equal((await go("skill", "--dir", to)).code, 0);
-  assert.match(await readFile(join(to, "SKILL.md"), "utf8"), /^---\nname: yaykit/);
+  assert.match(await readFile(join(to, "yaykit", "SKILL.md"), "utf8"), /^---\nname: yaykit/);
   const wrong = await go("add", "buton");
   assert.equal(wrong.code, 1);
   assert.match(wrong.out, /No primitive called/);

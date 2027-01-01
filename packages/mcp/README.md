@@ -85,11 +85,41 @@ The same package copies YaYKit into a project from your terminal:
 | `npx -y @yaykit/mcp section live-receipt` | Copy a page section into `components/sections`. |
 | `npx -y @yaykit/mcp screen fuse-box` | Copy an app screen into `components/screens`. |
 | `npx -y @yaykit/mcp template dashboard` | Copy a whole site into `app/dashboard`. |
-| `npx -y @yaykit/mcp skill` | Teach Claude Code YaYKit (`.claude/skills/yaykit`). |
+| `npx -y @yaykit/mcp skills` | All thirteen [skills](#skills), into `.claude/skills`. |
+| `npx -y @yaykit/mcp skill yay-design` | Only the skills you name. |
 | `npx -y @yaykit/mcp check app/page.tsx` | Find unknown names and missing labels. |
 | `npx -y @yaykit/mcp setup` | How to install YaYKit. |
 
 Add `--dir` to choose the folder and `--dry-run` to only see what would be written. Files you have changed are kept unless you add `--force`.
+
+## Skills
+
+Short instructions your AI assistant opens when a task needs them. The twelve `yay-` skills work with or without YaYKit.
+
+| Skill | What it does |
+| --- | --- |
+| [`yay-design`](skills/yay-design/SKILL.md) | Picks a clear look before building, so pages don't look like a template. |
+| [`yay-ui-ux`](skills/yay-ui-ux/SKILL.md) | Uses the screen like a first-time visitor, then fixes what got in the way. |
+| [`yay-a11y`](skills/yay-a11y/SKILL.md) | Makes a page work with a keyboard, a screen reader and zoom. |
+| [`yay-forms`](skills/yay-forms/SKILL.md) | Shorter forms and checkouts, with autofill and errors that help. |
+| [`yay-react`](skills/yay-react/SKILL.md) | Simple components, hooks and state, without needless effects. |
+| [`yay-next`](skills/yay-next/SKILL.md) | Next.js by the rules of the version you have installed. |
+| [`yay-types`](skills/yay-types/SKILL.md) | Types that stop real mistakes, and checks on data from outside. |
+| [`yay-clean`](skills/yay-clean/SKILL.md) | Removes dead and repeated code without changing what it does. |
+| [`yay-review`](skills/yay-review/SKILL.md) | Finds real bugs and unsafe code, worst first, each with a fix. |
+| [`yay-test`](skills/yay-test/SKILL.md) | Tests that fail when the product breaks, and only then. |
+| [`yay-security`](skills/yay-security/SKILL.md) | Finds who could reach what they shouldn't, and closes it on the server. |
+| [`yay-speed`](skills/yay-speed/SKILL.md) | Measures, fixes the biggest cause, and measures again. |
+| [`yaykit`](skills/yaykit/SKILL.md) | How to build with YaYKit itself. |
+
+Install them all, or name one:
+
+```bash
+npx skills add connectivitycompany/yay-kit --skill '*'
+npx skills add connectivitycompany/yay-kit --skill yay-design
+```
+
+That uses the open [skills](https://github.com/vercel-labs/skills) installer, which works with many assistants. `npx -y @yaykit/mcp skills` does the same for Claude Code without it.
 
 ## Host it yourself
 

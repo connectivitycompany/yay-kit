@@ -15,7 +15,7 @@ export const guideMetadata = (title: string, description: string, url: string): 
 });
 
 /** The shell of every guide page: header, opening, content, and the way to the other guides. */
-export const GuidePage = ({ href, label, title, lead, wide = false, children }: { href: string; label: string; title: string; lead: ReactNode; wide?: boolean; children: ReactNode }) => (
+export const GuidePage = ({ href, label, title, lead, wide = false, more, children }: { href: string; label: string; title: string; lead: ReactNode; wide?: boolean; /** Only these guides at the end, instead of all of them. */ more?: readonly string[]; children: ReactNode }) => (
   <div className="flex min-h-dvh flex-col">
     <SiteHeader />
     <main className={`isolate mx-auto flex w-full flex-col gap-12 px-5 pb-24 sm:px-8 ${wide ? "max-w-6xl" : "max-w-3xl"}`}>
@@ -24,7 +24,7 @@ export const GuidePage = ({ href, label, title, lead, wide = false, children }: 
       <nav aria-labelledby="more-guides" className="flex flex-col gap-3">
         <h2 id="more-guides" className="m-0 font-display text-2xl font-extrabold">More guides</h2>
         <ul className={`m-0 grid list-none gap-2 p-0 sm:grid-cols-2 ${wide ? "lg:grid-cols-4" : ""}`}>
-          {guides.filter((g) => g.href !== href).map((g, i) => (
+          {guides.filter((g) => g.href !== href && (!more || more.includes(g.href))).map((g, i) => (
             <li key={g.href}>
               <BlurIn order={i % 4} className="h-full">
                 <Link href={g.href} prefetch={false} className="flex h-full flex-col gap-1 rounded-[14px] border-2 border-line bg-surface px-4 py-3 outline-none transition-colors hover:border-fg-muted/60 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-focus">

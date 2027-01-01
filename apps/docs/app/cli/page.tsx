@@ -14,7 +14,8 @@ const commands = [
   ["section live-receipt", "Copy a page section into components/sections."],
   ["screen fuse-box", "Copy an app screen into components/screens."],
   ["template dashboard", "Copy a whole site into app/dashboard."],
-  ["skill", "Teach Claude Code YaYKit."],
+  ["skills", "Add all our assistant skills to Claude Code."],
+  ["skill yay-design", "Add only the skills you name."],
   ["check app/page.tsx", "Find names that don't exist and labels that are missing."],
   ["setup", "How to install YaYKit in a project."],
 ] as const;

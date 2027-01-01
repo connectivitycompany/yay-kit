@@ -1,6 +1,6 @@
 // The YaYKit command line: `npx @yaykit/mcp <command>`. With no command the same
 // program is the MCP server, so there is only one package to install.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { browseText, checkText, find, helperText, itemsOf, PIECE_DIR, primitiveText, search, setupText } from "./registry.mjs";
@@ -21,7 +21,12 @@ Copy into your project
   section <slug...>       Copy page sections into components/sections
   screen <slug...>        Copy app screens into components/screens
   template <slug>         Copy a whole site into app/<slug>
-  skill                   Teach your AI assistant YaYKit (.claude/skills/yaykit)
+
+Teach your AI assistant
+  skills                  Every YaYKit skill, into .claude/skills
+  skill <name...>         Only these: yay-design, yay-ui-ux, yay-a11y, yay-forms,
+                          yay-react, yay-next, yay-types, yay-clean, yay-review,
+                          yay-test, yay-security, yay-speed, or yaykit for the kit itself
 
 Check
   check <files...>        Find unknown names and missing labels
@@ -37,6 +42,14 @@ With no command it starts the MCP server for AI assistants.`;
 
 /** Helpers go by their slug or by the name you import. */
 const findHelper = (reg, name) => itemsOf(reg, "helper").find((h) => h.slug === name || h.name === name);
+
+const SKILLS = new URL("../skills/", import.meta.url);
+
+/** Every skill in the package, the kit's own first. */
+export const skillNames = async () => {
+  const folders = (await readdir(SKILLS, { withFileTypes: true })).filter((f) => f.isDirectory()).map((f) => f.name);
+  return folders.sort((a, b) => Number(b === "yaykit") - Number(a === "yaykit") || a.localeCompare(b));
+};
 
 const PEERS = ["radix-ui", "class-variance-authority", "tailwind-merge", "clsx"];
 
@@ -206,10 +219,20 @@ export const run = async (argv, { registry, log = console.log }) => {
       log(`\n${t.start ? `Start editing: ${t.start}\n` : ""}If there's a _lib/config.ts, set BASE to this folder's URL.\nIt needs @yaykit/ui: run \`npx -y @yaykit/mcp setup\` if you haven't yet.`);
       return 0;
     }
-    case "skill": {
-      const code = await readFile(new URL("../skill/SKILL.md", import.meta.url), "utf8");
-      afterKept(await write([{ path: "SKILL.md", code }], ".claude/skills/yaykit"));
-      log("\nClaude Code picks it up in its next session. For another assistant, pass --dir with the folder it reads skills from.");
+    case "skill":
+    case "skills": {
+      const all = await skillNames();
+      // "design" is as good as "yay-design"
+      const wanted = rest.map((name) => (all.includes(name) ? name : `yay-${name}`));
+      const unknown = rest.find((_, i) => !all.includes(wanted[i]));
+      if (unknown) {
+        log(`No skill called "${unknown}". There's ${all.join(", ")}.`);
+        return 1;
+      }
+      const names = wanted.length ? [...new Set(wanted)] : command === "skills" ? all : ["yaykit"];
+      const files = await Promise.all(names.map(async (name) => ({ path: join(name, "SKILL.md"), code: await readFile(new URL(`${name}/SKILL.md`, SKILLS), "utf8") })));
+      afterKept(await write(files, ".claude/skills"));
+      log(`\nClaude Code picks ${names.length === 1 ? "it" : "them"} up in its next session. For another assistant, pass --dir with the folder it reads skills from.`);
       return 0;
     }
     case "check": {

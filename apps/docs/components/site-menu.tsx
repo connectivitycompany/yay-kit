@@ -9,6 +9,8 @@ import { Button, cn, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, Dropd
 import { NavPicture } from "./nav-picture";
 
 type PlainLink = { href: string; label: string };
+type SourceLink = PlainLink & { version?: string };
+const sources: SourceLink[] = [{ href: REPO_URL, label: "GitHub" }, ...npmPackages];
 
 const isUnder = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
@@ -131,11 +133,11 @@ export const NpmMenu = () => (
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end" className="w-64">
       <DropdownMenuLabel>On npm</DropdownMenuLabel>
-      {npmPackages.map(({ href, label, body }) => (
+      {npmPackages.map(({ href, label, body, version }) => (
         <DropdownMenuItem key={href} asChild>
           <a href={href} target="_blank" rel="noreferrer">
-            <span className="flex flex-col gap-0.5">
-              <span className="font-bold">{label}<span className="sr-only"> (opens in a new tab)</span></span>
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="flex items-baseline justify-between gap-3"><span className="font-bold">{label}</span> <span className="text-xs font-semibold tabular-nums text-fg-muted">{version}</span><span className="sr-only"> (opens in a new tab)</span></span>
               <span className="text-[0.82rem] leading-snug text-fg-muted">{body}</span>
             </span>
           </a>
@@ -184,9 +186,9 @@ export const SiteMenu = ({ first, groups }: { first: PlainLink; groups: { label:
         <DropdownMenuSeparator />
         <DropdownMenuGroup aria-label="Source" className="grid grid-cols-2">
           <DropdownMenuLabel className="col-span-2">Source</DropdownMenuLabel>
-          {[{ href: REPO_URL, label: "GitHub" }, ...npmPackages].map(({ href, label }) => (
+          {sources.map(({ href, label, version }) => (
             <DropdownMenuItem key={href} asChild>
-              <a href={href} target="_blank" rel="noreferrer">{label}<span className="sr-only"> (opens in a new tab)</span></a>
+              <a href={href} target="_blank" rel="noreferrer" className="flex-col items-start justify-center gap-0 leading-snug">{label}{version ? <span className="text-xs leading-snug font-medium tabular-nums text-fg-muted">{version}</span> : null}<span className="sr-only"> (opens in a new tab)</span></a>
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
